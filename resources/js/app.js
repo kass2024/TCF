@@ -43,5 +43,48 @@ answer?.addEventListener('input', () => {
     count.textContent = text === '' ? '0' : String(text.split(/\s+/u).length);
 });
 
+const readingTest = document.querySelector('[data-reading-test]');
+
+if (readingTest) {
+    const questions = Array.from(readingTest.querySelectorAll('.quiz-question'));
+    const score = readingTest.querySelector('[data-quiz-score]');
+
+    readingTest.addEventListener('submit', (event) => {
+        event.preventDefault();
+        let correct = 0;
+        let answered = 0;
+
+        for (const question of questions) {
+            const selected = question.querySelector('input:checked');
+            const explanation = question.querySelector('.quiz-explanation');
+
+            question.classList.remove('is-correct', 'is-wrong', 'is-unanswered');
+
+            if (!selected) {
+                question.classList.add('is-unanswered');
+                if (explanation) explanation.hidden = true;
+                continue;
+            }
+
+            answered += 1;
+            const isCorrect = selected.value === question.dataset.answer;
+            question.classList.add(isCorrect ? 'is-correct' : 'is-wrong');
+            if (isCorrect) correct += 1;
+            if (explanation) explanation.hidden = false;
+        }
+
+        score.textContent = `Score : ${correct} / ${questions.length}.` + (answered < questions.length ? ' Répondez à toutes les questions pour un score complet.' : '');
+    });
+
+    readingTest.addEventListener('reset', () => {
+        score.textContent = '';
+        for (const question of questions) {
+            question.classList.remove('is-correct', 'is-wrong', 'is-unanswered');
+            const explanation = question.querySelector('.quiz-explanation');
+            if (explanation) explanation.hidden = true;
+        }
+    });
+}
+
 window.Alpine = Alpine;
 Alpine.start();

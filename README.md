@@ -18,10 +18,13 @@ Sur un nouvel environnement, installez d’abord les dépendances avec `composer
 
 - `resources/views` contient les pages et composants Blade.
 - `resources/css/app.css` contient les styles communs. `resources/css/home.css` contient la mise en page de l’accueil et des forfaits.
-- `resources/js/app.js` contient le menu mobile et le compteur de mots du simulateur.
+- `resources/js/app.js` contient le menu mobile, le compteur de mots du simulateur et la correction du test de compréhension écrite.
 - `config/tcf.php` contient les liens de navigation et les forfaits.
-- `config/library.php` contient les archives, les guides et les aperçus des articles.
+- `config/library.php` contient les archives, les guides et la liste des articles.
+- `config/content.php` contient le programme de formation, les méthodologies et les pages juridiques.
+- `config/posts.php` contient le texte des articles du blog.
+- `config/topics.php` contient les sujets mensuels d’expression écrite et orale.
 
-Tous les liens, ressources et formulaires de la prévisualisation restent sur le site local. Le formulaire de contact valide la saisie sans envoyer de message. Les forfaits affichent un récapitulatif sans paiement. Les sujets mensuels, les articles et les pages juridiques signalent le contenu complet restant à importer. Le frontend fonctionne sans base de données.
+Tous les liens, ressources et formulaires de la prévisualisation restent sur le site local. Le formulaire de contact valide la saisie sans envoyer de message. Les forfaits affichent un récapitulatif sans paiement. Les pages de contenu sont complètes : programme de formation, méthodologies, sujets du mois, articles et pages juridiques. Le frontend fonctionne sans base de données.
 
 La mise en page de l’accueil suit les captures de référence. Montserrat et Roboto sont hébergées localement, ainsi que le logo, la photo de formation et la photo de Nabil Mroussi. Les deux photographies de fond de remplacement sont créditées dans `public/licenses/photos.txt`.

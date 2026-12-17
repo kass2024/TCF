@@ -29,7 +29,7 @@ Route::get('/{year}/{month}/{day}/{post}', function (string $year, string $month
 
     foreach (config('library.blog') as $index => [$date, $heading, $summary, $slug]) {
         if ($post === $slug && $published === $date) {
-            return view('post', ['title' => $heading, 'summary' => $summary, 'date' => $date, 'image' => 'media/blog-'.($index + 1).'.jpg']);
+            return view('post', ['title' => $heading, 'summary' => $summary, 'date' => $date, 'slug' => $post, 'image' => 'media/blog-'.($index + 1).'.jpg']);
         }
     }
 

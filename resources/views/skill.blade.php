@@ -1,35 +1,40 @@
 @extends('layouts.site')
 
-@php($guide = config('library.practice.'.$page['skill']))
 @php($skill = config('tcf.skills.'.$page['skill']))
+@php($methodology = config('content.methodology.'.$page['skill']))
 
 @section('content')
-    @include('partials.banner', ['intro' => $guide['format']])
-    <section class="section">
-        <div class="container">
-            <div class="guide-grid">
-                @foreach ($guide['tips'] as [$heading, $text])
-                    <article class="guide-card">
-                        <span class="skill-icon"><span class="icon icon-{{ $skill['icon'] }}" aria-hidden="true"></span></span>
-                        <h2>{{ $heading }}</h2>
-                        <p>{{ $text }}</p>
-                    </article>
-                @endforeach
-            </div>
-            @isset($skill['method'])
+    @if ($methodology)
+        @include('partials.banner', ['intro' => $methodology['intro']])
+        <section class="section">
+            <div class="container article-body">
+                @include('partials.content-sections', ['sections' => $methodology['sections']])
                 <div class="button-row section-action">
                     <a class="button" href="{{ route('page', $skill['path']) }}">Voir les sujets récents</a>
                     <a class="button button-outline" href="{{ route('simulator') }}">Accéder au simulateur</a>
                 </div>
-            @else
+            </div>
+        </section>
+    @else
+        @php($guide = config('library.practice.'.$page['skill']))
+        @include('partials.banner', ['intro' => $guide['format']])
+        <section class="section">
+            <div class="container">
+                <div class="guide-grid">
+                    @foreach ($guide['tips'] as [$heading, $text])
+                        <article class="guide-card">
+                            <span class="skill-icon"><span class="icon icon-{{ $skill['icon'] }}" aria-hidden="true"></span></span>
+                            <h2>{{ $heading }}</h2>
+                            <p>{{ $text }}</p>
+                        </article>
+                    @endforeach
+                </div>
                 <div class="button-row section-action">
                     <a class="button" href="{{ route('practice') }}">Accéder aux tests d’entraînement</a>
                     <a class="button button-outline" href="#entrainement">Voir les forfaits</a>
                 </div>
-            @endisset
-        </div>
-    </section>
-    @unless(isset($skill['method']))
+            </div>
+        </section>
         @include('partials.plans', ['groupId' => 'entrainement', 'group' => config('tcf.groups.entrainement')])
-    @endunless
+    @endif
 @endsection

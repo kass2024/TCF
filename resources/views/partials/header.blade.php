@@ -9,17 +9,16 @@
 @endphp
 <div class="topbar">
     <div class="container topbar-inner">
-        <p>Bienvenue sur la plateforme de Réussir Tcf Canada</p>
+        <p>Bienvenue sur la plateforme de Réussir TCF Canada</p>
         <nav class="topbar-menu" aria-label="Services">
             @foreach ($portalLinks as [$icon, $label, $url])
                 <a href="{{ $url }}"><span class="icon icon-{{ $icon }}" aria-hidden="true"></span>{{ $label }}</a>
             @endforeach
         </nav>
         <nav class="topbar-social" aria-label="Réseaux et contact">
-            @foreach (['facebook' => 'Facebook', 'instagram' => 'Instagram', 'youtube' => 'YouTube'] as $icon => $label)
-                <a href="{{ route('social') }}#{{ $icon }}" aria-label="{{ $label }}"><span class="icon icon-{{ $icon }}" aria-hidden="true"></span></a>
-            @endforeach
-            <a href="{{ route('page', 'contactez-nous') }}#coordonnees" aria-label="Nous contacter"><span class="icon icon-message-circle" aria-hidden="true"></span></a>
+            <a href="https://www.youtube.com/channel/UCtuW2wwSbIPD4dbiS7IkaKg" target="_blank" rel="noopener" aria-label="YouTube"><span class="icon icon-youtube" aria-hidden="true"></span></a>
+            <a href="https://wa.me/+212647908046" target="_blank" rel="noopener" aria-label="WhatsApp"><span class="icon icon-message-circle" aria-hidden="true"></span></a>
+            <a href="{{ route('page', 'contactez-nous') }}#coordonnees" aria-label="Nous contacter"><span class="icon icon-mail" aria-hidden="true"></span></a>
         </nav>
     </div>
 </div>
