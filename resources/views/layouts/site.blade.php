@@ -3,9 +3,10 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#04241a">
     <meta name="description" content="@yield('description', 'Préparez les quatre épreuves du TCF Canada avec des sujets récents, des tests et des formations.')">
     <title>{{ $title }} | Réussir TCF Canada</title>
-    <link rel="icon" href="{{ asset('media/logo-tcf.png') }}" type="image/png">
+    <link rel="icon" href="{{ asset('media/logo-tcf-green.png') }}" type="image/png">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body>

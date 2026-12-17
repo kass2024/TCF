@@ -23,7 +23,7 @@
                     <a class="button button-outline" href="{{ route('page', 'page-formation') }}">Préparer le TCF Canada</a>
                 </div>
             @elseif ($slug === 'a-propos-packs-nabil')
-                <img class="editorial-image article-image" src="{{ asset('media/nabil-mroussi.jpg') }}" alt="Nabil Mroussi, formateur" width="1024" height="652">
+                <img class="editorial-image article-image" src="{{ asset('media/nabil-mroussi-green.jpg') }}" alt="Nabil Mroussi, formateur" width="1024" height="652">
                 <h2>Les Packs Nabil</h2>
                 <p>Réussir TCF Canada propose des tests de compréhension, des sujets d’expression et des formations à distance. Les forfaits se distinguent par la durée d’accès, le nombre de séances et les ressources incluses.</p>
                 <div class="button-row section-action">

@@ -13,7 +13,7 @@
                 @endforeach
                 <a class="button" href="#formations">Voir les forfaits</a>
             </div>
-            <img class="editorial-image" src="{{ asset('media/formation-tcf.jpg') }}" alt="Formation TCF Canada" width="999" height="691">
+            <img class="editorial-image" src="{{ asset('media/formation-tcf-2026.jpg') }}" alt="Formation TCF Canada" width="1200" height="896">
         </div>
     </section>
     <section class="section section-tinted">

@@ -9,7 +9,7 @@
 @endphp
 <div class="topbar">
     <div class="container topbar-inner">
-        <p>Bienvenue sur la plateforme de Réussir TCF Canada</p>
+        <p><span class="icon icon-badge-check" aria-hidden="true"></span> Plateforme de préparation au TCF Canada</p>
         <nav class="topbar-menu" aria-label="Services">
             @foreach ($portalLinks as [$icon, $label, $url])
                 <a href="{{ $url }}"><span class="icon icon-{{ $icon }}" aria-hidden="true"></span>{{ $label }}</a>
@@ -26,7 +26,8 @@
 <header class="site-header">
     <div class="container header-inner">
         <a class="brand" href="{{ route('home') }}" aria-label="Réussir TCF Canada, accueil">
-            <img src="{{ asset('media/logo-tcf.png') }}" alt="" width="96" height="62">
+            <img src="{{ asset('media/logo-tcf-green.png') }}" alt="" width="74" height="48">
+            <span class="brand-word"><strong>Réussir</strong><span>TCF Canada</span></span>
         </a>
         <nav class="site-nav" aria-label="Navigation principale" x-data="navigation" x-bind:class="navClass">
             <button class="menu-button" type="button" aria-controls="main-menu" x-bind:aria-expanded="isOpen" x-on:click="toggle" aria-label="Menu">

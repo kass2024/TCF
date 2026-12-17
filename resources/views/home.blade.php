@@ -2,26 +2,47 @@
 
 @section('content')
 <section class="hero" aria-labelledby="home-title">
-    <img class="hero-photo" src="{{ asset('media/budweiser-gardens.jpg') }}" alt="" fetchpriority="high">
-    <div class="container hero-copy">
-        <h1 id="home-title">Réussir son TCF Canada</h1>
-        <p class="hero-lead">Plateforme spécialisée dans la <br class="hero-lead-break">préparation au TCF Canada. Entraînez-<br class="hero-lead-break">vous avec des tests adaptés et des sujets <br class="hero-lead-break">mis à jour</p>
-        <div class="hero-actions">
-            <a class="button hero-button" href="{{ route('page', 'expression-ecrite') }}">Sujets récents d’expression écrite <span class="icon icon-pen-line" aria-hidden="true"></span></a>
-            <a class="button hero-button" href="{{ route('page', 'expression-orale') }}">Sujets récents d’expression orale <span class="icon icon-users-round" aria-hidden="true"></span></a>
+    <span class="hero-glow hero-glow-a" aria-hidden="true"></span>
+    <span class="hero-glow hero-glow-b" aria-hidden="true"></span>
+    <div class="container hero-inner">
+        <div class="hero-copy">
+            <span class="hero-badge"><span class="icon icon-badge-check" aria-hidden="true"></span> Préparation au TCF Canada</span>
+            <h1 id="home-title">Réussir son <em>TCF Canada</em></h1>
+            <p class="hero-lead">Plateforme spécialisée dans la préparation au TCF Canada. Entraînez-vous avec des tests adaptés et des sujets mis à jour.</p>
+            <div class="hero-actions">
+                <a class="button hero-button" href="{{ route('page', 'expression-ecrite') }}">Sujets d’expression écrite <span class="icon icon-pen-line" aria-hidden="true"></span></a>
+                <a class="button button-ghost hero-button" href="{{ route('page', 'expression-orale') }}">Sujets d’expression orale <span class="icon icon-users-round" aria-hidden="true"></span></a>
+            </div>
+            <ul class="hero-stats">
+                <li><strong>+1000</strong><span>textes d’entraînement</span></li>
+                <li><strong>44</strong><span>tests au format officiel</span></li>
+                <li><strong>NCLC 9</strong><span>objectif de nos candidats</span></li>
+            </ul>
+        </div>
+        <div class="hero-media">
+            <img src="{{ asset('media/study-group.jpg') }}" alt="Candidats préparant le TCF Canada" width="1800" height="1200" fetchpriority="high">
+            <div class="hero-float">
+                <span class="icon icon-target" aria-hidden="true"></span>
+                <div>
+                    <strong>Simulateur EE / EO</strong>
+                    <span>Corrections détaillées par nos formateurs</span>
+                </div>
+            </div>
         </div>
     </div>
-    <div class="hero-wave" aria-hidden="true"></div>
 </section>
 
 <section class="home-training" aria-labelledby="home-training-title">
     <div class="container">
-        <h2 id="home-training-title">Nos formations</h2>
+        <div class="section-heading centered">
+            <span class="eyebrow">Formations</span>
+            <h2 id="home-training-title">Nos formations</h2>
+        </div>
         <div class="home-training-grid">
-            <img class="training-photo" data-photo-reveal="left" src="{{ asset('media/formation-tcf.jpg') }}" alt="Logo de Réussir TCF Canada sur fond bleu" width="999" height="691" loading="lazy">
+            <img class="training-photo" data-photo-reveal="left" src="{{ asset('media/formation-tcf-2026.jpg') }}" alt="Formation TCF Canada" width="1200" height="896" loading="lazy">
             <div class="home-training-copy">
                 <h3>Préparation au <em>TCF</em> Canada</h3>
-                <p>Cette formation regroupe quatre types d’épreuves</p>
+                <p>Cette formation regroupe quatre types d’épreuves.</p>
                 <div class="training-skills">
                     @foreach (['lecture', 'ecriture', 'ecoute', 'oral'] as $key)
                         @php($skill = config('tcf.skills.'.$key))
@@ -37,6 +58,7 @@
 
 <section class="home-benefits" aria-labelledby="home-benefits-title">
     <div class="container">
+        <span class="eyebrow">Pourquoi nous</span>
         <h2 id="home-benefits-title">Votre <em>cheminement vers le Canada</em> commence ici</h2>
         <div class="home-benefits-grid">
             @foreach ([
@@ -54,7 +76,8 @@
 <section class="home-coaching">
     <div class="container home-coaching-grid">
         <div>
-            <h2>Pourquoi se former au <em>TCF</em> chez nous?</h2>
+            <span class="eyebrow">Accompagnement</span>
+            <h2>Pourquoi se former au <em>TCF</em> chez nous ?</h2>
             <div class="coaching-point">
                 <span class="icon icon-check" aria-hidden="true"></span>
                 <div>
@@ -72,7 +95,7 @@
         </div>
         <div class="coaching-media">
             <a class="button button-outline" href="{{ route('page', 'page-formation') }}">Nos formations <span class="icon icon-arrow-right" aria-hidden="true"></span></a>
-            <img data-photo-reveal="right" src="{{ asset('media/nabil-mroussi.jpg') }}" alt="Nabil Mroussi, formateur Réussir TCF Canada" width="1024" height="652" loading="lazy">
+            <img data-photo-reveal="right" src="{{ asset('media/nabil-mroussi-green.jpg') }}" alt="Nabil Mroussi, formateur Réussir TCF Canada" width="1024" height="652" loading="lazy">
         </div>
     </div>
 </section>
@@ -80,8 +103,9 @@
 <section class="home-contact" aria-labelledby="home-contact-title">
     <img class="home-contact-photo" src="{{ asset('media/study-group.jpg') }}" alt="" width="1800" height="1200" loading="lazy">
     <div class="container home-contact-inner">
+        <span class="eyebrow">Contact</span>
         <h2 id="home-contact-title">Toujours prêt pour vos besoins</h2>
-        <p>N’hésitez pas à nous contacter où que vous soyez, nous vous répondrons</p>
+        <p>N’hésitez pas à nous contacter où que vous soyez, nous vous répondrons.</p>
         <div class="home-contact-grid">
             <article>
                 <span class="icon icon-clock" aria-hidden="true"></span>
@@ -111,6 +135,7 @@
 <section class="section section-tinted">
     <div class="container">
         <div class="section-heading centered">
+            <span class="eyebrow">Témoignages</span>
             <h2>Avis de nos candidats</h2>
         </div>
         <div class="review-grid">

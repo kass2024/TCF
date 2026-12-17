@@ -1,6 +1,7 @@
 <section id="{{ $groupId }}" class="pricing" aria-labelledby="{{ $groupId }}-title">
     <div class="container pricing-container">
         <div class="pricing-heading">
+            <span class="eyebrow">Forfaits</span>
             <h2 id="{{ $groupId }}-title">
                 @switch($groupId)
                     @case('formations')
