@@ -87,5 +87,19 @@ if (readingTest) {
     });
 }
 
+for (const toggle of document.querySelectorAll('[data-password-toggle]')) {
+    const input = document.getElementById(toggle.getAttribute('aria-controls'));
+    const icon = toggle.querySelector('.icon');
+
+    toggle.hidden = false;
+    toggle.addEventListener('click', () => {
+        const visible = input.type === 'password';
+        input.type = visible ? 'text' : 'password';
+        toggle.setAttribute('aria-pressed', String(visible));
+        icon.classList.toggle('icon-eye', !visible);
+        icon.classList.toggle('icon-eye-off', visible);
+    });
+}
+
 window.Alpine = Alpine;
 Alpine.start();

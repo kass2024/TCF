@@ -25,6 +25,22 @@
 .field label { color: var(--forest-800); font-size: .82rem; font-weight: 700; letter-spacing: .01em; }
 .field input, .field select { width: 100%; padding: .72rem .9rem; border: 1px solid var(--border); border-radius: 12px; background: var(--white); color: var(--ink); font-family: var(--font-body); font-size: .95rem; }
 .field input:focus, .field select:focus { border-color: var(--green-500); outline: 2px solid rgb(25 189 109 / 25%); outline-offset: 1px; }
+.password-field { position: relative; }
+.password-field input { padding-inline-end: 3.2rem; }
+.password-toggle:not([hidden]) {
+    position: absolute;
+    inset-inline-end: .25rem;
+    top: 50%;
+    display: grid;
+    width: 44px;
+    height: 44px;
+    place-items: center;
+    transform: translateY(-50%);
+    border-radius: 9px;
+    color: var(--green-700);
+    font-size: 1.15rem;
+}
+.password-toggle:hover, .password-toggle[aria-pressed="true"] { background: var(--mint); }
 .field-optional { color: var(--muted); font-weight: 400; }
 .field-help { color: var(--muted); font-size: .78rem; }
 .checkbox-field { display: flex; align-items: flex-start; gap: .6rem; color: var(--muted); font-size: .85rem; }

@@ -46,16 +46,19 @@
                         <input id="phone" name="phone" type="tel" value="{{ old('phone') }}" autocomplete="tel">
                     </div>
 
-                    <div class="field">
-                        <label for="password">Mot de passe</label>
-                        <input id="password" name="password" type="password" autocomplete="new-password" required>
-                        <p class="field-help">10 caractères minimum, avec au moins une lettre et un chiffre.</p>
-                    </div>
+                    <x-auth-password
+                        name="password"
+                        label="Mot de passe"
+                        autocomplete="new-password"
+                        :minimum="$passwordMinimum"
+                        :help="$passwordMinimum.' caractères minimum, dont une lettre et un chiffre.'"
+                    />
 
-                    <div class="field">
-                        <label for="password_confirmation">Confirmer le mot de passe</label>
-                        <input id="password_confirmation" name="password_confirmation" type="password" autocomplete="new-password" required>
-                    </div>
+                    <x-auth-password
+                        name="password_confirmation"
+                        label="Confirmer le mot de passe"
+                        autocomplete="new-password"
+                    />
 
                     <label class="checkbox-field">
                         <input type="checkbox" name="terms" value="1" @checked(old('terms'))>

@@ -12,9 +12,14 @@ use Illuminate\View\View;
 
 class RegisterController
 {
+    private const PASSWORD_MIN_LENGTH = 6;
+
     public function create(): View
     {
-        return view('auth.register', ['title' => 'Créer un compte']);
+        return view('auth.register', [
+            'title' => 'Créer un compte',
+            'passwordMinimum' => self::PASSWORD_MIN_LENGTH,
+        ]);
     }
 
     public function store(Request $request, SessionSecurity $security): RedirectResponse
@@ -23,9 +28,14 @@ class RegisterController
             'name' => ['required', 'string', 'max:100'],
             'email' => ['required', 'string', 'lowercase', 'email', 'max:254', 'unique:users,email'],
             'phone' => ['nullable', 'string', 'max:30'],
-            'password' => ['required', 'confirmed', Password::min(10)->letters()->numbers()],
+            'password' => ['required', 'confirmed', Password::min(self::PASSWORD_MIN_LENGTH)->letters()->numbers()],
             'terms' => ['accepted'],
         ], [
+            'password.required' => 'Saisissez un mot de passe.',
+            'password.min' => 'Le mot de passe doit contenir au moins :min caractères.',
+            'password.letters' => 'Le mot de passe doit contenir au moins une lettre.',
+            'password.numbers' => 'Le mot de passe doit contenir au moins un chiffre.',
+            'password.confirmed' => 'La confirmation du mot de passe ne correspond pas.',
             'terms.accepted' => 'Vous devez accepter les conditions générales pour créer un compte.',
         ]);
 

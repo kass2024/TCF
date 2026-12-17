@@ -43,3 +43,6 @@
 .icon-user-round-plus:before { content: "\e470"; }
 .icon-users-round:before { content: "\e472"; }
 .icon-youtube:before { content: "\e1b2"; }
+
+.icon-eye:before { content: "\e0be"; }
+.icon-eye-off:before { content: "\e0bf"; }

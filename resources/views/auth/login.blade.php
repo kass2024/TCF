@@ -30,10 +30,7 @@
                         <input id="email" name="email" type="email" value="{{ old('email') }}" autocomplete="email" required autofocus>
                     </div>
 
-                    <div class="field">
-                        <label for="password">Mot de passe</label>
-                        <input id="password" name="password" type="password" autocomplete="current-password" required>
-                    </div>
+                    <x-auth-password name="password" label="Mot de passe" autocomplete="current-password" />
 
                     <button class="button auth-submit" type="submit">Se connecter</button>
                 </form>
