@@ -110,7 +110,7 @@
             <article>
                 <span class="icon icon-mail" aria-hidden="true"></span>
                 <h3><a href="{{ route('page', 'contactez-nous') }}">Envoyez un email</a></h3>
-                <a href="{{ route('page', 'contactez-nous') }}#coordonnees">info@reussir-tcfcanada.com</a>
+                <a href="mailto:{{ config('tcf.email') }}">{{ config('tcf.email') }}</a>
                 <p>Vous pouvez également nous envoyer un email via cette adresse pour tout renseignement.</p>
             </article>
         </div>

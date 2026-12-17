@@ -26,12 +26,13 @@
             <aside class="info-card" id="coordonnees">
                 <h2>Nos contacts</h2>
                 <dl>
-                    <dt>Téléphone</dt><dd>{{ config('tcf.phone') }}<br>+213 549-446039</dd>
-                    <dt>E-mail</dt><dd>info@reussir-tcfcanada.com</dd>
+                    <dt>Téléphone</dt><dd>{{ config('tcf.phone') }}</dd>
+                    <dt>E-mail</dt><dd>{{ config('tcf.email') }}</dd>
+                    <dt>Localisation</dt><dd>{{ config('tcf.location') }}</dd>
                     <dt>Horaires</dt><dd>12 h 00 – 22 h 00 (France, GMT+1)</dd>
                 </dl>
                 <div class="button-row section-action">
-                    <a class="button" href="https://wa.me/+212647908046" target="_blank" rel="noopener">WhatsApp</a>
+                    <a class="button" href="https://wa.me/{{ preg_replace('/\D/', '', config('tcf.phone')) }}" target="_blank" rel="noopener">WhatsApp</a>
                 </div>
             </aside>
         </div>

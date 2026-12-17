@@ -25,7 +25,7 @@
                 <a class="button" href="{{ route('page', 'page-formation') }}#formations">Choisir un forfait</a>
                 <a class="button button-outline" href="{{ route('page', 'contactez-nous') }}">Contacter un conseiller</a>
             </div>
-            <p class="section-action">Vous avez déjà un accès et rencontrez un problème de connexion ? Écrivez à info@reussir-tcfcanada.com pour réinitialiser vos identifiants.</p>
+            <p class="section-action">Vous avez déjà un accès et rencontrez un problème de connexion ? Écrivez à <a href="mailto:{{ config('tcf.email') }}">{{ config('tcf.email') }}</a> pour réinitialiser vos identifiants.</p>
         </div>
     </section>
 @endsection

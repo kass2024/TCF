@@ -17,13 +17,13 @@
                     <span class="skill-icon"><span class="icon icon-message-circle" aria-hidden="true"></span></span>
                     <h2>WhatsApp</h2>
                     <p>Une question rapide sur un forfait ou sur votre préparation ? Écrivez-nous.</p>
-                    <a class="text-link" href="https://wa.me/+212647908046" target="_blank" rel="noopener">Discuter sur WhatsApp <span class="icon icon-arrow-right" aria-hidden="true"></span></a>
+                    <a class="text-link" href="https://wa.me/{{ preg_replace('/\D/', '', config('tcf.phone')) }}" target="_blank" rel="noopener">Discuter sur WhatsApp <span class="icon icon-arrow-right" aria-hidden="true"></span></a>
                 </article>
                 <article class="guide-card" id="email">
                     <span class="skill-icon"><span class="icon icon-mail" aria-hidden="true"></span></span>
                     <h2>E-mail</h2>
                     <p>Pour les demandes détaillées, les inscriptions et le suivi de votre dossier.</p>
-                    <a class="text-link" href="mailto:info@reussir-tcfcanada.com">info@reussir-tcfcanada.com <span class="icon icon-arrow-right" aria-hidden="true"></span></a>
+                    <a class="text-link" href="mailto:{{ config('tcf.email') }}">{{ config('tcf.email') }} <span class="icon icon-arrow-right" aria-hidden="true"></span></a>
                 </article>
             </div>
 

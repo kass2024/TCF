@@ -35,7 +35,7 @@
                     <button class="button auth-submit" type="submit">Se connecter</button>
                 </form>
 
-                <p class="auth-note">Mot de passe oublié ? Écrivez à info@reussir-tcfcanada.com pour réinitialiser vos identifiants.</p>
+                <p class="auth-note">Mot de passe oublié ? Écrivez à <a href="mailto:{{ config('tcf.email') }}">{{ config('tcf.email') }}</a> pour réinitialiser vos identifiants.</p>
             </div>
         </div>
     </section>

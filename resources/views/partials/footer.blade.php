@@ -4,7 +4,11 @@
             <img src="{{ asset('media/logo-tcf-green.png') }}" alt="Réussir TCF Canada" width="118" height="76" loading="lazy">
             <p>Plateforme de préparation au TCF Canada avec des tests, des sujets récents et des formations.</p>
             <a href="{{ route('page', 'contactez-nous') }}#coordonnees">{{ config('tcf.phone') }}</a>
-            <a href="{{ route('page', 'contactez-nous') }}">Nous écrire</a>
+            <a href="mailto:{{ config('tcf.email') }}">{{ config('tcf.email') }}</a>
+            <p class="footer-location">{{ config('tcf.location') }}</p>
+            <div class="footer-social" aria-label="Réseaux sociaux">
+                @include('partials.social-links')
+            </div>
         </div>
         <div>
             <h2>Les pages</h2>

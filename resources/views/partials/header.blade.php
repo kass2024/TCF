@@ -16,9 +16,9 @@
             @endforeach
         </nav>
         <nav class="topbar-social" aria-label="Réseaux et contact">
-            <a href="https://www.youtube.com/channel/UCtuW2wwSbIPD4dbiS7IkaKg" target="_blank" rel="noopener" aria-label="YouTube"><span class="icon icon-youtube" aria-hidden="true"></span></a>
-            <a href="https://wa.me/+212647908046" target="_blank" rel="noopener" aria-label="WhatsApp"><span class="icon icon-message-circle" aria-hidden="true"></span></a>
-            <a href="{{ route('page', 'contactez-nous') }}#coordonnees" aria-label="Nous contacter"><span class="icon icon-mail" aria-hidden="true"></span></a>
+            @include('partials.social-links')
+            <a href="https://wa.me/{{ preg_replace('/\D/', '', config('tcf.phone')) }}" target="_blank" rel="noopener" aria-label="WhatsApp"><span class="icon icon-message-circle" aria-hidden="true"></span></a>
+            <a href="mailto:{{ config('tcf.email') }}" aria-label="E-mail"><span class="icon icon-mail" aria-hidden="true"></span></a>
         </nav>
     </div>
 </div>
