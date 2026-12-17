@@ -25,6 +25,6 @@ Sur un nouvel environnement, installez d’abord les dépendances avec `composer
 - `config/posts.php` contient le texte des articles du blog.
 - `config/topics.php` contient les sujets mensuels d’expression écrite et orale.
 
-Tous les liens, ressources et formulaires de la prévisualisation restent sur le site local. Le formulaire de contact valide la saisie sans envoyer de message. Les forfaits affichent un récapitulatif sans paiement. Les pages de contenu sont complètes : programme de formation, méthodologies, sujets du mois, articles et pages juridiques. Le frontend fonctionne sans base de données.
+Les pages, ressources et formulaires de la prévisualisation sont locaux. Sur la page Compréhension orale, les trois séries audio s’ouvrent explicitement sur les plateformes d’origine dans un nouvel onglet : le moteur de test audio et sa banque de questions ne font pas partie de ce dépôt. Les ancres de préparation et les forfaits restent locaux. Le formulaire de contact valide la saisie sans envoyer de message. Les forfaits affichent un récapitulatif sans paiement. Les pages de contenu sont complètes : programme de formation, méthodologies, sujets du mois, articles et pages juridiques. Le frontend fonctionne sans base de données.
 
 La mise en page de l’accueil suit les captures de référence. Montserrat et Roboto sont hébergées localement, ainsi que le logo, la photo de formation et la photo de Nabil Mroussi. Les deux photographies de fond de remplacement sont créditées dans `public/licenses/photos.txt`.

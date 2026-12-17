@@ -3,6 +3,10 @@
 @php($skill = config('tcf.skills.'.$page['skill']))
 @php($methodology = config('content.methodology.'.$page['skill']))
 
+@if ($page['skill'] === 'ecoute')
+    @section('body-class', 'listening-page')
+@endif
+
 @section('content')
     @if ($methodology)
         @include('partials.banner', ['intro' => $methodology['intro']])
@@ -15,6 +19,9 @@
                 </div>
             </div>
         </section>
+    @elseif ($page['skill'] === 'ecoute')
+        @include('partials.listening-preparation')
+        @include('partials.plans', ['groupId' => 'entrainement', 'group' => config('tcf.groups.entrainement')])
     @else
         @php($guide = config('library.practice.'.$page['skill']))
         @include('partials.banner', ['intro' => $guide['format']])

@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "./icons.css";
 @import "./home.css";
+@import "./listening.css";
 
 @font-face {
     font-family: Montserrat;

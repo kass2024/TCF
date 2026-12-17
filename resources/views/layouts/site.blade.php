@@ -9,7 +9,7 @@
     <link rel="icon" href="{{ asset('media/logo-tcf-green.png') }}" type="image/png">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body>
+<body class="@yield('body-class')">
     <a class="skip-link" href="#content">Aller au contenu</a>
     @include('partials.header')
     <main id="content" tabindex="-1">
