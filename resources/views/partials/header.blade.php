@@ -63,6 +63,7 @@
                         </form>
                     @else
                         <a href="{{ route('login') }}"><span class="icon icon-log-in" aria-hidden="true"></span>Se connecter</a>
+                        <span class="nav-separator" aria-hidden="true"></span>
                         <a href="{{ route('registration') }}"><span class="icon icon-user-round-plus" aria-hidden="true"></span>S’inscrire</a>
                     @endauth
                 </div>
