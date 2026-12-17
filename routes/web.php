@@ -8,6 +8,13 @@ Route::view('/', 'home', ['title' => 'Réussir son TCF Canada'])->name('home');
 Route::view('/entrainement', 'practice', ['title' => 'Tests d’entraînement'])->name('practice');
 Route::view('/simulateur', 'simulator', ['title' => 'Simulateur TCF Canada'])->name('simulator');
 
+Route::get('/comprehension-orale-test-{series}', function (string $series) {
+    $test = config('listening-tests.tests.'.$series);
+    abort_if($test === null, 404);
+
+    return view('listening-test', ['title' => $test['title'], 'test' => $test, 'series' => $series]);
+})->whereIn('series', ['1', '2', '3'])->name('listening.test');
+
 Route::view('/connexion', 'account-preview', ['title' => 'Se connecter'])->name('account');
 Route::view('/inscription', 'account-preview', ['title' => 'S’inscrire'])->name('registration');
 Route::view('/reseaux-sociaux', 'social-preview', ['title' => 'Réseaux sociaux'])->name('social');

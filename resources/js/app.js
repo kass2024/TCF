@@ -1,4 +1,5 @@
 import Alpine from '@alpinejs/csp';
+import './listening-test.js';
 
 Alpine.data('navigation', () => ({
     isOpen: false,

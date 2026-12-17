@@ -24,16 +24,13 @@
 
     <nav class="listening-series" aria-label="Séries d’entraînement en compréhension orale" aria-describedby="listening-series-note">
         @foreach (config('listening.series') as $series)
-            <a href="{{ $series['url'] }}" target="_blank" rel="noopener noreferrer" aria-label="{{ $series['label'] }} — site d’origine, nouvel onglet">
+            <a href="{{ route('listening.test', ['series' => $series['route']]) }}" aria-label="{{ $series['label'] }}">
                 {{ $series['label'] }}
-                @if ($series['premium'] ?? false)
-                    <span class="listening-crown" aria-label="Premium">♛</span>
-                @endif
-                <span aria-hidden="true">↗</span>
+                <span aria-hidden="true">→</span>
             </a>
         @endforeach
     </nav>
-    <p class="listening-series-note" id="listening-series-note">Les tests audio s’ouvrent sur le site d’origine dans un nouvel onglet.</p>
+    <p class="listening-series-note" id="listening-series-note">Chaque série se fait directement sur le site, avec une seule écoute par document sonore.</p>
 
     <section class="listening-panel" id="pispis" aria-labelledby="listening-adapted-title">
         <div class="listening-section-heading">
