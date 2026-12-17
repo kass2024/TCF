@@ -1,0 +1,67 @@
+@php
+    $portalLinks = [
+        ['graduation-cap', 'Formations', route('page', 'page-formation')],
+        ['credit-card', 'Tarifs', route('home').'#formations'],
+        ['headset', 'Consultation', route('page', 'consultation-tcf-canada')],
+        ['rss', 'Blog', route('page', 'blog')],
+        ['plane', 'Cabinet d’immigration', route('page', 'consultation-tcf-canada')],
+    ];
+@endphp
+<div class="topbar">
+    <div class="container topbar-inner">
+        <p>Bienvenue sur la plateforme de Réussir Tcf Canada</p>
+        <nav class="topbar-menu" aria-label="Services">
+            @foreach ($portalLinks as [$icon, $label, $url])
+                <a href="{{ $url }}"><span class="icon icon-{{ $icon }}" aria-hidden="true"></span>{{ $label }}</a>
+            @endforeach
+        </nav>
+        <nav class="topbar-social" aria-label="Réseaux et contact">
+            @foreach (['facebook' => 'Facebook', 'instagram' => 'Instagram', 'youtube' => 'YouTube'] as $icon => $label)
+                <a href="{{ route('social') }}#{{ $icon }}" aria-label="{{ $label }}"><span class="icon icon-{{ $icon }}" aria-hidden="true"></span></a>
+            @endforeach
+            <a href="{{ route('page', 'contactez-nous') }}#coordonnees" aria-label="Nous contacter"><span class="icon icon-message-circle" aria-hidden="true"></span></a>
+        </nav>
+    </div>
+</div>
+
+<header class="site-header">
+    <div class="container header-inner">
+        <a class="brand" href="{{ route('home') }}" aria-label="Réussir TCF Canada, accueil">
+            <img src="{{ asset('media/logo-tcf.png') }}" alt="" width="96" height="62">
+        </a>
+        <nav class="site-nav" aria-label="Navigation principale" x-data="navigation" x-bind:class="navClass">
+            <button class="menu-button" type="button" aria-controls="main-menu" x-bind:aria-expanded="isOpen" x-on:click="toggle" aria-label="Menu">
+                <span class="icon icon-menu" aria-hidden="true"></span>
+            </button>
+            <div class="main-menu" id="main-menu" x-on:keydown.escape="close">
+                @foreach (config('tcf.skills') as $skill)
+                    @isset($skill['method'])
+                        <details class="nav-dropdown">
+                            <summary>
+                                <span class="icon icon-{{ $skill['icon'] === 'mic' ? 'users-round' : 'pen-line' }}" aria-hidden="true"></span>
+                                {{ $skill['title'] }}
+                                <span class="icon icon-chevron-down nav-chevron" aria-hidden="true"></span>
+                            </summary>
+                            <div class="dropdown-panel">
+                                <a href="{{ route('page', $skill['path']) }}">Sujets récents</a>
+                                <a href="{{ route('page', $skill['method']) }}">Méthodologie</a>
+                            </div>
+                        </details>
+                    @else
+                        <a href="{{ route('page', $skill['path']) }}" @if(request()->is($skill['path'])) aria-current="page" @endif><span class="icon icon-{{ $skill['icon'] }}" aria-hidden="true"></span>{{ $skill['title'] }}</a>
+                    @endisset
+                @endforeach
+                <div class="nav-account">
+                    <a href="{{ route('account') }}"><span class="icon icon-log-in" aria-hidden="true"></span>Se connecter</a>
+                    <a href="{{ route('registration') }}"><span class="icon icon-user-round-plus" aria-hidden="true"></span>S’inscrire</a>
+                </div>
+                <div class="nav-mobile-services">
+                    @foreach (array_slice($portalLinks, 0, 4) as [$icon, $label, $url])
+                        <a href="{{ $url }}"><span class="icon icon-{{ $icon }}" aria-hidden="true"></span>{{ $label }}</a>
+                    @endforeach
+                    <a href="{{ route('page', 'contactez-nous') }}"><span class="icon icon-message-circle" aria-hidden="true"></span>Contact</a>
+                </div>
+            </div>
+        </nav>
+    </div>
+</header>

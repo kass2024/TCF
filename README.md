@@ -1,0 +1,27 @@
+# Réussir TCF Canada
+
+Frontend public en français, construit avec Laravel 12, Blade, Tailwind CSS 4, Alpine.js et Vite.
+
+## Démarrer en local
+
+Sur cette machine, les dépendances PHP et les ressources compilées sont déjà installées. Depuis le dossier du projet, lancez PowerShell et exécutez la commande suivante.
+
+```powershell
+& 'C:\xampp\php\php.exe' artisan serve --host=127.0.0.1 --port=8013
+```
+
+Ouvrez [http://127.0.0.1:8013](http://127.0.0.1:8013).
+
+Sur un nouvel environnement, installez d’abord les dépendances avec `composer install` et `npm ci`, copiez `.env.example` vers `.env`, puis lancez `php artisan key:generate` et `npm run build`. Apache doit utiliser le dossier `public` comme racine du site.
+
+## Modifier le site
+
+- `resources/views` contient les pages et composants Blade.
+- `resources/css/app.css` contient les styles communs. `resources/css/home.css` contient la mise en page de l’accueil et des forfaits.
+- `resources/js/app.js` contient le menu mobile et le compteur de mots du simulateur.
+- `config/tcf.php` contient les liens de navigation et les forfaits.
+- `config/library.php` contient les archives, les guides et les aperçus des articles.
+
+Tous les liens, ressources et formulaires de la prévisualisation restent sur le site local. Le formulaire de contact valide la saisie sans envoyer de message. Les forfaits affichent un récapitulatif sans paiement. Les sujets mensuels, les articles et les pages juridiques signalent le contenu complet restant à importer. Le frontend fonctionne sans base de données.
+
+La mise en page de l’accueil suit les captures de référence. Montserrat et Roboto sont hébergées localement, ainsi que le logo, la photo de formation et la photo de Nabil Mroussi. Les deux photographies de fond de remplacement sont créditées dans `public/licenses/photos.txt`.

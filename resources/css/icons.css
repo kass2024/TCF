@@ -1,0 +1,45 @@
+@font-face {
+    font-family: lucide;
+    font-display: block;
+    src: url("../../node_modules/lucide/font/lucide.woff2") format("woff2");
+}
+
+.icon {
+    font-family: lucide;
+    font-style: normal;
+    font-weight: normal;
+    -webkit-font-smoothing: antialiased;
+}
+
+.icon-arrow-right:before { content: "\e04d"; }
+.icon-arrow-up-right:before { content: "\e051"; }
+.icon-badge-check:before { content: "\e240"; }
+.icon-book-open:before { content: "\e063"; }
+.icon-calendar-days:before { content: "\e2b8"; }
+.icon-chevron-down:before { content: "\e071"; }
+.icon-graduation-cap:before { content: "\e233"; }
+.icon-headphones:before { content: "\e0f4"; }
+.icon-menu:before { content: "\e118"; }
+.icon-message-circle:before { content: "\e119"; }
+.icon-mic:before { content: "\e11b"; }
+.icon-pen-line:before { content: "\e133"; }
+.icon-phone:before { content: "\e136"; }
+.icon-target:before { content: "\e183"; }
+.icon-user-round:before { content: "\e46c"; }
+.icon-wallet:before { content: "\e203"; }
+.icon-check:before { content: "\e070"; }
+.icon-clock:before { content: "\e08b"; }
+.icon-cloud-upload:before { content: "\e095"; }
+.icon-credit-card:before { content: "\e0ae"; }
+.icon-facebook:before { content: "\e0c0"; }
+.icon-handshake:before { content: "\e5c4"; }
+.icon-headset:before { content: "\e5c1"; }
+.icon-instagram:before { content: "\e0ff"; }
+.icon-log-in:before { content: "\e110"; }
+.icon-mail:before { content: "\e112"; }
+.icon-phone-call:before { content: "\e137"; }
+.icon-plane:before { content: "\e1dd"; }
+.icon-rss:before { content: "\e14d"; }
+.icon-user-round-plus:before { content: "\e470"; }
+.icon-users-round:before { content: "\e472"; }
+.icon-youtube:before { content: "\e1b2"; }
