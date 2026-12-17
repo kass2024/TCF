@@ -2,43 +2,32 @@
 
 @section('content')
 <section class="hero" aria-labelledby="home-title">
+    <img class="hero-photo" src="{{ asset('media/study-group.jpg') }}" alt="" width="1800" height="1200" fetchpriority="high" aria-hidden="true">
     <span class="hero-glow hero-glow-a" aria-hidden="true"></span>
     <span class="hero-glow hero-glow-b" aria-hidden="true"></span>
     <div class="container hero-inner">
-        <div class="hero-copy">
-            <span class="hero-badge"><span class="icon icon-badge-check" aria-hidden="true"></span> Préparation au TCF Canada</span>
-            <h1 id="home-title">Réussir son <em>TCF Canada</em></h1>
-            <p class="hero-lead">Plateforme spécialisée dans la préparation au TCF Canada. Entraînez-vous avec des tests adaptés et des sujets mis à jour.</p>
-            <div class="hero-actions">
-                <a class="button hero-button" href="{{ route('page', 'expression-ecrite') }}">Sujets d’expression écrite <span class="icon icon-pen-line" aria-hidden="true"></span></a>
-                <a class="button button-ghost hero-button" href="{{ route('page', 'expression-orale') }}">Sujets d’expression orale <span class="icon icon-users-round" aria-hidden="true"></span></a>
-            </div>
-            <ul class="hero-stats">
-                <li><strong>+1000</strong><span>textes d’entraînement</span></li>
-                <li><strong>44</strong><span>tests au format officiel</span></li>
-                <li><strong>NCLC 9</strong><span>objectif de nos candidats</span></li>
-            </ul>
+        <span class="hero-badge"><span class="icon icon-badge-check" aria-hidden="true"></span> Préparation au TCF Canada</span>
+        <h1 id="home-title">Réussir son <em>TCF Canada</em></h1>
+        <p class="hero-lead">Plateforme spécialisée dans la préparation au TCF Canada. Entraînez-vous sur ordinateur, tablette ou téléphone avec des tests adaptés et des sujets mis à jour.</p>
+        <div class="hero-actions">
+            <a class="button hero-button" href="{{ route('page', 'expression-ecrite') }}">Sujets d’expression écrite <span class="icon icon-pen-line" aria-hidden="true"></span></a>
+            <a class="button button-ghost hero-button" href="{{ route('page', 'expression-orale') }}">Sujets d’expression orale <span class="icon icon-users-round" aria-hidden="true"></span></a>
         </div>
-        <div class="hero-media">
-            <img src="{{ asset('media/study-group.jpg') }}" alt="Candidats préparant le TCF Canada" width="1800" height="1200" fetchpriority="high">
-            <div class="hero-float">
-                <span class="icon icon-target" aria-hidden="true"></span>
-                <div>
-                    <strong>Simulateur EE / EO</strong>
-                    <span>Corrections détaillées par nos formateurs</span>
-                </div>
-            </div>
-        </div>
+        <ul class="hero-stats">
+            <li><strong>+1000</strong><span>textes d’entraînement</span></li>
+            <li><strong>44</strong><span>tests au format officiel</span></li>
+            <li><strong>NCLC 9</strong><span>objectif de nos candidats</span></li>
+        </ul>
     </div>
 </section>
 
 <section class="home-training" aria-labelledby="home-training-title">
     <div class="container">
-        <div class="section-heading centered">
+        <div class="section-heading centered" data-reveal>
             <span class="eyebrow">Formations</span>
             <h2 id="home-training-title">Nos formations</h2>
         </div>
-        <div class="home-training-grid">
+        <div class="home-training-grid" data-reveal>
             <img class="training-photo" data-photo-reveal="left" src="{{ asset('media/formation-tcf-2026.jpg') }}" alt="Formation TCF Canada" width="1200" height="896" loading="lazy">
             <div class="home-training-copy">
                 <h3>Préparation au <em>TCF</em> Canada</h3>
@@ -67,14 +56,14 @@
                 ['graduation-cap', 'Excellence', 'Obtenez une note après chaque formation.'],
                 ['handshake', 'Meilleurs résultats', 'Meilleurs résultats, obtenez un C2 niveau 10'],
             ] as [$icon, $label, $copy])
-                <article class="home-benefit"><span class="icon icon-{{ $icon }}" aria-hidden="true"></span><h3>{{ $label }}</h3><p>{{ $copy }}</p></article>
+                <article class="home-benefit" data-reveal><span class="icon icon-{{ $icon }}" aria-hidden="true"></span><h3>{{ $label }}</h3><p>{{ $copy }}</p></article>
             @endforeach
         </div>
     </div>
 </section>
 
 <section class="home-coaching">
-    <div class="container home-coaching-grid">
+    <div class="container home-coaching-grid" data-reveal>
         <div>
             <span class="eyebrow">Accompagnement</span>
             <h2>Pourquoi se former au <em>TCF</em> chez nous ?</h2>
@@ -102,7 +91,7 @@
 
 <section class="home-contact" aria-labelledby="home-contact-title">
     <img class="home-contact-photo" src="{{ asset('media/study-group.jpg') }}" alt="" width="1800" height="1200" loading="lazy">
-    <div class="container home-contact-inner">
+    <div class="container home-contact-inner" data-reveal>
         <span class="eyebrow">Contact</span>
         <h2 id="home-contact-title">Toujours prêt pour vos besoins</h2>
         <p>N’hésitez pas à nous contacter où que vous soyez, nous vous répondrons.</p>
@@ -147,7 +136,7 @@
                 ['Sarah Daryf', 'Elle remercie les formateurs pour leur soutien et leur accompagnement jusqu’à son objectif.'],
                 ['Salim Abdelkrim', 'Il a particulièrement apprécié les ressources, les tests actualisés et le suivi de Nabil.'],
             ] as [$name, $review])
-                <article class="review-card">
+                <article class="review-card" data-reveal>
                     <span class="stars" aria-label="5 étoiles sur 5">★★★★★</span>
                     <h3>{{ $name }}</h3>
                     <p>{{ $review }}</p>
