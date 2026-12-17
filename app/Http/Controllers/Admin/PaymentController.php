@@ -3,9 +3,12 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Models\Enrollment;
+use App\Models\PaymentSetting;
+use App\Services\Payments\MopayClient;
 use App\Services\Payments\PaymentReconciler;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
 class PaymentController
@@ -37,6 +40,22 @@ class PaymentController
             'mode' => $mode,
             'search' => $search,
         ]);
+    }
+
+    public function updateMopayReceiver(Request $request): RedirectResponse
+    {
+        $data = $request->validate(['mopay_receiver' => ['required', 'string', 'max:30']]);
+        $receiver = MopayClient::normalizeMsisdn($data['mopay_receiver']);
+        if ($receiver === null) {
+            throw ValidationException::withMessages(['mopay_receiver' => 'Saisissez un numéro Mobile Money du Rwanda valide.']);
+        }
+
+        PaymentSetting::updateOrCreate(
+            ['id' => PaymentSetting::CURRENT],
+            ['mopay_receiver' => $receiver, 'updated_by' => $request->user()->id],
+        );
+
+        return redirect(route('admin.dashboard').'#mopay-settings')->with('status', 'Numéro de réception MoPay enregistré.');
     }
 
     public function refresh(Enrollment $enrollment, PaymentReconciler $payments): RedirectResponse

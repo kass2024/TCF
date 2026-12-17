@@ -39,18 +39,19 @@ class User extends Authenticatable
         return $this->hasMany(Attempt::class);
     }
 
-    public function activeEnrollment(): ?Enrollment
+    public function activeEnrollment(?Test $test = null): ?Enrollment
     {
-        return $this->enrollments()->active()->latest('starts_at')->first();
-    }
+        $enrollments = $this->enrollments()->active()->latest('starts_at');
 
-    public function practiceEnrollment(): ?Enrollment
-    {
-        return $this->enrollments()->active()->whereHas('plan', fn ($plan) => $plan->withPracticeTests())->latest('starts_at')->first();
+        if ($test?->restricted_to_plans) {
+            $enrollments->whereIn('plan_id', $test->plans()->select('plans.id'));
+        }
+
+        return $enrollments->first();
     }
 
     public function hasPlatformAccess(): bool
     {
-        return $this->isAdmin() || $this->practiceEnrollment() !== null;
+        return $this->isAdmin() || $this->activeEnrollment() !== null;
     }
 }

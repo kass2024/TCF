@@ -49,12 +49,12 @@
 
                         @if ($question->audio_script)
                             <div class="test-player" data-player>
-                                <button type="button" class="test-play" data-play data-document="{{ $question->audio_script }}" aria-label="Écouter le document sonore de la question {{ $index + 1 }}">
+                                <button type="button" class="test-play" data-play data-document="{{ $question->audio_script }}">
                                     <span class="test-play-icon" aria-hidden="true"></span>
                                     <span class="test-play-label">Écouter le document</span>
                                 </button>
                                 <span class="test-wave" aria-hidden="true"></span>
-                                <span class="test-player-note" data-player-note>Une seule écoute</span>
+                                <span class="test-player-note" data-player-note>Réécoute possible</span>
                             </div>
                         @elseif ($question->document)
                             <div class="test-document">{{ $question->document }}</div>

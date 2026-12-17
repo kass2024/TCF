@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Models\Attempt;
 use App\Models\Enrollment;
+use App\Models\PaymentSetting;
 use App\Models\Test;
 use App\Models\User;
 use App\Services\Payments\MopayClient;
@@ -39,6 +40,7 @@ class DashboardController
             'stripeMode' => $stripe->paymentMode(),
             'stripeWebhook' => filled(config('services.stripe.webhook_secret')),
             'mopayReady' => $mopay->configured(),
+            'mopaySettings' => PaymentSetting::find(PaymentSetting::CURRENT),
             'mopayHasCredential' => $mopay->hasCredential(),
         ]);
     }

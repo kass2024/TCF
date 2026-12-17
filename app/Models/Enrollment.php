@@ -66,6 +66,16 @@ class Enrollment extends Model
         return $this->belongsTo(Plan::class);
     }
 
+    public function scopeAwaitingPayment(Builder $query): Builder
+    {
+        return $query->where('payment_status', 'pending')->where(function (Builder $query): void {
+            $query->where(function (Builder $identified): void {
+                $identified->where(fn (Builder $reference) => $reference->whereNotNull('stripe_checkout_session_id')->orWhereNotNull('provider_reference'))
+                    ->where('created_at', '>=', now()->subDay());
+            })->orWhere('created_at', '>=', now()->subMinutes(2));
+        });
+    }
+
     public function scopeActive(Builder $query): Builder
     {
         return $query->where('status', self::STATUS_ACTIVE)

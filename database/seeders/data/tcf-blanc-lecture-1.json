@@ -1,0 +1,478 @@
+{
+  "slug": "tcf-blanc-lecture-1",
+  "title": "Compréhension écrite — Test blanc 1",
+  "skill": "reading",
+  "description": "Série originale de 39 questions à choix multiple, inspirée du format du TCF Canada.",
+  "duration_minutes": 60,
+  "level": "A1–C2",
+  "questions": [
+    {
+      "prompt": "Pourquoi la laverie est-elle fermée ce lundi?",
+      "document": "Avis urgent. La laverie automatique de la rue Principale est fermée ce lundi pour une panne d'électricité générale. Elle rouvrira dès demain matin à huit heures. Merci de votre compréhension.",
+      "options": {
+        "A": "À cause d'un manque d'eau",
+        "B": "Pour un jour de congé exceptionnel",
+        "C": "En raison d'une panne d'électricité",
+        "D": "Pour cause de travaux de peinture"
+      },
+      "answer": "C",
+      "explanation": "Le texte indique clairement que la laverie est fermée à cause d'une panne d'électricité générale."
+    },
+    {
+      "prompt": "Que devez-vous apporter pour le repas?",
+      "document": "Chers voisins, nous organisons une fête de quartier ce samedi sur la place centrale à partir de dix-huit heures. Apportez un plat à partager pour le repas. Venez nombreux!",
+      "options": {
+        "A": "Des chaises pliantes",
+        "B": "Un plat à partager",
+        "C": "De la musique",
+        "D": "Des boissons fraîches"
+      },
+      "answer": "B",
+      "explanation": "L'avis demande explicitement d'apporter un plat à partager pour le repas."
+    },
+    {
+      "prompt": "À quelle heure commence le cours ce jeudi?",
+      "document": "Bonjour Marie, je t'écris pour te dire que notre cours de français commence exceptionnellement à dix heures ce jeudi, et non à neuf heures. À bientôt!",
+      "options": {
+        "A": "À neuf heures",
+        "B": "À dix heures",
+        "C": "À onze heures",
+        "D": "À huit heures"
+      },
+      "answer": "B",
+      "explanation": "Le message précise que le cours commence exceptionnellement à dix heures ce jeudi."
+    },
+    {
+      "prompt": "Combien de livres peut-on emprunter au maximum?",
+      "document": "Bibliothèque municipale. Le prêt de livres est gratuit pour tous les résidents. Chaque abonné peut emprunter au maximum cinq livres pour une durée de trois semaines.",
+      "options": {
+        "A": "Dix livres",
+        "B": "Cinq livres",
+        "C": "Quatre livres",
+        "D": "Trois livres"
+      },
+      "answer": "B",
+      "explanation": "Il est indiqué que chaque abonné peut emprunter au maximum cinq livres."
+    },
+    {
+      "prompt": "Quel arrêt de bus faut-il utiliser à la place de celui du marché?",
+      "document": "Avis de la compagnie de bus. En raison de travaux sur le pont, la ligne quatre ne dessert pas l'arrêt du marché jusqu'à nouvel ordre. Veuillez utiliser l'arrêt de la poste.",
+      "options": {
+        "A": "Celui de la poste",
+        "B": "Celui de la gare",
+        "C": "Celui de l'église",
+        "D": "Celui du parc"
+      },
+      "answer": "A",
+      "explanation": "Le texte indique qu'il faut utiliser l'arrêt de la poste en remplacement."
+    },
+    {
+      "prompt": "Quel est le profil de cette personne?",
+      "document": "Bonjour, je cherche une colocation calme près de l'université. Je suis étudiant en master, non-fumeur et je n'ai pas d'animaux. Merci de me contacter par courriel.",
+      "options": {
+        "A": "Un étudiant en master",
+        "B": "Un touriste étranger",
+        "C": "Un employé de bureau",
+        "D": "Un professeur d'université"
+      },
+      "answer": "A",
+      "explanation": "L'auteur de l'annonce se présente lui-même comme étant étudiant en master."
+    },
+    {
+      "prompt": "Quand faut-il réserver pour la visite guidée?",
+      "document": "Offre spéciale de l'office du tourisme. Visite guidée du vieux quartier tous les samedis à quatorze heures. Réservation obligatoire sur notre site internet la veille au plus tard.",
+      "options": {
+        "A": "Une semaine avant",
+        "B": "Le matin même",
+        "C": "Pendant la visite",
+        "D": "La veille au plus tard"
+      },
+      "answer": "D",
+      "explanation": "Le texte précise que la réservation doit se faire sur le site internet la veille au plus tard."
+    },
+    {
+      "prompt": "Où se déroulent les réunions du club de lecture?",
+      "document": "Le club de lecture se réunit le premier mercredi de chaque mois dans la salle polyvalente. Nous discutons d'un roman choisi ensemble lors de la séance précédente.",
+      "options": {
+        "A": "À la bibliothèque centrale",
+        "B": "Au café du coin",
+        "C": "Chez un des membres",
+        "D": "Dans la salle polyvalente"
+      },
+      "answer": "D",
+      "explanation": "Il est mentionné que les réunions ont lieu dans la salle polyvalente."
+    },
+    {
+      "prompt": "Que devez-vous apporter pour participer à l'atelier?",
+      "document": "Madame, Monsieur, nous avons bien reçu votre dossier d'inscription pour l'atelier de cuisine du monde. Votre place est confirmée pour le groupe du mardi soir. Veuillez vous présenter dix minutes avant le début avec votre propre tablier.",
+      "options": {
+        "A": "Des ingrédients frais",
+        "B": "Vos ustensiles en bois",
+        "C": "Votre propre tablier",
+        "D": "Un livre de recettes"
+      },
+      "answer": "C",
+      "explanation": "Le message indique de se présenter avec son propre tablier."
+    },
+    {
+      "prompt": "Pourquoi la bibliothèque ferme-t-elle plus tôt ce vendredi?",
+      "document": "Chers étudiants, la bibliothèque fermera ses portes plus tôt ce vendredi, à dix-sept heures au lieu de vingt heures, en raison d'une assemblée générale du personnel. Nous vous prions de bien vouloir restituer vos documents en cours avant cette heure limite.",
+      "options": {
+        "A": "En raison d'une assemblée générale",
+        "B": "Pour cause de travaux de rénovation",
+        "C": "Pour un manque de personnel permanent",
+        "D": "À cause d'un jour férié national"
+      },
+      "answer": "A",
+      "explanation": "Le texte explique la fermeture anticipée par la tenue d'une assemblée générale du personnel."
+    },
+    {
+      "prompt": "Comment les usagers peuvent-ils se déplacer pendant l'interruption?",
+      "document": "Avis à tous les usagers de la ligne de tramway numéro deux. Des vérifications techniques imprévues sur les voies nécessitent l'interruption complète du trafic entre les stations Horizon et Cascade ce samedi matin. Des navettes de bus de remplacement seront mises en place toutes les dix minutes pour assurer la liaison.",
+      "options": {
+        "A": "En marchant le long des voies",
+        "B": "En utilisant les vélos de la ville",
+        "C": "En prenant des navettes de bus",
+        "D": "En empruntant une autre ligne de tramway"
+      },
+      "answer": "C",
+      "explanation": "Le document précise que des navettes de bus de remplacement sont mises en place pour assurer la liaison."
+    },
+    {
+      "prompt": "Quelle est l'intention principale de Clara dans ce message?",
+      "document": "Bonjour Julien, c'est Clara. Je t'appelle pour m'excuser de ne pas avoir pu venir t'aider à peindre ton salon ce weekend comme prévu. J'ai eu un souci familial urgent à gérer. Dis-moi quand tu seras disponible la semaine prochaine pour que je vienne me faire pardonner.",
+      "options": {
+        "A": "Demander un service à Julien",
+        "B": "Proposer une sortie culturelle",
+        "C": "S'excuser d'une absence",
+        "D": "Annuler définitivement un projet"
+      },
+      "answer": "C",
+      "explanation": "Clara appelle principalement pour s'excuser de n'avoir pas pu venir aider Julien ce weekend."
+    },
+    {
+      "prompt": "Que peut-on déduire de cet appartement d'après l'annonce?",
+      "document": "Annonce immobilière. Charmant appartement T2 situé au troisième étage d'un immeuble calme avec ascenseur, proche de toutes les commodités du centre-ville. L'appartement comprend une cuisine équipée, un salon lumineux et une chambre avec placard intégré. Disponible dès le premier du mois prochain. Garanties exigées.",
+      "options": {
+        "A": "Il n'y a pas de moyen d'accéder aux étages",
+        "B": "Il est situé au rez-de-chaussée",
+        "C": "Il possède un ascenseur dans l'immeuble",
+        "D": "Il se trouve dans un quartier bruyant"
+      },
+      "answer": "C",
+      "explanation": "L'annonce indique explicitement que l'immeuble dispose d'un ascenseur."
+    },
+    {
+      "prompt": "Que doivent faire les résidents le vendredi 15 novembre ?",
+      "document": "Avis urgent aux résidents. La collecte des matières organiques du mardi 12 novembre est exceptionnellement annulée en raison de travaux de voirie sur l'avenue Laurier. Le prochain ramassage aura lieu le vendredi 15 novembre. Veuillez sortir vos bacs verts avant sept heures le matin.",
+      "options": {
+        "A": "Nettoyer les bacs de recyclage",
+        "B": "Annuler la collecte des matières",
+        "C": "Éviter l'avenue Laurier en voiture",
+        "D": "Sortir les bacs verts le matin"
+      },
+      "answer": "D",
+      "explanation": "Le texte indique que le prochain ramassage aura lieu le vendredi 15 novembre et demande de sortir les bacs verts avant sept heures le matin."
+    },
+    {
+      "prompt": "Quel est l'objectif principal de cette réunion ?",
+      "document": "Chers voisins, l'assemblée annuelle de notre association de quartier aura lieu le jeudi 21 novembre à la salle communautaire, de dix-neuf heures à vingt et une heures. Nous y voterons le budget annuel et l'élection des nouveaux administrateurs. Votre présence est vivement souhaitée.",
+      "options": {
+        "A": "Inscrire de nouveaux membres",
+        "B": "Organiser une fête de quartier",
+        "C": "Voter le budget et élire des administrateurs",
+        "D": "Discuter des travaux de la salle"
+      },
+      "answer": "C",
+      "explanation": "Le document précise que les participants voteront le budget annuel et l'élection des nouveaux administrateurs."
+    },
+    {
+      "prompt": "Quel est le sujet de la présentation que prépare le groupe ?",
+      "document": "Bonjour Marc, je te confirme que notre groupe d'étude se réunira à la bibliothèque municipale ce mercredi à quatorze heures. Nous devons préparer la présentation sur l'histoire du Canada. N'oublie pas d'apporter tes notes sur les premiers explorateurs. À mercredi !",
+      "options": {
+        "A": "La vie des premiers explorateurs",
+        "B": "L'organisation du groupe d'étude",
+        "C": "L'histoire du Canada",
+        "D": "La construction de la bibliothèque"
+      },
+      "answer": "C",
+      "explanation": "Le message indique clairement que le groupe prépare une présentation sur l'histoire du Canada."
+    },
+    {
+      "prompt": "Quelle mesure a été prise pour aider les voyageurs sur la ligne bleue ?",
+      "document": "Avis à tous les usagers du transport en commun. En raison d'un bris d'aiguillage, la ligne bleue du métro subit d'importants ralentissements. Un service de navettes par autobus est mis en place entre les stations Jolicoeur et Monk pour pallier cette situation. Prévoyez un délai supplémentaire.",
+      "options": {
+        "A": "L'augmentation du prix des billets",
+        "B": "La fermeture définitive des stations",
+        "C": "La mise en place de navettes par autobus",
+        "D": "L'accélération des rames de métro"
+      },
+      "answer": "C",
+      "explanation": "Le texte mentionne qu'un service de navettes par autobus est mis en place pour pallier la situation."
+    },
+    {
+      "prompt": "Comment faut-il procéder pour participer à la visite guidée ?",
+      "document": "Découvrez le charme du Vieux-Québec lors de notre visite guidée à pied, tous les samedis à dix heures. Partez à la rencontre de notre patrimoine historique et architectural en compagnie d'un guide passionné. Réservation obligatoire en ligne. Tarif unique de vingt dollars par personne.",
+      "options": {
+        "A": "Réserver obligatoirement en ligne",
+        "B": "Acheter un billet à la bibliothèque",
+        "C": "Payer directement sur place",
+        "D": "Se présenter sans prévenir"
+      },
+      "answer": "A",
+      "explanation": "Il est indiqué que la réservation est obligatoire en ligne."
+    },
+    {
+      "prompt": "À qui s'adresse principalement cet atelier d'échange ?",
+      "document": "Le comité culturel de l'université organise un atelier d'échange linguistique francophone chaque jeudi à midi au local 204. C'est l'occasion idéale pour les étudiants internationaux de pratiquer le français dans une ambiance conviviale, autour d'un café et de collations offertes.",
+      "options": {
+        "A": "Aux étudiants internationaux",
+        "B": "Aux employés de la bibliothèque",
+        "C": "Aux professeurs de littérature",
+        "D": "Aux résidents du quartier"
+      },
+      "answer": "A",
+      "explanation": "Le document précise que c'est l'occasion idéale pour les étudiants internationaux de pratiquer le français."
+    },
+    {
+      "prompt": "Pourquoi la bibliothèque prolonge-t-elle ses heures d'ouverture ?",
+      "document": "Chers abonnés, veuillez noter que la bibliothèque centrale prolongera ses heures d'ouverture à partir du premier décembre. Nous serons désormais ouverts jusqu'à vingt et une heures du lundi au jeudi, afin de mieux répondre aux besoins des étudiants pendant la période des examens finaux.",
+      "options": {
+        "A": "Pour accueillir de nouveaux abonnés",
+        "B": "Pour aider les étudiants en période d'examens",
+        "C": "Pour organiser des fêtes culturelles",
+        "D": "Pour célébrer le premier décembre"
+      },
+      "answer": "B",
+      "explanation": "Le texte indique que c'est afin de mieux répondre aux besoins des étudiants pendant la période des examens finaux."
+    },
+    {
+      "prompt": "Quel est le but principal de la nouvelle piste cyclable ?",
+      "document": "Le conseil municipal a approuvé le projet de construction d'une nouvelle piste cyclable sécurisée le long du boulevard Saint-Joseph. Les travaux débuteront au printemps prochain et permettront de relier le parc central au quartier est. Cette initiative vise à encourager les modes de transport actifs.",
+      "options": {
+        "A": "Encourager les modes de transport actifs",
+        "B": "Réduire le nombre de piétons",
+        "C": "Remplacer le boulevard Saint-Joseph",
+        "D": "Permettre le stationnement des autobus"
+      },
+      "answer": "A",
+      "explanation": "Le texte affirme que cette initiative vise à encourager les modes de transport actifs."
+    },
+    {
+      "prompt": "Quelle est la raison du refus adressé à Madame Tremblay ?",
+      "document": "Madame Tremblay, suite à votre demande de logement dans notre coopérative d'habitation, nous vous informons que votre dossier a été analysé par notre comité de sélection. Malheureusement, en raison d'une liste d'attente exceptionnellement longue cette année, nous ne sommes pas en mesure de donner une suite favorable à votre requête. Nous vous souhaitons bon succès dans vos recherches.",
+      "options": {
+        "A": "La liste d'attente est trop longue",
+        "B": "Le dossier était incomplet",
+        "C": "La coopérative a fermé ses portes",
+        "D": "Le loyer a augmenté subitement"
+      },
+      "answer": "A",
+      "explanation": "La lettre mentionne qu'en raison d'une liste d'attente exceptionnellement longue, la coopérative ne peut accepter la requête."
+    },
+    {
+      "prompt": "Que suggère le texte concernant les participants à ce projet ?",
+      "document": "L'association de quartier Les Jardins Solidaires lance un appel aux bénévoles pour l'aménagement de son nouveau jardin communautaire urbain. Aucune expérience en jardinage n'est requise, car des ateliers de formation seront offerts sur place. Les personnes intéressées sont invitées à s'inscrire via le formulaire en ligne avant le vendredi dix octobre.",
+      "options": {
+        "A": "Ils recevront une formation directement sur place.",
+        "B": "Ils doivent obligatoirement posséder une expérience préalable.",
+        "C": "Ils doivent payer une cotisation annuelle.",
+        "D": "Ils travailleront exclusivement les fins de semaine."
+      },
+      "answer": "A",
+      "explanation": "Le texte précise qu'aucune expérience n'est requise car des ateliers de formation seront offerts sur place."
+    },
+    {
+      "prompt": "Quelle nouveauté est introduite par les bibliothèques municipales ?",
+      "document": "Le service des bibliothèques municipales annonce la mise en place d'un nouveau système de prêt numérique. Désormais, les usagers pourront télécharger des livres électroniques et des magazines directement sur leurs tablettes ou téléphones intelligents, vingt-quatre heures sur vingt-quatre, sans avoir à se déplacer physiquement en succursale.",
+      "options": {
+        "A": "La fermeture définitive des succursales physiques",
+        "B": "Une limite d'emprunt fixée à un livre par mois",
+        "C": "Un service de prêt numérique accessible en tout temps",
+        "D": "L'obligation d'acheter une nouvelle tablette"
+      },
+      "answer": "C",
+      "explanation": "Le document annonce un nouveau système permettant de télécharger des livres électroniques vingt-quatre heures sur vingt-quatre."
+    },
+    {
+      "prompt": "Quel message principal véhicule ce communiqué ?",
+      "document": "Dans le cadre de la semaine de la mobilité durable, la ville offre la gratuité de tous les réseaux de transport en commun pour la fin de semaine à venir. Cette mesure exceptionnelle a pour objectif de sensibiliser la population à l'importance de réduire l'utilisation de la voiture solo en milieu urbain.",
+      "options": {
+        "A": "Les transports en commun seront gratuits en tout temps.",
+        "B": "La ville supprime les voitures du centre-ville.",
+        "C": "On cherche à sensibiliser les citoyens aux transports durables.",
+        "D": "La semaine de la mobilité a lieu chaque mois."
+      },
+      "answer": "C",
+      "explanation": "Le texte indique que la mesure vise à sensibiliser la population à l'importance de réduire l'utilisation de la voiture."
+    },
+    {
+      "prompt": "Quel est le destinataire des fonds recueillis par cette foire aux livres ?",
+      "document": "Le centre communautaire local organise une foire aux livres usagés’afin de financer ses activités destinées aux jeunes. Les citoyens sont invités’à déposer leurs romans, bandes dessinées et documentaires en bon état au secrétariat avant le quinze du mois. L'événement se tiendra dans le grand gymnase le samedi suivant.",
+      "options": {
+        "A": "L'achat de nouveaux locaux pour la bibliothèque",
+        "B": "L'entretien du grand gymnase municipal",
+        "C": "Le financement des activités pour la jeunesse",
+        "D": "La rémunération des bénévoles du centre"
+      },
+      "answer": "C",
+      "explanation": "Le document précise que la foire sert à financer ses activités destinées aux jeunes."
+    },
+    {
+      "prompt": "Quel est le dilemme principal auquel fait face la municipalité ?",
+      "document": "Dans le cadre de la réhabilitation de notre quartier, la municipalité s'interroge sur la pertinence de maintenir l'ancienne bibliothèque municipale. Bien que certains résidents plaident pour la préservation de ce bâtiment patrimonial, d'autres soulignent que sa reconversion en centre d'économie circulaire dynamiserait durablement l'activité commerciale locale. Face à ces visions divergentes, l'exécutif local a mandaté un comité d'experts pour arbitrer, non sans rappeler que les contraintes budgétaires actuelles pèseront lourdement sur la décision finale.",
+      "options": {
+        "A": "Remplacer immédiatement la bibliothèque par un complexe commercial d'envergure métropolitaine",
+        "B": "Ignorer les revendications des citoyens pour privilégier l'avis exclusif d'un comité d'experts",
+        "C": "Augmenter les impôts locaux pour financer simultanément les deux projets concurrents",
+        "D": "Arbitrer entre conservation du patrimoine et dynamisme commercial tout en gérant un budget serré"
+      },
+      "answer": "D",
+      "explanation": "Le texte expose l'opposition entre la préservation d'un bâtiment patrimonial et sa reconversion commerciale, le tout modéré par des contraintes budgétaires."
+    },
+    {
+      "prompt": "Quel est l'objectif principal de cet atelier ?",
+      "document": "L'association de quartier Le Lien organise ce samedi un atelier de sensibilisation au compostage urbain. L'objectif est d'aider les citadins à réduire leur production de déchets organiques, même sans jardin. Rendez-vous à dix heures dans la cour de l'ancienne école.",
+      "options": {
+        "A": "Apprendre à jardiner sur les balcons",
+        "B": "Nettoyer la cour de l'ancienne école",
+        "C": "Réduire les déchets organiques en ville",
+        "D": "Créer une nouvelle association locale"
+      },
+      "answer": "C",
+      "explanation": "Le texte indique explicitement que l'objectif est d'aider les citadins à réduire leur production de déchets organiques."
+    },
+    {
+      "prompt": "Quelle est la position exacte du comité de quartier concernant les trottinettes ?",
+      "document": "Le comité de quartier a publié un rapport nuancé sur l'impact des trottinettes en libre-service. S'il reconnaît qu'elles améliorent la fluidité des déplacements de dernière minute pour les navetteurs pressés, il fustige l'anarchie de leur stationnement qui entrave la mobilité des personnes à mobilité réduite. L'association réclame donc des zones de dépôt’obligatoires, sous peine de demander leur interdiction pure et simple.",
+      "options": {
+        "A": "Il salue leur utilité tout en exigeant un encadrement strict du stationnement",
+        "B": "Il conteste leur efficacité pour les déplacements rapides des navetteurs",
+        "C": "Il propose de confier leur gestion exclusive aux personnes à mobilité réduite",
+        "D": "Il souhaite leur interdiction définitive et immédiate sur l'ensemble du territoire urbain"
+      },
+      "answer": "A",
+      "explanation": "Le rapport reconnaît leur utilité pour les déplacements mais critique le stationnement, réclamant des zones obligatoires sous peine d'interdiction future, ce qui montre qu'il souhaite d'abord un encadrement."
+    },
+    {
+      "prompt": "Que pourrons faire les usagers pendant la période des travaux ?",
+      "document": "La bibliothèque centrale annonce une modification exceptionnelle de ses horaires pour le mois prochain. En raison de travaux de rénovation énergétique, la salle de lecture principale sera inaccessible du 12 au 25 du mois. Néanmoins, le service de prêt’et de retour des ouvrages restera pleinement opérationnel via l'entrée secondaire.",
+      "options": {
+        "A": "Travailler dans la grande salle",
+        "B": "Emprunter et rendre des livres",
+        "C": "Profiter des nouvelles installations",
+        "D": "Accéder à l'ensemble du bâtiment"
+      },
+      "answer": "B",
+      "explanation": "Le texte précise que le service de prêt’et de retour restera pleinement opérationnel malgré l'inaccessibilité de la salle de lecture."
+    },
+    {
+      "prompt": "Quel est le double objectif de la mise en place de ce nouveau tramway ?",
+      "document": "Le réseau de transport en commun de la ville annonce la mise en service d'une nouvelle ligne de tramway express reliant directement la banlieue nord au quartier universitaire. Cette initiative vise à désengorger les axes routiers saturés’aux heures de pointe et à offrir aux étudiants une alternative fiable et écologique à la voiture individuelle.",
+      "options": {
+        "A": "Remplacer tous les autobus par des véhicules électriques",
+        "B": "Moderniser l'ensemble du réseau ferroviaire et baisser le prix des tarifs",
+        "C": "Réduire la circulation automobile et faciliter les déplacements des étudiants",
+        "D": "Relier les campus universitaires entre eux et créer des emplois"
+      },
+      "answer": "C",
+      "explanation": "Le texte indique que le projet vise à désengorger les routes (réduire la circulation) et à offrir une alternative aux étudiants (faciliter leurs déplacements)."
+    },
+    {
+      "prompt": "Selon l'auteur, que représentent principalement ces jardins communautaires ?",
+      "document": "L'engouement pour les jardins communautaires ne se dément pas. À travers la ville, de plus en plus de citadins revendiquent leur lopin de terre pour cultiver leurs propres légumes. Au-delà du plaisir de consommer local et de saison, ces espaces verts partagés constituent de véritables laboratoires de mixité sociale et intergénérationnelle, où s'invente une solidarité de voisinage souvent perdue dans l'anonymat des grands ensembles.",
+      "options": {
+        "A": "Un moyen de recréer du lien social et de la solidarité entre voisins",
+        "B": "Une source de revenus non négligeable pour les foyers modestes",
+        "C": "Un espace réservé exclusivement aux experts en agriculture biologique",
+        "D": "Une solution technique pour éliminer les friches urbaines"
+      },
+      "answer": "A",
+      "explanation": "Le texte met en avant le fait qu'ils constituent des laboratoires de mixité sociale et intergénérationnelle, favorisant la solidarité de voisinage."
+    },
+    {
+      "prompt": "Quel est le but recherché par la municipalité à travers cette consultation ?",
+      "document": "La municipalité lance une grande consultation citoyenne pour repenser l'aménagement de la place centrale. Les habitants sont invités’à participer à des ateliers de co-design pour exprimer leurs attentes en matière de végétalisation, de mobilier urbain et de circulation piétonne. Cette démarche participative inédite témoigne de la volonté politique de redonner la parole aux usagers dans les choix structurants de la cité.",
+      "options": {
+        "A": "Impliquer les citoyens dans les décisions d'aménagement de la place",
+        "B": "Financer les travaux grâce à des dons participatifs",
+        "C": "Imposer un plan d'urbanisme sans l'avis des riverains",
+        "D": "Interdire définitivement l'accès’aux véhicules motorisés"
+      },
+      "answer": "A",
+      "explanation": "Le texte mentionne que les habitants expriment leurs attentes lors d'ateliers pour redonner la parole aux usagers dans les choix structurants."
+    },
+    {
+      "prompt": "Quelle condition est obligatoire pour assister aux conférences ?",
+      "document": "L'association culturelle Les Voix du Monde propose un cycle de conférences sur les traditions orales en Amérique du Nord. Ces rencontres mensuelles visent à jeter des ponts entre les différentes communautés par le biais de récits croisés. La participation est libre, mais l'inscription préalable est exigée en raison du nombre limité de places dans l'auditorium.",
+      "options": {
+        "A": "Adhérer à l'association",
+        "B": "Payer un droit d'entrée",
+        "C": "Posséder un livre de récits",
+        "D": "S'inscrire à l'avance"
+      },
+      "answer": "D",
+      "explanation": "Le texte précise clairement que l'inscription préalable est exigée en raison du nombre limité de places."
+    },
+    {
+      "prompt": "Comment le texte caractérise-t-il le débat autour de cette tour résidentielle ?",
+      "document": "Le projet de construction d'une nouvelle tour résidentielle dans le centre historique suscite une vive polémique. Les promoteurs vantent l'apport architectural moderne et la création de logements indispensables, tandis que les associations de protection du patrimoine dénoncent une défiguration irréversible du paysage urbain. Cette confrontation met en lumière la tension permanente entre modernité et conservation des racines historiques.",
+      "options": {
+        "A": "Comme une opposition irréconciliable entre modernité architecturale et préservation du patrimoine",
+        "B": "Comme un problème purement technique lié à la solidité des sols",
+        "C": "Comme un consensus unanime entre les habitants et les promoteurs",
+        "D": "Comme un conflit entre la nécessité de se loger et le respect des traditions"
+      },
+      "answer": "A",
+      "explanation": "Le texte oppose l'apport architectural moderne et les associations de protection du patrimoine, illustrant la tension entre modernité et conservation."
+    },
+    {
+      "prompt": "Quel est l'effet principal de cet échange culturel selon les participants ?",
+      "document": "Le programme d'échange culturel interurbain permet chaque année à des étudiants de vivre une immersion linguistique dans une ville partenaire. Les participants soulignent fréquemment que cette expérience dépasse le simple apprentissage de la langue : elle transforme en profondeur leur rapport à l'altérité et développe une empathie durable envers des modes de vie radicalement différents.",
+      "options": {
+        "A": "Il remplace totalement les cours de langue traditionnels",
+        "B": "Il modifie leur perception des autres et développe leur empathie",
+        "C": "Il facilite l'obtention d'un diplôme universitaire international",
+        "D": "Il garantit un emploi dans le domaine de la traduction"
+      },
+      "answer": "B",
+      "explanation": "Le texte indique que l'expérience transforme le rapport à l'altérité et développe une empathie durable envers d'autres modes de vie."
+    },
+    {
+      "prompt": "Quelle est l'attitude des étudiants face à la réouverture de la bibliothèque ?",
+      "document": "L'Université du Quartier annonce la réouverture de sa bibliothèque après deux années de travaux. Désormais dotée d'espaces de travail modulables et d'un fonds numérique enrichi, elle ambitionne de devenir le carrefour intellectuel de la région. Toutefois, certains étudiants déplorent la réduction des heures d'ouverture en soirée, imputée à des restrictions budgétaires persistantes.",
+      "options": {
+        "A": "Ils estiment que les travaux n'ont apporté aucune amélioration notable",
+        "B": "Ils regrettent la diminution des horaires le soir due au budget",
+        "C": "Ils réclament la gratuité totale des services de prêt",
+        "D": "Ils boudent les nouveaux espaces numériques par manque d'intérêt"
+      },
+      "answer": "B",
+      "explanation": "Le texte mentionne que certains étudiants déplorent la réduction des heures d'ouverture en soirée en raison de restrictions budgétaires."
+    },
+    {
+      "prompt": "Quel problème est soulevé par les associations de piétons suite à cette inauguration ?",
+      "document": "Dans le cadre de sa politique de mobilité durable, la municipalité a inauguré un nouveau réseau de vélos en libre-service. Malgré un succès populaire indéniable auprès des jeunes actifs, les associations de piétons déplorent une recrudescence des incivilités sur les trottoirs, transformant parfois la marche en parcours du combattant. La mairie appelle donc à un civisme accru de la part des cyclistes.",
+      "options": {
+        "A": "L'augmentation excessive des tarifs d'abonnement",
+        "B": "Le manque de stations de recharge pour les vélos électriques",
+        "C": "La suppression des pistes cyclables existantes",
+        "D": "Les comportements inciviques des cyclistes sur les trottoirs"
+      },
+      "answer": "D",
+      "explanation": "Les associations déplorent une recrudescence des incivilités sur les trottoirs, ce qui pousse la mairie à appeler au civisme des cyclistes."
+    },
+    {
+      "prompt": "Quelle condition est requise pour obtenir cette subvention ?",
+      "document": "La municipalité met en place un dispositif d'aide financière pour encourager la rénovation thermique des logements anciens. Les propriétaires bailleurs comme occupants peuvent prétendre à une subvention, sous réserve de confier les travaux à des artisans labellisés’et d'atteindre un seuil minimal de gain énergétique. Cette mesure vise à lutter contre la précarité énergétique tout en réduisant l'empreinte carbone globale de la cité.",
+      "options": {
+        "A": "S'engager à louer le bien à un tarif social pendant dix ans",
+        "B": "Faire réaliser les travaux par des artisans labellisés’avec un gain énergétique minimal",
+        "C": "Être obligatoirement propriétaire occupant depuis plus de cinq ans",
+        "D": "Utiliser exclusivement des matériaux de construction locaux"
+      },
+      "answer": "B",
+      "explanation": "Le texte stipule qu'il faut confier les travaux à des artisans labellisés’et atteindre un seuil minimal de gain énergétique."
+    }
+  ]
+}

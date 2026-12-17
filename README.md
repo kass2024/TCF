@@ -26,6 +26,20 @@ Sur un nouvel environnement, installez d’abord les dépendances avec `composer
 - `config/topics.php` contient les sujets mensuels d’expression écrite et orale.
 - `config/listening-tests.php` contient les trois séries de compréhension orale (10 questions chacune) et leurs corrigés.
 
-Les pages, ressources et formulaires de la prévisualisation sont locaux. Sur la page Compréhension orale, les trois séries s’ouvrent désormais dans le site (`/comprehension-orale-test-1` à `-3`) : chaque série propose un navigateur de questions, une limite de temps, une seule écoute par document, un choix unique par question puis un corrigé détaillé. Les documents sonores sont lus par la synthèse vocale du navigateur, faute de fichiers audio dans le dépôt. Les ancres de préparation et les forfaits restent locaux. Le formulaire de contact valide la saisie sans envoyer de message. Les forfaits affichent un récapitulatif sans paiement. Les pages de contenu sont complètes : programme de formation, méthodologies, sujets du mois, articles et pages juridiques. Le frontend fonctionne sans base de données.
+## Paiement et accès
+
+Configurez la base MySQL et les prestataires dans `.env`, puis lancez `php artisan migrate --seed`. Lorsqu’un paiement est confirmé, le candidat a accès aux séries incluses dans son forfait jusqu’à son expiration. Le webhook Stripe, le retour du paiement et la réconciliation vérifient le paiement côté serveur. Pour la réconciliation en arrière-plan, exécutez le planificateur Laravel.
+
+Les candidats peuvent choisir Stripe ou MoPay sur la page de leur forfait. Pour activer MoPay, configurez une passerelle HTTPS et les identifiants du prestataire dans la configuration locale. Enregistrez ensuite un numéro Mobile Money rwandais autorisé par MoPay dans **Administration → Réception MoPay**. Les nouveaux paiements utilisent ce numéro et sont facturés en RWF au taux affiché avant validation.
+
+## Accès aux séries par forfait
+
+Dans **Administration → Tests → Catalogue des tests**, ouvrez **Accès par forfait** pour chaque série. Les séries existantes sont initialement incluses dans tous les forfaits actifs. En sélectionnant **Forfaits cochés ci-dessous**, vous pouvez limiter l’accès à un ou plusieurs forfaits. Laissez la liste vide pour réserver la série aux administrateurs.
+
+## Tests blancs
+
+La banque conserve les séries existantes et ajoute six séries originales de compréhension, soit trois séries orales de 39 questions en 35 minutes et trois séries écrites de 39 questions en 60 minutes. Le format s’appuie sur la [présentation du TCF Canada par France Éducation international](https://www.france-education-international.fr/test/tcf-canada). Les documents oraux sont lus par la synthèse vocale du navigateur.
+
+Pour générer de nouvelles séries, configurez `GEMINI_API_KEY` et, si nécessaire, `GEMINI_MODEL` dans le `.env` local. Exécutez `node --env-file=.env scripts/generate-gemini-practice.mjs --series 1 --from 4`. Relisez les documents et les corrigés avant d’importer les nouvelles séries avec `php artisan db:seed --class=GeneratedPracticeSeeder`. Les séries déjà importées conservent leurs questions et leurs corrigés.
 
 La mise en page de l’accueil suit les captures de référence. Montserrat et Roboto sont hébergées localement, ainsi que le logo, la photo de formation et la photo de Nabil Mroussi. Les deux photographies de fond de remplacement sont créditées dans `public/licenses/photos.txt`.

@@ -12,7 +12,9 @@
             <div class="dash-status">
                 @if ($enrollment)
                     <span class="badge badge-success"><span class="icon icon-badge-check" aria-hidden="true"></span> Accès actif — {{ $enrollment->plan->name }}</span>
-                    <p>Valable jusqu’au {{ $enrollment->expires_at?->translatedFormat('j F Y') ?? 'nouvel ordre' }}.</p>
+                    <p>Votre forfait est valable jusqu’au {{ $enrollment->expires_at?->translatedFormat('j F Y') ?? 'nouvel ordre' }}.</p>
+                @elseif ($testAccess)
+                    <span class="badge badge-success">Accès administrateur</span>
                 @else
                     <span class="badge badge-warning"><span class="icon icon-credit-card" aria-hidden="true"></span> Aucun forfait actif</span>
                     <p>Choisissez un forfait pour débloquer les tests.</p>
@@ -44,8 +46,8 @@
 
             <div class="section-heading dash-heading">
                 <p class="eyebrow">Banque de tests</p>
-                <h2>Entraînez-vous au format officiel</h2>
-                <p>{{ $tests->sum('questions_count') }} questions réparties en {{ $tests->count() }} séries corrigées automatiquement.</p>
+                <h2>Séries d’entraînement TCF Canada</h2>
+                <p>{{ $tests->sum('questions_count') }} questions réparties en {{ $tests->count() }} séries corrigées automatiquement. Les tests blancs sont des exercices originaux d’entraînement.</p>
             </div>
 
             @foreach ($tests->groupBy('skill') as $skill => $group)
@@ -73,35 +75,37 @@
                 </div>
             @endforeach
 
-            <div class="section-heading dash-heading">
-                <p class="eyebrow">Forfaits</p>
-                <h2>Débloquez votre accès</h2>
-                <p>Votre forfait s’active après confirmation du paiement.</p>
-            </div>
+            @if ($testAccess && $tests->isEmpty())
+                <p>Aucune série n’est disponible pour vos forfaits actifs.</p>
+            @endif
 
-            @foreach ($plans as $groupKey => $groupPlans)
-                <div class="test-skill">
-                    <h3>{{ config('tcf.groups.'.$groupKey.'.title') }}</h3>
-                    <div class="plan-grid">
-                        @foreach ($groupPlans as $plan)
-                            <article class="plan-card {{ $enrollment?->plan_id === $plan->id ? 'is-current' : '' }}">
-                                <h4>{{ $plan->name }}</h4>
-                                <p class="plan-price">{{ $plan->formatted_price }} <span>/ {{ $plan->duration_label }}</span></p>
-                                <ul>
-                                    @foreach (($plan->features ?? []) as $feature)
-                                        <li>{{ $feature }}</li>
-                                    @endforeach
-                                </ul>
-                                <form method="POST" action="{{ route('checkout', $plan->slug) }}">
-                                    @csrf
-                                    <button class="button" type="submit">Payer avec Stripe</button>
-                                </form>
-                                <a class="text-link" href="{{ route('forfait', $plan->slug) }}">Voir le détail du forfait</a>
-                            </article>
-                        @endforeach
-                    </div>
+            @unless ($testAccess)
+                <div class="section-heading dash-heading">
+                    <p class="eyebrow">Forfaits</p>
+                    <h2>Débloquez votre accès</h2>
+                    <p>Votre forfait ouvre l’accès aux séries d’entraînement qu’il comprend.</p>
                 </div>
-            @endforeach
+
+                @foreach ($plans as $groupKey => $groupPlans)
+                    <div class="test-skill">
+                        <h3>{{ config('tcf.groups.'.$groupKey.'.title') }}</h3>
+                        <div class="plan-grid">
+                            @foreach ($groupPlans as $plan)
+                                <article class="plan-card">
+                                    <h4>{{ $plan->name }}</h4>
+                                    <p class="plan-price">{{ $plan->formatted_price }} <span>/ {{ $plan->duration_label }}</span></p>
+                                    <ul>
+                                        @foreach (($plan->features ?? []) as $feature)
+                                            <li>{{ $feature }}</li>
+                                        @endforeach
+                                    </ul>
+                                    <a class="button" href="{{ route('forfait', $plan->slug) }}">Choisir un mode de paiement</a>
+                                </article>
+                            @endforeach
+                        </div>
+                    </div>
+                @endforeach
+            @endunless
 
             @if ($attempts->isNotEmpty())
                 <div class="section-heading dash-heading">

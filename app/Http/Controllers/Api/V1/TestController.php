@@ -11,7 +11,7 @@ class TestController
 {
     public function index(Request $request): JsonResponse
     {
-        $tests = Test::published()->withCount('questions')->orderBy('sort')->get();
+        $tests = Test::published()->availableTo($request->user())->withCount('questions')->orderBy('sort')->get();
         $attempts = $request->user()->attempts()->where('status', 'submitted')->get()->groupBy('test_id');
 
         return response()->json([

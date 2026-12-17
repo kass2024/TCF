@@ -30,6 +30,7 @@ if (runner) {
     let countdown = null;
     let finished = false;
     let saving = Promise.resolve();
+    let stopPlayback = null;
 
     const api = async (url, options = {}) => {
         const response = await fetch(url, {
@@ -81,7 +82,9 @@ if (runner) {
     };
 
     const show = (index) => {
-        current = Math.max(0, Math.min(index, questions.length - 1));
+        const target = Math.max(0, Math.min(index, questions.length - 1));
+        if (target !== current) stopPlayback?.();
+        current = target;
         questions.forEach((question, position) => { question.hidden = position !== current; });
         previous.disabled = current === 0;
         next.disabled = current === questions.length - 1;
@@ -149,17 +152,15 @@ if (runner) {
         if (!player) return;
 
         button.disabled = false;
-        button.classList.remove('is-playing', 'is-played');
+        button.classList.remove('is-playing');
         button.querySelector('.test-play-label').textContent = 'Écouter le document';
         player.classList.remove('is-fallback');
-        player.querySelector('[data-player-note]').textContent = 'Une seule écoute';
+        player.querySelector('[data-player-note]').textContent = 'Réécoute possible';
     };
 
     const showResults = (payload) => {
         finished = true;
         stopClock();
-        window.speechSynthesis?.cancel();
-
         card.hidden = true;
         results.hidden = false;
 
@@ -208,6 +209,7 @@ if (runner) {
 
         finished = true;
         stopClock();
+        stopPlayback?.();
         statusEl.textContent = 'Correction en cours…';
 
         try {
@@ -299,37 +301,58 @@ if (runner) {
         const button = event.target.closest('[data-play]');
         if (!button || button.disabled || finished) return;
 
+        if (button.classList.contains('is-playing')) {
+            stopPlayback?.();
+            return;
+        }
+
+        stopPlayback?.();
         const player = button.closest('[data-player]');
         const note = player.querySelector('[data-player-note]');
         const label = button.querySelector('.test-play-label');
-        const spokenText = button.dataset.document || '';
+        const spokenText = button.dataset.document;
+        const synthesis = window.speechSynthesis;
 
         const revealTranscript = () => {
-            button.classList.remove('is-playing');
-            button.classList.add('is-played');
-            button.disabled = true;
-            label.textContent = 'Document écouté';
             player.classList.add('is-fallback');
             note.textContent = spokenText;
         };
 
-        button.classList.add('is-playing');
-
-        if (!('speechSynthesis' in window) || spokenText === '') {
+        if (!synthesis || !window.SpeechSynthesisUtterance) {
+            button.disabled = true;
+            label.textContent = 'Audio indisponible';
             revealTranscript();
             return;
         }
 
-        window.speechSynthesis.cancel();
-
-        const utterance = new SpeechSynthesisUtterance(spokenText);
+        const utterance = new window.SpeechSynthesisUtterance(spokenText);
         utterance.lang = 'fr-CA';
         utterance.rate = 0.95;
-        utterance.onend = revealTranscript;
-        utterance.onerror = revealTranscript;
-        window.speechSynthesis.speak(utterance);
 
-        label.textContent = 'Écoute en cours…';
+        const clearPlayback = (nextLabel) => {
+            stopPlayback = null;
+            button.classList.remove('is-playing');
+            label.textContent = nextLabel;
+        };
+
+        const stop = () => {
+            clearPlayback('Réécouter le document');
+            synthesis.cancel();
+        };
+
+        const complete = (nextLabel) => {
+            if (stopPlayback !== stop) return;
+
+            clearPlayback(nextLabel);
+            revealTranscript();
+        };
+
+        utterance.onend = () => complete('Réécouter le document');
+        utterance.onerror = () => complete('Réessayer l’audio');
+        stopPlayback = stop;
+        button.classList.add('is-playing');
+        label.textContent = 'Arrêter l’écoute';
+        synthesis.speak(utterance);
     });
 
     start();

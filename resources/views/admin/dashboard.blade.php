@@ -36,10 +36,25 @@
                         <dt>Stripe</dt>
                         <dd>{{ ['live' => 'Mode réel', 'test' => 'Mode test'][$stripeMode] ?? 'Clé à configurer' }} · {{ $stripeWebhook ? 'Webhook configuré' : 'Vérification au retour ou depuis les paiements' }}</dd>
                         <dt>MoPay</dt>
-                        <dd>{{ $mopayReady ? 'Configuré · conversion CAD vers RWF' : ($mopayHasCredential ? 'Clé chargée · passerelle HTTPS requise' : 'Clé à configurer') }}</dd>
+                        <dd>{{ ! $mopayReady ? ($mopayHasCredential ? 'Passerelle HTTPS requise' : 'Clé à configurer') : ($mopaySettings ? 'Disponible · conversion CAD vers RWF' : 'Numéro de réception requis') }}</dd>
                     </dl>
                 </section>
             </div>
+
+            <section class="info-card section-action" id="mopay-settings">
+                <h2>Réception MoPay</h2>
+                <p>Les nouveaux paiements MoPay sont versés au portefeuille Mobile Money enregistré ici.</p>
+                <form class="admin-filters section-action" method="POST" action="{{ route('admin.payments.mopay.update') }}">
+                    @csrf
+                    @method('PATCH')
+                    <div class="field">
+                        <label for="mopay-receiver">Numéro de réception MoPay</label>
+                        <input id="mopay-receiver" name="mopay_receiver" type="tel" inputmode="tel" value="{{ old('mopay_receiver', $mopaySettings?->mopay_receiver) }}" maxlength="30" placeholder="+250 7XX XXX XXX" required>
+                        @error('mopay_receiver')<p class="field-help" role="alert">{{ $message }}</p>@enderror
+                    </div>
+                    <button class="button" type="submit">Enregistrer le numéro</button>
+                </form>
+            </section>
 
             <div class="section-heading dash-heading admin-heading">
                 <h2>Derniers paiements</h2>

@@ -33,16 +33,57 @@
         @include('admin.attempt-table')
         {{ $attempts->links() }}
 
-        <div class="section-heading dash-heading"><h2>Catalogue des tests</h2></div>
+        <div class="section-heading dash-heading" id="catalogue">
+            <h2>Catalogue des tests</h2>
+            <p>Choisissez les forfaits qui donnent accès à chaque série.</p>
+        </div>
+        @if ($errors->has('plan_access') || $errors->has('plan_ids') || $errors->has('plan_ids.*'))
+            <p class="form-alert" role="alert">{{ $errors->first() }}</p>
+        @endif
         <div class="table-wrap"><table>
-            <thead><tr><th>Test</th><th>Épreuve</th><th>Questions</th><th>Tentatives</th><th>Publication</th></tr></thead>
+            <thead><tr><th>Test</th><th>Épreuve</th><th>Questions</th><th>Tentatives</th><th>Publication</th><th>Accès par forfait</th></tr></thead>
             <tbody>
                 @forelse ($catalog as $test)
                     <tr><td>{{ $test->title }}</td><td>{{ $test->skill }}</td><td>{{ $test->questions_count }}</td>
                         <td><a class="text-link" href="{{ route('admin.tests', ['test' => $test->id]) }}">{{ $test->attempts_count }}</a></td>
-                        <td>{{ $test->published ? 'Publié' : 'Brouillon' }}</td></tr>
+                        <td>{{ $test->published ? 'Publié' : 'Brouillon' }}</td>
+                        <td>
+                            <details class="admin-test-plans">
+                                <summary>
+                                    @if (! $test->restricted_to_plans)
+                                        Tous les forfaits
+                                    @elseif ($test->plans->isNotEmpty())
+                                        {{ $test->plans->pluck('name')->join(', ') }}
+                                    @else
+                                        Aucun forfait
+                                    @endif
+                                </summary>
+                                <form method="POST" action="{{ route('admin.tests.plans.update', $test) }}">
+                                    @csrf
+                                    @method('PATCH')
+                                    <div class="field">
+                                        <label for="plan-access-{{ $test->id }}">Accès à cette série</label>
+                                        <select id="plan-access-{{ $test->id }}" name="plan_access">
+                                            <option value="all" @selected(! $test->restricted_to_plans)>Tous les forfaits</option>
+                                            <option value="selected" @selected($test->restricted_to_plans)>Forfaits cochés ci-dessous</option>
+                                        </select>
+                                    </div>
+                                    <fieldset>
+                                        <legend>Forfaits autorisés</legend>
+                                        @foreach ($plans as $plan)
+                                            <label>
+                                                <input type="checkbox" name="plan_ids[]" value="{{ $plan->id }}" @checked($test->plans->contains($plan))>
+                                                {{ $plan->name }}
+                                            </label>
+                                        @endforeach
+                                    </fieldset>
+                                    <button class="button" type="submit">Enregistrer</button>
+                                </form>
+                            </details>
+                        </td>
+                    </tr>
                 @empty
-                    <tr><td colspan="5">Aucun test disponible.</td></tr>
+                    <tr><td colspan="6">Aucun test disponible.</td></tr>
                 @endforelse
             </tbody>
         </table></div>

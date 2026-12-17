@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\Plan;
 use App\Models\Question;
 use App\Models\Test;
+use Database\Seeders\GeneratedPracticeSeeder;
 use Database\Seeders\PlanSeeder;
 use Database\Seeders\TestBankSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -43,6 +44,25 @@ class TestBankIntegrityTest extends TestCase
                 $this->assertSame(4, $question->options->count(), 'Question '.$question->id.' does not have 4 options.');
                 $this->assertSame(1, $question->options->where('is_correct', true)->count(), 'Question '.$question->id.' must have exactly one correct option.');
                 $this->assertNotSame('', trim($question->prompt));
+            }
+        }
+    }
+
+    public function test_generated_practice_series_have_39_questions_and_are_idempotent(): void
+    {
+        $this->seed(GeneratedPracticeSeeder::class);
+        $this->seed(GeneratedPracticeSeeder::class);
+        $this->assertSame(6, Test::count());
+        $this->assertSame(234, Question::count());
+
+        foreach (Test::with('questions.options')->get() as $test) {
+            $this->assertSame($test->skill === 'listening' ? 35 : 60, $test->duration_minutes);
+            $this->assertTrue($test->published);
+            $this->assertCount(39, $test->questions);
+            foreach ($test->questions as $question) {
+                $this->assertCount(4, $question->options);
+                $this->assertCount(1, $question->options->where('is_correct', true));
+                $this->assertNotEmpty($test->skill === 'listening' ? $question->audio_script : $question->document);
             }
         }
     }

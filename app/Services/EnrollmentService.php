@@ -9,6 +9,20 @@ use Illuminate\Support\Facades\DB;
 
 class EnrollmentService
 {
+    public function reserveCheckout(User $user, Plan $plan, string $provider, array $payment): ?Enrollment
+    {
+        return DB::transaction(function () use ($user, $plan, $provider, $payment): ?Enrollment {
+            $user->newQuery()->whereKey($user->id)->lockForUpdate()->firstOrFail();
+            if ($user->hasPlatformAccess()) {
+                return null;
+            }
+
+            return $user->enrollments()->awaitingPayment()->where('plan_id', $plan->id)
+                ->where('payment_provider', $provider)->latest()->first()
+                ?? $this->startPending($user, $plan, $provider, $payment);
+        }, 3);
+    }
+
     public function startPending(User $user, Plan $plan, string $provider = 'stripe', array $payment = []): Enrollment
     {
         return $user->enrollments()->create([
@@ -99,7 +113,9 @@ class EnrollmentService
             ...$details,
         ])->save();
 
-        return $payment->status === Enrollment::STATUS_PENDING ? $this->activate($payment) : $payment;
+        return $payment->status === Enrollment::STATUS_PENDING || ($payment->status === Enrollment::STATUS_CANCELLED && $payment->starts_at === null)
+            ? $this->activate($payment)
+            : $payment;
     }
 
     public function cancel(Enrollment $enrollment, string $reason = 'cancelled'): void

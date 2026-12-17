@@ -1,0 +1,478 @@
+{
+  "slug": "tcf-blanc-lecture-3",
+  "title": "Compréhension écrite — Test blanc 3",
+  "skill": "reading",
+  "description": "Série originale de 39 questions à choix multiple, inspirée du format du TCF Canada.",
+  "duration_minutes": 60,
+  "level": "A1–C2",
+  "questions": [
+    {
+      "prompt": "Où se déroule la fête de quartier?",
+      "document": "Avis à tous les voisins. Une fête de quartier aura lieu ce samedi à partir de 14 heures dans le parc central. Apportez vos boissons et votre bonne humeur. Bienvenue à tous.",
+      "options": {
+        "A": "Dans le parc central",
+        "B": "Dans la salle communautaire",
+        "C": "Chez un voisin",
+        "D": "Dans la rue principale"
+      },
+      "answer": "A",
+      "explanation": "Le texte indique clairement que la fête de quartier aura lieu dans le parc central."
+    },
+    {
+      "prompt": "À quelle heure Marc doit-il attendre son collègue au plus tôt?",
+      "document": "Bonjour Marc, je serai en retard ce soir pour notre réunion de travail. Ne m'attends pas avant dix-neuf heures. Bon après-midi.",
+      "options": {
+        "A": "À dix-neuf heures",
+        "B": "À vingt heures",
+        "C": "À vingt et une heures",
+        "D": "À dix-huit heures"
+      },
+      "answer": "A",
+      "explanation": "Le message précise qu'il ne faut pas l'attendre avant dix-neuf heures."
+    },
+    {
+      "prompt": "Quel profil est recherché par le commerce?",
+      "document": "Le Café du Coin cherche un étudiant pour un emploi à temps partiel le samedi. Expérience non exigée. Se présenter sur place avec un CV.",
+      "options": {
+        "A": "Un cuisinier expérimenté",
+        "B": "Un étudiant",
+        "C": "Un gérant de magasin",
+        "D": "Un livreur à vélo"
+      },
+      "answer": "B",
+      "explanation": "L'annonce recherche spécifiquement un étudiant pour un emploi à temps partiel."
+    },
+    {
+      "prompt": "Quand la piscine sera-t-elle accessible à nouveau?",
+      "document": "Attention, la piscine municipale sera fermée pour des travaux de nettoyage ce mardi toute la journée. Elle rouvrira mercredi matin aux horaires habituels.",
+      "options": {
+        "A": "Mercredi matin",
+        "B": "Jeudi matin",
+        "C": "Mardi après-midi",
+        "D": "Mardi soir"
+      },
+      "answer": "A",
+      "explanation": "Le communiqué indique que la piscine rouvrira mercredi matin aux horaires habituels."
+    },
+    {
+      "prompt": "Quelle est l'offre spéciale ce dimanche?",
+      "document": "Chers clients, notre boulangerie propose une réduction de dix pour cent sur tous les gâteaux au chocolat ce dimanche.",
+      "options": {
+        "A": "Du pain gratuit pour chaque client",
+        "B": "Une réduction sur les gâteaux au chocolat",
+        "C": "Une baisse de prix sur les croissants",
+        "D": "Un gâteau offert pour un acheté"
+      },
+      "answer": "B",
+      "explanation": "Le texte mentionne une réduction sur tous les gâteaux au chocolat ce dimanche."
+    },
+    {
+      "prompt": "Que demande-t-on à Julie de faire?",
+      "document": "Bonjour Julie, peux-tu passer à la pharmacie après ton cours pour récupérer mes médicaments? Merci beaucoup.",
+      "options": {
+        "A": "De faire les courses",
+        "B": "De préparer le repas",
+        "C": "De chercher des médicaments",
+        "D": "De aller chez le médecin"
+      },
+      "answer": "C",
+      "explanation": "Le message demande explicitement de récupérer des médicaments à la pharmacie."
+    },
+    {
+      "prompt": "Quelle session de cuisine propose encore des places?",
+      "document": "Le cours de cuisine italienne du jeudi soir est complet. Il reste encore trois places pour la session du samedi matin.",
+      "options": {
+        "A": "Celle du dimanche matin",
+        "B": "Celle du vendredi soir",
+        "C": "Celle du jeudi soir",
+        "D": "Celle du samedi matin"
+      },
+      "answer": "D",
+      "explanation": "Il est écrit qu'il reste encore trois places pour la session du samedi matin."
+    },
+    {
+      "prompt": "Quel animal est recherché?",
+      "document": "Avis de recherche. Chat noir aux yeux verts perdu hier près de la bibliothèque municipale. Il répond au nom de Minou. Merci de contacter le propriétaire.",
+      "options": {
+        "A": "Un oiseau vert",
+        "B": "Un chat noir",
+        "C": "Un lapin blanc",
+        "D": "Un chien brun"
+      },
+      "answer": "B",
+      "explanation": "L'avis de recherche concerne un chat noir aux yeux verts."
+    },
+    {
+      "prompt": "Quel est l'avantage principal de la nouvelle version de l'application?",
+      "document": "L'application mobile de transport en commun vient d'être mise à jour. Elle intègre désormais une carte interactive qui permet de suivre en temps réel la position des bus et d'estimer l'heure d'arrivée exacte à chaque arrêt, réduisant ainsi l'attente inutile des usagers sous la pluie ou le froid.",
+      "options": {
+        "A": "Elle permet de localiser les bus en direct",
+        "B": "Elle fonctionne sans connexion internet",
+        "C": "Elle remplace totalement les arrêts de bus",
+        "D": "Elle offre des trajets gratuits aux usagers"
+      },
+      "answer": "A",
+      "explanation": "Le texte indique qu'elle permet de suivre en temps réel la position des bus."
+    },
+    {
+      "prompt": "Comment le rôle du paysagiste a-t-il évolué?",
+      "document": "Le métier de paysagiste connaît’un renouveau remarquable grâce à l'intérêt croissant pour l'aménagement des espaces verts urbains. Les professionnels ne se contentent plus de tondre la pelouse; ils conçoivent des écosystèmes complets qui favorisent la biodiversité en ville, tout en répondant aux attentes esthétiques des citadins.",
+      "options": {
+        "A": "Il crée des espaces qui soutiennent la biodiversité",
+        "B": "Il travaille exclusivement dans les zones rurales",
+        "C": "Il se limite désormais à l'entretien des parcs",
+        "D": "Il abandonne l'aspect esthétique des jardins"
+      },
+      "answer": "A",
+      "explanation": "L'auteur précise que les paysagistes conçoivent des écosystèmes favorisant la biodiversité en ville."
+    },
+    {
+      "prompt": "Quel problème principal posent les objets connectés selon le texte?",
+      "document": "Face à la multiplication des objets connectés dans nos foyers, de nombreux experts alertent sur la sécurité des données personnelles. Si ces technologies facilitent le quotidien, elles collectent une quantité astronomique d'informations sur nos habitudes de vie, souvent stockées sur des serveurs distants peu sécurisés.",
+      "options": {
+        "A": "Ils sont trop difficiles à utiliser au quotidien",
+        "B": "Ils rendent les utilisateurs totalement inactifs",
+        "C": "Ils menacent la protection des données personnelles",
+        "D": "Ils consomment trop d'électricité"
+      },
+      "answer": "C",
+      "explanation": "Le texte souligne que ces technologies posent un problème quant à la sécurité des données personnelles."
+    },
+    {
+      "prompt": "Quel bilan peut-on tirer de cette édition du festival?",
+      "document": "Le festival du film indépendant a fermé ses portes hier soir après’une semaine riche en découvertes. Malgré une météo capricieuse, la fréquentation a battu tous les records précédents, prouvant l'attachement indéfectible du public pour le cinéma d'auteur et les créations audacieuses.",
+      "options": {
+        "A": "Un succès public malgré le mauvais temps",
+        "B": "Une programmation jugée trop classique",
+        "C": "Un échec financier total",
+        "D": "Une baisse sensible du nombre de spectateurs"
+      },
+      "answer": "A",
+      "explanation": "La fréquentation a battu des records malgré une météo capricieuse, ce qui indique un succès public malgré le mauvais temps."
+    },
+    {
+      "prompt": "Quelle est la conséquence directe du télétravail sur les immeubles résidentiels?",
+      "document": "L'essor du télétravail transforme durablement les relations de voisinage. Les immeubles résidentiels ne sont plus de simples lieux de sommeil, mais de véritables micro-quartiers vivants où les habitants se croisent en journée, partagent des espaces de co-travail improvisés’et repensent la gestion collective des parties communes.",
+      "options": {
+        "A": "Ils se vident complètement pendant la journée",
+        "B": "Ils imposent de nouvelles règles de silence strict",
+        "C": "Ils se transformant en espaces de vie plus partagés",
+        "D": "Ils deviennent des zones exclusivement professionnelles"
+      },
+      "answer": "C",
+      "explanation": "Les habitants s'y croisent en journée et partagent des espaces, ce qui montre une transformation vers des lieux plus partagés."
+    },
+    {
+      "prompt": "Pourquoi la personne écrit-elle ce message ?",
+      "document": "Bonjour Claire, je serai en retard ce soir pour le cours de cuisine. Mon bus est en panne. Ne m'attends pas pour commencer la préparation des légumes. Je te rejoins dès que possible.",
+      "options": {
+        "A": "Pour annoncer son absence totale au cours",
+        "B": "Pour proposer de changer la date du cours",
+        "C": "Pour prévenir qu'elle arrivera plus tard",
+        "D": "Pour demander de l'aide avec les légumes"
+      },
+      "answer": "C",
+      "explanation": "L'auteur indique clairement qu'il sera en retard ce soir à cause d'un bus en panne, ce qui correspond au fait de prévenir qu'il arrivera plus tard."
+    },
+    {
+      "prompt": "Quelle condition faut-il remplir pour faire ce bénévolat ?",
+      "document": "Recherchons bénévole pour la bibliothèque de quartier le samedi matin. Vos tâches : classer les romans, accueillir les lecteurs et préparer les livres pour les enfants. Expérience non requise. Contactez la mairie.",
+      "options": {
+        "A": "Savoir animer des ateliers pour adultes",
+        "B": "Être disponible le samedi matin",
+        "C": "Avoir déjà de l'expérience en bibliothèque",
+        "D": "Travailler déjà pour la mairie"
+      },
+      "answer": "B",
+      "explanation": "L'annonce précise que la mission se déroule le samedi matin, ce qui implique d'être disponible à ce moment-là, l'expérience n'étant pas requise."
+    },
+    {
+      "prompt": "Que demande-t-on aux participants d'apporter ?",
+      "document": "Chers voisins, la fête annuelle de notre rue aura lieu ce samedi à partir de 14 heures. Des tables seront installées devant le numéro 12. Apportez une boisson ou un plat à partager. Bienvenue à tous !",
+      "options": {
+        "A": "Une table pour s'installer",
+        "B": "Un plat ou une boisson",
+        "C": "Un cadeau pour les voisins",
+        "D": "Des chaises pliantes"
+      },
+      "answer": "B",
+      "explanation": "Le texte demande explicitement d'apporter une boisson ou un plat à partager lors de la fête."
+    },
+    {
+      "prompt": "Quand le restaurant rouvrira-t-il ses portes ?",
+      "document": "Avis à notre clientèle : En raison de travaux de rénovation dans la cuisine, le restaurant Le Gourmet sera fermé du lundi 12 au mercredi 14 inclus. Nous vous remercions pour votre compréhension et vous retrouvons dès jeudi.",
+      "options": {
+        "A": "Le jeudi 15",
+        "B": "Le vendredi 16",
+        "C": "Le mercredi 14",
+        "D": "Le lundi 12"
+      },
+      "answer": "A",
+      "explanation": "Le texte indique que le restaurant est fermé jusqu'au mercredi inclus et qu'il rouvre dès le jeudi."
+    },
+    {
+      "prompt": "À qui s'adresse principalement cette offre d'emploi ?",
+      "document": "Offre d'emploi : Café Bio cherche étudiant pour un poste de serveur les weekends. Horaires flexibles, salaire selon la convention collective. Envoyez votre CV par courriel ou déposez-le directement au comptoir.",
+      "options": {
+        "A": "Aux personnes disponibles à temps plein",
+        "B": "Aux gérants de restaurants bio",
+        "C": "Aux cuisiniers professionnels",
+        "D": "Aux étudiants cherchant du travail le weekend"
+      },
+      "answer": "D",
+      "explanation": "L'annonce indique qu'elle cherche un étudiant pour travailler les weekends, ciblant ainsi ce public."
+    },
+    {
+      "prompt": "Quel est le sujet principal de ce message vocal ?",
+      "document": "Bonjour Marc, c'est Julie. J'ai bien reçu ton message concernant le projet informatique. J'ai validé ton idée pour la base de données. On en discute en réunion demain matin à neuf heures.",
+      "options": {
+        "A": "Une demande de modification de projet",
+        "B": "La validation d'une idée pour un projet",
+        "C": "Un problème technique avec la base de données",
+        "D": "L'annulation de la réunion du lendemain"
+      },
+      "answer": "B",
+      "explanation": "Julie indique qu'elle a validé l'idée de Marc pour la base de données dans le cadre du projet informatique."
+    },
+    {
+      "prompt": "Où se déroulera la réunion du club de lecture si le temps est mauvais ?",
+      "document": "Le club de lecture se réunira exceptionnellement dans le parc municipal ce jeudi à 15 heures, en raison de la fermeture de la salle habituelle. En cas de pluie, repli prévu à la cafétéria.",
+      "options": {
+        "A": "Dans la salle habituelle",
+        "B": "Dans le parc municipal",
+        "C": "À la cafétéria",
+        "D": "Chez l'organisateur"
+      },
+      "answer": "C",
+      "explanation": "Le texte précise qu'en cas de pluie, un repli est prévu à la cafétéria."
+    },
+    {
+      "prompt": "Que doivent faire les passagers ce vendredi ?",
+      "document": "Attention usagers : La ligne de bus numéro 4 ne desservira pas l'arrêt 'Mairie' ce vendredi toute la journée en raison d'un marché artisanal. Veuillez utiliser l'arrêt 'Place du Marché' situé à cinq minutes à pied.",
+      "options": {
+        "A": "Utiliser un arrêt de bus alternatif",
+        "B": "Acheter un nouveau titre de transport",
+        "C": "Attendre la fin du marché pour voyager",
+        "D": "Prendre un autre moyen de transport que le bus"
+      },
+      "answer": "A",
+      "explanation": "Le texte invite les usagers à utiliser l'arrêt 'Place du Marché' en remplacement de l'arrêt fermé."
+    },
+    {
+      "prompt": "Quel est le point de vue exprimé dans ce texte sur le covoiturage ?",
+      "document": "L'utilisation croissante des applications de covoiturage transforme les habitudes de déplacement en milieu urbain et rural. Bien que cette solution réduise le nombre de véhicules sur les routes et favorise les échanges entre citoyens, certains professionnels du transport traditionnel expriment des inquiétudes légitimes face à cette concurrence qu'ils jugent parfois déloyale. Les municipalités doivent donc trouver un équilibre réglementaire.",
+      "options": {
+        "A": "Il a complètement remplacé les transports en commun traditionnels.",
+        "B": "Il s'agit d'une pratique totalement illégale qui doit être interdite.",
+        "C": "Il ne concerne que les déplacements en zone rurale.",
+        "D": "Il présente des avantages environnementaux mais suscite des tensions économiques."
+      },
+      "answer": "D",
+      "explanation": "Le texte mentionne les aspects positifs comme la réduction des véhicules et les échanges, tout en soulignant les inquiétudes et la concurrence ressentie par les transporteurs traditionnels."
+    },
+    {
+      "prompt": "Quelle conséquence négative du télétravail le texte met-il en avant ?",
+      "document": "La transition vers le télétravail généralisé a modifié en profondeur notre rapport au temps et à l'espace professionnel. Si la suppression des temps de transport représente un gain évident pour la qualité de vie, l'effacement des frontières entre sphère privée et professionnelle engendre de nouveaux risques de fatigue psychologique. Les entreprises doivent ainsi instaurer des règles strictes pour garantir le droit à la déconnexion.",
+      "options": {
+        "A": "Une confusion entre vie personnelle et vie professionnelle",
+        "B": "Une baisse de la productivité des salariés",
+        "C": "Un refus total des employés de retourner au bureau",
+        "D": "Une augmentation significative des temps de transport"
+      },
+      "answer": "A",
+      "explanation": "Le texte évoque l'effacement des frontières entre sphère privée et professionnelle, ce qui correspond à la confusion entre ces deux aspects de la vie."
+    },
+    {
+      "prompt": "Quelle est l'attitude des artistes face à l'intelligence artificielle selon le texte ?",
+      "document": "L'essor de l'intelligence artificielle dans le secteur créatif pose de nombreuses questions éthiques. Alors que certains artistes voient ces nouveaux outils comme une extension fascinante de leur palette créative, d'autres redoutent une standardisation de l'art et une perte de valeur du travail humain. Au-delà des craintes, il semble évident que le cadre juridique devra évoluer pour protéger les droits des créateurs originaux.",
+      "options": {
+        "A": "Ils sont tous unanimes pour rejeter ces technologies.",
+        "B": "Ils les adoptent sans aucune réserve éthique.",
+        "C": "Ils exigent la suppression immédiate de ces programmes.",
+        "D": "Ils partagent des avis divergents entre opportunité et crainte."
+      },
+      "answer": "D",
+      "explanation": "L'auteur montre une division : certains voient une extension créative tandis que d'autres redoutent la standardisation, illustrant ainsi des avis divergents."
+    },
+    {
+      "prompt": "Comment le texte qualifie-t-il la portée réelle de l'agriculture urbaine ?",
+      "document": "L'agriculture urbaine connaît’un succès grandissant dans les métropoles. En transformant les toits et les terrains vagues en potagers collectifs, les citadins renouent avec la terre tout en participant à l'amélioration de la qualité de l'air. Toutefois, ces initiatives locales, bien que vertueuses, ne suffiront pas à nourrir l'ensemble de la population urbaine et doivent être perçues comme un complément pédagogique plutôt que comme une solution agricole majeure.",
+      "options": {
+        "A": "Comme une activité polluante pour l'environnement",
+        "B": "Comme une initiative utile mais de portée limitée",
+        "C": "Comme un projet exclusivement réservé aux professionnels",
+        "D": "Comme une solution suffisante pour nourrir les villes"
+      },
+      "answer": "B",
+      "explanation": "Le texte indique que ces initiatives sont vertueuses mais ne suffisent pas à nourrir toute la population urbaine, agissant plutôt comme un complément."
+    },
+    {
+      "prompt": "Quel risque principal est associé au paiement numérique dans ce texte ?",
+      "document": "La généralisation des paiements numériques modifie notre perception de l'argent. L'absence de manipulation physique des billets et des pièces tend à banaliser l'acte d'achat, ce qui peut mener à une gestion plus insouciante du budget personnel. Les banques et les associations de consommateurs rappellent donc l'importance d'une vigilance accrue, notamment pour les jeunes générations qui grandissent dans une société entièrement dématérialisée.",
+      "options": {
+        "A": "Une difficulté technique lors des transactions",
+        "B": "Un retour obligatoire aux espèces",
+        "C": "Une tendance à dépenser plus facilement",
+        "D": "Une augmentation des fraudes bancaires en ligne"
+      },
+      "answer": "C",
+      "explanation": "L'absence de manipulation physique tend à banaliser l'achat et peut mener à une gestion plus insouciante, ce qui implique de dépenser plus facilement."
+    },
+    {
+      "prompt": "Quel dilemme l'auteur présente-t-il concernant les assistants vocaux ?",
+      "document": "L'essor fulgurant des assistants vocaux domestiques soulève des questions légitimes sur la protection de la vie privée. Si ces technologies facilitent indéniablement le quotidien en centralisant la gestion des objets connectés, elles collectent en continu des flux de données personnelles très sensibles. Les utilisateurs doivent donc peser le confort immédiat face aux risques accrus d'intrusion dans leur sphère intime.",
+      "options": {
+        "A": "Leur coût d'achat élevé face à leur utilité limitée.",
+        "B": "Le confort qu'ils procurent face aux risques pour la vie privée.",
+        "C": "La difficulté de les connecter aux objets de la maison.",
+        "D": "Leur complexité d'installation face à leur rapidité."
+      },
+      "answer": "B",
+      "explanation": "Le texte oppose explicitement le confort immédiat apporté par ces technologies aux risques accrus d'intrusion dans la vie privée."
+    },
+    {
+      "prompt": "Quelle est la conséquence principale du télétravail sur les immeubles résidentiels selon le texte ?",
+      "document": "La transition vers le télétravail généralisé a profondément transformé les relations de voisinage dans les zones résidentielles. Les immeubles, autrefois déserts en journée, abritent désormais une population active permanente. Cette cohabitation diurne inédite engendre de nouvelles frictions sonores, obligeant les résidents à réinventer les règles de la civilité et du vivre-ensemble pour préserver la paix des ménages.",
+      "options": {
+        "A": "Un départ massif des familles vers les zones rurales.",
+        "B": "Une modernisation des équipements de bureau collectifs.",
+        "C": "Une baisse significative des charges de copropriété.",
+        "D": "Une augmentation des tensions sonores due à la présence diurne."
+      },
+      "answer": "D",
+      "explanation": "Le texte indique que la présence permanente d'une population active en journée engendre de nouvelles frictions sonores et perturbe la tranquillité."
+    },
+    {
+      "prompt": "Comment les opposants à l'intelligence artificielle perçoivent-ils son impact sur la culture ?",
+      "document": "L'intégration des intelligences artificielles génératives dans les métiers de la création artistique provoque un débat passionné. Certains y voient un outil d'amplification inédit, libérant l'esprit humain des tâches répétitives pour se concentrer sur l'essence conceptuelle. D'autres redoutent une standardisation insidieuse de la culture, menaçant l'authenticité même de l'expression humaine et la survie économique des artistes.",
+      "options": {
+        "A": "Comme une menace pour l'authenticité et la diversité artistique.",
+        "B": "Comme un moyen d'accélérer la production des œuvres.",
+        "C": "Comme une opportunité financière pour les jeunes créateurs.",
+        "D": "Comme un simple gadget technologique sans lendemain."
+      },
+      "answer": "A",
+      "explanation": "Le texte précise que les opposants redoutent une standardisation insidieuse menaçant l'authenticité de l'expression humaine."
+    },
+    {
+      "prompt": "Quelle limite principale pèse actuellement sur le modèle des fermes urbaines ?",
+      "document": "L'essor de l'agriculture urbaine redéfinit notre rapport à l'alimentation de proximité. En transformant les toits plats et les espaces délaissés’en fermes hydroponiques, les municipalités cherchent à réduire leur empreinte carbone tout en garantissant une offre de produits ultra-frais. Toutefois, la rentabilité économique de ces structures reste fragile, dépendant fortement de subventions publiques et d'un engagement citoyen indéfectible.",
+      "options": {
+        "A": "La fragilité de leur viabilité économique sans aides.",
+        "B": "Le refus des citoyens de consommer local.",
+        "C": "Le manque total d'espaces adéquats en ville.",
+        "D": "La mauvaise qualité nutritionnelle des récoltes."
+      },
+      "answer": "A",
+      "explanation": "L'auteur souligne que la rentabilité économique de ces structures reste fragile et dépend de subventions publiques et de l'engagement citoyen."
+    },
+    {
+      "prompt": "Quel est l'objectif principal des installations artistiques temporaires en ville ?",
+      "document": "Les municipalités modernes cherchent à réenchanter l'espace public par le biais d'installations artistiques temporaires. Ces interventions visent à surprendre le citoyen dans sa routine quotidienne, transformant un simple trajet urbain en parcours esthétique. Loin d'être de simples décorations, ces œuvres éphémères invitent à la contemplation et redonnent aux habitants un sentiment d'appartenance à leur communauté.",
+      "options": {
+        "A": "Permettre aux artistes de vendre leurs créations aux passants.",
+        "B": "Résoudre les problèmes de circulation dans les quartiers.",
+        "C": "Rompre la routine des citoyens et stimuler leur attachement local.",
+        "D": "Remplacer définitivement le mobilier urbain traditionnel."
+      },
+      "answer": "C",
+      "explanation": "Le texte mentionne qu'elles visent à surprendre le citoyen dans sa routine et à redonner un sentiment d'appartenance à la communauté."
+    },
+    {
+      "prompt": "Que sous-entend l'auteur concernant la réussite de la mobilité douce ?",
+      "document": "La mobilité douce en milieu urbain ne se résume pas à la simple multiplication des pistes cyclables. Elle exige une refonte globale de la cohabitation entre piétons, cyclistes et transports en commun. Sans une politique de pacification des vitesses et une éducation civique partagée, l'espace partagé devient un terrain d'affrontement quotidien où la sécurité des plus vulnérables est constamment compromise.",
+      "options": {
+        "A": "Elle priorise exclusivement les déplacements en transports en commun.",
+        "B": "Elle nécessite une transformation globale des comportements et des règles.",
+        "C": "Elle est impossible à mettre en œuvre dans les grandes métropoles.",
+        "D": "Elle dépend uniquement de la construction de nouvelles pistes cyclables."
+      },
+      "answer": "B",
+      "explanation": "Le texte affirme qu'elle exige une refonte globale de la cohabitation, une pacification des vitesses et une éducation civique, et non juste des pistes cyclables."
+    },
+    {
+      "prompt": "Quelle est la cause principale de la valorisation du savoir-être professionnel ?",
+      "document": "Le monde du travail subit une mutation silencieuse avec la valorisation croissante des compétences comportementales, souvent appelées savoir-être. Dans un contexte où l'expertise technique se périme rapidement en raison des innovations constantes, la capacité à collaborer, à faire preuve d'empathie et à s'adapter devient le véritable sésame professionnel, reléguant les diplômes traditionnels au second plan.",
+      "options": {
+        "A": "La rapidité de l'obsolescence des compétences techniques.",
+        "B": "La disparition progressive du travail en équipe.",
+        "C": "La complexité croissante des outils de gestion administrative.",
+        "D": "La baisse générale du niveau des diplômes universitaires."
+      },
+      "answer": "A",
+      "explanation": "Le texte indique que l'expertise technique se périme rapidement en raison des innovations, ce qui valorise les compétences comportementales."
+    },
+    {
+      "prompt": "Quel contraste l'auteur met-il en lumière à propos des circuits courts ?",
+      "document": "L'engouement actuel pour la gastronomie locale et les circuits courts masque des inégalités d'accès persistantes. Si ce mode de consommation séduit une frange aisée de la population urbaine soucieuse de traçabilité, il reste souvent hors de portée des ménages aux budgets serrés, pour qui la grande distribution industrielle demeure la seule alternative économiquement viable.",
+      "options": {
+        "A": "Leur popularité croissante contraste avec la piètre qualité des produits.",
+        "B": "Leur modernité technique contraste avec l'archaïsme des méthodes agricoles.",
+        "C": "Leur attrait pour certains contraste avec leur inaccessibilité financière pour d'autres.",
+        "D": "Leur succès dans les campagnes contraste avec leur rejet total en ville."
+      },
+      "answer": "C",
+      "explanation": "L'auteur oppose l'engouement d'une frange aisée à l'impossibilité pour les ménages aux budgets serrés d'y accéder, la grande distribution restant leur seule alternative."
+    },
+    {
+      "prompt": "Quelle est la conséquence économique majeure du streaming pour la majorité des artistes ?",
+      "document": "La prolifération des plateformes de streaming musical boulevoie l'économie de la filière. D'un côté, elles offrent une vitrine planétaire inédite aux artistes indépendants ; de l'autre, la rémunération par écoute s'avère si dérisoire que seule une infime minorité parvient à en vivre. Ce paradoxe contraint les créateurs à multiplier les concerts et les produits dérivés pour compenser la chute drastique des revenus issus de la vente de disques.",
+      "options": {
+        "A": "Une obligation de signer avec des multinationales du disque.",
+        "B": "Une suppression totale de leurs frais de production phonographique.",
+        "C": "Un enrichissement rapide grâce aux redevances publicitaires.",
+        "D": "Une chute des revenus musicaux compensée par d'autres activités."
+      },
+      "answer": "D",
+      "explanation": "Le texte explique que la rémunération par écoute est dérisoire, obligeant les créateurs à multiplier les concerts et produits dérivés pour compenser la baisse des revenus."
+    },
+    {
+      "prompt": "Quel risque principal engendre la porosité entre vie professionnelle et privée selon le texte ?",
+      "document": "L'intégration du télétravail dans les conventions collectives redéfinit les frontières traditionnelles entre vie professionnelle et sphère privée. Les salariés jonglent désormais avec une porosité temporelle inédite, souvent source d'un stress latent. Les entreprises doivent impérativement réinventer leurs modes de management pour éviter l'épuisement professionnel, en garantissant notamment un droit effectif à la déconnexion en dehors des horaires convenus.",
+      "options": {
+        "A": "Un désintérêt total des employés pour leurs missions.",
+        "B": "Un épuisement professionnel accru chez les salariés.",
+        "C": "Une baisse de la qualité des infrastructures informatiques.",
+        "D": "Une augmentation des conflits entre collègues de bureau."
+      },
+      "answer": "B",
+      "explanation": "Le texte mentionne que cette porosité est source de stress latent et que les entreprises doivent éviter l'épuisement professionnel."
+    },
+    {
+      "prompt": "Quel écueil l'auteur dénonce-t-il concernant certains festivals se disant écoresponsables ?",
+      "document": "La multiplication des festivals écoresponsables témoigne d'une prise de conscience salutaire dans l'industrie culturelle. Toutefois, l'affichage vert de certains événements relève parfois davantage du positionnement marketing que d'une réelle transformation systémique. Pour éviter l'écueil du verdissement de façade, les organisateurs doivent soumettre l'ensemble de leur chaîne logistique à un audit environnemental rigoureux et transparent.",
+      "options": {
+        "A": "Leur refus catégorique d'accueillir des artistes internationaux.",
+        "B": "L'absence totale de spectateurs sensibles aux causes climatiques.",
+        "C": "L'utilisation d'arguments écologiques à des fins purement publicitaires.",
+        "D": "Le coût’excessif des billets d'entrée pour le grand public."
+      },
+      "answer": "C",
+      "explanation": "L'auteur dénonce le fait que l'affichage vert relève parfois d'un positionnement marketing, qualifiant cela de verdissement de façade."
+    },
+    {
+      "prompt": "Quelle vision de la tradition culinaire le texte met-il en avant ?",
+      "document": "L'essor de la cuisine fusion dans les métropoles cosmopolites illustre la vitalité des échanges culturels contemporains. En mariant des traditions culinaires que tout opposait, les chefs audacieux bousculent les codes établis et éveillent la curiosité de convives en quête d'expériences sensorielles inédites. Cet métissage gastronomique transcende les frontières, démontrant que la tradition culinaire n'est jamais figée mais perpétuellement en mouvement.",
+      "options": {
+        "A": "Une réalité dynamique et ouverte aux influences extérieures.",
+        "B": "Un patrimoine immuable qu'il faut absolument protéger de toute altération.",
+        "C": "Une pratique en perdition face à la standardisation industrielle.",
+        "D": "Un art réservé à une élite intellectuelle et financière."
+      },
+      "answer": "A",
+      "explanation": "Le texte conclut en démontrant que la tradition culinaire n'est jamais figée mais perpétuellement en mouvement grâce aux métissages."
+    },
+    {
+      "prompt": "Vers quoi les journalistes doivent-ils orienter leurs efforts face à l'automatisation des synthèses ?",
+      "document": "L'intelligence artificielle générative bouleverse les fondements traditionnels de l'écriture journalistique. Capable de rédiger des synthèses factuelles en quelques secondes, elle interroge la valeur ajoutée du travail humain. Si elle libère les journalistes des tâches de compilation fastidieuses, elle les oblige à se recentrer sur l'enquête de terrain, l'analyse critique et la vérification rigoureuse des sources, seules véritables garanties de la crédibilité informationnelle.",
+      "options": {
+        "A": "Vers la production exclusive de contenus publicitaires.",
+        "B": "Vers l'investigation, l'analyse critique et le contrôle des sources.",
+        "C": "Vers le développement de logiciels de rédaction automatique.",
+        "D": "Vers la diffusion de divertissements sur les réseaux sociaux."
+      },
+      "answer": "B",
+      "explanation": "Le texte indique que l'automatisation oblige les journalistes à se recentrer sur l'enquête de terrain, l'analyse critique et la vérification des sources."
+    }
+  ]
+}

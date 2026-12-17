@@ -7,7 +7,11 @@
             @forelse ($payments as $payment)
                 <tr>
                     <td>{{ $payment->user?->name }}<br><small>{{ $payment->user?->email }} · {{ $payment->plan?->name }}</small></td>
-                    <td>{{ $payment->payment_provider === 'mopay' ? 'MoPay' : 'Stripe' }}<br><small>{{ ['live' => 'Réel', 'test' => 'Test'][$payment->payment_mode] ?? 'Historique' }}</small></td>
+                    <td>{{ $payment->payment_provider === 'mopay' ? 'MoPay' : 'Stripe' }}<br><small>{{ ['live' => 'Réel', 'test' => 'Test'][$payment->payment_mode] ?? 'Historique' }}</small>
+                        @if ($payment->payment_provider === 'mopay' && isset($payment->metadata['mopay_receiver']))
+                            <br><small>Réception · ••••{{ substr($payment->metadata['mopay_receiver'], -4) }}</small>
+                        @endif
+                    </td>
                     <td>
                         {{ \App\Models\Enrollment::formatMoney($payment->payment_amount_minor ?? $payment->amount_cents, $payment->payment_currency ?? $payment->currency) }}
                         @if ($payment->refunded_amount_minor > 0)

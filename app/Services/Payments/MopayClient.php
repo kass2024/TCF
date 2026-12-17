@@ -23,17 +23,41 @@ class MopayClient
             || trim((string) config('services.mopay.bearer_token')) !== '';
     }
 
+    public static function normalizeMsisdn(string $phone): ?string
+    {
+        $number = preg_replace('/[\s().-]+/u', '', trim($phone));
+        if ($number === null || ! preg_match('/^(?:\+?250|0)?(7[0-9]{8})$/D', $number, $parts)) {
+            return null;
+        }
+
+        return '250'.$parts[1];
+    }
+
     public function start(Enrollment $payment, string $phone): string
     {
-        return $this->requestStatus($payment, 'POST', '/api/v2/momo/debit', [
-            'account_no' => $phone,
-            'payment_type' => 'momo',
-            'message' => 'TCF Canada',
+        $receiver = self::normalizeMsisdn((string) ($payment->metadata['mopay_receiver'] ?? ''));
+        if ($receiver === null) {
+            return 'failed';
+        }
+
+        // School uses a single collection with earmarked transfers. Keep the destination from checkout.
+        return $this->requestStatus($payment, 'POST', '/api/v1/payment', [
             'transactionId' => $payment->provider_reference,
+            'account_no' => $phone,
+            'title' => 'Réussir TCF Canada',
+            'details' => 'Forfait de préparation au TCF Canada',
+            'message' => 'TCF Canada',
+            'payment_type' => 'momo',
             'currency' => 'RWF',
             'amount' => $payment->payment_amount_minor,
-            'country_code' => 'rw',
-            'mno' => config('services.mopay.operator'),
+            'transfers' => [[
+                'transactionId' => $payment->provider_reference.'_T1',
+                'account_no' => $receiver,
+                'amount' => $payment->payment_amount_minor,
+                'payment_type' => 'momo',
+                'currency' => 'RWF',
+                'message' => 'TCF Canada — encaissement',
+            ]],
         ]);
     }
 
@@ -55,6 +79,14 @@ class MopayClient
             return 'pending';
         }
         $body = $response->json();
+        if ($method === 'POST' && $response->clientError() && is_array($body)) {
+            foreach (['statusDesc', 'code', 'message', 'error'] as $field) {
+                if (is_string($body[$field] ?? null) && stripos($body[$field], 'TARGET_AUTHORIZATION') !== false) {
+                    return 'failed';
+                }
+            }
+        }
+
         if (! $response->successful() || ! is_array($body)) {
             return 'pending';
         }

@@ -1,0 +1,478 @@
+{
+  "slug": "tcf-blanc-ecoute-1",
+  "title": "Compréhension orale — Test blanc 1",
+  "skill": "listening",
+  "description": "Série originale de 39 questions à choix multiple, inspirée du format du TCF Canada.",
+  "duration_minutes": 35,
+  "level": "A1–C2",
+  "questions": [
+    {
+      "prompt": "Pourquoi le cours est-il annulé ?",
+      "audio_script": "Bonjour, c'est pour vous dire que le cours de français de ce soir est annulé. Le professeur est malade. On se retrouve la semaine prochaine à la même heure.",
+      "options": {
+        "A": "Le directeur a changé l'horaire.",
+        "B": "La salle est occupée ce soir.",
+        "C": "Il y a une fête au quartier.",
+        "D": "Le professeur est souffrant."
+      },
+      "answer": "D",
+      "explanation": "Le message indique clairement que le professeur est malade, ce qui justifie l'annulation du cours."
+    },
+    {
+      "prompt": "Que doit-on faire pour récupérer le colis ?",
+      "audio_script": "Madame, votre colis de livres est arrivé à la bibliothèque municipale. Vous pouvez venir le chercher dès demain matin avec votre carte d'abonné.",
+      "options": {
+        "A": "Se présenter avec sa carte",
+        "B": "Payer une taxe de transport",
+        "C": "Attendre un appel de confirmation",
+        "D": "Commander les livres en ligne"
+      },
+      "answer": "A",
+      "explanation": "Le document précise qu'il faut venir chercher le colis dès le lendemain matin en se munissant de sa carte d'abonné."
+    },
+    {
+      "prompt": "Où se trouve le bus actuellement ?",
+      "audio_script": "Salut Thomas, tu peux descendre à la station suivante ? Le bus est bloqué à cause d'un camion en panne sur la route principale.",
+      "options": {
+        "A": "Il est arrêté par un obstacle.",
+        "B": "Il fait demi-tour en urgence.",
+        "C": "Il roule plus vite que prévu.",
+        "D": "Il est arrivé à destination."
+      },
+      "answer": "A",
+      "explanation": "L'énoncé signale que le bus est bloqué à cause d'un camion en panne sur la route."
+    },
+    {
+      "prompt": "Quel est l'événement annoncé ?",
+      "audio_script": "Chers voisins, la fête annuelle du quartier aura lieu samedi prochain dans le parc central. Venez nombreux partager un repas tous ensemble.",
+      "options": {
+        "A": "Une fête organisée dans le parc",
+        "B": "Un grand marché de plein air",
+        "C": "Une assemblée de la bibliothèque",
+        "D": "Une réunion pour le logement"
+      },
+      "answer": "A",
+      "explanation": "Le message invite les voisins à participer à la fête annuelle du quartier qui se déroule dans le parc central."
+    },
+    {
+      "prompt": "Que recherche cette personne ?",
+      "audio_script": "Bonjour, je cherche un appartement avec deux chambres dans ce quartier. Avez-vous des offres disponibles pour le premier du mois prochain ?",
+      "options": {
+        "A": "Un logement à louer",
+        "B": "Une salle pour étudier",
+        "C": "Un emploi à temps partiel",
+        "D": "Un guide touristique local"
+      },
+      "answer": "A",
+      "explanation": "La personne demande des offres d'appartements avec deux chambres, ce qui correspond à la recherche d'un logement."
+    },
+    {
+      "prompt": "À quel moment peut-on entrer sans payer ?",
+      "audio_script": "Pour visiter le musée gratuitement cette semaine, il suffit de se présenter à l'accueil entre dix heures et midi, du lundi au vendredi.",
+      "options": {
+        "A": "Le matin en semaine",
+        "B": "Seulement le dimanche après-midi",
+        "C": "Pendant les heures de fermeture",
+        "D": "Toute la nuit du weekend"
+      },
+      "answer": "A",
+      "explanation": "Le texte indique que la gratuité s'applique entre dix heures et midi, du lundi au vendredi, c'est-à-dire le matin en semaine."
+    },
+    {
+      "prompt": "Quelle est la conséquence pour les voyageurs ?",
+      "audio_script": "Attention aux usagers du métro, la ligne bleue connaît des retards importants suite à un incident technique. Prévoyez un temps de trajet plus long.",
+      "options": {
+        "A": "Les trains changent de couleur.",
+        "B": "Le prix du billet augmente.",
+        "C": "Les stations sont fermées.",
+        "D": "Le voyage dure plus longtemps."
+      },
+      "answer": "D",
+      "explanation": "La ligne connaissant des retards importants, les usagers doivent prévoir un temps de trajet plus long."
+    },
+    {
+      "prompt": "Quel est le but de cette démarche ?",
+      "audio_script": "Bonjour, je voudrais adhérer à l'association culturelle pour participer aux ateliers d'écriture et rencontrer d'autres passionnés de littérature.",
+      "options": {
+        "A": "Louer des livres rares",
+        "B": "S'inscrire dans une association",
+        "C": "Trouver un nouveau logement",
+        "D": "Acheter des billets de train"
+      },
+      "answer": "B",
+      "explanation": "La personne exprime le souhait d'adhérer à l'association culturelle pour rejoindre les ateliers."
+    },
+    {
+      "prompt": "Quel est le principal inconvénient du nouveau logement de Marc ?",
+      "audio_script": "Salut Julie, c'est Marc. Je voulais te dire que j'ai finalement trouvé un super petit studio près de l'université. Il est lumineux, pas trop cher et le propriétaire est très sympathique. Le seul petit souci, c'est qu'il est un peu excentré, donc je vais devoir prendre le bus tous les matins. Mais bon, ça en vaut vraiment la peine.",
+      "options": {
+        "A": "Il est mal éclairé par le soleil.",
+        "B": "Il appartient à un propriétaire strict.",
+        "C": "Il coûte beaucoup trop cher.",
+        "D": "Il est situé loin des activités."
+      },
+      "answer": "D",
+      "explanation": "Marc mentionne que le studio est un peu excentré et qu'il doit prendre le bus chaque matin, ce qui traduit son éloignement."
+    },
+    {
+      "prompt": "Que suggère-t-on aux usagers pour ce vendredi soir ?",
+      "audio_script": "Chers usagers, nous vous informons que la bibliothèque fermera ses portes exceptionnellement à dix-sept heures ce vendredi pour des travaux de maintenance sur notre réseau informatique. Nous vous remercions pour votre compréhension et vous invitons à consulter notre catalogue en ligne pour vos recherches habituelles.",
+      "options": {
+        "A": "De venir plus tôt dans la matinée",
+        "B": "De participer aux travaux de réparation",
+        "C": "De télécharger les livres physiques",
+        "D": "D'utiliser les services sur internet"
+      },
+      "answer": "D",
+      "explanation": "Le message invite les usagers à consulter le catalogue en ligne en raison de la fermeture anticipée des locaux."
+    },
+    {
+      "prompt": "Que demande-t-on aux auditeurs dans ce message ?",
+      "audio_script": "Bonjour tout le monde. Pour notre projet d'échange culturel de cet automne, nous cherchons des bénévoles capables d'accueillir des étudiants étrangers chez eux pendant leur première semaine. C'est une excellente occasion de faire de belles rencontres et de partager notre quotidien. Si vous avez une chambre libre, manifestez-vous auprès du secrétariat.",
+      "options": {
+        "A": "D'offrir un hébergement temporaire",
+        "B": "De financer un voyage à l'étranger",
+        "C": "De participer à un atelier de cuisine",
+        "D": "De traduire des documents officiels"
+      },
+      "answer": "A",
+      "explanation": "L'intervenant recherche des personnes disposant d'une chambre libre pour accueillir des étudiants étrangers pendant leur première semaine."
+    },
+    {
+      "prompt": "Quel conseil le garagiste donne-t-il à la fin de l'appel ?",
+      "audio_script": "Madame Dupont, c'est le garage municipal au bout de la rue. Votre voiture est prête. Nous avons changé les pneus et vérifié les freins comme vous l'aviez demandé. Par contre, nous avons remarqué un petit problème avec votre phare avant gauche qu'il faudra réparer rapidement avant l'hiver.",
+      "options": {
+        "A": "De remplacer les quatre pneus d'hiver",
+        "B": "De changer complètement de véhicule",
+        "C": "De venir récupérer la voiture au plus vite",
+        "D": "De réparer un élément lumineux"
+      },
+      "answer": "D",
+      "explanation": "Le garagiste signale un problème avec le phare avant gauche qui nécessite une réparation rapide."
+    },
+    {
+      "prompt": "Quel est l'état d'esprit de la personne qui parle ?",
+      "audio_script": "Salut Clara, tu as vu l'avis sur le panneau de l'immeuble ? L'association des résidents organise une réunion demain soir pour discuter de l'aménagement du jardin partagé. Franchement, je trouve que c'est une super initiative pour dynamiser un peu la vie de quartier et faire connaissance avec les nouveaux arrivants qui s'installent dans le secteur.",
+      "options": {
+        "A": "Elle regrette le manque d'organisation.",
+        "B": "Elle craint les conflits entre voisins.",
+        "C": "Elle trouve l'initiative inutile.",
+        "D": "Elle est enthousiaste face au projet."
+      },
+      "answer": "D",
+      "explanation": "L'interlocuteur qualifie le projet de super initiative pour dynamiser le quartier, ce qui montre son enthousiasme."
+    },
+    {
+      "prompt": "Pourquoi la bibliothèque ferme-t-elle plus tôt ce vendredi ?",
+      "audio_script": "Bonjour tout le monde, je vous informe que la bibliothèque municipale fermera exceptionnellement ses portes ce vendredi à dix-sept heures pour des travaux de maintenance. Nous vous remercions pour votre compréhension et vous souhaitons une agréable fin de journée.",
+      "options": {
+        "A": "Pour un inventaire annuel",
+        "B": "Pour organiser une fête",
+        "C": "Pour des travaux de maintenance",
+        "D": "Pour cause de jour férié"
+      },
+      "answer": "C",
+      "explanation": "Le message indique clairement que la fermeture exceptionnelle est due à des travaux de maintenance."
+    },
+    {
+      "prompt": "Que demande Julie à Marc ?",
+      "audio_script": "Salut Marc, c'est Julie. Dis, est-ce que tu pourrais m'apporter mon livre de géographie demain matin à l'université ? Je l'ai oublié sur ta table basse hier soir et j'en ai besoin pour notre séminaire de neuf heures. Merci beaucoup !",
+      "options": {
+        "A": "De lui rapporter son livre oublié",
+        "B": "De venir à son séminaire",
+        "C": "De l'attendre devant la bibliothèque",
+        "D": "De lui prêter son propre livre"
+      },
+      "answer": "A",
+      "explanation": "Julie demande à Marc de lui apporter son livre de géographie qu'elle a oublié chez lui la veille."
+    },
+    {
+      "prompt": "Quel est le principal sujet de la réunion de quartier ?",
+      "audio_script": "Chers résidents, le comité de quartier organise une réunion d'information ce samedi à quatorze heures dans la salle commune. Nous y discuterons de la création d'un nouveau jardin partagé et de l'aménagement des pistes cyclables.",
+      "options": {
+        "A": "Le jardin partagé et les pistes cyclables",
+        "B": "La construction de nouveaux logements",
+        "C": "Le budget annuel de la mairie",
+        "D": "La sécurité routière et la police"
+      },
+      "answer": "A",
+      "explanation": "Le texte mentionne que la réunion portera sur la création d'un jardin partagé et l'aménagement des pistes cyclables."
+    },
+    {
+      "prompt": "Quelle est la situation actuelle sur la ligne deux ?",
+      "audio_script": "Attention aux voyageurs sur la ligne deux, un incident technique perturbe la circulation des rames en direction du centre-ville. Le retour à la normale est estimé à trente minutes. Veuillez nous excuser pour la gêne occasionnée.",
+      "options": {
+        "A": "La circulation est perturbée par un incident technique",
+        "B": "Le trafic est interrompu pour toute la journée",
+        "C": "Les rames roulent à vitesse réduite par précaution",
+        "D": "La ligne est définitivement fermée"
+      },
+      "answer": "A",
+      "explanation": "L'annonce précise qu'un incident technique perturbe la circulation des rames."
+    },
+    {
+      "prompt": "Que souhaite faire la personne qui téléphone ?",
+      "audio_script": "Bonjour, je vous appelle pour réserver une visite guidée du vieux quartier historique pour deux personnes ce jeudi après-midi. Est-ce qu'il reste de la place pour le créneau de quatorze heures trente ?",
+      "options": {
+        "A": "Acheter une carte de transport",
+        "B": "Trouver un hôtel dans le quartier",
+        "C": "Annuler une excursion",
+        "D": "Réserver une visite guidée"
+      },
+      "answer": "D",
+      "explanation": "La personne appelle explicitement pour réserver une visite guidée pour deux personnes."
+    },
+    {
+      "prompt": "Que pense le locuteur de l'échange culturel ?",
+      "audio_script": "Salut Thomas, tu as vu l'annonce pour l'échange culturel avec des étudiants canadiens ? On peut s'inscrire en binôme pour leur faire découvrir la région. Franchement, je trouve que c'est une excellente idée pour pratiquer notre anglais et faire de belles rencontres.",
+      "options": {
+        "A": "Il pense que c'est une excellente idée",
+        "B": "Il hésite encore à s'inscrire",
+        "C": "Il trouve que c'est une perte de temps",
+        "D": "Il craint que ce soit trop difficile"
+      },
+      "answer": "A",
+      "explanation": "Le locuteur affirme franchement qu'il trouve cette initiative excellente pour pratiquer et faire des rencontres."
+    },
+    {
+      "prompt": "Quel est l'objectif principal de cette assemblée générale ?",
+      "audio_script": "Chers membres de l'association sportive, notre assemblée générale annuelle aura lieu le quinze novembre prochain. Votre présence est vivement souhaitée afin d'élire le nouveau bureau et de voter le budget prévisionnel de la saison.",
+      "options": {
+        "A": "Organiser un tournoi sportif",
+        "B": "Inscrire de nouveaux membres",
+        "C": "Fêter la fin de la saison",
+        "D": "Élire le bureau et voter le budget"
+      },
+      "answer": "D",
+      "explanation": "L'annonce indique que la réunion sert à élire le nouveau bureau et à voter le budget."
+    },
+    {
+      "prompt": "Pourquoi la personne appelle-t-elle ?",
+      "audio_script": "Bonjour madame, je vous contacte concernant l'appartement du troisième étage. J'ai bien reçu votre dossier de location, mais il manque le dernier avis d'imposition pour pouvoir le transmettre au propriétaire dès’aujourd'hui.",
+      "options": {
+        "A": "Pour refuser le dossier de location",
+        "B": "Pour proposer un autre appartement",
+        "C": "Pour fixer une date de déménagement",
+        "D": "Pour réclamer un document manquant"
+      },
+      "answer": "D",
+      "explanation": "L'interlocutrice appelle car il manque l'avis d'imposition dans le dossier de location reçu."
+    },
+    {
+      "prompt": "Quel est le sentiment principal exprimé par le locuteur ?",
+      "audio_script": "Écoute Sophie, je ne comprends pas vraiment pourquoi le propriétaire refuse de changer notre vieux réfrigérateur. Il fait un bruit incroyable la nuit et il consomme énormément d'électricité. On paie nos loyers en temps et en heure, la moindre des choses serait de réparer ou remplacer cet équipement défectueux qui nous gâche la vie au quotidien.",
+      "options": {
+        "A": "De la résignation",
+        "B": "De l'incompréhension et de l'agacement",
+        "C": "De la joie",
+        "D": "De la peur"
+      },
+      "answer": "B",
+      "explanation": "Le locuteur exprime son incompréhension et son agacement face au refus du propriétaire de changer un appareil bruyant."
+    },
+    {
+      "prompt": "Quelle solution le locuteur suggère-t-il ?",
+      "audio_script": "Bonjour, je m'adresse à vous car je trouve la nouvelle politique de tri des déchets de notre immeuble particulièrement contraignante. Obliger les résidents à descendre le compost tous les soirs, c'est excessif, surtout pour les personnes âgées du premier étage qui ont des difficultés’à se déplacer. Ne pourrait-on pas trouver un compromis, comme un grand conteneur accessible une fois par semaine ?",
+      "options": {
+        "A": "Changer de syndic de copropriété immédiatement",
+        "B": "Installer un conteneur accessible une fois par semaine",
+        "C": "Embaucher quelqu'un pour s'occuper des poubelles",
+        "D": "Supprimer complètement le tri des déchets"
+      },
+      "answer": "B",
+      "explanation": "Le locuteur propose de mettre en place un grand conteneur accessible de manière hebdomadaire pour remplacer la contrainte quotidienne."
+    },
+    {
+      "prompt": "Comment l'auteur qualifie-t-il l'utilisation de ce nouvel espace ?",
+      "audio_script": "La bibliothèque universitaire a récemment inauguré son nouvel espace de travail collaboratif. Destiné en priorité aux étudiants en fin de cursus, ce lieu propose des équipements numériques de pointe et des salles insonorisées. Malgré quelques critiques initiales concernant le règlement d'accès jugé trop strict, l'affluence ne dément pas le réel besoin de ce type d'infrastructure sur le campus.",
+      "options": {
+        "A": "Un projet encore ignoré par les étudiants",
+        "B": "Un échec total en raison des critiques",
+        "C": "Une déception pour les étudiants en fin de cursus",
+        "D": "Un succès confirmé par une forte affluence"
+      },
+      "answer": "D",
+      "explanation": "Le texte indique que l'affluence ne dément pas le besoin, ce qui montre que le lieu est très fréquenté et apprécié."
+    },
+    {
+      "prompt": "Quel problème principal freine l'utilisation des transports en commun ?",
+      "audio_script": "Le développement des transports en commun en zone périurbaine soulève de nombreuses questions chez les usagers. Entre la hausse régulière des tarifs et la saturation des lignes aux heures de pointe, beaucoup hésitent encore à abandonner leur véhicule personnel. Pourtant, les initiatives locales se multiplient pour encourager le covoiturage et moderniser les flottes de bus, sans pour autant convaincre totalement les plus sceptiques.",
+      "options": {
+        "A": "La hausse des tarifs et la saturation",
+        "B": "L'interdiction des voitures personnelles",
+        "C": "La suppression des aides au covoiturage",
+        "D": "Le manque total de lignes de bus"
+      },
+      "answer": "A",
+      "explanation": "Le texte cite explicitement la hausse régulière des tarifs et la saturation des lignes comme freins."
+    },
+    {
+      "prompt": "Quel est l'objectif principal de ces ateliers d'écriture selon le texte ?",
+      "audio_script": "Participer à un atelier d'écriture en bibliothèque ne se résume pas seulement à apprendre les règles de la syntaxe ou à perfectionner son vocabulaire. C'est avant tout un espace de liberté où chacun ose exprimer sa singularité à travers les mots. Les animateurs veillent à instaurer un climat de confiance, permettant même aux plus timides de surmonter leur appréhension et de partager leurs textes sans crainte du jugement d'autrui.",
+      "options": {
+        "A": "Évaluer le niveau littéraire des participants",
+        "B": "Permettre l'expression de soi en toute confiance",
+        "C": "Réviser les règles strictes de la grammaire",
+        "D": "Former de futurs auteurs professionnels"
+      },
+      "answer": "B",
+      "explanation": "Le texte insiste sur le fait qu'il s'agit d'un espace de liberté pour exprimer sa singularité dans un climat de confiance."
+    },
+    {
+      "prompt": "Quelle est l'attitude du locuteur face à la piétonnisation ?",
+      "audio_script": "Bonjour à tous les membres du comité de quartier. J'analyse notre dernier sondage concernant la piétonnisation du secteur commercial. Même si la majorité des commerçants redoutait une baisse de fréquentation, les chiffres montrent le contraire. Les ventes ont augmenté de dix pour cent le mois dernier. Certes, les livraisons matinales restent un casse-tête logistique, mais l'afflux de promeneurs compense largement. Je propose donc de pérenniser cette mesure dès le prochain conseil municipal.",
+      "options": {
+        "A": "Il attend de nouveaux sondages.",
+        "B": "Il exige une révision totale du projet.",
+        "C": "Il propose de la rendre permanente.",
+        "D": "Il souhaite l'abandonner immédiatement."
+      },
+      "answer": "C",
+      "explanation": "Le locuteur conclut son intervention en proposant de pérenniser la mesure, ce qui signifie la rendre permanente."
+    },
+    {
+      "prompt": "Quelle décision est prise pour la bibliothèque ?",
+      "audio_script": "Chers étudiants, notre bibliothèque universitaire connaît’une hausse spectaculaire de sa fréquentation. Pour préserver la concentration de chacun, nous avons testé le système des zones silencieuses. Malheureusement, le bruit persiste, notamment dans l'atrium central. Dorénavant, toute discussion de groupe sera interdite hors des salles de travail réservées. Les agents de sécurité veilleront au strict respect de cette consigne, sous peine d'exclusion temporaire.",
+      "options": {
+        "A": "Les discussions de groupe sont limitées à des salles spécifiques.",
+        "B": "L'atrium central devient une zone de repos.",
+        "C": "L'accès’est restreint aux seuls étudiants inscrits.",
+        "D": "Les horaires d'ouverture sont réduits."
+      },
+      "answer": "A",
+      "explanation": "Le message indique clairement que toute discussion de groupe est désormais interdite hors des salles de travail réservées."
+    },
+    {
+      "prompt": "Que suggère l'énoncé aux usagers du métro ?",
+      "audio_script": "Ici le service des transports en commun. En raison de travaux majeurs sur la ligne bleue, le service de métro sera interrompu ce week-end entre les stations Rosemont et Joliette. Des autobus navettes remplaceront les rames régulières et desserviront toutes les stations fermées. Prévoyez un temps de parcours allongé d'environ vingt minutes. Nous vous remercions pour votre patience et vous invitons à consulter notre application mobile pour suivre le trafic en temps réel.",
+      "options": {
+        "A": "D'utiliser l'application mobile pour suivre le trafic.",
+        "B": "De demander un remboursement de leur titre de transport.",
+        "C": "De privilégier la marche pour les courts trajets.",
+        "D": "D'éviter complètement le secteur ce week-end."
+      },
+      "answer": "A",
+      "explanation": "L'annonce invite explicitement les usagers à consulter l'application mobile pour suivre le trafic en temps réel."
+    },
+    {
+      "prompt": "Quel est le but principal de cet appel ?",
+      "audio_script": "Bonjour, j'appelle de l'association culturelle Le Voisinage. Nous organisons notre festival d'échanges interculturels le mois prochain et nous cherchons des bénévoles pour l'accueil du public. Votre profil d'ancien animateur a retenu notre attention. Il s'agirait d'encadrer les ateliers de cuisine du monde pendant trois jours. C'est une belle opportunité de valoriser votre parcours tout en faisant de superbes rencontres. Rappelez-moi dès que possible.",
+      "options": {
+        "A": "Demander un soutien financier.",
+        "B": "Proposer une formation culinaire.",
+        "C": "Inviter une personne à un festival.",
+        "D": "Recruter une personne pour du bénévolat."
+      },
+      "answer": "D",
+      "explanation": "Le locuteur explique qu'ils cherchent des bénévoles pour encadrer des ateliers et demande à être rappelé, ce qui correspond à une démarche de recrutement bénévole."
+    },
+    {
+      "prompt": "Quel comportement est prohibé dans le train ?",
+      "audio_script": "Mesdames et messieurs, bienvenue à bord de ce train régional à destination de la région touristique des Lacs. Pour garantir le confort de tous et préserver la tranquillité des paysages que nous traversons, nous vous rappelons que l'utilisation des haut-parleurs de téléphones portables est strictement interdite dans les wagons. Des écouteurs sont en vente au wagon-bar si besoin. Profitez bien de votre voyage et de la beauté des panoramas.",
+      "options": {
+        "A": "Utiliser les haut-parleurs d'un téléphone.",
+        "B": "Se déplacer entre les wagons.",
+        "C": "Parler à voix haute dans les couloirs.",
+        "D": "Consommer de la nourriture personnelle."
+      },
+      "answer": "A",
+      "explanation": "Le message précise que l'utilisation des haut-parleurs de téléphones portables est strictement interdite dans les wagons."
+    },
+    {
+      "prompt": "Quelle est la conclusion d'Émilie concernant l'appartement ?",
+      "audio_script": "Salut Marc, c'est Émilie. Dis donc, j'ai visité l'appartement rue Sainte-Catherine ce matin. Bon, la localisation est parfaite, juste à côté du métro et des parcs, mais je dois t'avouer que j'ai été refroidie par l'état de la cuisine. Il y a d'importants travaux de plomberie à prévoir, et le propriétaire ne veut pas baisser le loyer. Du coup, je crois que je vais laisser tomber et continuer mes recherches ailleurs.",
+      "options": {
+        "A": "Elle va signer le bail malgré les défauts.",
+        "B": "Elle demande l'aide de Marc pour les travaux.",
+        "C": "Elle va négocier une baisse de loyer.",
+        "D": "Elle décide de ne pas louer ce logement."
+      },
+      "answer": "D",
+      "explanation": "Émilie affirme qu'elle va laisser tomber et continuer ses recherches ailleurs, ce qui signifie qu'elle renonce à ce logement."
+    },
+    {
+      "prompt": "Quel est le regard du chroniqueur sur les jardins partagés ?",
+      "audio_script": "Bonsoir à tous les auditeurs de notre chronique citoyenne. Ce soir, nous abordons la question de la vie associative dans les grands ensembles urbains. Contrairement aux idées reçues, la création de jardins partagés ne se limite pas à une simple activité de loisir. C'est un véritable outil de cohésion sociale qui redessine le tissu urbain et recrée du lien entre des générations qui ne se côtoyaient plus. C'est une révolution silencieuse mais profonde.",
+      "options": {
+        "A": "C'est une initiative qui crée des tensions entre générations.",
+        "B": "C'est un moyen efficace de renforcer le lien social.",
+        "C": "Il s'agit d'un simple passe-temps sans grande importance.",
+        "D": "Il s'agit d'une mode passagère vouée à disparaître."
+      },
+      "answer": "B",
+      "explanation": "Le chroniqueur qualifie les jardins partagés de véritable outil de cohésion sociale qui recrée du lien entre les générations."
+    },
+    {
+      "prompt": "Que cherche à savoir la personne qui appelle ?",
+      "audio_script": "Bonjour, je vous contacte car je souhaite m'inscrire aux cours de conversation française dispensés par votre centre communautaire. On m'a dit que c'était réservé aux résidents du quartier, mais je déménage la semaine prochaine de l'autre côté de la ville. Est-ce que mon contrat de location suffit pour justifier mon future emménagement et valider mon dossier d'inscription dès’aujourd'hui ?",
+      "options": {
+        "A": "Si le centre propose des cours en soirée.",
+        "B": "Si son niveau actuel est suffisant.",
+        "C": "Si les cours sont payants pour les non-résidents.",
+        "D": "Si elle peut s'inscrire en présentant son futur bail."
+      },
+      "answer": "D",
+      "explanation": "La personne demande si son contrat de location suffit pour justifier son futur emménagement et valider son dossier dès’à présent."
+    },
+    {
+      "prompt": "Quelle conséquence entraînent les intempéries sur le site ?",
+      "audio_script": "Chers usagers, les récentes intempéries ont fragilisé la structure de la passerelle piétonne menant à la bibliothèque centrale. Par mesure de sécurité, la direction a pris la décision de fermer l'accès’à cet ouvrage pour une durée indéterminée. Les équipes techniques procèdent actuellement à des analyses approfondies. En attendant la réutilisation de ce passage, veuillez emprunter l'itinéraire de contournement balisé par la rue des Érables.",
+      "options": {
+        "A": "La bibliothèque est totalement fermée au public.",
+        "B": "Les horaires d'ouverture de la bibliothèque sont modifiés.",
+        "C": "Les équipes techniques doivent reconstruire la rue des Érables.",
+        "D": "Un pont piétonnier est fermé par mesure de sécurité."
+      },
+      "answer": "D",
+      "explanation": "Le document indique que les intempéries ont fragilisé la passerelle piétonne menant à la bibliothèque, entraînant sa fermeture."
+    },
+    {
+      "prompt": "Pourquoi le locuteur précise-t-il qu'il utilise un casque audio ?",
+      "audio_script": "Bonjour. Je vous appelle au sujet de l'annonce pour la colocation dans le quartier universitaire. Je dois vous avouer que je suis musicien et que je répète parfois le soir chez moi. Je sais que cela peut poser problème, c'est pourquoi je tiens à préciser que j'utilise un casque audio pour mes instruments électroniques. Je cherche un cadre calme pour mes études, mais je ne veux pas cacher cette habitude.",
+      "options": {
+        "A": "Pour justifier le prix élevé de sa participation au loyer.",
+        "B": "Pour prouver qu'il étudie dans le domaine musical.",
+        "C": "Pour demander l'autorisation d'acheter du matériel.",
+        "D": "Pour montrer qu'il respecte la tranquillité des colocataires."
+      },
+      "answer": "D",
+      "explanation": "Il mentionne sa pratique musicale et l'usage d'un casque précisément parce qu'il sait que le bruit peut poser problème et qu'il veut rassurer les autres."
+    },
+    {
+      "prompt": "Selon l'intervenant, comment évoluent les bibliothèques municipales ?",
+      "audio_script": "Mesdames et messieurs, bienvenue à cette table ronde consacrée à l'avenir des bibliothèques municipales à l'ère du numérique. Loin de disparaître face aux liseuses et aux plateformes en ligne, nos établissements se réinventent. Ils deviennent des espaces de coworking, des lieux de fabrication numérique et des carrefours d'échanges culturels. La collection physique demeure, mais elle s'accompagne d'une offre de services inédite qui redéfinit notre rôle dans la cité.",
+      "options": {
+        "A": "Elles diversifient leurs rôles et leurs services.",
+        "B": "Elles se transforment en librairies commerciales.",
+        "C": "Elles réduisent leurs espaces pour limiter les coûts.",
+        "D": "Elles abandonnent totalement les livres papier."
+      },
+      "answer": "A",
+      "explanation": "L'intervenant explique que les bibliothèques se réinventent en devenant des espaces de coworking et des carrefours d'échanges, diversifiant ainsi leur rôle."
+    },
+    {
+      "prompt": "Quel est le point précis qui préoccupe le responsable associatif ?",
+      "audio_script": "Bonjour, je vous contacte concernant l'emprunt des salles de réunion de la maison de la culture pour notre association de quartier. Nous souhaitions organiser une soirée de débat sur la mobilité douce. On m'a affirmé que l'accès’était gratuit pour les organismes reconnus, mais j'ai un doute sur les frais de gestion technique. Pouvez-vous me confirmer si la sonorisation est incluse dans la gratuité ?",
+      "options": {
+        "A": "La date exacte de disponibilité des salles.",
+        "B": "La reconnaissance officielle de son association.",
+        "C": "L'éventuel coût du matériel de sonorisation.",
+        "D": "La taille de la salle de réunion."
+      },
+      "answer": "C",
+      "explanation": "Le responsable indique qu'il a un doute sur les frais de gestion technique et demande si la sonorisation est incluse dans la gratuité."
+    },
+    {
+      "prompt": "Quel est le principal objectif de cette consigne aux voyageurs ?",
+      "audio_script": "Chers voyageurs, nous constatons une affluence record sur l'ensemble de notre réseau touristique côtier en cette période estivale. Afin de fluidifier l'embarquement à bord des navettes maritimes et de garantir le départ à l'heure prévue, nous vous demandons de préparer vos titres de transport dès votre arrivée sur le quai. Les contrôles visuels seront accélérés. Nous vous remercions pour votre précieuse collaboration.",
+      "options": {
+        "A": "Rendre les contrôles de sécurité plus stricts.",
+        "B": "Empêcher les retards au départ des navettes.",
+        "C": "Augmenter le prix des billets de navette.",
+        "D": "Réduire le nombre de passagers par trajet."
+      },
+      "answer": "B",
+      "explanation": "Le message indique clairement qu'il faut préparer ses titres pour garantir le départ à l'heure prévue, ce qui vise à éviter les retards."
+    }
+  ]
+}

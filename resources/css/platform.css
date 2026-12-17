@@ -134,6 +134,19 @@
 .admin-overview-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 1rem; }
 .admin-heading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .5rem 1rem; }
 .admin-heading h2 { margin: 0; }
+.admin-test-plans { min-width: 220px; }
+.admin-test-plans summary { color: var(--green-700); cursor: pointer; }
+.admin-test-plans form { display: grid; gap: .65rem; margin-top: .75rem; }
+.admin-test-plans fieldset { display: grid; gap: .3rem; margin: 0; }
+.admin-test-plans fieldset label { display: flex; align-items: center; gap: .4rem; }
+.admin-test-plans input[type="checkbox"] { width: auto; margin: 0; }
 .admin-total { display: flex; justify-content: space-between; gap: .75rem; }
 .admin-total dd { font-weight: 700; white-space: nowrap; }
 .payment-reference { overflow-wrap: anywhere; min-width: 10rem; max-width: 18rem; }
+
+.checkout-methods { display: grid; gap: 1rem; margin-block: 1.4rem; }
+.checkout-method { display: grid; justify-items: start; align-content: start; gap: .75rem; }
+.checkout-method h3 { margin: 0; font-size: 1.1rem; }
+.checkout-method form { display: grid; width: 100%; justify-items: start; gap: .85rem; }
+.checkout-method .field { width: 100%; }
+@media (min-width: 720px) { .checkout-methods { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

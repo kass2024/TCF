@@ -2,23 +2,44 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Test extends Model
 {
     protected $fillable = [
         'slug', 'title', 'skill', 'description', 'duration_minutes',
-        'level', 'pass_score', 'published', 'sort',
+        'level', 'pass_score', 'published', 'sort', 'restricted_to_plans',
     ];
 
     protected function casts(): array
     {
         return [
             'published' => 'boolean',
+            'restricted_to_plans' => 'boolean',
             'duration_minutes' => 'integer',
             'pass_score' => 'integer',
         ];
+    }
+
+    public function plans(): BelongsToMany
+    {
+        return $this->belongsToMany(Plan::class);
+    }
+
+    public function scopeAvailableTo(Builder $query, User $user): Builder
+    {
+        if ($user->isAdmin()) {
+            return $query;
+        }
+
+        $eligiblePlans = $user->enrollments()->active()->select('plan_id');
+
+        return $query->where(fn (Builder $tests) => $tests
+            ->where('restricted_to_plans', false)
+            ->orWhereHas('plans', fn (Builder $plans) => $plans->whereIn('plans.id', $eligiblePlans)));
     }
 
     public function questions(): HasMany

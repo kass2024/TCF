@@ -17,6 +17,7 @@ use App\Services\Payments\MopayClient;
 use App\Services\Payments\RwandanFrancQuote;
 use App\Http\Controllers\StripeWebhookController;
 use App\Http\Controllers\TestRunnerController;
+use App\Models\PaymentSetting;
 use App\Models\Plan;
 use App\Support\SubjectArchive;
 use Illuminate\Http\Request;
@@ -105,8 +106,10 @@ Route::prefix('api/v1')->name('api.')->middleware(['auth', 'single.device', 'thr
 Route::middleware(['auth', 'single.device', 'admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/', AdminDashboardController::class)->name('dashboard');
     Route::get('/paiements', [AdminPaymentController::class, 'index'])->name('payments');
+    Route::patch('/paiements/mopay', [AdminPaymentController::class, 'updateMopayReceiver'])->name('payments.mopay.update');
     Route::post('/paiements/{enrollment}/verifier', [AdminPaymentController::class, 'refresh'])->middleware('throttle:20,1')->name('payments.refresh');
     Route::get('/tests', TestActivityController::class)->name('tests');
+    Route::patch('/tests/{test}/forfaits', [TestActivityController::class, 'updatePlans'])->name('tests.plans.update');
     Route::get('/inscriptions', [AdminEnrollmentController::class, 'index'])->name('enrollments');
     Route::patch('/inscriptions/{enrollment}', [AdminEnrollmentController::class, 'update'])->name('enrollments.update');
 });
@@ -118,8 +121,18 @@ Route::middleware(['auth', 'single.device', 'admin'])->prefix('admin')->name('ad
 */
 Route::get('/forfaits/{plan:slug}', function (Plan $plan, MopayClient $mopay, RwandanFrancQuote $quote) {
     abort_unless($plan->active, 404);
+    if (auth()->user()?->hasPlatformAccess()) {
+        return redirect()->route('dashboard');
+    }
 
-    return view('checkout', ['title' => 'Forfait '.$plan->name, 'plan' => $plan, 'mopayQuote' => auth()->check() && $mopay->configured() ? $quote->amountFor($plan) : null]);
+    $mopayAvailable = $mopay->configured() && PaymentSetting::mopayReceiver() !== null;
+
+    return view('checkout', [
+        'title' => 'Forfait '.$plan->name,
+        'plan' => $plan,
+        'mopayAvailable' => $mopayAvailable,
+        'mopayQuote' => $mopayAvailable && auth()->check() ? $quote->amountFor($plan) : null,
+    ]);
 })->name('forfait');
 
 Route::get('/{year}/{month}/{day}/{post}', function (string $year, string $month, string $day, string $post) {

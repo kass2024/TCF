@@ -48,6 +48,39 @@ class EnrollmentAccessTest extends TestCase
         $this->actingAs($user)->getJson('/api/v1/tests')->assertOk();
     }
 
+    public function test_a_package_controls_dashboard_and_direct_test_access(): void
+    {
+        $candidate = User::factory()->create();
+        $includedPlan = $this->makePlan();
+        $expired = $this->enroll($candidate, $includedPlan, ['expires_at' => now()->subDay()]);
+        $this->enroll($candidate, $this->makePlan(), ['starts_at' => now()]);
+        $restricted = $this->makeTest(['title' => 'Série du forfait sélectionné', 'restricted_to_plans' => true, 'sort' => 1]);
+        $restricted->plans()->attach($includedPlan);
+        $shared = $this->makeTest(['title' => 'Série commune', 'sort' => 0]);
+
+        $this->actingAs($candidate)->get(route('dashboard'))->assertOk()
+            ->assertSee($shared->title)->assertDontSee($restricted->title);
+        $this->getJson(route('api.tests.index'))->assertOk()
+            ->assertJsonCount(1, 'data')->assertJsonPath('data.0.slug', $shared->slug);
+        $this->get(route('tests.show', $restricted->slug))->assertRedirect(route('dashboard'))
+            ->assertSessionHasErrors('access');
+        $this->getJson(route('api.tests.show', $restricted->slug))
+            ->assertForbidden()->assertJsonPath('code', 'test_not_in_plan');
+        $this->postJson(route('api.attempts.store', $restricted->slug))->assertForbidden();
+
+        $expired->update(['expires_at' => now()->addDay()]);
+        $this->get(route('tests.show', $restricted->slug))->assertOk();
+        $this->getJson(route('api.tests.index'))->assertOk()->assertJsonCount(2, 'data');
+        $attemptId = $this->postJson(route('api.attempts.store', $restricted->slug))
+            ->assertCreated()->json('data.id');
+        $this->assertDatabaseHas('attempts', ['id' => $attemptId, 'enrollment_id' => $expired->id]);
+
+        $restricted->plans()->detach();
+        $this->getJson(route('api.attempts.show', $attemptId))
+            ->assertForbidden()->assertJsonPath('code', 'test_not_in_plan');
+        $this->postJson(route('api.attempts.submit', $attemptId))->assertForbidden();
+    }
+
     public function test_an_expired_enrollment_does_not_open_the_tests(): void
     {
         $user = User::factory()->create();

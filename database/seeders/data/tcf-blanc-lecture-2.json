@@ -1,0 +1,478 @@
+{
+  "slug": "tcf-blanc-lecture-2",
+  "title": "Compréhension écrite — Test blanc 2",
+  "skill": "reading",
+  "description": "Série originale de 39 questions à choix multiple, inspirée du format du TCF Canada.",
+  "duration_minutes": 60,
+  "level": "A1–C2",
+  "questions": [
+    {
+      "prompt": "Pourquoi la bibliothèque est-elle fermée ?",
+      "document": "Avis urgent. La bibliothèque municipale sera fermée ce samedi 14 mai pour des travaux de maintenance électrique. Nous vous prions de bien vouloir nous excuser pour ce désagrément.",
+      "options": {
+        "A": "Pour des travaux électriques",
+        "B": "Pour fêter un anniversaire",
+        "C": "À cause de fortes intempéries",
+        "D": "En raison d'un manque de personnel"
+      },
+      "answer": "A",
+      "explanation": "Le texte indique clairement que la bibliothèque est fermée pour des travaux de maintenance électrique."
+    },
+    {
+      "prompt": "Quel est le sujet principal de ce message ?",
+      "document": "Bonjour Marc, je t'écris pour te rappeler que notre réunion d'équipe est reportée à jeudi prochain à 14 heures dans la grande salle de conférence. Merci de confirmer ta présence.",
+      "options": {
+        "A": "Un changement d'horaire de réunion",
+        "B": "Une invitation à déjeuner",
+        "C": "Une demande d'emploi",
+        "D": "Un rapport financier annuel"
+      },
+      "answer": "A",
+      "explanation": "Le message annonce que la réunion d'équipe est reportée à un autre moment, ce qui correspond à un changement d'horaire."
+    },
+    {
+      "prompt": "Quand les pommes sont-elles en promotion ?",
+      "document": "Offre spéciale de la semaine au supermarché Le Bon Panier : les pommes biologiques sont à moitié prix du lundi au mercredi. Profitez-en pour faire le plein de vitamines !",
+      "options": {
+        "A": "Le jeudi et le vendredi",
+        "B": "Du lundi au mercredi",
+        "C": "Tous les weekends",
+        "D": "Pendant tout le mois"
+      },
+      "answer": "B",
+      "explanation": "L'annonce précise que les pommes sont à moitié prix du lundi au mercredi."
+    },
+    {
+      "prompt": "Quel jour ont lieu les cours pour débutants ?",
+      "document": "Club de natation Les Dauphins. Les cours pour débutants ont lieu le mardi soir de 18h à 19h à la piscine municipale. Tenue de bain et bonnet obligatoires.",
+      "options": {
+        "A": "Le jeudi",
+        "B": "Le dimanche",
+        "C": "Le mardi",
+        "D": "Le samedi"
+      },
+      "answer": "C",
+      "explanation": "Le texte indique explicitement que les cours pour débutants ont lieu le mardi soir."
+    },
+    {
+      "prompt": "Que fait le secrétariat pendant la pause de midi ?",
+      "document": "Chers étudiants, le secrétariat de la faculté reste ouvert pendant la pause de midi, de 12h à 14h, du lundi au vendredi, afin de vous faciliter vos démarches administratives.",
+      "options": {
+        "A": "Il ferme ses portes",
+        "B": "Il organise une réunion",
+        "C": "Il reste ouvert",
+        "D": "Il accueille le directeur"
+      },
+      "answer": "C",
+      "explanation": "Il est écrit que le secrétariat reste ouvert pendant la pause de midi."
+    },
+    {
+      "prompt": "Que va-t-on distribuer gratuitement devant les maisons ?",
+      "document": "Avis à tous les citoyens : le tri des déchets organiques devient obligatoire dès le premier juin dans tous les quartiers. Des bacs bruns seront distribués gratuitement devant chaque foyer.",
+      "options": {
+        "A": "Des guides de jardinage",
+        "B": "Des composteurs en bois",
+        "C": "Des sacs en plastique",
+        "D": "Des bacs bruns"
+      },
+      "answer": "D",
+      "explanation": "Le texte mentionne que des bacs bruns seront distribués gratuitement devant chaque foyer."
+    },
+    {
+      "prompt": "Pourquoi Lucas aura-t-il du retard ?",
+      "document": "Bonjour Julie, c'est Lucas. Je serai en retard d'un quart d'heure pour notre session de révision à la bibliothèque à cause d'un problème de bus. Commence sans moi !",
+      "options": {
+        "A": "Il a oublié son livre chez lui",
+        "B": "Il est bloqué dans les embouteillages",
+        "C": "Il a un problème de transport",
+        "D": "Il doit terminer un travail urgent"
+      },
+      "answer": "C",
+      "explanation": "Lucas explique qu'il a un problème de bus, ce qui correspond à un problème de transport."
+    },
+    {
+      "prompt": "Quel jour de la semaine l'aide est-elle demandée ?",
+      "document": "Recherche bénévole pour aider à la distribution de repas chauds aux personnes dans le besoin chaque samedi matin. Contactez l'association Solidarité Ville par courriel.",
+      "options": {
+        "A": "Le dimanche après-midi",
+        "B": "Le mercredi toute la journée",
+        "C": "Le samedi matin",
+        "D": "Le vendredi soir"
+      },
+      "answer": "C",
+      "explanation": "L'annonce indique que l'action se déroule chaque samedi matin."
+    },
+    {
+      "prompt": "Quelle est la principale information de ce message ?",
+      "document": "Madame, Monsieur, nous accusons réception de votre dossier de candidature pour le poste de coordonnateur de projets. Après’examen attentif, nous avons le regret de vous informer que votre profil ne correspond pas aux attentes actuelles de notre service.",
+      "options": {
+        "A": "Le poste a été supprimé",
+        "B": "Un entretien est programmé",
+        "C": "Le dossier est incomplet",
+        "D": "La candidature est rejetée"
+      },
+      "answer": "D",
+      "explanation": "Le message indique que le profil ne correspond pas aux attentes, ce qui signifie que la candidature est rejetée."
+    },
+    {
+      "prompt": "Quel est l'objectif principal de ce projet municipal ?",
+      "document": "Le service des parcs et jardins annonce le lancement d'un grand projet de plantation d'arbres le long des pistes cyclables afin d'offrir davantage d'ombrage aux usagers pendant les fortes chaleurs estivales.",
+      "options": {
+        "A": "Réduire la circulation automobile",
+        "B": "Aménager des aires de pique-nique",
+        "C": "Agrandir les pistes cyclables",
+        "D": "Protéger les cyclistes du soleil"
+      },
+      "answer": "D",
+      "explanation": "Le texte indique que les arbres sont plantés pour offrir davantage d'ombrage aux usagers, donc les protéger du soleil."
+    },
+    {
+      "prompt": "Que propose l'université à ses étudiants ?",
+      "document": "Dans le cadre de son nouveau programme d'engagement citoyen, l'université propose à ses étudiants de consacrer deux heures par semaine à l'accompagnement scolaire d'enfants du quartier, favorisant ainsi le lien social.",
+      "options": {
+        "A": "De participer à des compétitions sportives",
+        "B": "De nettoyer les parcs publics",
+        "C": "De rédiger le journal du campus",
+        "D": "D'aider des enfants dans leurs études"
+      },
+      "answer": "D",
+      "explanation": "Le programme consiste en l'accompagnement scolaire d'enfants, ce qui équivaut à aider des enfants dans leurs études."
+    },
+    {
+      "prompt": "Qu'apprend-on concernant le marché fermier ?",
+      "document": "Le marché fermier du centre-ville attire de plus en plus d'amateurs de produits locaux. Malgré une météo peu clémente ce week-end, les étals débordaient de légumes frais et de fromages artisanaux, faisant le bonheur des gourmands.",
+      "options": {
+        "A": "Il a dû fermer plus tôt que prévu",
+        "B": "Il ne proposait que des produits importés",
+        "C": "Il a connu un succès malgré le mauvais temps",
+        "D": "Il a changé d'emplacement ce weekend"
+      },
+      "answer": "C",
+      "explanation": "Le texte mentionne qu'il y avait du monde et des produits malgré une météo peu clémente, ce qui montre un succès malgré le mauvais temps."
+    },
+    {
+      "prompt": "Quel est le point de vue exprimé dans ce texte ?",
+      "document": "L'utilisation croissante des trottinettes électriques en milieu urbain soulève des questions de sécurité. Si certains saluent une mobilité douce et rapide, d'autres déplorent le manque de civisme des conducteurs sur les trottoirs.",
+      "options": {
+        "A": "Tout le monde soutient ce nouveau moyen de transport",
+        "B": "Ces véhicules doivent être interdits immédiatement",
+        "C": "La vitesse de ces engins est insuffisante",
+        "D": "Il existe des avis partagés sur ces engins"
+      },
+      "answer": "D",
+      "explanation": "Le texte oppose ceux qui saluent ces trottinettes à ceux qui déplorent le manque de civisme, illustrant ainsi des avis partagés."
+    },
+    {
+      "prompt": "Pourquoi la bibliothèque est-elle fermée ce samedi ?",
+      "document": "Avis à tous les étudiants de la faculté des sciences. La bibliothèque universitaire sera exceptionnellement fermée ce samedi pour des travaux de maintenance électrique. L'accès’aux salles de lecture et aux postes informatiques sera totalement impossible durant toute la journée. Nous vous prions de nous excuser pour ce désagrément et vous invitons à anticiper vos recherches documentaires pour vos projets en cours.",
+      "options": {
+        "A": "Pour organiser une fête étudiante",
+        "B": "Pour des travaux de maintenance électrique",
+        "C": "Pour changer tous les ordinateurs",
+        "D": "Pour un nettoyage complet des sols"
+      },
+      "answer": "B",
+      "explanation": "Le texte indique clairement que la fermeture est due à des travaux de maintenance électrique."
+    },
+    {
+      "prompt": "Que demande l'association à la personne qui a postulé ?",
+      "document": "Madame, Monsieur, nous avons bien reçu votre candidature pour le poste de bénévole au sein de notre association environnementale. Votre profil a retenu toute notre attention. Nous souhaitons vous rencontrer lors d'un entretien informel dans nos bureaux situés’au centre-ville, afin de discuter de vos disponibilités’et de vos motivations. Merci de nous indiquer vos préférences de date par retour de courriel.",
+      "options": {
+        "A": "De donner ses préférences de date pour un entretien",
+        "B": "De verser une cotisation annuelle",
+        "C": "De rédiger un rapport sur l'environnement",
+        "D": "De venir travailler dès le lendemain"
+      },
+      "answer": "A",
+      "explanation": "Le message demande explicitement d'indiquer les préférences de date par retour de courriel pour un entretien."
+    },
+    {
+      "prompt": "Quel conseil est donné aux familles pour les inscriptions ?",
+      "document": "Le club sportif municipal lance sa nouvelle saison d'activités’aquatiques. Les inscriptions pour les cours de natation débuteront le premier septembre à partir de neuf heures, exclusivement en ligne via notre portail web. En raison d'un nombre de places très limité dans les bassins, nous conseillons vivement aux familles de créer leur compte utilisateur à l'avance pour gagner du temps lors de la validation du dossier.",
+      "options": {
+        "A": "De créer un compte utilisateur en avance",
+        "B": "D'attendre le mois d'octobre pour s'inscrire",
+        "C": "D'appeler le service technique par téléphone",
+        "D": "De se rendre directement au guichet du club"
+      },
+      "answer": "A",
+      "explanation": "Le texte conseille vivement aux familles de créer leur compte utilisateur à l'avance pour gagner du temps."
+    },
+    {
+      "prompt": "Quel changement intervient pour le supermarché le mois prochain ?",
+      "document": "Chers clients, votre supermarché de quartier modifie ses horaires d'ouverture à partir du mois prochain. Afin de mieux répondre à vos besoins professionnels, nos portes ouvriront désormais trente minutes plus tôt le matin, soit à sept heures et demie. En contrepartie, la fermeture du soir sera avancée à vingt heures. Ces nouveaux horaires s'appliqueront du lundi au samedi inclus, sans exception.",
+      "options": {
+        "A": "Il supprime ses services en ligne",
+        "B": "Il change d'adresse dans le quartier",
+        "C": "Il ferme définitivement le samedi",
+        "D": "Il ouvre plus tôt le matin"
+      },
+      "answer": "D",
+      "explanation": "L'annonce précise que les portes ouvriront trente minutes plus tôt le matin, soit à sept heures et demie."
+    },
+    {
+      "prompt": "Quel est l'objectif principal de la plantation des arbres ?",
+      "document": "Le conseil municipal de notre ville a voté hier un nouveau budget consacré à la végétalisation des espaces urbains. Plus de deux cents nouveaux arbres seront plantés le long des grandes avenues d'ici la fin de l'automne. Cette initiative vise à lutter contre les îlots de chaleur estivaux et à améliorer durablement la qualité de l'air pour l'ensemble des résidents.",
+      "options": {
+        "A": "Construire de nouvelles pistes cyclables",
+        "B": "Réduire la circulation automobile",
+        "C": "Améliorer la qualité de l'air et lutter contre la chaleur",
+        "D": "Éclairer les rues pendant la nuit"
+      },
+      "answer": "C",
+      "explanation": "Le texte indique que l'initiative vise à lutter contre les îlots de chaleur et à améliorer la qualité de l'air."
+    },
+    {
+      "prompt": "Que met en évidence l'étude concernant les petits commerces ?",
+      "document": "Dans son dernier éditorial, la revue économique locale analyse l'impact du télétravail sur les petits commerces de centre-ville. Selon l'étude menée auprès de trois cents commerçants, la baisse de fréquentation observée en semaine est en partie compensée par une hausse notable des achats de proximité le samedi et le dimanche. Les habitudes de consommation se déplacent ainsi vers les fins de semaine.",
+      "options": {
+        "A": "Un refus total du télétravail par les salariés",
+        "B": "Une baisse générale du chiffre d'affaires annuel",
+        "C": "Une augmentation des achats le week-end",
+        "D": "Une disparition totale des clients en semaine"
+      },
+      "answer": "C",
+      "explanation": "L'étude montre que la baisse en semaine est compensée par une hausse notable des achats de proximité le samedi et le dimanche."
+    },
+    {
+      "prompt": "Quelle condition est obligatoire pour devenir bénévole au marathon ?",
+      "document": "Le comité d'organisation du marathon annuel recherche des volontaires pour assurer la sécurité le long du parcours. Aucune expérience préalable n'est exigée, mais une participation à la réunion d'information du jeudi soir est obligatoire. Les bénévoles recevront un équipement complet aux couleurs de l'événement ainsi qu'un repas pour la journée.",
+      "options": {
+        "A": "Acheter son propre équipement de sécurité",
+        "B": "Avoir déjà participé à l'organisation l'année précédente",
+        "C": "Courir le marathon en entier",
+        "D": "Participer à la réunion d'information du jeudi soir"
+      },
+      "answer": "D",
+      "explanation": "Le texte précise qu'une participation à la réunion d'information du jeudi soir est obligatoire."
+    },
+    {
+      "prompt": "Quel argument est avancé en faveur du journal papier ?",
+      "document": "À l'ère du numérique, la place des journaux papier dans les bibliothèques universitaires suscite de vives discussions. Si certains estiment que le format numérique offre un gain d'espace incontestable et une accessibilité permanente, d'autres rappellent que la lecture sur support physique favorise une concentration plus profonde et réduit la fatigue visuelle des étudiants lors des révisions prolongées.",
+      "options": {
+        "A": "Il favorise une concentration plus profonde",
+        "B": "Il coûte beaucoup moins cher à produire",
+        "C": "Il prend moins de place dans les étagères",
+        "D": "Il est accessible partout sur internet"
+      },
+      "answer": "A",
+      "explanation": "Le texte mentionne que la lecture sur support physique favorise une concentration plus profonde."
+    },
+    {
+      "prompt": "Pourquoi cette nouvelle ligne de bus a-t-elle été créée ?",
+      "document": "Le service des transports en commun met en place une nouvelle ligne de bus directe reliant le campus universitaire à la gare centrale. Cette liaison rapide fonctionnera toutes les quinze minutes aux heures de pointe. Cette mesure répond directement aux demandes répétées des étudiants souhaitant réduire leur temps de trajet quotidien.",
+      "options": {
+        "A": "Pour augmenter le prix des billets de transport",
+        "B": "Pour transporter uniquement les professeurs",
+        "C": "Pour répondre aux demandes des étudiants sur le temps de trajet",
+        "D": "Pour remplacer totalement le métro"
+      },
+      "answer": "C",
+      "explanation": "La création répond directement aux demandes des étudiants souhaitant réduire leur temps de trajet."
+    },
+    {
+      "prompt": "Quel est le but principal de cet atelier sur le campus ?",
+      "document": "Dans le cadre de la semaine verte, l'université organise un grand atelier de réparation de vélos sur le campus principal. Des mécaniciens professionnels seront présents pour aider les étudiants et le personnel à remettre en état leur bicyclette gratuitement. L'objectif est d'encourager l'utilisation des mobilités douces pour les déplacements quotidiens vers les amphithéâtres.",
+      "options": {
+        "A": "Former de futurs mécaniciens professionnels",
+        "B": "Encourager l'utilisation des mobilités douces",
+        "C": "Réparer les voitures des professeurs",
+        "D": "Vendre des vélos neufs à prix réduit"
+      },
+      "answer": "B",
+      "explanation": "Le texte indique que l'objectif est d'encourager l'utilisation des mobilités douces pour les déplacements."
+    },
+    {
+      "prompt": "Qu'est-ce qui est indispensable pour obtenir un poste à responsabilités’internationales ?",
+      "document": "Le dernier rapport sur l'emploi des jeunes diplômés montre une nette progression des embauches dans le secteur des technologies vertes. Les entreprises recherchent des profils capables d'allier compétences techniques et conscience environnementale. Toutefois, la maîtrise d'une seconde langue reste un critère déterminant pour accéder aux postes à responsabilités’internationales.",
+      "options": {
+        "A": "Maîtriser une seconde langue",
+        "B": "Travailler uniquement dans le secteur public",
+        "C": "Avoir au moins dix ans d'expérience",
+        "D": "Posséder un diplôme en écologie"
+      },
+      "answer": "A",
+      "explanation": "Le rapport précise que la maîtrise d'une seconde langue reste un critère déterminant pour ces postes."
+    },
+    {
+      "prompt": "Quel sentiment est exprimé par certains commerçants traditionnels face à ce marché ?",
+      "document": "La municipalité a inauguré hier son premier marché de producteurs locaux au cœur du quartier historique. Ouvert tous les dimanches matin, cet espace permet aux habitants d'acheter des produits frais directement auprès des agriculteurs de la région. Cette initiative rencontre un franc succès, même si certains commerçants traditionnels s'inquiètent de la concurrence sur les prix.",
+      "options": {
+        "A": "De l'indifférence totale",
+        "B": "De la colère contre la mairie",
+        "C": "De l'inquiétude concernant la concurrence",
+        "D": "De l'enthousiasme pour la nouveauté"
+      },
+      "answer": "C",
+      "explanation": "Le texte mentionne explicitement que certains commerçants traditionnels s'inquiètent de la concurrence sur les prix."
+    },
+    {
+      "prompt": "Quel dilemme oppose les deux groupes d'experts dans ce texte ?",
+      "document": "Le débat sur la transformation des anciennes friches industrielles en parcs naturels urbains divise les experts en aménagement du territoire. D'un côté, les partisans de la verdure soulignent les bienfaits indispensables pour la biodiversité et la santé mentale des citadins. De l'autre, les défenseurs de projets immobiliers rappellent la nécessité absolue de construire de nouveaux logements face à la crise démographique.",
+      "options": {
+        "A": "Entre financer les transports publics ou les routes",
+        "B": "Entre créer des espaces verts et construire des logements",
+        "C": "Entre fermer les usines ou augmenter les taxes",
+        "D": "Entre rénover les écoles ou créer des hôpitaux"
+      },
+      "answer": "B",
+      "explanation": "Le débat oppose la création de parcs naturels pour la biodiversité à la construction de nouveaux logements pour faire face à la crise."
+    },
+    {
+      "prompt": "Quel est le public cible de ce nouveau service municipal ?",
+      "document": "La bibliothèque municipale annonce la mise en place d'un nouveau service de livraison de documents à domicile pour les personnes à mobilité réduite. Ce dispositif gratuit vise à maintenir le lien culturel avec les citoyens ne pouvant se déplacer. Les inscriptions ouvrent dès le premier lundi du mois prochain auprès du service social.",
+      "options": {
+        "A": "Les membres du personnel de la bibliothèque",
+        "B": "Tous les étudiants de la commune",
+        "C": "Les citoyens à mobilité réduite",
+        "D": "Les personnes âgées sans abonnement"
+      },
+      "answer": "C",
+      "explanation": "Le texte indique explicitement que le service de livraison est destiné aux personnes à mobilité réduite afin de leur permettre de garder un lien culturel."
+    },
+    {
+      "prompt": "Quelle mesure concrète est prise pour encourager les mobilités douces ?",
+      "document": "Dans le cadre de son plan vert, l'université de Montréal encourage la transition vers les mobilités douces. À partir de la rentrée prochaine, l'accès’au campus en voiture sera strictement réglementé et soumis à un tarif dissuasif. En revanche, le nombre de stationnements sécurisés pour vélos sera multiplié par trois pour répondre à la forte demande.",
+      "options": {
+        "A": "La multiplication des parkings sécurisés pour vélos",
+        "B": "L'interdiction définitive des vélos sur le campus",
+        "C": "La gratuité totale des transports en commun",
+        "D": "La suppression de tous les frais de scolarité"
+      },
+      "answer": "A",
+      "explanation": "Le document précise que le nombre de stationnements sécurisés pour vélos sera multiplié par trois pour répondre à la forte demande."
+    },
+    {
+      "prompt": "Sous quelle condition cette randonnée pourrait-elle être annulée ?",
+      "document": "Le club de plein air de Québec organise une randonnée pédestre d'automne ce samedi. L'itinéraire proposé ne présente aucune difficulté technique majeure et convient aux marcheurs réguliers. Toutefois, en raison des prévisions météorologiques incertaines, l'organisation se réserve le droit d'annuler la sortie la veille au soir.",
+      "options": {
+        "A": "Si la météo s'annonce incertaine",
+        "B": "Si le nombre d'inscrits est insuffisant",
+        "C": "Si le parcours devient trop technique",
+        "D": "Si le club change de président"
+      },
+      "answer": "A",
+      "explanation": "Le texte mentionne qu'en raison des prévisions météorologiques incertaines, l'organisation se réserve le droit d'annuler la sortie."
+    },
+    {
+      "prompt": "Quelle obligation est imposée aux salariés’en matière de présence ?",
+      "document": "La direction des ressources humaines rappelle à l'ensemble du personnel que le télétravail partiel demeure un privilège flexible. Chaque employé doit impérativement garantir une présence physique sur le site de l'entreprise au moins trois jours par semaine. Tout manquement répété à cette règle entraînera une réévaluation immédiate des conditions de travail accordées.",
+      "options": {
+        "A": "Ne jamais quitter les locaux de l'entreprise",
+        "B": "Être présents physiquement trois jours par semaine",
+        "C": "Travailler exclusivement à distance",
+        "D": "Assister à toutes les réunions en soirée"
+      },
+      "answer": "B",
+      "explanation": "Il est stipulé que chaque employé doit garantir une présence physique sur le site au moins trois jours par semaine."
+    },
+    {
+      "prompt": "Quel constat dressent les bénévoles de l'association ?",
+      "document": "L'association locale de protection de l'environnement lance un cri d'alarme concernant la prolifération des déchets plastiques dans le parc urbain. Malgré les campagnes de sensibilisation menées l'été dernier, les volumes récoltés lors des derniers nettoyages citoyens ont atteint des sommets inquiétants. Les bénévoles réclament des sanctions plus sévères contre les incivilités.",
+      "options": {
+        "A": "Un succès total des campagnes de sensibilisation",
+        "B": "Une augmentation alarmante des déchets dans le parc",
+        "C": "Une diminution notable de la pollution plastique",
+        "D": "Une disparition complète des incivilités"
+      },
+      "answer": "B",
+      "explanation": "Le texte indique que les volumes de déchets récoltés’ont atteint des sommets inquiétants malgré les campagnes."
+    },
+    {
+      "prompt": "Quelle conséquence imprévue a entraîné le succès du compostage ?",
+      "document": "Le nouveau service municipal de compostage collectif connaît’un succès’inattendu auprès des résidents du quartier. En moins de deux mois, les bacs mis à disposition ont atteint leur capacité maximale. La mairie étudie l'installation rapide de nouvelles structures pour éviter l'abandon des matières organiques sur les trottoirs.",
+      "options": {
+        "A": "La fermeture définitive du service",
+        "B": "La saturation rapide des bacs de collecte",
+        "C": "La baisse de la taxe municipale",
+        "D": "Le refus des citoyens d'utiliser le service"
+      },
+      "answer": "B",
+      "explanation": "Le document précise que les bacs mis à disposition ont atteint leur capacité maximale en raison d'un succès’inattendu."
+    },
+    {
+      "prompt": "Quel est le point de vue principal de l'auteur sur les cours en ligne ?",
+      "document": "L'éditorialiste du journal étudiant soutient que la généralisation des cours en ligne nuit à la cohésion sociale de la communauté universitaire. Selon lui, l'écran ne remplacera jamais les débats impromptus dans les couloirs ou les échanges informels à la cafétéria. Il appelle à un retour massif aux amphis pour préserver l'esprit critique.",
+      "options": {
+        "A": "Ils remplacent parfaitement les discussions",
+        "B": "Ils améliorent la qualité des examens",
+        "C": "Ils favorisent grandement les relations sociales",
+        "D": "Ils nuisent à la cohésion et aux échanges"
+      },
+      "answer": "D",
+      "explanation": "L'éditorialiste affirme clairement que la généralisation des cours en ligne nuit à la cohésion sociale de la communauté."
+    },
+    {
+      "prompt": "Quel est l'impact principal des restrictions budgétaires selon le texte ?",
+      "document": "Les récentes restrictions budgétaires imposées par la municipalité menacent directement la programmation culturelle du centre communautaire. Face à la baisse des subventions, la direction envisage de supprimer les ateliers artistiques gratuits pour les jeunes. Cette décision suscite une vive émotion parmi les familles du quartier, qui dénoncent un recul de l'offre éducative.",
+      "options": {
+        "A": "La menace de suppression des ateliers artistiques",
+        "B": "La gratuité totale de tous les services",
+        "C": "L'augmentation des subventions municipales",
+        "D": "La construction d'un nouveau centre culturel"
+      },
+      "answer": "A",
+      "explanation": "Le texte indique que face à la baisse des subventions, la direction envisage de supprimer les ateliers artistiques gratuits."
+    },
+    {
+      "prompt": "Quelle stratégie adoptent les libraires indépendants pour faire face à la concurrence ?",
+      "document": "L'essor fulgurant du commerce en ligne redessine le paysage urbain et fragilise le tissu des petits commerces de quartier. Pour survivre, certains libraires indépendants choisissent de miser sur l'ultra-proximité et le conseil personnalisé, des aspects que les géants du web ne peuvent imiter. Cette stratégie de différenciation semble porter ses fruits auprès d'une clientèle en quête d'authenticité.",
+      "options": {
+        "A": "Ils baissent leurs prix en dessous du marché",
+        "B": "Ils misent sur le conseil personnalisé et la proximité",
+        "C": "Ils vendent exclusivement via les plateformes géantes",
+        "D": "Ils ferment leurs boutiques physiques"
+      },
+      "answer": "B",
+      "explanation": "L'article explique que les libraires choisissent de miser sur l'ultra-proximité et le conseil personnalisé pour survivre."
+    },
+    {
+      "prompt": "Quel rôle joue le bénévolat pour les nouveaux arrivants selon l'analyse ?",
+      "document": "Dans une tribune récente, une sociologue analyse l'impact du bénévolat sur l'intégration des nouveaux arrivants au Canada. Elle démontre que l'engagement associatif ne constitue pas seulement une aide matérielle apportée à la communauté, mais s'avère être un puissant vecteur d'acculturation et de création de réseaux professionnels indispensables pour bâtir un parcours réussi.",
+      "options": {
+        "A": "Il remplace totalement un emploi rémunéré",
+        "B": "Il ralentit l'intégration dans la société",
+        "C": "Il sert uniquement à occuper le temps libre",
+        "D": "Il facilite l'insertion professionnelle et sociale"
+      },
+      "answer": "D",
+      "explanation": "L'auteure démontre que l'engagement associatif est un vecteur de création de réseaux professionnels indispensables et d'intégration."
+    },
+    {
+      "prompt": "Quel paradoxe met en lumière le texte concernant la numérisation ?",
+      "document": "La transformation numérique des services administratifs universitaires était censée simplifier les démarches des étudiants. Pourtant, la multiplication des plateformes en ligne et la complexité des interfaces génèrent un sentiment d'abandon chez les nouveaux inscrits, qui regrettent amèrement l'absence de guichets physiques humains.",
+      "options": {
+        "A": "Elle devait simplifier les démarches mais complique l'accès",
+        "B": "Elle est plébiscitée par l'ensemble des nouveaux inscrits",
+        "C": "Elle a totalement supprimé les files d'attente",
+        "D": "Elle a rendu les étudiants plus autonomes qu'avant"
+      },
+      "answer": "A",
+      "explanation": "Le texte montre que la numérisation devait simplifier les démarches mais engendre finalement un sentiment d'abandon et de complexité."
+    },
+    {
+      "prompt": "Quel est l'argument principal des opposants au péage urbain ?",
+      "document": "L'instauration d'un péage urbain aux heures de pointe dans le centre-ville divise profondément les experts en mobilité. D'un côté, les partisans saluent une mesure efficace pour réduire les émissions polluantes et fluidifier la circulation. De l'autre, les opposants y voient une taxe injuste pénalisant les travailleurs modestes contraints de vivre en périphérie faute de logements abordables.",
+      "options": {
+        "A": "Il ne concerne que les habitants du centre-ville",
+        "B": "Il pénalise injustement les travailleurs modestes",
+        "C": "Il est totalement inefficace contre la pollution",
+        "D": "Il favorise l'utilisation excessive de la voiture"
+      },
+      "answer": "B",
+      "explanation": "Les opposants considèrent le péage comme une taxe injuste pénalisant les travailleurs modestes vivant en périphérie."
+    },
+    {
+      "prompt": "Quelle idée fondamentale l'auteur exprime-t-il au sujet de l'intelligence artificielle en recrutement ?",
+      "document": "Derrière l'apparente neutralité des algorithmes de recrutement se cachent parfois des biais cognitifs profondément ancrés dans les données historiques. Prétendre éliminer toute subjectivité humaine grâce à l'intelligence artificielle relève de l'illusion si l'on oublie que la machine ne fait que reproduire, voire amplifier, les inégalités du passé.",
+      "options": {
+        "A": "Elle élimine définitivement les préjugés du passé",
+        "B": "Elle garantit une neutralité et une objectivité parfaites",
+        "C": "Elle est totalement inefficace pour trier les curriculums",
+        "D": "Elle risque de reproduire et d'amplifier les discriminations"
+      },
+      "answer": "D",
+      "explanation": "L'auteur affirme que la machine reproduit, voire amplifie, les inégalités du passé, remettant en cause la neutralité des algorithmes."
+    }
+  ]
+}

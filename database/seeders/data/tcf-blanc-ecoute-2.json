@@ -1,0 +1,478 @@
+{
+  "slug": "tcf-blanc-ecoute-2",
+  "title": "Compréhension orale — Test blanc 2",
+  "skill": "listening",
+  "description": "Série originale de 39 questions à choix multiple, inspirée du format du TCF Canada.",
+  "duration_minutes": 35,
+  "level": "A1–C2",
+  "questions": [
+    {
+      "prompt": "Quel est le sujet principal de ce message ?",
+      "audio_script": "Bonjour tout le monde, je vous rappelle que la réunion d'équipe aura lieu demain matin à neuf heures dans la grande salle du premier étage. N'oubliez pas d'apporter vos rapports imprimés.",
+      "options": {
+        "A": "Un changement de salle de réunion",
+        "B": "Un rappel concernant une réunion",
+        "C": "Une demande de documents financiers",
+        "D": "Une invitation à un repas d'équipe"
+      },
+      "answer": "B",
+      "explanation": "Le locuteur rappelle explicitement que la réunion d'équipe se déroulera le lendemain matin dans la grande salle."
+    },
+    {
+      "prompt": "Que propose Marc à Julie ?",
+      "audio_script": "Salut Julie, c'est Marc. Je passe te prendre en bas de chez toi ce soir vers dix-huit heures pour aller au cours de natation. Prépare ton sac.",
+      "options": {
+        "A": "De reporter leur rendez-vous",
+        "B": "De l'emmener à la piscine",
+        "C": "De l'accompagner faire des courses",
+        "D": "De l'aider à préparer son sac"
+      },
+      "answer": "B",
+      "explanation": "Marc indique qu'il vient la chercher pour aller au cours de natation, ce qui correspond à la piscine."
+    },
+    {
+      "prompt": "Quelle information est donnée à la cliente ?",
+      "audio_script": "Madame, votre colis est arrivé au point de retrait ce matin. Vous pouvez venir le récupérer du lundi au samedi entre neuf heures et dix-neuf heures.",
+      "options": {
+        "A": "Le colis doit être payé sur place",
+        "B": "Son colis a été livré à domicile",
+        "C": "Le magasin est fermé le samedi",
+        "D": "Son colis est disponible pour le retrait"
+      },
+      "answer": "D",
+      "explanation": "Le message annonce que le colis est arrivé au point de retrait et peut être récupéré."
+    },
+    {
+      "prompt": "Quel changement est annoncé pour les passagers ?",
+      "audio_script": "Attention usagers de la ligne de bus numéro quatre, en raison de travaux sur la chaussée, l'arrêt de la mairie est déplacé de cinquante mètres plus loin vers le nord.",
+      "options": {
+        "A": "Le déplacement temporaire d'un arrêt",
+        "B": "Une augmentation du prix du trajet",
+        "C": "Un changement d'horaire des bus",
+        "D": "La suppression définitive de la ligne"
+      },
+      "answer": "A",
+      "explanation": "L'annonce précise que l'arrêt de la mairie est déplacé suite à des travaux."
+    },
+    {
+      "prompt": "Que fait la personne au téléphone ?",
+      "audio_script": "Bonjour, je voudrais réserver une table pour deux personnes ce vendredi soir à vingt heures s'il vous plaît’au nom de monsieur Martin.",
+      "options": {
+        "A": "Elle se plaint d'un service",
+        "B": "Elle annule une réservation",
+        "C": "Elle réserve une table au restaurant",
+        "D": "Elle demande un renseignement sur le menu"
+      },
+      "answer": "C",
+      "explanation": "La personne formule clairement le souhait de réserver une table pour deux."
+    },
+    {
+      "prompt": "Que recevront les participants à leur arrivée ?",
+      "audio_script": "Pour participer au grand nettoyage du parc municipal ce samedi, présentez-vous à l'entrée principale dès’huit heures. Des gants et des sacs seront distribués gratuitement sur place.",
+      "options": {
+        "A": "Du matériel de nettoyage",
+        "B": "Un plan détaillé du parc",
+        "C": "Un repas chaud",
+        "D": "Une somme d'argent"
+      },
+      "answer": "A",
+      "explanation": "Le message indique que des gants et des sacs seront distribués sur place."
+    },
+    {
+      "prompt": "Pourquoi le secrétariat est-il fermé ?",
+      "audio_script": "Chers étudiants, le secrétariat de la faculté des sciences restera fermé cet après-midi en raison d'une assemblée générale du personnel. Merci de votre compréhension.",
+      "options": {
+        "A": "En raison de vacances scolaires",
+        "B": "Suite à des intempéries",
+        "C": "À cause d'une panne d'électricité",
+        "D": "Pour cause de réunion du personnel"
+      },
+      "answer": "D",
+      "explanation": "Le texte mentionne explicitement une assemblée générale du personnel."
+    },
+    {
+      "prompt": "Quel est l'objectif de cet appel ?",
+      "audio_script": "Bonjour, je vous appelle pour savoir si vous recherchez toujours des bénévoles pour la bibliothèque municipale le samedi matin. Je suis disponible dès la semaine prochaine.",
+      "options": {
+        "A": "Emprunter un livre pour le week-end",
+        "B": "Demander les horaires d'ouverture",
+        "C": "S'inscrire à une formation professionnelle",
+        "D": "Proposer ses services pour du bénévolat"
+      },
+      "answer": "D",
+      "explanation": "La personne demande si l'on recherche des bénévoles et se déclare disponible."
+    },
+    {
+      "prompt": "Que demande le cabinet médical à la patiente ?",
+      "audio_script": "Madame Dupont, c'est le cabinet du docteur Bernard. Nous vous rappelons votre rendez-vous de contrôle prévu mardi prochain à quatorze heures. Merci de confirmer en rappelant le secrétariat.",
+      "options": {
+        "A": "De payer la consultation à l'avance",
+        "B": "De confirmer sa venue par téléphone",
+        "C": "De changer la date du rendez-vous",
+        "D": "D'apporter son dossier médical complet"
+      },
+      "answer": "B",
+      "explanation": "Le message demande explicitement de rappeler le secrétariat pour confirmer."
+    },
+    {
+      "prompt": "Pourquoi Léa annule-t-elle la course ?",
+      "audio_script": "Salut Thomas, c'est Léa. Écoute, je suis désolée, mais je ne pourrai pas venir courir avec toi ce soir. J'ai une angine et je dois rester au lit. On remet ça à la semaine prochaine ?",
+      "options": {
+        "A": "Elle a oublié leur rendez-vous",
+        "B": "Elle a un empêchement professionnel",
+        "C": "Le temps ne permet pas de courir",
+        "D": "Elle est malade et doit se reposer"
+      },
+      "answer": "D",
+      "explanation": "Léa explique qu'elle a une angine et doit rester au lit."
+    },
+    {
+      "prompt": "Quel est le thème principal de cette chronique ?",
+      "audio_script": "Bonjour à tous nos auditeurs. Aujourd'hui dans notre chronique verte, nous abordons la question du compostage urbain. De plus en plus de citadins adoptent ce geste simple pour réduire leurs déchets organiques au quotidien.",
+      "options": {
+        "A": "La diminution de la consommation d'eau",
+        "B": "Le tri des déchets par les citadins",
+        "C": "Le recyclage des appareils électroniques",
+        "D": "La construction de parcs urbains"
+      },
+      "answer": "B",
+      "explanation": "La chronique traite du compostage urbain et de la réduction des déchets organiques."
+    },
+    {
+      "prompt": "Quelle est la situation de l'interlocuteur ?",
+      "audio_script": "Bonjour, je vous contacte concernant l'annonce pour le poste de assistant de communication. J'ai une solide expérience de trois ans dans ce domaine et je souhaite savoir si le délai de dépôt des candidatures est prolongé.",
+      "options": {
+        "A": "Il est déjà employé dans l'entreprise",
+        "B": "Il demande un entretien pour une augmentation",
+        "C": "Il refuse une offre d'emploi qu'on lui a faite",
+        "D": "Il souhaite postuler et pose une question sur les délais"
+      },
+      "answer": "D",
+      "explanation": "La personne évoque son expérience par rapport à l'annonce et s'interroge sur le délai de dépôt."
+    },
+    {
+      "prompt": "Quelle solution est proposée aux voyageurs bloqués ?",
+      "audio_script": "Mesdames et messieurs, en raison d'un incident technique sur la voie, la circulation des trains de banlieue est momentanément interrompue. Nous invitons les voyageurs à se reporter vers les lignes de bus régulières.",
+      "options": {
+        "A": "Emprunter les bus réguliers",
+        "B": "Demander un remboursement immédiat",
+        "C": "Prendre un train direct plus loin",
+        "D": "Attendre la réparation sur les quais"
+      },
+      "answer": "A",
+      "explanation": "L'annonce indique d'utiliser les lignes de bus régulières suite à l'interruption des trains."
+    },
+    {
+      "prompt": "Quel est le sujet principal de cette chronique radiophonique ?",
+      "audio_script": "Bonjour à tous les auditeurs de notre chronique universitaire. Aujourd'hui, nous recevons Léa, présidente de l'association étudiante, qui vient nous présenter le nouveau programme de parrainage mis en place pour la rentrée. Léa, pouvez-vous nous expliquer en quoi consiste cette initiative exactement ?",
+      "options": {
+        "A": "Un nouveau programme de parrainage pour les étudiants",
+        "B": "Une collecte de fonds pour l'association sportive",
+        "C": "Le calendrier des examens de fin de semestre",
+        "D": "La présentation de la présidente de l'université"
+      },
+      "answer": "A",
+      "explanation": "L'animateur introduit l'invitée en mentionnant qu'elle vient présenter le nouveau programme de parrainage mis en place pour la rentrée."
+    },
+    {
+      "prompt": "Que doivent savoir les usagers de la ligne de bus dix-huit ?",
+      "audio_script": "Attention usagers de la ligne de bus dix-huit. En raison de travaux majeurs sur la chaussée au centre-ville, le trajet est modifié à partir de ce matin. Le terminus est exceptionnellement déplacé devant la bibliothèque municipale jusqu'à nouvel ordre. Nous vous remercions pour votre compréhension.",
+      "options": {
+        "A": "Le tarif du billet a augmenté ce matin",
+        "B": "Le trajet est modifié et le terminus déplacé",
+        "C": "Les horaires du soir sont exceptionnellement avancés",
+        "D": "La ligne de bus est définitivement supprimée"
+      },
+      "answer": "B",
+      "explanation": "Le message annonce clairement que le trajet est modifié et que le terminus est déplacé devant la bibliothèque municipale."
+    },
+    {
+      "prompt": "Pourquoi Marc appelle-t-il les participants ?",
+      "audio_script": "Bonjour, c'est Marc du service des sports. Je vous appelle pour vous confirmer que le cours de natation de ce soir est annulé suite à un problème technique dans le bassin principal. Nous vous proposons de reporter votre séance à samedi matin ou de demander un remboursement complet.",
+      "options": {
+        "A": "Pour modifier l'horaire d'ouverture de la piscine",
+        "B": "Pour proposer un stage intensif de natation",
+        "C": "Pour annoncer l'annulation du cours du soir",
+        "D": "Pour rappeler la cotisation annuelle du club"
+      },
+      "answer": "C",
+      "explanation": "Marc indique explicitement que le cours de natation de ce soir est annulé en raison d'un problème technique."
+    },
+    {
+      "prompt": "Quelle modification est annoncée par le magasin ?",
+      "audio_script": "Chers clients, votre magasin d'alimentation biologique vous informe de ses nouveaux horaires d'ouverture à compter de la semaine prochaine. Nous serons désormais ouverts du lundi au samedi de huit heures à vingt heures, et le dimanche matin de neuf heures à midi.",
+      "options": {
+        "A": "Une baisse générale des prix des produits",
+        "B": "Le lancement d'un service de livraison à domicile",
+        "C": "L'ouverture d'une seconde succursale en ville",
+        "D": "Un changement dans les horaires d'ouverture"
+      },
+      "answer": "D",
+      "explanation": "Le message informe les clients des nouveaux horaires d'ouverture du magasin à compter de la semaine prochaine."
+    },
+    {
+      "prompt": "Que demande Thomas à Julie ?",
+      "audio_script": "Salut Julie, c'est Thomas. Je passe par ton bureau cet après-midi vers quatorze heures pour qu'on prépare ensemble la réunion de demain. Prépare les documents sur le nouveau projet de recyclage, comme ça on gagne du temps.",
+      "options": {
+        "A": "De l'attendre à l'entrée du bâtiment",
+        "B": "D'apporter des dossiers sur le recyclage",
+        "C": "De préparer les rapports financiers du trimestre",
+        "D": "De reporter la réunion au lendemain"
+      },
+      "answer": "B",
+      "explanation": "Thomas demande à Julie de préparer les documents sur le nouveau projet de recyclage pour gagner du temps."
+    },
+    {
+      "prompt": "Quel est l'objectif de cet appel téléphonique ?",
+      "audio_script": "Bonjour madame, je vous contacte de la part de la mairie pour votre dossier de bénévolat au sein de la bibliothèque de quartier. Nous avons bien reçu votre formulaire complété et nous souhaitons vous rencontrer pour un bref entretien la semaine prochaine.",
+      "options": {
+        "A": "Confirmer l'inscription à un atelier de lecture",
+        "B": "Proposer un poste rémunéré à la bibliothèque",
+        "C": "Organiser un entretien suite à une demande de bénévolat",
+        "D": "Demander des informations personnelles supplémentaires"
+      },
+      "answer": "C",
+      "explanation": "L'interlocutrice appelle à propos du dossier de bénévolat pour planifier un bref entretien la semaine prochaine."
+    },
+    {
+      "prompt": "Quelle information est transmise aux étudiants ?",
+      "audio_script": "Avis à tous les étudiants inscrits au cours d'introduction à l'économie. La salle de cours de ce jeudi est exceptionnellement changée. Retrouvez-nous au grand amphithéâtre du bâtiment central au lieu de la salle habituelle au troisième étage.",
+      "options": {
+        "A": "Le lieu du cours de jeudi a changé",
+        "B": "Le professeur est remplacé pour le prochain cours",
+        "C": "Le manuel obligatoire n'est plus disponible",
+        "D": "La date de l'examen final est modifiée"
+      },
+      "answer": "A",
+      "explanation": "Le message indique que la salle de cours de ce jeudi est exceptionnellement changée pour le grand amphithéâtre."
+    },
+    {
+      "prompt": "De quoi se plaint la personne qui appelle ?",
+      "audio_script": "Bonjour, je vous appelle pour signaler un problème concernant le service de collecte des matières organiques dans ma rue. Les bacs verts n'ont pas été ramassés ce matin comme prévu, alors que tous les autres conteneurs ont bien été vidés.",
+      "options": {
+        "A": "Du retard des transports en commun",
+        "B": "Du non-ramassage des bacs verts",
+        "C": "Du vol de son conteneur à déchets",
+        "D": "De la mauvaise odeur dans son quartier"
+      },
+      "answer": "B",
+      "explanation": "La personne explique que les bacs verts n'ont pas été ramassés ce matin comme c'était prévu."
+    },
+    {
+      "prompt": "Quel est l'argument principal avancé par le collectif ?",
+      "audio_script": "Dans notre émission consacrée aux initiatives citoyennes, nous recevons aujourd'hui un collectif de quartier qui milite pour la création de jardins partagés. Selon eux, ces espaces verts favorisent le lien social entre les habitants tout en sensibilisant au développement durable. Écoutons leur porte-parole.",
+      "options": {
+        "A": "La mairie doit financer de nouvelles pistes cyclables",
+        "B": "Les citoyens manquent d'espaces pour faire du sport",
+        "C": "Les jardins partagés renforcent la solidarité et l'écologie",
+        "D": "Il faut interdire la circulation automobile en ville"
+      },
+      "answer": "C",
+      "explanation": "L'animateur mentionne que ces espaces verts favorisent le lien social et sensibilisent au développement durable."
+    },
+    {
+      "prompt": "Quelle est la principale motivation de cette personne ?",
+      "audio_script": "Bonjour, je souhaite postuler pour l'offre de bénévole dans votre refuge animalier. J'ai vu votre annonce sur le babillard de l'université. J'adore les animaux et je suis libre tous les samedis après-midi pour aider aux soins des chiens.",
+      "options": {
+        "A": "Obtenir un emploi rémunéré dans un refuge",
+        "B": "S'investir bénévolement grâce à son amour des bêtes",
+        "C": "Trouver un animal de compagnie à adopter",
+        "D": "Valider un stage obligatoire pour ses études"
+      },
+      "answer": "B",
+      "explanation": "La personne postule pour du bénévolat dans un refuge et précise qu'elle adore les animaux et souhaite aider."
+    },
+    {
+      "prompt": "Que devront faire les usagers de la cafétéria le mois prochain ?",
+      "audio_script": "Mesdames et messieurs, un rappel concernant notre politique environnementale sur le campus. À partir du premier du mois prochain, toutes les tasses jetables en plastique seront interdites dans les cafétérias. Pensez à apporter vos tasses réutilisables pour vos boissons chaudes.",
+      "options": {
+        "A": "Acheter des boissons dans des bouteilles en verre",
+        "B": "Utiliser exclusivement des tasses réutilisables",
+        "C": "Apporter leur propre nourriture pour le déjeuner",
+        "D": "Payer une consigne pour chaque gobelet en carton"
+      },
+      "answer": "B",
+      "explanation": "Le message annonce l'interdiction des tasses jetables et invite à apporter des tasses réutilisables."
+    },
+    {
+      "prompt": "Quel problème rencontre l'abonné ce matin ?",
+      "audio_script": "Bonjour, je vous appelle car j'ai un souci avec mon abonnement annuel à la piscine municipale. Votre site web indique que le renouvellement se fait automatiquement, mais ma carte a été refusée ce matin à l'entrée alors que mon compte bancaire est bien approvisionné.",
+      "options": {
+        "A": "Le site internet est totalement inaccessible",
+        "B": "Son accès’à la piscine lui a été refusé malgré son abonnement",
+        "C": "Le tarif de l'abonnement a augmenté sans préavis",
+        "D": "Son compte en banque a été clôturé par erreur"
+      },
+      "answer": "B",
+      "explanation": "L'abonné explique que sa carte a été refusée à l'entrée alors qu'il pensait son abonnement valide."
+    },
+    {
+      "prompt": "Que révèle cette chronique sur le marché du travail local ?",
+      "audio_script": "Dans notre chronique économique locale, intéressons-nous au marché de l'emploi pour les jeunes diplômés. Contrairement aux idées reçues, les petites entreprises technologiques de la région peinent à recruter des profils qualifiés’en gestion de projets, offrant ainsi de belles perspectives d'embauche.",
+      "options": {
+        "A": "Le chômage touche principalement les travailleurs expérimentés",
+        "B": "Il y a trop de candidats pour peu de postes disponibles",
+        "C": "Les jeunes diplômés boudent les entreprises technologiques",
+        "D": "Les petites entreprises ont du mal à trouver des chefs de projet"
+      },
+      "answer": "D",
+      "explanation": "La chronique indique que les petites entreprises peinent à recruter des profils qualifiés’en gestion de projets."
+    },
+    {
+      "prompt": "Quel est le message principal de cette chronique environnementale ?",
+      "audio_script": "Bonjour à tous les auditeurs de notre chronique environnementale hebdomadaire. Aujourd hui, nous abordons la question de la réduction des déchets plastiques dans nos foyers. Contrairement aux idées reçues, ce ne sont pas les grands emballages industriels qui pèsent le plus lourd dans notre poubelle quotidienne, mais bien une multitude de petits objets du quotidien que nous remplaçons sans y penser. Pour inverser cette tendance, la meilleure solution n’est pas de tout jeter pour racheter du neuf, mais plutôt d’apprendre à réparer et à prolonger la durée de vie de ce qui existe déjà.",
+      "options": {
+        "A": "Les grands emballages sont les plus polluants.",
+        "B": "Il faut supprimer tous les emballages industriels.",
+        "C": "Il est préférable de réparer les objets plutôt que d’en racheter.",
+        "D": "Il faut jeter immédiatement le plastique pour acheter du neuf."
+      },
+      "answer": "C",
+      "explanation": "La chronique indique clairement que la meilleure solution est d’apprendre à réparer et à prolonger la durée de vie de ce qui existe déjà."
+    },
+    {
+      "prompt": "Quelle est la principale source d’inquiétude concernant les nouveaux horaires ?",
+      "audio_script": "Chers collègues, je fais le point sur la transition vers nos nouveaux horaires de travail flexibles. Même si le sondage interne montre une adhésion massive au projet, avec quatre-vingt pour cent de retours positifs, quelques services expriment des inquiétudes légitimes quant à la coordination des réunions d’équipe. Ce n’est donc pas l’autonomie individuelle qui pose problème, mais bien le maintien d’une synergie collective efficace. Nous organiserons un atelier pratique la semaine prochaine pour répondre précisément à vos interrogations.",
+      "options": {
+        "A": "Le refus total de la direction d’organiser des ateliers",
+        "B": "Le faible taux de participation au sondage interne",
+        "C": "Le manque d’autonomie individuelle des salariés",
+        "D": "La difficulté à coordonner les réunions d’équipe"
+      },
+      "answer": "D",
+      "explanation": "Le document précise que l’inquiétude concerne le maintien d’une synergie et la coordination des réunions d’équipe."
+    },
+    {
+      "prompt": "Comment la municipalité interprète-t-elle l’augmentation des appels téléphoniques ?",
+      "audio_script": "Dans le cadre de la refonte de nos services municipaux en ligne, nous constatons un paradoxe intéressant. D’un côté, les démarches administratives courantes ont diminué de moitié grâce à l’automatisation et aux portails numériques. De l’autre, les demandes d’assistance personnalisée par téléphone ont bondi de trente pour cent. On aurait pu croire que le tout numérique rendrait les usagers totalement autonomes, mais il semble au contraire que la complexité des cas particuliers nécessite plus que jamais un accompagnement humain renforcé.",
+      "options": {
+        "A": "Les démarches administratives prennent désormais trop de temps.",
+        "B": "Les cas particuliers requièrent un soutien humain accru.",
+        "C": "Le portail numérique est totalement inopérant et en panne.",
+        "D": "Les citoyens refusent catégoriquement d’utiliser Internet."
+      },
+      "answer": "B",
+      "explanation": "Le texte explique que la complexité des cas particuliers nécessite un accompagnement humain renforcé malgré le numérique."
+    },
+    {
+      "prompt": "À quoi le club attribue-t-il la baisse de fréquentation des cours du soir ?",
+      "audio_script": "Notre club de sport local vient de publier son rapport annuel sur la fréquentation des installations. On y apprend que les créneaux matinaux affichent complet tous les jours de la semaine, portés par une vague de nouveaux adhérents souterrains ou matinaux. En revanche, les cours du soir, autrefois plébiscités par les actifs, connaissent une baisse sensible. L’encadrement attribue ce phénomène non pas à un désintérêt pour l’activité physique, mais à l’ancrage durable du télétravail qui modifie en profondeur les agendas personnels.",
+      "options": {
+        "A": "À la généralisation du travail à distance",
+        "B": "À la fermeture définitive des salles le week-end",
+        "C": "Au manque de qualification des nouveaux entraîneurs",
+        "D": "À une hausse générale des tarifs d’inscription"
+      },
+      "answer": "A",
+      "explanation": "Le club attribue ce phénomène à l’ancrage durable du télétravail qui modifie les agendas."
+    },
+    {
+      "prompt": "Quelle est la conséquence de ce nouveau règlement pour les étudiants ?",
+      "audio_script": "À l’attention des étudiants inscrits au séminaire de recherche documentaire. Contrairement au semestre dernier, la bibliothèque universitaire modifie ses conditions d’accès’aux archives rares. Désormais, toute consultation sur place exigera une réservation préalable d’au moins quarante-huit heures via votre espace étudiant, accompagnée d’une validation de votre directeur de mémoire. Cette mesure restrictive vise à préserver des documents fragiles tout en garantissant une meilleure répartition des places assises dans la salle dédiée.",
+      "options": {
+        "A": "Ils peuvent consulter les archives sans aucune autorisation.",
+        "B": "Ils ne peuvent plus du tout accéder aux documents rares.",
+        "C": "Ils doivent réserver leur accès’à l’avance et obtenir un accord.",
+        "D": "Ils doivent obligatoirement travailler depuis leur domicile."
+      },
+      "answer": "C",
+      "explanation": "Le message indique qu’il faut une réservation préalable et une validation du directeur de mémoire."
+    },
+    {
+      "prompt": "Quel regard l’intervenante porte-t-elle sur le bénévolat associatif ?",
+      "audio_script": "Intervenante sur les ondes, bonjour. Aujourd hui, parlons du bénévolat au sein des associations de quartier. Souvent perçu comme une simple activité altruiste, il est en réalité devenu un formidable tremplin pour la réinsertion professionnelle. En s’engageant dans des projets collectifs, les demandeurs d’emploi réactivent des compétences transversales très recherchées, comme la gestion de projet ou la communication interpersonnelle. Les recruteurs ne s’y trompent plus et valorisent désormais cette expérience à l’égal d’un stage formel.",
+      "options": {
+        "A": "Il remplace définitivement les études supérieures.",
+        "B": "Il s’agit d’un simple loisir sans intérêt pour la carrière.",
+        "C": "Il est uniquement réservé aux personnes déjà en poste.",
+        "D": "Il est désormais considéré comme un atout professionnel majeur."
+      },
+      "answer": "D",
+      "explanation": "Le document présente le bénévolat comme un tremplin et un atout valorisé par les recruteurs à l’égal d’un stage."
+    },
+    {
+      "prompt": "Quel est le principal obstacle rencontré par l’épicerie selon la fondatrice ?",
+      "audio_script": "Dans notre émission consacrée aux nouveaux commerces de proximité, nous recevons la fondatrice d’une épicerie zéro déchet. Elle nous confie un défi inattendu : si convaincre les clients de venir avec leurs propres contenants a été plus facile que prévu, la véritable difficulté réside dans la gestion des fournisseurs. Exiger des producteurs locaux qu’ils livrent en vrac sans aucun emballage secondaire demande un travail de négociation titanesque qui remet en cause toutes les chaînes logistiques traditionnelles.",
+      "options": {
+        "A": "Le refus total des clients d’utiliser des contenants",
+        "B": "L’absence de producteurs locaux dans la région",
+        "C": "Le coût trop élevé des denrées alimentaires proposées",
+        "D": "La complexité de négocier des livraisons en vrac avec les fournisseurs"
+      },
+      "answer": "D",
+      "explanation": "La fondatrice précise que la véritable difficulté réside dans la gestion des fournisseurs et la négociation pour des livraisons sans emballage."
+    },
+    {
+      "prompt": "Comment l’invité analyse-t-il la baisse d’audience des programmes longs ?",
+      "audio_script": "Au micro de notre station, notre invité spécialiste des médias numériques analyse la récente chute d’audience des formats audiovisuels très longs sur les plateformes de streaming. Selon lui, cette évolution ne traduit pas une baisse de l’attention du public, mais plutôt’une exigence accrue de densité narrative. Les spectateurs ne veulent pas nécessairement des contenus plus courts, ils refusent simplement les longueurs et les temps morts artistiques qui étaient autrefois tolérés’à la télévision traditionnelle.",
+      "options": {
+        "A": "Les spectateurs exigent des récits plus denses sans temps mort.",
+        "B": "Le public est devenu incapable de se concentrer.",
+        "C": "La télévision traditionnelle va disparaître complètement.",
+        "D": "Les plateformes de streaming suppriment tous les documentaires."
+      },
+      "answer": "A",
+      "explanation": "L’invité explique que cela traduit une exigence accrue de densité narrative et un refus des temps morts."
+    },
+    {
+      "prompt": "Pourquoi les recrutements prennent-ils autant de temps malgré de nombreuses offres ?",
+      "audio_script": "Bonjour et bienvenue dans notre chronique dédiée à l’emploi des jeunes diplômés. Les récentes statistiques de notre plateforme montrent un phénomène paradoxal sur le marché du travail actuel. D’un côté, les entreprises multiplient les offres d’embauche pour des postes techniques spécialisés. De l’autre, le délai moyen de recrutement n’a jamais été aussi long. L’explication réside dans un niveau d’exigence inédit des recruteurs, qui cherchent la perle rare capable d’être opérationnelle dès le premier jour, quitte à laisser des postes vacants pendant plusieurs mois.",
+      "options": {
+        "A": "Les entreprises exigent une autonomie immédiate et se montrent très sélectives.",
+        "B": "Les plateformes en ligne souffrent de pannes techniques constantes.",
+        "C": "Le gouvernement a interdit l’embauche de nouveaux salariés.",
+        "D": "Les jeunes diplômés refusent systématiquement de travailler."
+      },
+      "answer": "A",
+      "explanation": "Le texte indique que les recruteurs cherchent un profil immédiatement opérationnel, ce qui allonge les délais."
+    },
+    {
+      "prompt": "Quel constat est dressé concernant le jardin communautaire ?",
+      "audio_script": "Dans le cadre de notre série sur les initiatives citoyennes, intéressons-nous au nouveau jardin communautaire de la ville. Inauguré le mois dernier, ce projet devait initialement favoriser le lien social entre les différentes générations du quartier. Or, le bilan dressé par les animateurs montre une surreprésentation des retraités, tandis que les jeunes actifs brillent par leur absence, faute de temps libre. L’objectif initial d mixité intergénérationnelle est donc partiellement manqué, même si la production de légumes biologiques locaux dépasse toutes les espérances.",
+      "options": {
+        "A": "Il a fermé ses portes faute de participants.",
+        "B": "Il attire principalement des retraités plutôt que des jeunes actifs.",
+        "C": "Il ne produit aucun légume malgré les efforts fournis.",
+        "D": "Il réunit parfaitement toutes les générations du quartier."
+      },
+      "answer": "B",
+      "explanation": "Le bilan montre une surreprésentation des retraités’et l’absence des jeunes actifs, manquant l mixité intergénérationnelle."
+    },
+    {
+      "prompt": "Comment la municipalité finance-t-elle l’augmentation des bus aux heures de pointe ?",
+      "audio_script": "Chers usagers du réseau de transport municipal, nous vous informons d’une modification importante concernant la ligne de bus express desservant le campus universitaire. À compter de lundi prochain, et suite à des plaintes répétées d’usagers concernant la ponctualité, la fréquence des passages sera augmentée aux heures de pointe. Pour financer cette amélioration du service sans alourdir la facture des contribuables, la municipalité a fait le choix audacieux de réduire les liaisons nocturnes en semaine, jugées très peu fréquentées.",
+      "options": {
+        "A": "En réduisant les liaisons de bus nocturnes en semaine",
+        "B": "En augmentant les impôts locaux de tous les contribuables",
+        "C": "En supprimant totalement la ligne desservant le campus",
+        "D": "En augmentant le prix des tickets pour les étudiants"
+      },
+      "answer": "A",
+      "explanation": "Le message indique que la municipalité réduit les liaisons nocturnes pour financer l’amélioration du service."
+    },
+    {
+      "prompt": "Quelle est la principale source de débat concernant le nouveau règlement du marathon ?",
+      "audio_script": "Écoutez bien cette information sportive. Le marathon international de notre ville vient d’annoncer un changement radical dans son règlement pour l’édition à venir. Afin de limiter l’empreinte carbone de l’événement, les organisateurs suppriment toutes les bouteilles en plastique distribuées aux points de ravitaillement. Les coureurs devront désormais s’équiper de gourdes personnelles rechargeables aux bornes installées tous les cinq kilomètres. Une décision saluée par les associations écologistes, mais qui suscite déjà des débats houleux parmi les athlètes professionnels quant à la fluidité de la course.",
+      "options": {
+        "A": "Le coût trop élevé des gourdes personnelles",
+        "B": "L’interdiction de participer pour les coureurs étrangers",
+        "C": "L’impact sur la fluidité de la course pour les athlètes",
+        "D": "La suppression totale des points de ravitaillement"
+      },
+      "answer": "C",
+      "explanation": "Le document précise que le changement suscite des débats houleux quant à la fluidité de la course."
+    },
+    {
+      "prompt": "Quel rôle jouent principalement les boutiques éphémères pour les marques ?",
+      "audio_script": "Dans notre émission consacrée aux mutations du commerce de détail, penchons-nous sur la multiplication des boutiques éphémères en centre-ville. Loin d’être de simples coups publicitaires, ces espaces temporaires sont devenus de véritables laboratoires pour les grandes marques. Elles y testent des concepts audacieux et mesurent l’accueil du public avant d’engager des investissements lourds dans l’ouverture de magasins permanents. Cette stratégie minimise les risques financiers tout en créant un sentiment d’urgence chez le consommateur.",
+      "options": {
+        "A": "Elles servent à écouler des invendus à bas prix.",
+        "B": "Elles réduisent les impôts locaux des grandes entreprises.",
+        "C": "Elles permettent de tester des concepts avant un investissement majeur.",
+        "D": "Elles remplacent définitivement les ventes sur Internet."
+      },
+      "answer": "C",
+      "explanation": "Le texte indique que ces espaces servent de laboratoires pour tester des concepts avant des investissements lourds."
+    }
+  ]
+}

@@ -1,0 +1,478 @@
+{
+  "slug": "tcf-blanc-ecoute-3",
+  "title": "Compréhension orale — Test blanc 3",
+  "skill": "listening",
+  "description": "Série originale de 39 questions à choix multiple, inspirée du format du TCF Canada.",
+  "duration_minutes": 35,
+  "level": "A1–C2",
+  "questions": [
+    {
+      "prompt": "Quel est le sujet principal de ce message radiophonique ?",
+      "audio_script": "Bonjour, ici la station de radio. Demain matin, à partir de huit heures, la circulation sera très difficile sur le pont principal en raison de travaux de voirie urgents. Nous vous conseillons vivement d'utiliser les transports en commun pour vous rendre au travail.",
+      "options": {
+        "A": "Des perturbations routières prévues",
+        "B": "La fermeture définitive d'un pont",
+        "C": "Un appel aux dons pour la voirie",
+        "D": "Une grève générale des transports"
+      },
+      "answer": "A",
+      "explanation": "Le message annonce que la circulation sera difficile sur le pont en raison de travaux, ce qui correspond à des perturbations routières prévues."
+    },
+    {
+      "prompt": "Pourquoi Marc appelle-t-il Julie ?",
+      "audio_script": "Salut Julie, c'est Marc. Je t'appelle pour te dire que je ne pourrai pas venir dîner ce soir. J'ai un gros dossier à terminer au bureau avant demain matin. On se refixe ça la semaine prochaine, d'accord ? Rappelle-moi quand tu as une minute.",
+      "options": {
+        "A": "Pour confirmer un rendez-vous urgent",
+        "B": "Pour lui proposer de cuisiner ensemble",
+        "C": "Pour lui demander de l'aide au travail",
+        "D": "Pour annuler leur repas du soir"
+      },
+      "answer": "D",
+      "explanation": "Marc indique clairement qu'il ne pourra pas venir dîner ce soir à cause d'un dossier à terminer, ce qui signifie qu'il annule leur repas."
+    },
+    {
+      "prompt": "Quelle est la particularité de ce dimanche pour le supermarché ?",
+      "audio_script": "Chers clients, votre supermarché bio sera exceptionnellement ouvert ce dimanche de neuf heures à treize heures pour vous permettre de faire vos courses de dernière minute avant les fêtes. Profitez-en pour découvrir nos nouveaux produits locaux.",
+      "options": {
+        "A": "Il proposera des réductions sur tout",
+        "B": "Il sera ouvert de manière exceptionnelle",
+        "C": "Il fermera plus tôt que d'habitude",
+        "D": "Il changera définitivement d'horaires"
+      },
+      "answer": "B",
+      "explanation": "Le document précise que le supermarché sera exceptionnellement ouvert ce dimanche matin, ce qui constitue une modification de son fonctionnement habituel."
+    },
+    {
+      "prompt": "Quel est l'objet de cet appel téléphonique ?",
+      "audio_script": "Bonjour madame, je vous appelle de la part de la bibliothèque municipale. Votre livre intitulé Les secrets du vent est arrivé. Vous pouvez venir le récupérer à l'accueil aux heures habituelles d'ouverture, du mardi au samedi.",
+      "options": {
+        "A": "Annoncer l'arrivée d'un ouvrage",
+        "B": "Rappeler un livre en retard",
+        "C": "Modifier les horaires d'ouverture",
+        "D": "Proposer l'adhésion à la bibliothèque"
+      },
+      "answer": "A",
+      "explanation": "L'interlocutrice prévient que le livre commandé est bien arrivé et qu'il est possible de venir le récupérer."
+    },
+    {
+      "prompt": "Que demande Thomas à son interlocuteur ?",
+      "audio_script": "Salut Thomas, tu as cinq minutes ? Je voulais te demander un service. Est-ce que tu pourrais garder mon chat ce week-end ? Je dois m'absenter pour voir de la famille et je ne peux pas l'emmener avec moi. Je te ramène un petit souvenir en échange.",
+      "options": {
+        "A": "De nourrir un animal de compagnie",
+        "B": "De l'accompagner en voyage",
+        "C": "De lui prêter de l'argent pour partir",
+        "D": "De l'aider à déménager ce week-end"
+      },
+      "answer": "A",
+      "explanation": "Thomas demande explicitement à son interlocuteur de garder son chat pendant le week-end en raison de son absence."
+    },
+    {
+      "prompt": "Quelle information est donnée aux voyageurs concernant leur train ?",
+      "audio_script": "Avis à tous les voyageurs du train numéro quatre cent douze à destination de Lyon, le départ est retardé de trente minutes en raison d'un incident technique sur la voie. Nous vous prions de bien vouloir nous excuser pour la gêne occasionnée.",
+      "options": {
+        "A": "Le départ est repoussé de peu",
+        "B": "Le voyage est totalement annulé",
+        "C": "Le trajet se fera par un autre moyen",
+        "D": "Le wagon réservé a été modifié"
+      },
+      "answer": "A",
+      "explanation": "L'annonce indique que le départ du train est retardé de trente minutes, ce qui signifie qu'il est repoussé."
+    },
+    {
+      "prompt": "Quel est le souhait principal du patient pour son rendez-vous ?",
+      "audio_script": "Bonjour, je prends rendez-vous avec le docteur Martin pour une consultation de contrôle. Je suis disponible n'importe quel jour de la semaine prochaine, de préférence le matin si c'est possible. Merci de me confirmer par message.",
+      "options": {
+        "A": "Voir le médecin plutôt’en début de journée",
+        "B": "Venir uniquement le week-end prochain",
+        "C": "Annuler un examen prévu de longue date",
+        "D": "Obtenir une consultation rapide l'après-midi"
+      },
+      "answer": "A",
+      "explanation": "Le patient indique clairement qu'il préfère avoir son rendez-vous le matin la semaine prochaine."
+    },
+    {
+      "prompt": "Pourquoi la personne laisse-t-elle ce message à ses voisins ?",
+      "audio_script": "Chers voisins, je vous écris ce petit mot car j'organise une fête pour mon anniversaire ce samedi soir dans mon appartement. Je tenais à vous prévenir à l'avance au cas où il y aurait un peu de bruit. N'hésitez pas à venir si le cœur vous en dit !",
+      "options": {
+        "A": "Pour demander de baisser le volume",
+        "B": "Pour se plaindre du bruit dans l'immeuble",
+        "C": "Pour annoncer un événement festif",
+        "D": "Pour organiser une réunion de copropriété"
+      },
+      "answer": "C",
+      "explanation": "L'auteur prévient qu'il organise une fête d'anniversaire chez lui ce samedi soir, ce qui correspond à l'annonce d'un événement festif."
+    },
+    {
+      "prompt": "Quel est le sentiment de l'interlocuteur face à cette nouvelle application ?",
+      "audio_script": "Dis donc, tu as vu la nouvelle application de covoiturage pour les trajets du quotidien ? Franchement, je trouve ça super pratique. On fait des économies non seulement sur l'essence, mais en plus ça permet de discuter avec des gens qu'on ne croiserait jamais autrement. Tu devrais l'essayer.",
+      "options": {
+        "A": "Il la trouve inutile et trop coûteuse",
+        "B": "Il regrette l'ancien système de transport",
+        "C": "Il apprécie ses aspects économiques et sociaux",
+        "D": "Il craint pour la sécurité des utilisateurs"
+      },
+      "answer": "C",
+      "explanation": "L'interlocuteur mentionne qu'on fait des économies sur l'essence et que cela permet de discuter, ce qui montre qu'il apprécie les avantages financiers et humains de l'application."
+    },
+    {
+      "prompt": "Quel problème pousse cette personne à appeler le service client ?",
+      "audio_script": "Bonjour, je vous appelle car j'ai un souci avec ma commande passée en ligne la semaine dernière. Le colis est indiqué comme livré dans ma boîte aux lettres, mais je n'ai absolument rien reçu en rentrant chez moi hier soir. J'aimerais savoir ce qu'il est possible de faire.",
+      "options": {
+        "A": "Un colis marqué livré est introuvable",
+        "B": "La livraison a eu un jour de retard",
+        "C": "Le paiement a été refusé par sa banque",
+        "D": "Le site internet est totalement inaccessible"
+      },
+      "answer": "A",
+      "explanation": "L'appelant explique que le colis est déclaré livré mais qu'il n'a rien reçu, ce qui correspond à un colis introuvable malgré le statut de livraison."
+    },
+    {
+      "prompt": "Quel conseil principal donne ce chroniqueur pour jardiner en ville ?",
+      "audio_script": "Pour réussir son jardin potager sur son balcon, il n'est pas nécessaire d'avoir un grand espace. Quelques pots bien orientés vers le soleil et un arrosage régulier suffisent amplement. Le plus important est de choisir des variétés’adaptées à la vie en pot, comme les petites tomates cerises ou les herbes aromatiques.",
+      "options": {
+        "A": "Arroser les plantations uniquement en fin de journée",
+        "B": "Investir dans de grands équipements professionnels",
+        "C": "Installer une serre chauffée sur son balcon",
+        "D": "Sélectionner des plantes adaptées aux petits contenants"
+      },
+      "answer": "D",
+      "explanation": "Le chroniqueur souligne que le plus important est de choisir des variétés’adaptées à la vie en pot, ce qui correspond à la sélection de plantes pour de petits contenants."
+    },
+    {
+      "prompt": "Quel inconvénient majeur du télétravail est soulevé dans ce extrait ?",
+      "audio_script": "La tendance au télétravail modifie profondément nos modes de vie. Si certains apprécient de ne plus perdre de temps dans les transports en commun, d'autres pointent du doigt la difficulté croissante à séparer la vie professionnelle de la vie personnelle, les journées s'étirant souvent bien au-delà des horaires habituels.",
+      "options": {
+        "A": "La frontière floue entre sphère privée et professionnelle",
+        "B": "L'impossibilité totale de communiquer avec ses collègues",
+        "C": "Le coût’élevé de l'équipement informatique à domicile",
+        "D": "La baisse générale de la productivité des salariés"
+      },
+      "answer": "A",
+      "explanation": "Le texte mentionne la difficulté croissante à séparer la vie professionnelle de la vie personnelle, ce qui illustre une frontière floue entre les deux sphères."
+    },
+    {
+      "prompt": "Comment le critique qualifie-t-il la démarche artistique de cette exposition ?",
+      "audio_script": "L'exposition temporaire qui se tient actuellement au musée des arts modernes propose une réflexion fascinante sur notre rapport aux nouvelles technologies. À travers des installations interactives surprenantes, les artistes invités parviennent à interroger notre dépendance aux écrans sans pour autant tomber dans un discours moralisateur ou simpliste.",
+      "options": {
+        "A": "Elle se contente de reproduire des objets connectés",
+        "B": "Elle interroge notre usage des écrans avec subtilité",
+        "C": "Elle est moralisatrice et culpabilisante pour le public",
+        "D": "Elle rejette totalement les innovations technologiques"
+      },
+      "answer": "B",
+      "explanation": "Le critique indique que l'exposition parvient à interroger notre dépendance sans tomber dans un discours moralisateur, ce qui montre qu'elle aborde le sujet avec subtilité."
+    },
+    {
+      "prompt": "Quel est le motif de l'appel de Marc ?",
+      "audio_script": "Bonjour madame Tremblay, c'est Marc du service informatique. J'ai bien reçu votre message concernant votre ordinateur portable qui refuse de démarrer depuis ce matin. Ne vous inquiétez pas, j'arrive dans votre bureau d'ici dix minutes pour regarder cela avec vous et trouver une solution rapidement. À tout de suite.",
+      "options": {
+        "A": "Il prévient qu'il vient réparer un ordinateur en panne.",
+        "B": "Il demande de l'aide pour configurer un nouvel ordinateur.",
+        "C": "Il souhaite acheter un ordinateur portable d'occasion.",
+        "D": "Il annule la réunion prévue avec madame Tremblay."
+      },
+      "answer": "A",
+      "explanation": "Marc indique qu'il vient dans le bureau de madame Tremblay pour regarder l'ordinateur qui refuse de démarrer, ce qui correspond à une réparation."
+    },
+    {
+      "prompt": "Que suggère l'interlocuteur à Julie ?",
+      "audio_script": "Salut Julie, tu te souviens du festival de musique en plein air dont je t'ai parlé la semaine dernière ? Finalement, les billets sont en vente dès’aujourd'hui à midi et non demain. Je pense qu'on devrait les acheter tout de suite en ligne si on veut être sûrs d'avoir de bonnes places près de la scène.",
+      "options": {
+        "A": "Contacter les organisateurs par téléphone.",
+        "B": "Annuler leur participation au festival.",
+        "C": "Attendre le week-end prochain pour réfléchir.",
+        "D": "Acheter les billets immédiatement en ligne."
+      },
+      "answer": "D",
+      "explanation": "L'interlocuteur propose d'acheter les places tout de suite en ligne afin d'obtenir de bons emplacements."
+    },
+    {
+      "prompt": "Quelle information est communiquée aux passagers ?",
+      "audio_script": "Avis à tous les passagers du vol numéro quatre cent douze à destination de Montréal. En raison de conditions météorologiques défavorables sur la piste, l'embarquement est retardé d'environ quarante-cinq minutes. Nous vous invitons à patienter confortablement dans la zone d'attente principale. Merci de votre compréhension.",
+      "options": {
+        "A": "L'embarquement est repoussé à cause de la météo.",
+        "B": "Le vol est annulé jusqu'à nouvel ordre.",
+        "C": "Le départ est avancé de quarante-cinq minutes.",
+        "D": "Les passagers doivent changer de zone d'attente."
+      },
+      "answer": "A",
+      "explanation": "L'annonce précise que l'embarquement est retardé d'environ quarante-cinq minutes en raison de la météo."
+    },
+    {
+      "prompt": "Qu'est-ce qui change le mois prochain pour le supermarché ?",
+      "audio_script": "Chers clients, votre supermarché biologique vous informe qu'à partir du premier du mois prochain, nos horaires d'ouverture du samedi seront prolongés. Nous serons désormais ouverts en continu de huit heures à vingt heures pour mieux répondre à vos besoins. Profitez-en pour découvrir nos nouveaux produits locaux.",
+      "options": {
+        "A": "Il ferme définitivement ses portes le samedi.",
+        "B": "Il prolonge ses horaires d'ouverture le samedi.",
+        "C": "Il modifie son emplacement géographique.",
+        "D": "Il change complètement de type de produits."
+      },
+      "answer": "B",
+      "explanation": "Le message annonce que les horaires d'ouverture du samedi seront prolongés jusqu'à vingt heures."
+    },
+    {
+      "prompt": "Que demande l'appelant ?",
+      "audio_script": "Bonjour, je vous appelle pour confirmer notre rendez-vous de demain après-midi concernant la location de l'appartement situé au centre-ville. Est-il toujours possible de le décaler d'une heure, soit à quinze heures au lieu de quatorze heures, en raison d'un imprévu professionnel ? Tenez-moi au courant.",
+      "options": {
+        "A": "De baisser le prix de la location.",
+        "B": "D'annuler complètement le rendez-vous.",
+        "C": "De modifier l'horaire de la rencontre.",
+        "D": "De changer le lieu de la visite."
+      },
+      "answer": "C",
+      "explanation": "L'appelant demande s'il est possible de décaler le rendez-vous d'une heure à cause d'un imprévu."
+    },
+    {
+      "prompt": "Quel est le message transmis à madame Bouchard ?",
+      "audio_script": "Madame Bouchard, bonjour. Je vous contacte de la boulangerie du coin. Votre commande de trois gâteaux au chocolat pour l'anniversaire de votre fille est bien prête. Vous pouvez venir la récupérer quand vous voulez avant dix-neuf heures ce soir. Passez une excellente journée.",
+      "options": {
+        "A": "Le prix des gâteaux a augmenté.",
+        "B": "Sa commande de gâteaux est prête à être récupérée.",
+        "C": "Il n'y a plus de gâteau au chocolat disponible.",
+        "D": "La boulangerie sera fermée toute la journée."
+      },
+      "answer": "B",
+      "explanation": "La boulangerie l'informe que sa commande de gâteaux pour l'anniversaire est prête pour le retrait."
+    },
+    {
+      "prompt": "Que se passe-t-il ce vendredi à dix-sept heures ?",
+      "audio_script": "Bonjour, ici le centre de loisirs municipal. Nous vous rappelons que la période d'inscription pour les activités sportives d'été se termine ce vendredi soir à dix-sept heures. Passé ce délai, plus aucune demande ne sera acceptée en raison du nombre limité de places disponibles.",
+      "options": {
+        "A": "L'ouverture d'une nouvelle session d'inscription.",
+        "B": "La fin des inscriptions pour les activités d'été.",
+        "C": "Le début des activités sportives d'été.",
+        "D": "La fermeture définitive du centre de loisirs."
+      },
+      "answer": "B",
+      "explanation": "Le message indique clairement que la période d'inscription se termine ce vendredi soir à cette heure précise."
+    },
+    {
+      "prompt": "Que conseille Émilie à Thomas ?",
+      "audio_script": "Salut Thomas, c'est Émilie. Je suis coincée dans les bouchons sur l'autoroute à cause d'un camion en panne. Je vais avoir au moins vingt minutes de retard pour notre séance de jogging. Ne m'attends pas sur le banc, commence à t'échauffer sans moi, j'arrive dès que possible.",
+      "options": {
+        "A": "De reporter la séance à un autre jour.",
+        "B": "De rentrer directement chez lui.",
+        "C": "De commencer l'échauffement sans elle.",
+        "D": "De changer de lieu de rendez-vous."
+      },
+      "answer": "C",
+      "explanation": "Émilie demande à Thomas de ne pas l'attendre et de commencer à s'échauffer en raison de son retard."
+    },
+    {
+      "prompt": "Quel est le point de vue de la chronique sur les applications de cuisine ?",
+      "audio_script": "Bienvenue dans notre chronique hebdomadaire dédiée aux nouvelles technologies et à leur impact sur notre quotidien. Aujourd'hui, penchons-nous sur l'essor fulgurant des applications mobiles de cuisine. Loin de remplacer les traditionnels livres de recettes, ces outils interactifs séduisent par leur aspect ludique et participatif, permettant à chacun de partager ses astuces en direct avec une communauté passionnée de gourmands.",
+      "options": {
+        "A": "Elles n'intéressent plus personne aujourd'hui.",
+        "B": "Elles complètent les livres grâce à leur aspect interactif.",
+        "C": "Elles sont trop complexes à utiliser au quotidien.",
+        "D": "Elles remplacent totalement les livres imprimés."
+      },
+      "answer": "B",
+      "explanation": "La chronique précise que ces applications ne remplacent pas les livres mais séduisent par leur aspect interactif et participatif."
+    },
+    {
+      "prompt": "Quel est l'effet principal des mini-forêts urbaines selon l'invitée ?",
+      "audio_script": "Bonjour à tous les auditeurs de notre émission consacrée aux métiers d'avenir. Aujourd'hui, nous recevons une urbaniste spécialisée dans les espaces verts urbains. Elle nous explique comment la création de mini-forêts au cœur des cités densifiées transforme notre rapport à la nature et améliore la qualité de l'air, tout en favorisant le lien social entre les habitants du quartier.",
+      "options": {
+        "A": "Elles améliorent la qualité de l'air et le lien social.",
+        "B": "Elles augmentent le trafic automobile.",
+        "C": "Elles remplacent les parcs publics existants.",
+        "D": "Elles réduisent les espaces de construction de logements."
+      },
+      "answer": "A",
+      "explanation": "L'invitée indique que ces espaces verts améliorent la qualité de l'air et favorisent le lien social."
+    },
+    {
+      "prompt": "Quelle est l'intention principale de ce message de voisinage ?",
+      "audio_script": "Chers voisins, je vous écris ce petit mot pour vous prévenir que nous allons faire quelques travaux d'aménagement dans notre salon ce samedi durant l'après-midi. Il y aura sans doute un peu de bruit lié au sciage du bois, mais nous ferons le maximum pour perturber le moins possible votre tranquillité. Merci pour votre patience.",
+      "options": {
+        "A": "Se plaindre du bruit fait par les voisins.",
+        "B": "Inviter tout le monde à une fête ce samedi.",
+        "C": "Demander de l'aide pour porter des meubles.",
+        "D": "Avertir d'une gêne temporaire due à des travaux."
+      },
+      "answer": "D",
+      "explanation": "L'auteur prévient ses voisins des nuisances sonores possibles ce samedi en raison de travaux d'aménagement."
+    },
+    {
+      "prompt": "Quel défi majeur pose le nomadisme numérique selon le reportage ?",
+      "audio_script": "Dans le cadre de notre série sur les nouvelles formes de travail, intéressons-nous aujourd'hui au nomadisme numérique. De plus en plus de professionnels choisissent d'exercer leur métier à distance depuis différentes régions. Si cette liberté géographique séduit, elle demande une grande rigueur organisationnelle pour maintenir un équilibre sain entre vie professionnelle et vie personnelle.",
+      "options": {
+        "A": "Le coût’élevé des équipements informatiques nécessaires.",
+        "B": "Le besoin d'une grande rigueur pour équilibrer vie pro et perso.",
+        "C": "Le manque de motivation pour accomplir les tâches.",
+        "D": "La difficulté de trouver un employeur disposé à recruter."
+      },
+      "answer": "B",
+      "explanation": "Le reportage souligne que cette liberté demande une grande rigueur pour préserver l'équilibre entre vie professionnelle et personnelle."
+    },
+    {
+      "prompt": "Comment l'intervenant présente-t-il sa candidature ?",
+      "audio_script": "Bonjour. Je vous contacte au sujet de l'annonce concernant le poste de coordonnateur de projets culturels. Bien que mon parcours académique soit orienté vers la communication visuelle, mes cinq années d'expérience en gestion d'événements artistiques m'ont permis de développer des compétences directement transposables pour dynamiser vos futures programmations.",
+      "options": {
+        "A": "Il souhaite réorienter complètement sa carrière vers la communication.",
+        "B": "Il estime que son diplôme suffit pour obtenir le poste sans expérience.",
+        "C": "Il compense sa formation initiale par une solide expérience de terrain.",
+        "D": "Il refuse de travailler dans le secteur culturel."
+      },
+      "answer": "C",
+      "explanation": "Il met en avant ses cinq années d'expérience en gestion d'événements pour compenser une formation initiale différente."
+    },
+    {
+      "prompt": "Quelle est la principale raison évoquée pour l'adoption du régime végétalien ?",
+      "audio_script": "Bonjour à tous les auditeurs de notre chronique culinaire. Aujourd'hui, nous explorons pourquoi les régimes végétaliens gagnent autant de terrain au Québec. Au-delà des convictions éthiques, de plus en plus de citoyens adoptent cette alimentation pour réduire leur empreinte carbone personnelle, tout en découvrant de nouvelles saveurs locales à base de protéines végétales. C'est une véritable transformation de nos habitudes de table.",
+      "options": {
+        "A": "La recherche exclusive de réductions de budget",
+        "B": "L'interdiction totale de consommer du sucre",
+        "C": "La diminution de l'impact écologique personnel",
+        "D": "L'obligation imposée par les traditions locales"
+      },
+      "answer": "C",
+      "explanation": "Le texte indique explicitement que les citoyens adoptent cette alimentation pour réduire leur empreinte carbone personnelle."
+    },
+    {
+      "prompt": "Quel est le motif principal de cet appel téléphonique ?",
+      "audio_script": "Salut Marc, c'est Julie. J'appelle pour qu'on règle notre projet de randonnée dans les Laurentides ce samedi. Je pensais partir vers huit heures du matin pour éviter la foule sur les sentiers. Dis-moi si cela te convient ou si tu préfères qu'on décale à dimanche matin. Rappelle-moi dès que tu as une minute.",
+      "options": {
+        "A": "Protester contre l'affluence dans les parcs",
+        "B": "Organiser l'horaire d'une excursion de plein air",
+        "C": "Demander un prêt de matériel de camping",
+        "D": "Annuler définitivement une sortie en montagne"
+      },
+      "answer": "B",
+      "explanation": "Julie appelle pour régler le projet de randonnée et propose de partir à huit heures, cherchant à fixer un horaire."
+    },
+    {
+      "prompt": "Comment les usagers peuvent-ils se déplacer malgré la fermeture ?",
+      "audio_script": "Avis à notre aimable clientèle. En raison de travaux de modernisation de notre réseau de transport en commun, la station centrale sera fermée ce week-end. Des navettes de bus gratuites assureront la liaison entre les stations avoisinantes toutes les dix minutes. Nous vous remercions pour votre compréhension et vous invitons à planifier vos déplacements en conséquence.",
+      "options": {
+        "A": "En achetant un titre de transport spécial",
+        "B": "En empruntant des taxis subventionnés par la ville",
+        "C": "En marchant le long des voies ferrées sécurisées",
+        "D": "En utilisant des navettes de bus sans frais"
+      },
+      "answer": "D",
+      "explanation": "L'annonce précise que des navettes de bus gratuites assureront la liaison entre les stations."
+    },
+    {
+      "prompt": "Que cherche principalement à savoir le candidat lors de cet appel ?",
+      "audio_script": "Bonjour, je vous contacte concernant l'offre d'emploi de chef de projet numérique publiée sur votre plateforme. J'ai exercé des fonctions similaires pendant six ans au sein d'une agence interactive à Montréal et je souhaite évoluer vers des structures plus agiles. Pourriez-vous m'indiquer si le télétravail fait partie de votre politique interne ?",
+      "options": {
+        "A": "Si le poste exige des déplacements internationaux",
+        "B": "Si l'entreprise autorise le travail à distance",
+        "C": "Si la rémunération inclut des primes annuelles",
+        "D": "Si les bureaux déménagent prochainement"
+      },
+      "answer": "B",
+      "explanation": "Le candidat demande explicitement si le télétravail fait partie de la politique interne de l'entreprise."
+    },
+    {
+      "prompt": "Quelle est l'intention principale de l'auteur de ce message ?",
+      "audio_script": "Chers voisins, je vous écris un petit mot pour vous prévenir que nous organiserons une fête samedi prochain dans notre cour arrière pour fêter notre anniversaire. Nous ferons attention au volume de la musique après vingt-deux heures, mais je préfère vous avertir au cas où cela vous occasionnerait un léger désagrément. Merci de votre indulgence.",
+      "options": {
+        "A": "Se plaindre du bruit excessif causé par le voisinage",
+        "B": "Proposer de l'aide pour l'organisation d'un événement",
+        "C": "Prévenir poliment d'un potentiel tapage festif",
+        "D": "Inviter tous les voisins à participer à une fête"
+      },
+      "answer": "C",
+      "explanation": "L'auteur prévient ses voisins d'une fête à venir et s'excuse par avance du possible désagrément sonore."
+    },
+    {
+      "prompt": "Quelle est la cause de la panne d'internet mentionnée ?",
+      "audio_script": "Bonjour, ici le service technique de votre fournisseur d'internet. Nous avons constaté une panne générale affectant votre secteur résidentiel en raison de vents violents. Nos équipes sont déjà sur le terrain pour rétablir la connexion dans les plus brefs délais, estimés’à environ quatre heures. Nous vous prions de bien vouloir patienter.",
+      "options": {
+        "A": "Une coupure volontaire d'électricité",
+        "B": "Des conditions météorologiques difficiles",
+        "C": "Une mise à jour logicielle ratée",
+        "D": "Des travaux de voirie municipale"
+      },
+      "answer": "B",
+      "explanation": "Le message indique que la panne est due à des vents violents."
+    },
+    {
+      "prompt": "Quel est le double objectif de l'application présentée ?",
+      "audio_script": "Bienvenue dans notre émission dédiée aux innovations technologiques. Aujourd'hui, nous recevons une développeuse qui a conçu une application mobile facilitant le partage d'objets entre voisins dans un même immeuble. L'objectif est de lutter contre le gaspillage tout en renforçant le tissu social de proximité, prouvant ainsi que le numérique peut servir la solidarité locale.",
+      "options": {
+        "A": "Simplifier les démarches administratives des locataires",
+        "B": "Réduire le gaspillage et tisser des liens de voisinage",
+        "C": "Générer des profits et automatiser les tâches ménagères",
+        "D": "Remplacer les commerces de quartier par le web"
+      },
+      "answer": "B",
+      "explanation": "Le document mentionne l'objectif de lutter contre le gaspillage tout en renforçant le tissu social."
+    },
+    {
+      "prompt": "Que propose Thomas à la fin de son message ?",
+      "audio_script": "Salut Claire, c'est Thomas. Écoute, je suis vraiment désolé, mais je dois annuler notre souper de ce soir. J'ai attrapé une vilaine grippe et je préfère rester au lit pour ne contaminer personne. Est-ce qu'on peut remettre ça à la semaine prochaine, disons mercredi soir?",
+      "options": {
+        "A": "De commander un repas à livrer chez lui",
+        "B": "De se faire remplacer par un ami commun",
+        "C": "De venir le soigner avec des médicaments",
+        "D": "De reporter leur repas à une date ultérieure"
+      },
+      "answer": "D",
+      "explanation": "Thomas demande s'ils peuvent remettre le souper à la semaine prochaine, proposant ainsi un report."
+    },
+    {
+      "prompt": "Que cherche à savoir le visiteur concernant la billetterie ?",
+      "audio_script": "Bonjour, je vous appelle pour obtenir des informations sur votre exposition temporaire consacrée aux arts numériques. J'aimerais savoir si la réservation en ligne est obligatoire pour les adultes ou s'il est possible d'acheter les billets directement à l'entrée le jour même, sachant que nous viendrons un mardi après-midi.",
+      "options": {
+        "A": "S'il est impératif de réserver sa place par internet",
+        "B": "S'il existe des tarifs réduits pour les étudiants",
+        "C": "Quels sont les horaires d'ouverture le week-end",
+        "D": "Si l'accès’aux expositions permanentes est payant"
+      },
+      "answer": "A",
+      "explanation": "Le visiteur demande si la réservation en ligne est obligatoire ou si l'achat sur place est possible."
+    },
+    {
+      "prompt": "Quelle conséquence le courant a-t-il sur le voyage ?",
+      "audio_script": "Mesdames et messieurs, bienvenue à bord de cette navette fluviale. En raison d'un fort courant sur le fleuve ce matin, notre vitesse de croisière sera légèrement réduite. Par conséquent, notre arrivée au quai nord aura lieu avec un retard estimé à quinze minutes. Nous vous remercions pour votre patience et vous souhaitons une agréable traversée.",
+      "options": {
+        "A": "Les passagers doivent changer d'embarcation",
+        "B": "Le prix du billet sera totalement remboursé",
+        "C": "Le bateau arrivera avec un léger décalage",
+        "D": "Le trajet sera plus court que prévu"
+      },
+      "answer": "C",
+      "explanation": "Le fort courant entraîne une vitesse réduite et un retard estimé à quinze minutes à l'arrivée."
+    },
+    {
+      "prompt": "Quel est le but principal de ce message adressé à l'artisan ?",
+      "audio_script": "Bonjour, je vous écris de la part de l'association locale de quartier. Nous organisons notre marché de créateurs le mois prochain et nous avons remarqué la qualité de vos poteries artisanales. Seriez-vous intéressée pour tenir un stand lors de cet événement ? Cela attire généralement un public très curieux et amateur de pièces uniques.",
+      "options": {
+        "A": "Lui proposer de donner des cours de poterie",
+        "B": "Lui commander un service complet de vaisselle",
+        "C": "Lui demander un partenariat financier pour une foire",
+        "D": "L'inviter à exposer ses créations sur un marché"
+      },
+      "answer": "D",
+      "explanation": "L'association demande à l'artisan si elle serait intéressée pour tenir un stand lors de leur marché."
+    },
+    {
+      "prompt": "Quel problème majeur l'installation en région pose-t-elle selon la chronique ?",
+      "audio_script": "Chers auditeurs, penchons-nous aujourd'hui sur l'essor du télétravail dans les petites municipalités. Loin des métropoles, de nombreux travailleurs s'installent en région pour bénéficier d'un cadre de vie plus paisible. Toutefois, cette transition soulève des défis importants en matière d'infrastructures numériques, notamment la nécessité absolue d'étendre la fibre optique à l'ensemble des foyers isolés.",
+      "options": {
+        "A": "Le coût’élevé de l'immobilier rural",
+        "B": "L'insuffisance des réseaux de communication",
+        "C": "La difficulté de trouver des emplois sur place",
+        "D": "L'isolement culturel des nouveaux habitants"
+      },
+      "answer": "B",
+      "explanation": "La chronique souligne que cette transition soulève des défis liés’aux infrastructures numériques et à l'accès’à la fibre optique."
+    },
+    {
+      "prompt": "Que demande l'interlocuteur au destinataire de l'appel ?",
+      "audio_script": "Bonjour, je téléphone pour signaler un problème persistant avec le système de tri sélectif dans notre immeuble. Les bacs jaunes sont systématiquement remplis de déchets non recyclables par certains résidents, ce qui complique le travail des éboueurs. Pourriez-vous envoyer une note de rappel ou installer une signalétique plus claire dans le local à poubelles ?",
+      "options": {
+        "A": "De nettoyer le local suite à une fuite d'eau",
+        "B": "De modifier le calendrier de passage des camions",
+        "C": "D'intervenir auprès des habitants pour sensibiliser au tri",
+        "D": "De remplacer l'ensemble des poubelles de la rue"
+      },
+      "answer": "C",
+      "explanation": "L'appelant demande d'envoyer une note de rappel ou une signalétique pour régler le problème du mauvais tri."
+    }
+  ]
+}

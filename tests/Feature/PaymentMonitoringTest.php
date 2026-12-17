@@ -3,10 +3,13 @@
 namespace Tests\Feature;
 
 use App\Models\Enrollment;
+use App\Models\PaymentSetting;
 use App\Models\User;
 use App\Services\Payments\MopayClient;
+use App\Services\Stripe\StripeClient;
 use App\Services\EnrollmentService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\Client\Request;
 use Illuminate\Support\Facades\Http;
 use Tests\TestCase;
 
@@ -42,18 +45,46 @@ class PaymentMonitoringTest extends TestCase
         $this->actingAs($candidate)->get('/admin/tests')->assertForbidden();
     }
 
-    public function test_attempt_is_attributed_to_the_compatible_enrollment(): void
+    public function test_a_paid_essential_plan_opens_the_bank_and_tracks_its_attempts(): void
     {
         $candidate = User::factory()->create();
         $test = $this->makeTest();
-        $incompatiblePlan = $this->makePlan(['slug' => 'silver-plus', 'group_key' => 'simulateur']);
-        $this->enroll($candidate, $incompatiblePlan);
+        $plan = $this->makePlan(['slug' => 'essentiel', 'group_key' => 'formations']);
+        $access = $this->enroll($candidate, $plan, ['payment_provider' => 'stripe', 'payment_status' => 'paid', 'paid_at' => now()]);
 
-        $this->actingAs($candidate)->postJson(route('api.attempts.store', $test))->assertForbidden();
-
-        $access = $this->enroll($candidate);
+        $this->actingAs($candidate)->get(route('dashboard'))->assertOk()
+            ->assertSee('Commencer')->assertDontSee('Forfait requis')->assertDontSee('Payer avec Stripe');
+        $this->get(route('tests.show', $test->slug))->assertOk();
         $this->postJson(route('api.attempts.store', $test))->assertCreated();
         $this->assertDatabaseHas('attempts', ['user_id' => $candidate->id, 'test_id' => $test->id, 'enrollment_id' => $access->id]);
+    }
+
+    public function test_dashboard_recovers_a_paid_session_whose_webhook_has_not_arrived(): void
+    {
+        $candidate = User::factory()->create();
+        $plan = $this->makePlan(['slug' => 'essentiel', 'group_key' => 'formations']);
+        $this->makeTest();
+        $payment = app(EnrollmentService::class)->startPending($candidate, $plan);
+        $payment->update(['stripe_checkout_session_id' => 'cs_test_dashboard_recovery']);
+        $this->app->instance(StripeClient::class, new class($plan->price_cents) extends StripeClient
+        {
+            public function __construct(private int $amount) {}
+
+            public function isConfigured(): bool
+            {
+                return true;
+            }
+
+            public function retrieveCheckoutSession(string $id): array
+            {
+                return ['id' => $id, 'payment_status' => 'paid', 'amount_total' => $this->amount, 'currency' => 'cad'];
+            }
+        });
+
+        $this->actingAs($candidate)->get(route('dashboard'))->assertOk()
+            ->assertSee('Commencer')->assertDontSee('Payer avec Stripe');
+        $this->assertSame('paid', $payment->fresh()->payment_status);
+        $this->assertTrue($payment->fresh()->isCurrentlyActive());
     }
 
     public function test_stripe_requires_the_original_amount_and_does_not_reopen_refunded_access(): void
@@ -79,15 +110,52 @@ class PaymentMonitoringTest extends TestCase
         $this->assertFalse($payment->fresh()->isCurrentlyActive());
     }
 
+    public function test_mopay_checkout_requires_a_receiving_number(): void
+    {
+        config(['services.mopay.base_url' => 'https://mopay.example.test', 'services.mopay.auth_key' => 'fake-test-key']);
+        Http::preventStrayRequests();
+        Http::fake();
+        $plan = $this->makePlan();
+
+        $this->actingAs(User::factory()->create())->get(route('forfait', $plan->slug))->assertOk()
+            ->assertSee('Payer avec Stripe')->assertSee('MoPay est temporairement indisponible.')
+            ->assertDontSee('id="mopay-phone"', false);
+        $this->post(route('mopay.start', $plan->slug), ['phone' => '0781234567', 'quote_rwf' => 29990])
+            ->assertSessionHasErrors('mopay');
+
+        Http::assertNothingSent();
+        $this->assertDatabaseCount('enrollments', 0);
+    }
+
+    public function test_mopay_rejects_an_unauthorized_receiving_wallet(): void
+    {
+        config(['services.mopay.base_url' => 'https://mopay.example.test', 'services.mopay.auth_key' => 'fake-test-key']);
+        Http::preventStrayRequests();
+        Http::fake([
+            'https://mopay.example.test/api/v1/payment' => Http::response(['message' => 'TARGET_AUTHORIZATION'], 403),
+        ]);
+        $payment = $this->enroll(User::factory()->create(), null, [
+            'payment_provider' => 'mopay',
+            'payment_amount_minor' => 29990,
+            'provider_reference' => 'TCF_MOPAY_WALLET_TEST',
+            'metadata' => ['mopay_receiver' => '250788000111'],
+        ]);
+
+        $this->assertSame('failed', app(MopayClient::class)->start($payment, '250781234567'));
+        Http::assertSentCount(1);
+    }
+
     public function test_mopay_converts_server_side_and_waits_for_authoritative_confirmation(): void
     {
         config(['services.mopay.base_url' => 'https://mopay.example.test', 'services.mopay.auth_key' => 'fake-test-key']);
+        PaymentSetting::create(['id' => PaymentSetting::CURRENT, 'mopay_receiver' => '250788000111']);
+        Http::preventStrayRequests();
         Http::fake([
             'https://open.er-api.com/v6/latest/CAD' => Http::response([
                 'result' => 'success', 'base_code' => 'CAD', 'time_last_update_unix' => now()->timestamp,
                 'rates' => ['RWF' => 1000],
             ]),
-            'https://mopay.example.test/api/v2/momo/debit' => Http::response(['status' => 'pending']),
+            'https://mopay.example.test/api/v1/payment' => Http::response(['status' => 'pending']),
             'https://mopay.example.test/api/v1/momo/transactionstatus/*' => Http::response([
                 'data' => ['transactionStatus' => 'successful', 'amount' => 29990, 'currency' => 'RWF'],
             ]),
@@ -99,11 +167,29 @@ class PaymentMonitoringTest extends TestCase
             ->assertSessionHasErrors('mopay');
         $this->assertSame(0, Enrollment::count());
 
-        $this->post(route('mopay.start', $plan->slug), ['phone' => '0781234567', 'quote_rwf' => 29990])->assertRedirect();
+        $this->get(route('dashboard'))->assertOk()->assertSee('Choisir un mode de paiement');
+        $this->get(route('forfait', $plan->slug))->assertOk()
+            ->assertSee('Payer avec Stripe')->assertSee('avec MoPay')->assertSee('id="mopay-phone"', false);
+
+        $form = ['phone' => '0781234567', 'quote_rwf' => 29990, 'mopay_receiver' => '250789000333'];
+        $this->post(route('mopay.start', $plan->slug), $form)->assertRedirect();
         $payment = Enrollment::sole();
         $this->assertSame('pending', $payment->payment_status);
         $this->assertSame(29990, $payment->payment_amount_minor);
         $this->assertFalse($payment->isCurrentlyActive());
+        $this->assertSame('250788000111', $payment->metadata['mopay_receiver']);
+        Http::assertSent(fn (Request $request) => $request->url() === 'https://mopay.example.test/api/v1/payment'
+            && $request['account_no'] === '250781234567'
+            && $request['amount'] === 29990
+            && $request['transfers'][0]['account_no'] === '250788000111'
+            && $request['transfers'][0]['amount'] === 29990
+            && $request['transfers'][0]['currency'] === 'RWF'
+            && $request['transfers'][0]['transactionId'] === $payment->provider_reference.'_T1');
+
+        PaymentSetting::findOrFail(PaymentSetting::CURRENT)->update(['mopay_receiver' => '250788000222']);
+        $this->post(route('mopay.start', $plan->slug), $form)->assertRedirect(route('mopay.payment', $payment));
+        $this->assertCount(1, Http::recorded(fn (Request $request) => $request->method() === 'POST'));
+        $this->assertSame('250788000111', $payment->fresh()->metadata['mopay_receiver']);
         $this->post(route('mopay.refresh', $payment))->assertRedirect();
         $this->assertSame('paid', $payment->fresh()->payment_status);
         $this->assertTrue($payment->fresh()->isCurrentlyActive());
