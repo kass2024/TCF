@@ -1,5 +1,18 @@
 <?php
 
+use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
+use App\Http\Controllers\Admin\EnrollmentController as AdminEnrollmentController;
+use App\Http\Controllers\Api\V1\AttemptController as ApiAttemptController;
+use App\Http\Controllers\Api\V1\MeController as ApiMeController;
+use App\Http\Controllers\Api\V1\TestController as ApiTestController;
+use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\Auth\RegisterController;
+use App\Http\Controllers\CheckoutController;
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\PaymentController;
+use App\Http\Controllers\StripeWebhookController;
+use App\Http\Controllers\TestRunnerController;
+use App\Models\Plan;
 use App\Support\SubjectArchive;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -8,27 +21,94 @@ Route::view('/', 'home', ['title' => 'Réussir son TCF Canada'])->name('home');
 Route::view('/entrainement', 'practice', ['title' => 'Tests d’entraînement'])->name('practice');
 Route::view('/simulateur', 'simulator', ['title' => 'Simulateur TCF Canada'])->name('simulator');
 
-Route::get('/comprehension-orale-test-{series}', function (string $series) {
-    $test = config('listening-tests.tests.'.$series);
-    abort_if($test === null, 404);
+/*
+|--------------------------------------------------------------------------
+| Accounts
+|--------------------------------------------------------------------------
+*/
+Route::middleware('guest')->group(function () {
+    Route::get('/connexion', [LoginController::class, 'create'])->name('login');
+    Route::post('/connexion', [LoginController::class, 'store'])->name('login.store');
+    Route::get('/inscription', [RegisterController::class, 'create'])->name('registration');
+    Route::post('/inscription', [RegisterController::class, 'store'])->name('registration.store');
+});
 
-    return view('listening-test', ['title' => $test['title'], 'test' => $test, 'series' => $series]);
-})->whereIn('series', ['1', '2', '3'])->name('listening.test');
+Route::post('/deconnexion', [LoginController::class, 'destroy'])
+    ->middleware('auth')
+    ->name('logout');
 
-Route::view('/connexion', 'account-preview', ['title' => 'Se connecter'])->name('account');
-Route::view('/inscription', 'account-preview', ['title' => 'S’inscrire'])->name('registration');
-Route::view('/reseaux-sociaux', 'social-preview', ['title' => 'Réseaux sociaux'])->name('social');
+/*
+|--------------------------------------------------------------------------
+| Member area, payments and tests
+|--------------------------------------------------------------------------
+*/
+Route::middleware(['auth', 'single.device'])->group(function () {
+    Route::get('/mon-compte', DashboardController::class)->name('dashboard');
 
-Route::get('/forfaits/{plan}', function (string $plan) {
-    $groups = config('tcf.groups');
-    foreach ($groups as $groupId => $group) {
-        $selection = collect($group['plans'])->firstWhere('slug', $plan);
-        if ($selection !== null) {
-            return view('checkout', ['title' => 'Forfait '.$selection['name'], 'plan' => $selection, 'groupId' => $groupId]);
-        }
-    }
+    Route::post('/paiement/{plan:slug}/checkout', [CheckoutController::class, 'store'])->name('checkout');
+    Route::get('/paiement/succes', [PaymentController::class, 'success'])->name('payment.success');
+    Route::get('/paiement/annule', [PaymentController::class, 'cancel'])->name('payment.cancel');
 
-    abort(404);
+    Route::get('/tests/{test:slug}', [TestRunnerController::class, 'show'])
+        ->middleware('enrolled')
+        ->name('tests.show');
+
+    Route::get('/comprehension-orale-test-{series}', function (string $series) {
+        abort_unless(in_array($series, ['1', '2', '3'], true), 404);
+
+        return redirect()->route('tests.show', ['test' => 'comprehension-orale-'.$series]);
+    })->name('listening.test');
+});
+
+Route::post('/stripe/webhook', StripeWebhookController::class)->name('stripe.webhook');
+
+/*
+|--------------------------------------------------------------------------
+| Testing API (same-origin session authentication)
+|--------------------------------------------------------------------------
+*/
+Route::prefix('api/v1')->name('api.')->middleware(['auth', 'single.device', 'throttle:60,1'])->group(function () {
+    Route::get('/health', function () {
+        return response()->json([
+            'status' => 'ok',
+            'time' => now()->toIso8601String(),
+        ]);
+    })->withoutMiddleware(['auth', 'single.device', 'throttle:60,1'])->name('health');
+
+    Route::get('/me', ApiMeController::class)->name('me');
+
+    Route::middleware('enrolled')->group(function () {
+        Route::get('/tests', [ApiTestController::class, 'index'])->name('tests.index');
+        Route::get('/tests/{test:slug}', [ApiTestController::class, 'show'])->name('tests.show');
+        Route::get('/attempts', [ApiAttemptController::class, 'index'])->name('attempts.index');
+        Route::post('/tests/{test:slug}/attempts', [ApiAttemptController::class, 'store'])->name('attempts.store');
+        Route::get('/attempts/{attempt}', [ApiAttemptController::class, 'show'])->name('attempts.show');
+        Route::patch('/attempts/{attempt}/answers', [ApiAttemptController::class, 'updateAnswers'])->name('attempts.answers');
+        Route::post('/attempts/{attempt}/submit', [ApiAttemptController::class, 'submit'])->name('attempts.submit');
+        Route::get('/attempts/{attempt}/results', [ApiAttemptController::class, 'results'])->name('attempts.results');
+    });
+});
+
+/*
+|--------------------------------------------------------------------------
+| Administration
+|--------------------------------------------------------------------------
+*/
+Route::middleware(['auth', 'single.device', 'admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/', AdminDashboardController::class)->name('dashboard');
+    Route::get('/inscriptions', [AdminEnrollmentController::class, 'index'])->name('enrollments');
+    Route::patch('/inscriptions/{enrollment}', [AdminEnrollmentController::class, 'update'])->name('enrollments.update');
+});
+
+/*
+|--------------------------------------------------------------------------
+| Public content (unchanged)
+|--------------------------------------------------------------------------
+*/
+Route::get('/forfaits/{plan:slug}', function (Plan $plan) {
+    abort_unless($plan->active, 404);
+
+    return view('checkout', ['title' => 'Forfait '.$plan->name, 'plan' => $plan]);
 })->name('forfait');
 
 Route::get('/{year}/{month}/{day}/{post}', function (string $year, string $month, string $day, string $post) {

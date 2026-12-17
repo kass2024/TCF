@@ -52,8 +52,19 @@
                     @endisset
                 @endforeach
                 <div class="nav-account">
-                    <a href="{{ route('account') }}"><span class="icon icon-log-in" aria-hidden="true"></span>Se connecter</a>
-                    <a href="{{ route('registration') }}"><span class="icon icon-user-round-plus" aria-hidden="true"></span>S’inscrire</a>
+                    @auth
+                        <a href="{{ route('dashboard') }}"><span class="icon icon-user-round" aria-hidden="true"></span>Mon espace</a>
+                        @if (auth()->user()->isAdmin())
+                            <a href="{{ route('admin.dashboard') }}"><span class="icon icon-badge-check" aria-hidden="true"></span>Admin</a>
+                        @endif
+                        <form method="POST" action="{{ route('logout') }}">
+                            @csrf
+                            <button type="submit" class="nav-logout"><span class="icon icon-arrow-right" aria-hidden="true"></span>Déconnexion</button>
+                        </form>
+                    @else
+                        <a href="{{ route('login') }}"><span class="icon icon-log-in" aria-hidden="true"></span>Se connecter</a>
+                        <a href="{{ route('registration') }}"><span class="icon icon-user-round-plus" aria-hidden="true"></span>S’inscrire</a>
+                    @endauth
                 </div>
                 <div class="nav-mobile-services">
                     @foreach (array_slice($portalLinks, 0, 4) as [$icon, $label, $url])

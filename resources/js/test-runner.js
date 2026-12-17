@@ -1,0 +1,336 @@
+const runner = document.querySelector('[data-test-runner]');
+
+if (runner) {
+    const startUrl = runner.dataset.startUrl;
+    const answersTemplate = runner.dataset.answersUrl;
+    const submitTemplate = runner.dataset.submitUrl;
+    const dashboardUrl = runner.dataset.dashboardUrl;
+    const duration = Math.max(1, Number(runner.dataset.duration) || 20) * 60;
+
+    const card = runner.querySelector('[data-runner-card]');
+    const toolbar = runner.querySelector('[data-toolbar]');
+    const form = runner.querySelector('[data-runner-form]');
+    const loading = runner.querySelector('[data-loading]');
+    const results = runner.querySelector('[data-results]');
+    const scoreEl = runner.querySelector('[data-score]');
+    const reviewList = runner.querySelector('[data-review-list]');
+    const statusEl = runner.querySelector('[data-status]');
+    const timerEl = runner.querySelector('[data-timer]');
+    const timerWrap = timerEl.closest('.test-timer');
+    const questions = Array.from(form.querySelectorAll('[data-question]'));
+    const navButtons = Array.from(runner.querySelectorAll('[data-goto]'));
+    const previous = form.querySelector('[data-prev]');
+    const next = form.querySelector('[data-next]');
+    const review = runner.querySelector('[data-review]');
+    const restart = runner.querySelector('[data-restart]');
+    const csrf = document.querySelector('meta[name="csrf-token"]')?.content ?? '';
+
+    let attempt = null;
+    let current = 0;
+    let countdown = null;
+    let finished = false;
+    let saving = Promise.resolve();
+
+    const api = async (url, options = {}) => {
+        const response = await fetch(url, {
+            credentials: 'same-origin',
+            ...options,
+            headers: {
+                Accept: 'application/json',
+                'Content-Type': 'application/json',
+                'X-CSRF-TOKEN': csrf,
+                'X-Requested-With': 'XMLHttpRequest',
+                ...(options.headers ?? {}),
+            },
+        });
+
+        if (response.status === 401) {
+            window.location.assign('/connexion');
+            throw new Error('Votre session a expiré.');
+        }
+
+        if (response.status === 403) {
+            window.location.assign(dashboardUrl);
+            throw new Error('Un forfait actif est nécessaire.');
+        }
+
+        const payload = await response.json().catch(() => ({}));
+
+        if (!response.ok) {
+            throw new Error(payload.message ?? 'Une erreur est survenue.');
+        }
+
+        return payload;
+    };
+
+    const formatTime = (seconds) => `${String(Math.floor(seconds / 60)).padStart(2, '0')}:${String(seconds % 60).padStart(2, '0')}`;
+
+    const answeredCount = () => questions.filter((question) => question.querySelector('input:checked')).length;
+
+    const refresh = () => {
+        const progress = runner.querySelector('[data-progress]');
+        if (progress) {
+            progress.textContent = `${answeredCount()} / ${questions.length} répondues`;
+        }
+
+        navButtons.forEach((button, index) => {
+            button.classList.toggle('is-answered', Boolean(questions[index].querySelector('input:checked')));
+            button.classList.toggle('is-current', index === current);
+            button.setAttribute('aria-current', index === current ? 'true' : 'false');
+        });
+    };
+
+    const show = (index) => {
+        current = Math.max(0, Math.min(index, questions.length - 1));
+        questions.forEach((question, position) => { question.hidden = position !== current; });
+        previous.disabled = current === 0;
+        next.disabled = current === questions.length - 1;
+        refresh();
+    };
+
+    const stopClock = () => {
+        if (countdown !== null) {
+            clearInterval(countdown);
+            countdown = null;
+        }
+    };
+
+    const startClock = () => {
+        stopClock();
+        if (!attempt) return;
+
+        const deadline = new Date(attempt.started_at).getTime() + duration * 1000;
+
+        const update = () => {
+            const remaining = Math.max(0, Math.round((deadline - Date.now()) / 1000));
+            timerEl.textContent = formatTime(remaining);
+            timerWrap.classList.toggle('is-low', remaining <= 60);
+
+            if (remaining === 0 && !finished) {
+                finish();
+            }
+        };
+
+        update();
+        countdown = window.setInterval(update, 1000);
+    };
+
+    const restore = (payload) => {
+        payload.questions.forEach((question) => {
+            if (question.selected_option_id === null) return;
+
+            const fieldset = questions.find((item) => Number(item.dataset.questionId) === question.id);
+            const input = fieldset?.querySelector(`input[value="${question.selected_option_id}"]`);
+            if (input) input.checked = true;
+        });
+    };
+
+    const saveAnswer = (questionId, optionId) => {
+        if (!attempt) return;
+
+        saving = saving
+            .then(() => api(answersTemplate.replace('__ATTEMPT__', attempt.id), {
+                method: 'PATCH',
+                body: JSON.stringify({
+                    question_id: Number(questionId),
+                    option_id: Number(optionId),
+                }),
+            }))
+            .then(() => {
+                statusEl.textContent = 'Réponse enregistrée.';
+            })
+            .catch((error) => {
+                statusEl.textContent = error.message;
+            });
+    };
+
+    const resetPlayer = (button) => {
+        const player = button.closest('[data-player]');
+        if (!player) return;
+
+        button.disabled = false;
+        button.classList.remove('is-playing', 'is-played');
+        button.querySelector('.test-play-label').textContent = 'Écouter le document';
+        player.classList.remove('is-fallback');
+        player.querySelector('[data-player-note]').textContent = 'Une seule écoute';
+    };
+
+    const showResults = (payload) => {
+        finished = true;
+        stopClock();
+        window.speechSynthesis?.cancel();
+
+        card.hidden = true;
+        results.hidden = false;
+
+        const correct = payload.score ?? 0;
+        scoreEl.textContent = `${correct} bonne${correct > 1 ? 's' : ''} réponse${correct > 1 ? 's' : ''} sur ${payload.total}`
+            + (payload.score_percent !== null ? ` (${payload.score_percent} %)` : '');
+
+        reviewList.innerHTML = '';
+
+        payload.questions.forEach((question, index) => {
+            const item = document.createElement('li');
+            const selected = question.options.find((option) => option.id === question.selected_option_id);
+            const isCorrect = question.is_correct === true;
+
+            const title = document.createElement('p');
+            title.className = 'test-review-title';
+            const label = document.createElement('span');
+            label.textContent = `Question ${index + 1}`;
+            const state = document.createElement('span');
+            state.className = 'test-review-state ' + (selected ? (isCorrect ? 'is-correct' : 'is-wrong') : 'is-empty');
+            state.textContent = selected ? (isCorrect ? 'Correcte' : 'Incorrecte') : 'Sans réponse';
+            title.append(label, state);
+
+            const prompt = document.createElement('p');
+            prompt.className = 'test-review-prompt';
+            prompt.textContent = question.prompt;
+
+            const answerLine = document.createElement('p');
+            answerLine.className = 'test-review-answer';
+            answerLine.textContent = `Votre réponse : ${selected ? `${selected.label} — ${selected.text}` : 'aucune'}`
+                + (isCorrect ? '' : ` · Bonne réponse : ${question.correct_label} — ${question.correct_text}`);
+
+            const explanation = document.createElement('p');
+            explanation.className = 'test-review-explanation';
+            explanation.textContent = question.explanation ?? '';
+
+            item.append(title, prompt, answerLine, explanation);
+            reviewList.append(item);
+        });
+
+        results.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+
+    const finish = async () => {
+        if (finished || !attempt) return;
+
+        finished = true;
+        stopClock();
+        statusEl.textContent = 'Correction en cours…';
+
+        try {
+            await saving;
+            const payload = await api(submitTemplate.replace('__ATTEMPT__', attempt.id), { method: 'POST' });
+            attempt = payload.data;
+            showResults(payload.data);
+        } catch (error) {
+            finished = false;
+            statusEl.textContent = error.message;
+        }
+    };
+
+    const start = async () => {
+        loading.hidden = false;
+        loading.textContent = 'Chargement de votre test…';
+
+        try {
+            const payload = await api(startUrl, { method: 'POST' });
+            attempt = payload.data;
+
+            if (attempt.status === 'submitted') {
+                loading.hidden = true;
+                toolbar.hidden = true;
+                form.hidden = true;
+                showResults(attempt);
+                return;
+            }
+
+            loading.hidden = true;
+            toolbar.hidden = false;
+            form.hidden = false;
+            restore(attempt);
+            show(0);
+            startClock();
+            statusEl.textContent = 'Vos réponses sont enregistrées automatiquement.';
+        } catch (error) {
+            loading.hidden = false;
+            loading.textContent = error.message;
+        }
+    };
+
+    navButtons.forEach((button, index) => button.addEventListener('click', () => show(index)));
+    previous.addEventListener('click', () => show(current - 1));
+    next.addEventListener('click', () => show(current + 1));
+
+    form.addEventListener('change', (event) => {
+        const input = event.target.closest('input[type="radio"]');
+        if (!input || finished) return;
+
+        const fieldset = input.closest('[data-question]');
+        saveAnswer(fieldset.dataset.questionId, input.value);
+        refresh();
+    });
+
+    review.addEventListener('click', () => {
+        if (finished) return;
+
+        const missing = questions.findIndex((question) => !question.querySelector('input:checked'));
+
+        if (missing === -1) {
+            statusEl.textContent = 'Toutes les questions ont une réponse. Vous pouvez terminer le test.';
+            show(questions.length - 1);
+            return;
+        }
+
+        statusEl.textContent = `Première question sans réponse : ${missing + 1}.`;
+        show(missing);
+    });
+
+    form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        finish();
+    });
+
+    restart.addEventListener('click', async () => {
+        results.hidden = true;
+        card.hidden = false;
+        form.reset();
+        form.querySelectorAll('[data-play]').forEach(resetPlayer);
+        finished = false;
+        attempt = null;
+        statusEl.textContent = '';
+        await start();
+        card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    form.addEventListener('click', (event) => {
+        const button = event.target.closest('[data-play]');
+        if (!button || button.disabled || finished) return;
+
+        const player = button.closest('[data-player]');
+        const note = player.querySelector('[data-player-note]');
+        const label = button.querySelector('.test-play-label');
+        const spokenText = button.dataset.document || '';
+
+        const revealTranscript = () => {
+            button.classList.remove('is-playing');
+            button.classList.add('is-played');
+            button.disabled = true;
+            label.textContent = 'Document écouté';
+            player.classList.add('is-fallback');
+            note.textContent = spokenText;
+        };
+
+        button.classList.add('is-playing');
+
+        if (!('speechSynthesis' in window) || spokenText === '') {
+            revealTranscript();
+            return;
+        }
+
+        window.speechSynthesis.cancel();
+
+        const utterance = new SpeechSynthesisUtterance(spokenText);
+        utterance.lang = 'fr-CA';
+        utterance.rate = 0.95;
+        utterance.onend = revealTranscript;
+        utterance.onerror = revealTranscript;
+        window.speechSynthesis.speak(utterance);
+
+        label.textContent = 'Écoute en cours…';
+    });
+
+    start();
+}

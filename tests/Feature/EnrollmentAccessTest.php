@@ -1,0 +1,78 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\Enrollment;
+use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
+
+class EnrollmentAccessTest extends TestCase
+{
+    use RefreshDatabase;
+
+    public function test_a_guest_cannot_open_a_test(): void
+    {
+        $test = $this->makeTest();
+
+        $this->get(route('tests.show', $test->slug))->assertRedirect(route('login'));
+    }
+
+    public function test_a_member_without_an_enrollment_is_redirected_to_the_dashboard(): void
+    {
+        $user = User::factory()->create();
+        $test = $this->makeTest();
+
+        $this->actingAs($user)
+            ->get(route('tests.show', $test->slug))
+            ->assertRedirect(route('dashboard'))
+            ->assertSessionHasErrors('access');
+    }
+
+    public function test_the_api_requires_an_active_enrollment(): void
+    {
+        $user = User::factory()->create();
+
+        $this->actingAs($user)
+            ->getJson('/api/v1/tests')
+            ->assertForbidden()
+            ->assertJsonPath('code', 'enrollment_required');
+    }
+
+    public function test_an_active_enrollment_opens_the_tests(): void
+    {
+        $user = $this->enrolledUser();
+        $test = $this->makeTest();
+
+        $this->actingAs($user)->get(route('tests.show', $test->slug))->assertOk();
+        $this->actingAs($user)->getJson('/api/v1/tests')->assertOk();
+    }
+
+    public function test_an_expired_enrollment_does_not_open_the_tests(): void
+    {
+        $user = User::factory()->create();
+        $this->enroll($user, null, [
+            'starts_at' => now()->subDays(40),
+            'expires_at' => now()->subDay(),
+        ]);
+
+        $this->actingAs($user)
+            ->getJson('/api/v1/tests')
+            ->assertForbidden();
+    }
+
+    public function test_an_administrator_has_access_without_an_enrollment(): void
+    {
+        $admin = User::factory()->admin()->create();
+
+        $this->actingAs($admin)->getJson('/api/v1/tests')->assertOk();
+    }
+
+    public function test_a_cancelled_enrollment_does_not_open_the_tests(): void
+    {
+        $user = User::factory()->create();
+        $this->enroll($user, null, ['status' => Enrollment::STATUS_CANCELLED]);
+
+        $this->actingAs($user)->getJson('/api/v1/tests')->assertForbidden();
+    }
+}

@@ -3,6 +3,7 @@
 @import "./home.css";
 @import "./listening.css";
 @import "./listening-test.css";
+@import "./platform.css";
 
 @font-face {
     font-family: Montserrat;
