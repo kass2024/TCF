@@ -2,6 +2,8 @@
 
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\EnrollmentController as AdminEnrollmentController;
+use App\Http\Controllers\Admin\PaymentController as AdminPaymentController;
+use App\Http\Controllers\Admin\TestActivityController;
 use App\Http\Controllers\Api\V1\AttemptController as ApiAttemptController;
 use App\Http\Controllers\Api\V1\MeController as ApiMeController;
 use App\Http\Controllers\Api\V1\TestController as ApiTestController;
@@ -10,6 +12,9 @@ use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\PaymentController;
+use App\Http\Controllers\MopayCheckoutController;
+use App\Services\Payments\MopayClient;
+use App\Services\Payments\RwandanFrancQuote;
 use App\Http\Controllers\StripeWebhookController;
 use App\Http\Controllers\TestRunnerController;
 use App\Models\Plan;
@@ -46,6 +51,9 @@ Route::middleware(['auth', 'single.device'])->group(function () {
     Route::get('/mon-compte', DashboardController::class)->name('dashboard');
 
     Route::post('/paiement/{plan:slug}/checkout', [CheckoutController::class, 'store'])->name('checkout');
+    Route::post('/paiement/{plan:slug}/mopay', [MopayCheckoutController::class, 'store'])->middleware('throttle:8,1')->name('mopay.start');
+    Route::get('/paiement/mopay/{enrollment}', [MopayCheckoutController::class, 'show'])->name('mopay.payment');
+    Route::post('/paiement/mopay/{enrollment}/verifier', [MopayCheckoutController::class, 'refresh'])->middleware('throttle:12,1')->name('mopay.refresh');
     Route::get('/paiement/succes', [PaymentController::class, 'success'])->name('payment.success');
     Route::get('/paiement/annule', [PaymentController::class, 'cancel'])->name('payment.cancel');
 
@@ -96,6 +104,9 @@ Route::prefix('api/v1')->name('api.')->middleware(['auth', 'single.device', 'thr
 */
 Route::middleware(['auth', 'single.device', 'admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/', AdminDashboardController::class)->name('dashboard');
+    Route::get('/paiements', [AdminPaymentController::class, 'index'])->name('payments');
+    Route::post('/paiements/{enrollment}/verifier', [AdminPaymentController::class, 'refresh'])->middleware('throttle:20,1')->name('payments.refresh');
+    Route::get('/tests', TestActivityController::class)->name('tests');
     Route::get('/inscriptions', [AdminEnrollmentController::class, 'index'])->name('enrollments');
     Route::patch('/inscriptions/{enrollment}', [AdminEnrollmentController::class, 'update'])->name('enrollments.update');
 });
@@ -105,10 +116,10 @@ Route::middleware(['auth', 'single.device', 'admin'])->prefix('admin')->name('ad
 | Public content (unchanged)
 |--------------------------------------------------------------------------
 */
-Route::get('/forfaits/{plan:slug}', function (Plan $plan) {
+Route::get('/forfaits/{plan:slug}', function (Plan $plan, MopayClient $mopay, RwandanFrancQuote $quote) {
     abort_unless($plan->active, 404);
 
-    return view('checkout', ['title' => 'Forfait '.$plan->name, 'plan' => $plan]);
+    return view('checkout', ['title' => 'Forfait '.$plan->name, 'plan' => $plan, 'mopayQuote' => auth()->check() && $mopay->configured() ? $quote->amountFor($plan) : null]);
 })->name('forfait');
 
 Route::get('/{year}/{month}/{day}/{post}', function (string $year, string $month, string $day, string $post) {

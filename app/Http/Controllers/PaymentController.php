@@ -24,12 +24,12 @@ class PaymentController
 
             // The webhook is the source of truth, but confirming here makes the
             // page correct even when the webhook is delayed (local development).
-            if ($enrollment !== null && ! $enrollment->isCurrentlyActive() && $stripe->isConfigured()) {
+            if ($enrollment !== null && $enrollment->payment_status === 'pending' && $stripe->isConfigured()) {
                 try {
                     $session = $stripe->retrieveCheckoutSession($sessionId);
 
                     if (($session['payment_status'] ?? null) === 'paid') {
-                        $enrollment = $enrollments->activateFromCheckoutSession($session);
+                        $enrollment = $enrollments->activateFromCheckoutSession($session) ?? $enrollment;
                     }
                 } catch (StripeException) {
                     // Keep the pending state; the webhook will finish the job.
@@ -38,7 +38,7 @@ class PaymentController
         }
 
         return view('payment.success', [
-            'title' => 'Paiement confirmé',
+            'title' => 'Suivi du paiement Stripe',
             'enrollment' => $enrollment,
         ]);
     }

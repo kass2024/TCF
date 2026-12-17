@@ -37,6 +37,8 @@ class StripeWebhookTest extends TestCase
         $this->sendEvent('evt_paid_1', 'checkout.session.completed', [
             'id' => 'cs_test_123',
             'payment_status' => 'paid',
+            'amount_total' => $plan->price_cents,
+            'currency' => $plan->currency,
             'payment_intent' => 'pi_test_123',
             'customer' => 'cus_test_123',
             'metadata' => ['user_id' => (string) $user->id, 'plan_id' => (string) $plan->id],
@@ -45,6 +47,7 @@ class StripeWebhookTest extends TestCase
         $enrollment->refresh();
 
         $this->assertSame(Enrollment::STATUS_ACTIVE, $enrollment->status);
+        $this->assertSame('paid', $enrollment->payment_status);
         $this->assertSame('pi_test_123', $enrollment->stripe_payment_intent_id);
         $this->assertSame('cus_test_123', $enrollment->stripe_customer_id);
         $this->assertNotNull($enrollment->starts_at);
@@ -64,6 +67,8 @@ class StripeWebhookTest extends TestCase
         $object = [
             'id' => 'cs_test_dup',
             'payment_status' => 'paid',
+            'amount_total' => $plan->price_cents,
+            'currency' => $plan->currency,
             'metadata' => ['user_id' => (string) $user->id, 'plan_id' => (string) $plan->id],
         ];
 
@@ -102,6 +107,8 @@ class StripeWebhookTest extends TestCase
 
         $this->sendEvent('evt_refund', 'charge.refunded', [
             'payment_intent' => 'pi_refund',
+            'amount_refunded' => $enrollment->amount_cents,
+            'currency' => $enrollment->currency,
         ])->assertOk();
 
         $this->assertSame(Enrollment::STATUS_REFUNDED, $enrollment->fresh()->status);

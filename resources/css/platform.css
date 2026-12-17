@@ -114,3 +114,10 @@
 @media (max-width: 480px) {
     .stat-grid { grid-template-columns: 1fr; }
 }
+
+.admin-overview-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 1rem; }
+.admin-heading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .5rem 1rem; }
+.admin-heading h2 { margin: 0; }
+.admin-total { display: flex; justify-content: space-between; gap: .75rem; }
+.admin-total dd { font-weight: 700; white-space: nowrap; }
+.payment-reference { overflow-wrap: anywhere; min-width: 10rem; max-width: 18rem; }

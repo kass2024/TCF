@@ -54,7 +54,7 @@
                                         @method('PATCH')
                                         <button name="action" value="activate" type="submit">Activer</button>
                                         <button name="action" value="cancel" type="submit">Annuler</button>
-                                        <button name="action" value="refund" type="submit">Rembourser</button>
+                                        <button name="action" value="refund" type="submit">Retirer l’accès après remboursement</button>
                                     </form>
                                 </td>
                             </tr>

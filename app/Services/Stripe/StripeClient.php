@@ -29,6 +29,15 @@ class StripeClient
             && (str_starts_with($this->secret, 'sk_') || str_starts_with($this->secret, 'rk_'));
     }
 
+    public function paymentMode(): ?string
+    {
+        return match (true) {
+            preg_match('/^(sk|rk)_test_/', (string) $this->secret) === 1 => 'test',
+            preg_match('/^(sk|rk)_live_/', (string) $this->secret) === 1 => 'live',
+            default => null,
+        };
+    }
+
     public function createCheckoutSession(array $payload): array
     {
         return $this->request('POST', '/v1/checkout/sessions', $payload);

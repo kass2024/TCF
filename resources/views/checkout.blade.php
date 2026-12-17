@@ -25,7 +25,7 @@
             </ul>
 
             <h2>Finaliser votre inscription</h2>
-            <p>Le paiement est traité par Stripe. Votre accès s’active automatiquement dès la confirmation du paiement, sans intervention d’un conseiller.</p>
+            <p>Votre accès s’active dès la confirmation du paiement par le prestataire.</p>
 
             @if ($errors->any())
                 <div class="form-alert" role="alert">{{ $errors->first() }}</div>
@@ -36,6 +36,18 @@
                     @csrf
                     <button class="button" type="submit">Payer {{ $plan->formatted_price }} avec Stripe</button>
                 </form>
+                @if ($mopayQuote !== null)
+                    <form method="POST" action="{{ route('mopay.start', $plan->slug) }}" class="section-action">
+                        @csrf
+                        <input type="hidden" name="quote_rwf" value="{{ $mopayQuote }}">
+                        <div class="field">
+                            <label for="mopay-phone">Numéro Mobile Money au Rwanda</label>
+                            <input id="mopay-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="07XXXXXXXX" required>
+                        </div>
+                        <button class="button button-outline">Payer {{ \App\Models\Enrollment::formatMoney($mopayQuote, 'RWF') }} avec MoPay</button>
+                        <p><small><a class="text-link" href="https://www.exchangerate-api.com">Taux fourni par ExchangeRate-API</a></small></p>
+                    </form>
+                @endif
             @else
                 <p>Connectez-vous ou créez un compte pour payer et retrouver vos tests.</p>
                 <div class="button-row section-action">

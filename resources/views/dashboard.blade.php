@@ -62,7 +62,7 @@
                                     <p>{{ $test->description }}</p>
                                 </div>
 
-                                @if ($enrollment || $user->isAdmin())
+                                @if ($testAccess)
                                     <a class="button button-outline" href="{{ route('tests.show', $test->slug) }}">Commencer</a>
                                 @else
                                     <span class="test-locked"><span class="icon icon-credit-card" aria-hidden="true"></span> Forfait requis</span>
@@ -76,7 +76,7 @@
             <div class="section-heading dash-heading">
                 <p class="eyebrow">Forfaits</p>
                 <h2>Débloquez votre accès</h2>
-                <p>Paiement sécurisé par Stripe. L’accès s’active automatiquement après confirmation du paiement.</p>
+                <p>Votre forfait s’active après confirmation du paiement.</p>
             </div>
 
             @foreach ($plans as $groupKey => $groupPlans)
@@ -161,8 +161,14 @@
                             @foreach ($enrollments as $item)
                                 <tr>
                                     <td>{{ $item->plan->name }}</td>
-                                    <td>{{ number_format($item->amount_cents / 100, 2, ',', ' ') }} $</td>
-                                    <td><span class="badge {{ $item->isCurrentlyActive() ? 'badge-success' : 'badge-warning' }}">{{ ucfirst($item->effectiveStatus()) }}</span></td>
+                                    <td>{{ \App\Models\Enrollment::formatMoney($item->payment_amount_minor ?? $item->amount_cents, $item->payment_currency ?? $item->currency) }}</td>
+                                    <td><span class="badge {{ $item->isCurrentlyActive() ? 'badge-success' : 'badge-warning' }}">{{ \App\Models\Enrollment::PAYMENT_STATUSES[$item->payment_status] ?? ucfirst($item->effectiveStatus()) }}</span>
+    @if ($item->payment_status === 'pending' && $item->payment_provider === 'mopay')
+        <br><a class="text-link" href="{{ route('mopay.payment', $item) }}">Suivre MoPay</a>
+    @elseif ($item->payment_status === 'pending' && $item->stripe_checkout_session_id)
+        <br><a class="text-link" href="{{ route('payment.success', ['session_id' => $item->stripe_checkout_session_id]) }}">Vérifier Stripe</a>
+    @endif
+</td>
                                     <td>{{ $item->expires_at?->translatedFormat('j F Y') ?? '—' }}</td>
                                 </tr>
                             @endforeach

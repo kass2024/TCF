@@ -31,6 +31,7 @@ class DashboardController
             'title' => 'Mon espace',
             'user' => $user,
             'enrollment' => $enrollment,
+            'testAccess' => $user->isAdmin() || $user->practiceEnrollment() !== null,
             'enrollments' => $enrollments,
             'tests' => $tests,
             'attempts' => $attempts,

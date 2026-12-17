@@ -44,6 +44,7 @@ class AttemptController
         if ($attempt === null) {
             $attempt = $request->user()->attempts()->create([
                 'test_id' => $test->id,
+                'enrollment_id' => $request->attributes->get('test_enrollment_id'),
                 'status' => Attempt::STATUS_IN_PROGRESS,
                 'started_at' => now(),
             ]);

@@ -12,7 +12,9 @@ class EnsureActiveEnrollment
     {
         $user = $request->user();
 
-        if ($user !== null && $user->hasPlatformAccess()) {
+        $enrollment = $user?->practiceEnrollment();
+        if ($user?->isAdmin() || $enrollment !== null) {
+            $request->attributes->set('test_enrollment_id', $enrollment?->id);
             return $next($request);
         }
 

@@ -43,7 +43,8 @@ class StripeWebhookController
                 'checkout.session.completed' => $this->onCheckoutCompleted($object, $enrollments),
                 'checkout.session.async_payment_succeeded' => $this->activate($object, $enrollments),
                 'checkout.session.expired' => $this->onCheckoutExpired($object, $enrollments),
-                'charge.refunded' => $enrollments->refundByPaymentIntent($object['payment_intent'] ?? null),
+                'checkout.session.async_payment_failed' => $this->onCheckoutExpired($object, $enrollments, 'failed'),
+                'charge.refunded' => $enrollments->refundByPaymentIntent($object['payment_intent'] ?? null, $object['amount_refunded'] ?? null, $object['currency'] ?? null),
                 default => null,
             };
 
@@ -75,12 +76,12 @@ class StripeWebhookController
         $enrollments->activateFromCheckoutSession($session);
     }
 
-    private function onCheckoutExpired(array $session, EnrollmentService $enrollments): void
+    private function onCheckoutExpired(array $session, EnrollmentService $enrollments, string $reason = 'cancelled'): void
     {
         $enrollment = \App\Models\Enrollment::where('stripe_checkout_session_id', $session['id'] ?? '')->first();
 
         if ($enrollment !== null) {
-            $enrollments->cancel($enrollment);
+            $enrollments->cancel($enrollment, $reason);
         }
     }
 }

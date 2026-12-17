@@ -33,6 +33,14 @@ class Plan extends Model
         return $query->where('active', true);
     }
 
+    public function scopeWithPracticeTests(Builder $query): Builder
+    {
+        $includedPlans = collect(config('tcf.groups.formations.plans', []))
+            ->filter(fn (array $plan) => $plan['practice'] ?? false)->pluck('slug');
+
+        return $query->where(fn (Builder $plan) => $plan->where('group_key', 'entrainement')->orWhereIn('slug', $includedPlans));
+    }
+
     public function getFormattedPriceAttribute(): string
     {
         return number_format($this->price_cents / 100, 2, ',', ' ').' $';

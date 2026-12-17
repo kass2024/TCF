@@ -14,10 +14,17 @@ class Enrollment extends Model
     public const STATUS_CANCELLED = 'cancelled';
     public const STATUS_REFUNDED = 'refunded';
 
+    public const PAYMENT_STATUSES = [
+        'pending' => 'En attente', 'paid' => 'Payé', 'failed' => 'Échoué',
+        'cancelled' => 'Annulé', 'refunded' => 'Remboursé', 'partially_refunded' => 'Remboursé en partie',
+    ];
+
     protected $fillable = [
         'user_id', 'plan_id', 'status', 'amount_cents', 'currency',
         'starts_at', 'expires_at', 'stripe_checkout_session_id',
         'stripe_payment_intent_id', 'stripe_customer_id', 'metadata',
+        'payment_provider', 'payment_status', 'payment_mode', 'payment_currency',
+        'payment_amount_minor', 'refunded_amount_minor', 'provider_reference', 'paid_at',
     ];
 
     protected function casts(): array
@@ -27,7 +34,26 @@ class Enrollment extends Model
             'expires_at' => 'datetime',
             'metadata' => 'array',
             'amount_cents' => 'integer',
+            'payment_amount_minor' => 'integer',
+            'refunded_amount_minor' => 'integer',
+            'paid_at' => 'datetime',
         ];
+    }
+
+    public static function formatMoney(int $amount, string $currency): string
+    {
+        $currency = strtoupper($currency);
+        return ($currency === 'RWF' ? number_format($amount, 0, ',', ' ') : number_format($amount / 100, 2, ',', ' ')).' '.$currency;
+    }
+
+    public function paymentReference(): ?string
+    {
+        return $this->provider_reference ?? $this->stripe_payment_intent_id ?? $this->stripe_checkout_session_id;
+    }
+
+    public function attempts(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(Attempt::class);
     }
 
     public function user(): BelongsTo

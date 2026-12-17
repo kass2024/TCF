@@ -44,8 +44,13 @@ class User extends Authenticatable
         return $this->enrollments()->active()->latest('starts_at')->first();
     }
 
+    public function practiceEnrollment(): ?Enrollment
+    {
+        return $this->enrollments()->active()->whereHas('plan', fn ($plan) => $plan->withPracticeTests())->latest('starts_at')->first();
+    }
+
     public function hasPlatformAccess(): bool
     {
-        return $this->isAdmin() || $this->activeEnrollment() !== null;
+        return $this->isAdmin() || $this->practiceEnrollment() !== null;
     }
 }

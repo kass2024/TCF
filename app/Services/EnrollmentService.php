@@ -5,10 +5,11 @@ namespace App\Services;
 use App\Models\Enrollment;
 use App\Models\Plan;
 use App\Models\User;
+use Illuminate\Support\Facades\DB;
 
 class EnrollmentService
 {
-    public function startPending(User $user, Plan $plan): Enrollment
+    public function startPending(User $user, Plan $plan, string $provider = 'stripe', array $payment = []): Enrollment
     {
         return $user->enrollments()->create([
             'plan_id' => $plan->id,
@@ -16,80 +17,133 @@ class EnrollmentService
             'amount_cents' => $plan->price_cents,
             'currency' => $plan->currency,
             'metadata' => ['group' => $plan->group_key],
+            'payment_provider' => $provider,
+            'payment_status' => 'pending',
+            'payment_currency' => $plan->currency,
+            'payment_amount_minor' => $plan->price_cents,
+            ...$payment,
         ]);
     }
 
-    public function activate(Enrollment $enrollment, array $stripe = []): Enrollment
+    public function activate(Enrollment $enrollment): Enrollment
     {
-        $plan = $enrollment->plan;
         $startsAt = now();
-        $expiresAt = $plan->duration_days > 0 ? $startsAt->copy()->addDays($plan->duration_days) : null;
-
-        $enrollment->forceFill(array_merge([
+        $duration = $enrollment->plan->duration_days;
+        $enrollment->forceFill([
             'status' => Enrollment::STATUS_ACTIVE,
             'starts_at' => $startsAt,
-            'expires_at' => $expiresAt,
-        ], array_filter($stripe, fn ($value) => $value !== null)))->save();
+            'expires_at' => $duration > 0 ? $startsAt->copy()->addDays($duration) : null,
+        ])->save();
 
-        return $enrollment->refresh();
+        return $enrollment;
     }
 
-    /**
-     * Activate the pending enrollment attached to a paid Stripe Checkout session.
-     */
     public function activateFromCheckoutSession(array $session): ?Enrollment
     {
-        $enrollment = Enrollment::where('stripe_checkout_session_id', $session['id'] ?? '')->first();
-
-        if ($enrollment === null && isset($session['metadata']['enrollment_id'])) {
-            $enrollment = Enrollment::find($session['metadata']['enrollment_id']);
-        }
-
-        if ($enrollment === null && isset($session['metadata']['user_id'], $session['metadata']['plan_id'])) {
-            $user = User::find($session['metadata']['user_id']);
-            $plan = Plan::find($session['metadata']['plan_id']);
-
-            if ($user !== null && $plan !== null) {
-                $enrollment = $user->enrollments()->create([
-                    'plan_id' => $plan->id,
-                    'status' => Enrollment::STATUS_PENDING,
-                    'amount_cents' => $plan->price_cents,
-                    'currency' => $plan->currency,
-                ]);
-                $enrollment->forceFill(['stripe_checkout_session_id' => $session['id'] ?? null])->save();
-            }
-        }
-
-        if ($enrollment === null) {
+        $reference = $session['id'] ?? null;
+        if (($session['payment_status'] ?? null) !== 'paid' || ! is_string($reference) || $reference === '') {
             return null;
         }
 
-        if ($enrollment->isCurrentlyActive()) {
-            return $enrollment;
-        }
+        return DB::transaction(function () use ($session, $reference): ?Enrollment {
+            $enrollment = Enrollment::where('stripe_checkout_session_id', $reference)->lockForUpdate()->first();
+            $metadata = $session['metadata'] ?? [];
+            if ($enrollment === null && isset($metadata['enrollment_id'], $metadata['plan_id'], $metadata['user_id'])) {
+                $enrollment = Enrollment::whereKey($metadata['enrollment_id'])
+                    ->where('user_id', $metadata['user_id'])
+                    ->where('plan_id', $metadata['plan_id'])
+                    ->where('payment_provider', 'stripe')
+                    ->whereNull('stripe_checkout_session_id')
+                    ->lockForUpdate()->first();
+            }
 
-        return $this->activate($enrollment, [
-            'stripe_payment_intent_id' => $session['payment_intent'] ?? null,
-            'stripe_customer_id' => $session['customer'] ?? null,
-        ]);
+            if ($enrollment === null || ($enrollment->payment_provider !== null && $enrollment->payment_provider !== 'stripe')
+                || ($session['amount_total'] ?? null) !== ($enrollment->payment_amount_minor ?? $enrollment->amount_cents)
+                || ($session['currency'] ?? null) !== ($enrollment->payment_currency ?? $enrollment->currency)
+                || (isset($metadata['user_id']) && (string) $metadata['user_id'] !== (string) $enrollment->user_id)
+                || (isset($metadata['plan_id']) && (string) $metadata['plan_id'] !== (string) $enrollment->plan_id)
+                || (isset($metadata['enrollment_id']) && (string) $metadata['enrollment_id'] !== (string) $enrollment->id)) {
+                return null;
+            }
+
+            return $this->settle($enrollment, [
+                'payment_provider' => 'stripe',
+                'payment_mode' => isset($session['livemode']) ? ($session['livemode'] ? 'live' : 'test') : $enrollment->payment_mode,
+                'stripe_checkout_session_id' => $reference,
+                'stripe_payment_intent_id' => $session['payment_intent'] ?? $enrollment->stripe_payment_intent_id,
+                'stripe_customer_id' => $session['customer'] ?? $enrollment->stripe_customer_id,
+            ]);
+        }, 3);
     }
 
-    public function cancel(Enrollment $enrollment): void
+    public function settleMopay(Enrollment $enrollment): Enrollment
     {
-        if ($enrollment->status === Enrollment::STATUS_PENDING) {
-            $enrollment->forceFill(['status' => Enrollment::STATUS_CANCELLED])->save();
-        }
+        return DB::transaction(function () use ($enrollment): Enrollment {
+            $payment = Enrollment::whereKey($enrollment->id)->where('payment_provider', 'mopay')->lockForUpdate()->firstOrFail();
+
+            return $this->settle($payment, []);
+        }, 3);
     }
 
-    public function refundByPaymentIntent(?string $paymentIntentId): void
+    private function settle(Enrollment $payment, array $details): Enrollment
     {
-        if ($paymentIntentId === null) {
+        if (in_array($payment->payment_status, ['paid', 'partially_refunded', 'refunded'], true)) {
+            return $payment;
+        }
+
+        $payment->forceFill([
+            'payment_status' => 'paid',
+            'payment_amount_minor' => $payment->payment_amount_minor ?? $payment->amount_cents,
+            'payment_currency' => $payment->payment_currency ?? $payment->currency,
+            'paid_at' => now(),
+            ...$details,
+        ])->save();
+
+        return $payment->status === Enrollment::STATUS_PENDING ? $this->activate($payment) : $payment;
+    }
+
+    public function cancel(Enrollment $enrollment, string $reason = 'cancelled'): void
+    {
+        DB::transaction(function () use ($enrollment, $reason): void {
+            $payment = Enrollment::lockForUpdate()->findOrFail($enrollment->id);
+            if ($payment->payment_status !== null && $payment->payment_status !== 'pending') {
+                return;
+            }
+
+            $payment->payment_status = $reason;
+            if ($payment->status === Enrollment::STATUS_PENDING) {
+                $payment->status = Enrollment::STATUS_CANCELLED;
+            }
+            $payment->save();
+        }, 3);
+    }
+
+    public function refundByPaymentIntent(?string $paymentIntentId, ?int $amountMinor, ?string $currency): void
+    {
+        if ($paymentIntentId === null || $amountMinor === null || $amountMinor <= 0) {
             return;
         }
 
-        Enrollment::where('stripe_payment_intent_id', $paymentIntentId)
-            ->where('status', Enrollment::STATUS_ACTIVE)
-            ->update(['status' => Enrollment::STATUS_REFUNDED]);
+        DB::transaction(function () use ($paymentIntentId, $amountMinor, $currency): void {
+            $payment = Enrollment::where('stripe_payment_intent_id', $paymentIntentId)->lockForUpdate()->first();
+            if ($payment === null || $currency !== ($payment->payment_currency ?? $payment->currency)) {
+                return;
+            }
+
+            $total = $payment->payment_amount_minor ?? $payment->amount_cents;
+            $refunded = max($payment->refunded_amount_minor, min($total, $amountMinor));
+            $full = $refunded >= $total;
+
+            $payment->forceFill([
+                'payment_provider' => 'stripe',
+                'payment_currency' => $currency,
+                'payment_amount_minor' => $total,
+                'paid_at' => $payment->paid_at ?? $payment->starts_at,
+                'payment_status' => $full ? 'refunded' : 'partially_refunded',
+                'refunded_amount_minor' => $refunded,
+                'status' => $full ? Enrollment::STATUS_REFUNDED : $payment->status,
+            ])->save();
+        }, 3);
     }
 
     public function activeFor(User $user): ?Enrollment

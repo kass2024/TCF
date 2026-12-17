@@ -12,7 +12,7 @@ class Attempt extends Model
     public const STATUS_SUBMITTED = 'submitted';
 
     protected $fillable = [
-        'user_id', 'test_id', 'status', 'started_at', 'submitted_at',
+        'user_id', 'test_id', 'enrollment_id', 'status', 'started_at', 'submitted_at',
         'score', 'total', 'duration_seconds',
     ];
 
@@ -24,6 +24,11 @@ class Attempt extends Model
             'score' => 'integer',
             'total' => 'integer',
         ];
+    }
+
+    public function enrollment(): BelongsTo
+    {
+        return $this->belongsTo(Enrollment::class);
     }
 
     public function user(): BelongsTo

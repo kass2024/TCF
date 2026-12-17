@@ -1,6 +1,14 @@
 <?php
 
 return [
+    'mopay' => [
+        'base_url' => env('MOPAY_SERVER_BASE_URL'),
+        'auth_key' => env('MOPAY_AUTH_KEY'),
+        'bearer_token' => env('MOPAY_BEARER_TOKEN'),
+        'account_id' => env('MOPAY_ACCOUNT_ID'),
+        'category' => env('MOPAY_CATEGORY', 'BIZAO'),
+        'operator' => env('MOPAY_DEFAULT_MNO', 'mtn'),
+    ],
     'stripe' => [
         'key' => env('STRIPE_KEY'),
         'secret' => env('STRIPE_SECRET'),

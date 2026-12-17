@@ -28,7 +28,7 @@ class CheckoutController
         }
 
         $user = $request->user();
-        $enrollment = $enrollments->startPending($user, $plan);
+        $enrollment = $enrollments->startPending($user, $plan, 'stripe', ['payment_mode' => $stripe->paymentMode()]);
 
         try {
             $session = $stripe->createCheckoutSession([
@@ -61,10 +61,10 @@ class CheckoutController
                 ],
             ]);
         } catch (StripeException $exception) {
-            $enrollments->cancel($enrollment);
+            $enrollments->cancel($enrollment, 'failed');
             Log::warning('Stripe checkout failed', ['user_id' => $user->id, 'plan' => $plan->slug]);
 
-            return back()->withErrors(['stripe' => $exception->getMessage()]);
+            return back()->withErrors(['stripe' => 'Impossible de démarrer le paiement Stripe. Veuillez réessayer.']);
         }
 
         $enrollment->forceFill(['stripe_checkout_session_id' => $session['id'] ?? null])->save();
