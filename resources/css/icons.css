@@ -47,3 +47,10 @@
 
 .icon-eye:before { content: "\e0be"; }
 .icon-eye-off:before { content: "\e0bf"; }
+
+.icon-clipboard-list:before { content: "\e08a"; }
+.icon-info:before { content: "\e0fe"; }
+.icon-layers:before { content: "\e52d"; }
+.icon-smartphone-nfc:before { content: "\e3c7"; }
+.icon-tag:before { content: "\e182"; }
+.icon-ticket-check:before { content: "\e5b2"; }
