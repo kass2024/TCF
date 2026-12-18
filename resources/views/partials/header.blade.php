@@ -37,7 +37,6 @@
             <a href="{{ route('home') }}#tarifs">Tarifs</a>
             <a href="{{ route('page', 'consultation-tcf-canada') }}">Consultation</a>
             <a href="{{ route('page', 'blog') }}">Blog</a>
-            <a href="{{ route('page', 'consultation-tcf-canada') }}">Cabinet d’immigration</a>
         </nav>
         <ul class="utility-contact">
             <li><a href="{{ $whatsapp }}" target="_blank" rel="noopener"><span class="icon icon-phone" aria-hidden="true"></span>{{ config('tcf.phone') }}</a></li>
@@ -58,41 +57,51 @@
             <img class="brand-logo" src="{{ asset('media/logo-reussir.png') }}" alt="Réussir TCF-TEF Canada" width="900" height="300">
         </a>
 
-        <nav class="primary-nav" aria-label="Navigation principale" data-desktop-nav>
-            <ul class="nav-list">
+        <nav class="exam-nav" aria-label="Accès direct aux épreuves">
+            <ul class="exam-links">
                 @foreach ($skills as $key => $skill)
-                    @php($menuLabel = $menuLabels[$key] ?? $skill['title'])
-                    @if (isset($skill['method']))
-                        <li class="nav-item">
-                            <button class="nav-trigger @if (request()->is($skill['path'], $skill['method'])) is-current @endif" type="button"
-                                aria-expanded="false" aria-controls="primary-menu-{{ $key }}" data-nav-trigger>
+                    <li class="nav-item">
+                        @isset($skill['method'])
+                            <button class="exam-link @if (request()->is($skill['path'], $skill['method'])) is-current @endif" type="button"
+                                aria-expanded="false" aria-controls="exam-menu-{{ $key }}" data-nav-trigger>
                                 <span class="icon icon-{{ $key === 'oral' ? 'users-round' : $skill['icon'] }}" aria-hidden="true"></span>
-                                {{ $menuLabel }}
-                                <span class="icon icon-chevron-down" aria-hidden="true"></span>
+                                {{ $menuLabels[$key] ?? $skill['title'] }}
+                                <span class="icon icon-chevron-down exam-chevron" aria-hidden="true"></span>
                             </button>
-                            <div class="nav-panel list-panel submenu-panel" id="primary-menu-{{ $key }}" data-nav-panel>
+                            <div class="nav-panel list-panel exam-panel" id="exam-menu-{{ $key }}" data-nav-panel>
                                 <a href="{{ route('page', $skill['method']) }}"><strong>Méthodologie</strong></a>
                                 <a href="{{ route('page', $skill['path']) }}"><strong>Les sujets d’actualités</strong></a>
                                 @if ($key === 'ecriture')
                                     <a href="{{ route('page', 'correction-des-sujets-dexpression-ecrite-v-pro') }}"><strong>Correction des sujets d’expression écrite</strong></a>
                                 @else
-                                    <div class="submenu-group">
-                                        <span class="submenu-label"><strong>Correction des sujets</strong></span>
-                                        <a href="{{ route('page', 'correction-des-sujets-dexpression-orale-v-pro') }}"><strong>Tâche 2</strong></a>
-                                        <a href="{{ route('page', 'correction-des-sujets-dexpression-orale-v-pro') }}#tache3"><strong>Tâche 3</strong></a>
-                                    </div>
+                                    <span class="submenu-label"><strong>Correction des sujets</strong></span>
+                                    <a href="{{ route('page', 'correction-des-sujets-dexpression-orale-v-pro') }}"><strong>Tâche 2</strong></a>
+                                    <a href="{{ route('page', 'correction-des-sujets-dexpression-orale-v-pro') }}#tache3"><strong>Tâche 3</strong></a>
                                 @endif
                             </div>
-                        </li>
-                    @else
-                        <li class="nav-item">
-                            <a class="nav-link @if (request()->is($skill['path'])) is-current @endif" href="{{ route('page', $skill['path']) }}"
-                                @if (request()->is($skill['path'])) aria-current="page" @endif>
-                                <span class="icon icon-{{ $skill['icon'] }}" aria-hidden="true"></span>{{ $menuLabel }}
+                        @else
+                            <a class="exam-link" href="{{ route('page', $skill['path']) }}" @if (request()->is($skill['path'])) aria-current="page" @endif>
+                                <span class="icon icon-{{ $skill['icon'] }}" aria-hidden="true"></span>{{ $menuLabels[$key] ?? $skill['title'] }}
                             </a>
-                        </li>
-                    @endif
+                        @endisset
+                    </li>
                 @endforeach
+                <li class="exam-account">
+                    @auth
+                        @if (auth()->user()->isAdmin())
+                            <a class="exam-link" href="{{ route('admin.dashboard') }}"><span class="icon icon-layout-dashboard" aria-hidden="true"></span>Administration</a>
+                        @else
+                            <a class="exam-link" href="{{ route('dashboard') }}"><span class="icon icon-user-round" aria-hidden="true"></span>Mon espace</a>
+                        @endif
+                        <form method="POST" action="{{ route('logout') }}">
+                            @csrf
+                            <button class="exam-link" type="submit"><span class="icon icon-log-out" aria-hidden="true"></span>Déconnexion</button>
+                        </form>
+                    @else
+                        <a class="exam-link" href="{{ route('login') }}"><span class="icon icon-log-in" aria-hidden="true"></span>Se connecter</a>
+                        <a class="exam-link" href="{{ route('registration') }}"><span class="icon icon-user-round-plus" aria-hidden="true"></span>S’inscrire</a>
+                    @endauth
+                </li>
             </ul>
         </nav>
 
@@ -116,53 +125,6 @@
             </button>
         </div>
     </div>
-    <nav class="exam-nav" aria-label="Accès direct aux épreuves">
-        <ul class="container exam-links">
-            @foreach ($skills as $key => $skill)
-                <li class="nav-item">
-                    @isset($skill['method'])
-                        <button class="exam-link @if (request()->is($skill['path'], $skill['method'])) is-current @endif" type="button"
-                            aria-expanded="false" aria-controls="exam-menu-{{ $key }}" data-nav-trigger>
-                            <span class="icon icon-{{ $key === 'oral' ? 'users-round' : $skill['icon'] }}" aria-hidden="true"></span>
-                            {{ $menuLabels[$key] ?? $skill['title'] }}
-                            <span class="icon icon-chevron-down exam-chevron" aria-hidden="true"></span>
-                        </button>
-                        <div class="nav-panel list-panel exam-panel" id="exam-menu-{{ $key }}" data-nav-panel>
-                            <a href="{{ route('page', $skill['method']) }}"><strong>Méthodologie</strong></a>
-                            <a href="{{ route('page', $skill['path']) }}"><strong>Les sujets d’actualités</strong></a>
-                            @if ($key === 'ecriture')
-                                <a href="{{ route('page', 'correction-des-sujets-dexpression-ecrite-v-pro') }}"><strong>Correction des sujets d’expression écrite</strong></a>
-                            @else
-                                <span class="submenu-label"><strong>Correction des sujets</strong></span>
-                                <a href="{{ route('page', 'correction-des-sujets-dexpression-orale-v-pro') }}"><strong>Tâche 2</strong></a>
-                                <a href="{{ route('page', 'correction-des-sujets-dexpression-orale-v-pro') }}#tache3"><strong>Tâche 3</strong></a>
-                            @endif
-                        </div>
-                    @else
-                        <a class="exam-link" href="{{ route('page', $skill['path']) }}" @if (request()->is($skill['path'])) aria-current="page" @endif>
-                            <span class="icon icon-{{ $skill['icon'] }}" aria-hidden="true"></span>{{ $menuLabels[$key] ?? $skill['title'] }}
-                        </a>
-                    @endisset
-                </li>
-            @endforeach
-            <li class="exam-account">
-                @auth
-                    @if (auth()->user()->isAdmin())
-                        <a class="exam-link" href="{{ route('admin.dashboard') }}"><span class="icon icon-layout-dashboard" aria-hidden="true"></span>Administration</a>
-                    @else
-                        <a class="exam-link" href="{{ route('dashboard') }}"><span class="icon icon-user-round" aria-hidden="true"></span>Mon espace</a>
-                    @endif
-                    <form method="POST" action="{{ route('logout') }}">
-                        @csrf
-                        <button class="exam-link" type="submit"><span class="icon icon-log-out" aria-hidden="true"></span>Déconnexion</button>
-                    </form>
-                @else
-                    <a class="exam-link" href="{{ route('login') }}"><span class="icon icon-log-in" aria-hidden="true"></span>Se connecter</a>
-                    <a class="exam-link" href="{{ route('registration') }}"><span class="icon icon-user-round-plus" aria-hidden="true"></span>S’inscrire</a>
-                @endauth
-            </li>
-        </ul>
-    </nav>
 </header>
 
 {{-- Mobile / tablet drawer --}}
