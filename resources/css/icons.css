@@ -82,3 +82,32 @@
 .icon-zap:before { content: "\e1b3"; }
 .icon-award:before { content: "\e053"; }
 .icon-clipboard-check:before { content: "\e218"; }
+
+/* admin icons */
+.icon-arrow-left:before { content: "\e04c"; }
+.icon-chevron-left:before { content: "\e072"; }
+.icon-circle-alert:before { content: "\e07b"; }
+.icon-circle-slash:before { content: "\e406"; }
+.icon-cloud:before { content: "\e08c"; }
+.icon-copy:before { content: "\e0a2"; }
+.icon-external-link:before { content: "\e0bd"; }
+.icon-file-question:before { content: "\e323"; }
+.icon-filter:before { content: "\e0d5"; }
+.icon-git-branch:before { content: "\e0e5"; }
+.icon-image:before { content: "\e0f9"; }
+.icon-image-off:before { content: "\e1bf"; }
+.icon-image-up:before { content: "\e5cf"; }
+.icon-images:before { content: "\e5c8"; }
+.icon-key-round:before { content: "\e4a7"; }
+.icon-layout-grid:before { content: "\e104"; }
+.icon-library:before { content: "\e105"; }
+.icon-list:before { content: "\e10b"; }
+.icon-plus:before { content: "\e140"; }
+.icon-refresh-cw:before { content: "\e148"; }
+.icon-save:before { content: "\e150"; }
+.icon-search:before { content: "\e154"; }
+.icon-send:before { content: "\e155"; }
+.icon-trash-2:before { content: "\e18d"; }
+.icon-undo-2:before { content: "\e2a0"; }
+.icon-upload:before { content: "\e19d"; }
+.icon-zoom-in:before { content: "\e1b5"; }

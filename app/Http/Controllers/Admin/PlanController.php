@@ -1,0 +1,77 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Models\Plan;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Validation\ValidationException;
+use Illuminate\View\View;
+
+class PlanController
+{
+    public function index(): View
+    {
+        return view('admin.plans.index', [
+            'title' => 'Forfaits',
+            'plans' => Plan::withCount([
+                'enrollments as sales_count' => fn ($enrollments) => $enrollments
+                    ->whereNotNull('payment_provider')->whereIn('payment_status', ['paid', 'partially_refunded']),
+                'enrollments as active_count' => fn ($enrollments) => $enrollments->active(),
+            ])->orderBy('sort')->orderBy('id')->get(),
+            'groupLabels' => ['formations' => 'Formation', 'entrainement' => 'Entraînement', 'simulateur' => 'Simulateur'],
+        ]);
+    }
+
+    public function edit(Plan $plan): View
+    {
+        $plan->loadCount([
+            'enrollments as sales_count' => fn ($enrollments) => $enrollments
+                ->whereNotNull('payment_provider')->whereIn('payment_status', ['paid', 'partially_refunded']),
+            'enrollments as active_count' => fn ($enrollments) => $enrollments->active(),
+        ]);
+
+        return view('admin.plans.edit', [
+            'title' => 'Modifier le forfait',
+            'plan' => $plan,
+            'groupLabels' => ['formations' => 'Formation', 'entrainement' => 'Entraînement', 'simulateur' => 'Simulateur'],
+        ]);
+    }
+
+    public function update(Request $request, Plan $plan): RedirectResponse
+    {
+        $data = $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+            'duration_days' => ['sometimes', 'required', 'integer', 'between:0,'.Plan::MAX_DURATION_DAYS],
+            'price' => ['bail', 'required', 'string', 'regex:/\A[0-9]{1,6}(?:[.,][0-9]{1,2})?\z/'],
+        ], [
+            'name.required' => 'Saisissez le nom du forfait.',
+            'name.string' => 'Saisissez le nom du forfait.',
+            'name.max' => 'Le nom du forfait doit contenir au plus 255 caractères.',
+            'duration_days.required' => 'Saisissez la durée d’accès en jours.',
+            'duration_days.integer' => 'Saisissez un nombre entier de jours.',
+            'duration_days.between' => 'La durée d’accès doit être comprise entre :min et :max jours.',
+            'price.required' => 'Saisissez le prix du forfait.',
+            'price.string' => 'Saisissez un prix au format 129,99 ou 129.99.',
+            'price.regex' => 'Saisissez un prix inférieur à 1 000 000 avec au plus deux décimales.',
+        ]);
+
+        [$whole, $fraction] = array_pad(explode('.', str_replace(',', '.', $data['price']), 2), 2, '');
+        $priceCents = (int) $whole * 100 + (int) str_pad($fraction, 2, '0');
+        $cad = strcasecmp($plan->currency, 'cad') === 0;
+
+        if ($priceCents < ($cad ? 50 : 1)) {
+            throw ValidationException::withMessages([
+                'price' => $cad ? 'Le prix doit être d’au moins 0,50 CAD.' : 'Saisissez un prix supérieur à zéro.',
+            ]);
+        }
+
+        if (isset($data['duration_days'])) {
+            $plan->changeAccessDuration((int) $data['duration_days']);
+        }
+
+        $plan->update(['name' => $data['name'], 'price_cents' => $priceCents]);
+
+        return redirect()->route('admin.plans.index')->with('status', 'Le forfait a été enregistré.');
+    }
+}

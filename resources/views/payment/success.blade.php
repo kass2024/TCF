@@ -24,7 +24,8 @@
             @endif
 
             <div class="button-row section-action">
-                <a class="button button-outline" href="{{ route('dashboard') }}">Retour à mon espace</a>
+                <a class="button button-outline" href="{{ route('member.billing') }}">Voir mes paiements</a>
+                <a class="text-link" href="{{ route('dashboard') }}">Retour à mon espace</a>
             </div>
         </div>
     </section>

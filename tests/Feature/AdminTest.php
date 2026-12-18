@@ -32,9 +32,9 @@ class AdminTest extends TestCase
             ->get('/admin')
             ->assertOk()
             ->assertSee('Tableau de bord')
-            ->assertSee('admin-sidebar', false)
+            ->assertSee('aria-label="Menu d’administration"', false)
             ->assertSee(route('admin.settings'), false)
-            ->assertDontSee('MON ESPACE');
+            ->assertDontSee('id="member-content"', false);
 
         $this->get(route('dashboard'))->assertRedirect(route('admin.dashboard'));
     }
@@ -50,7 +50,7 @@ class AdminTest extends TestCase
         $this->actingAs($admin)->get(route('admin.customers'))->assertOk()
             ->assertSee($unpaid->name)->assertSee($paid->name)->assertSee($plan->name)
             ->assertSee(route('admin.payments', ['q' => $paid->email]), false)
-            ->assertDontSee($admin->email);
+            ->assertViewHas('customers', fn ($customers) => ! $customers->getCollection()->contains('id', $admin->id));
         $this->get(route('admin.customers', ['access' => 'active']))->assertOk()
             ->assertSee($paid->name)->assertDontSee($unpaid->name);
         $this->get(route('admin.customers', ['q' => '0788000444']))->assertOk()
@@ -82,7 +82,7 @@ class AdminTest extends TestCase
         $plan = $this->makePlan(['name' => 'Premium']);
         $settings = ['plan_access' => 'selected', 'plan_ids' => [$plan->id]];
         $url = route('admin.tests.plans.update', $test);
-        $catalogUrl = route('admin.tests');
+        $catalogUrl = route('admin.tests', ['view' => 'catalogue']);
 
         $this->actingAs(User::factory()->create())->patch($url, $settings)->assertForbidden();
 
@@ -94,7 +94,9 @@ class AdminTest extends TestCase
         $this->from($catalogUrl)->patch($url, $settings)->assertRedirect($catalogUrl);
         $this->assertTrue($test->fresh()->restricted_to_plans);
         $this->assertDatabaseHas('plan_test', ['test_id' => $test->id, 'plan_id' => $plan->id]);
-        $this->get($catalogUrl)->assertOk()->assertSee('Accès par forfait');
+        $this->get($catalogUrl)->assertOk()
+            ->assertSee('Forfaits autorisés')
+            ->assertSee($plan->name);
         $this->get(route('tests.show', $test->slug))->assertOk();
 
         $this->patch($url, ['plan_access' => 'all'])->assertRedirect();

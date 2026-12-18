@@ -1,108 +1,178 @@
 @extends('layouts.admin')
 
 @section('content')
-    <div class="section-heading dash-heading">
-        <h1>Suivi des tests</h1>
-        <p>Consultez les tentatives et retrouvez le forfait qui a autorisé chaque passage.</p>
-    </div>
-    <form method="GET" action="{{ route('admin.tests') }}" class="admin-filters">
-        <div class="field"><label for="q">Candidat</label><input id="q" name="q" type="search" value="{{ $search }}" placeholder="Nom ou e-mail"></div>
-        <div class="field"><label for="test">Test</label><select id="test" name="test">
-            <option value="">Tous</option>
-            @foreach ($tests as $test)
-                <option value="{{ $test->id }}" @selected($testId === $test->id)>{{ $test->title }}</option>
-            @endforeach
-        </select></div>
-        <div class="field"><label for="plan">Forfait</label><select id="plan" name="plan">
-            <option value="">Tous</option>
-            @foreach ($plans as $plan)
-                <option value="{{ $plan->id }}" @selected($planId === $plan->id)>{{ $plan->name }}</option>
-            @endforeach
-        </select></div>
-        <div class="field"><label for="status">Statut</label><select id="status" name="status">
-            <option value="">Tous</option><option value="in_progress" @selected($status === 'in_progress')>En cours</option><option value="submitted" @selected($status === 'submitted')>Terminé</option>
-        </select></div>
-        @if ($paymentId > 0)<input type="hidden" name="payment" value="{{ $paymentId }}">@endif
-        <button class="button" type="submit">Filtrer</button>
-    </form>
-    @if ($paymentId > 0)
-        <p>Filtre actif · paiement {{ $paymentId }} <a class="text-link" href="{{ route('admin.tests') }}">Tout afficher</a></p>
-    @endif
-    @include('admin.attempt-table')
-    {{ $attempts->links() }}
+    @php($view = request('view') === 'catalogue' ? 'catalogue' : 'attempts')
 
-    <div class="section-heading dash-heading" id="catalogue">
-        <div class="admin-panel-heading admin-panel-heading-split">
-            <h2>Catalogue des tests</h2>
-            <a class="button button-outline" href="{{ route('admin.tests.new') }}">Nouvelle série</a>
+    <div class="adm-page-head">
+        <div>
+            <h1>{{ $view === 'catalogue' ? 'Banque de tests' : 'Tentatives' }}</h1>
+            <p>{{ $view === 'catalogue' ? 'Gérez les séries, leurs questions, leurs images et l’accès par forfait.' : 'Consultez les tentatives et retrouvez le forfait qui a autorisé chaque passage.' }}</p>
         </div>
-        <p><strong>{{ $catalog->total() }}</strong> séries dans les résultats · <strong>{{ $pcloudCount }}</strong> séries importées de pCloud dans le catalogue.</p>
-        <p>Tout paiement confirmé ouvre les séries publiées. L’accès par forfait ci-dessous concerne les inscriptions sans paiement.</p>
+        @if ($view === 'catalogue')
+            <a class="adm-btn adm-btn-primary" href="{{ route('admin.tests.new') }}"><span class="icon icon-plus" aria-hidden="true"></span>Nouvelle série</a>
+        @endif
     </div>
-    <form method="GET" action="{{ route('admin.tests') }}#catalogue" class="admin-filters">
-        <div class="field"><label for="bank-q">Chercher une série</label><input id="bank-q" name="bank_q" type="search" value="{{ $catalogSearch }}" placeholder="Titre ou ID pCloud"></div>
-        <div class="field"><label for="bank-skill">Épreuve du catalogue</label><select id="bank-skill" name="bank_skill">
-            <option value="">Toutes</option>
-            <option value="reading" @selected($catalogSkill === 'reading')>Compréhension écrite</option>
-            <option value="listening" @selected($catalogSkill === 'listening')>Compréhension orale</option>
-        </select></div>
-        <div class="field"><label for="bank-source">Source</label><select id="bank-source" name="bank_source">
-            <option value="">Toutes les sources</option>
-            <option value="pcloud" @selected($catalogSource === 'pcloud')>pCloud</option>
-            <option value="local" @selected($catalogSource === 'local')>Séries locales</option>
-        </select></div>
-        <button class="button button-outline" type="submit">Chercher</button>
-    </form>
-    <div class="table-wrap"><table>
-        <thead><tr><th>Test</th><th>Épreuve</th><th>Source</th><th>Questions</th><th>Tentatives</th><th>Publication</th><th>Accès par forfait</th></tr></thead>
-        <tbody>
-            @forelse ($catalog as $test)
-                <tr><td>{{ $test->title }}
-                    <br><a class="text-link" href="{{ route('admin.tests.editor', $test) }}">Gérer les questions</a>
-                    @if ($test->published)<br><a class="text-link" href="{{ route('tests.show', $test->slug) }}">Ouvrir le test</a>@endif
-                </td><td>{{ $test->skillLabel() }}</td>
-                    <td>{{ $test->pcloud_quiz_id !== null ? 'pCloud' : 'Locale' }}</td><td>{{ $test->questions_count }} / {{ $test->bank_questions_count }}</td>
-                    <td><a class="text-link" href="{{ route('admin.tests', ['test' => $test->id]) }}">{{ $test->attempts_count }}</a></td>
-                    <td>{{ $test->published ? 'Publié' : 'Brouillon' }}</td>
-                    <td>
-                        <details class="admin-test-plans">
-                            <summary>
-                                @if (! $test->restricted_to_plans)
-                                    Tous les forfaits
-                                @elseif ($test->plans->isNotEmpty())
-                                    {{ $test->plans->pluck('name')->join(', ') }}
-                                @else
-                                    Aucun forfait
-                                @endif
-                            </summary>
-                            <form method="POST" action="{{ route('admin.tests.plans.update', $test) }}">
-                                @csrf
-                                @method('PATCH')
-                                <div class="field">
-                                    <label for="plan-access-{{ $test->id }}">Accès à cette série</label>
-                                    <select id="plan-access-{{ $test->id }}" name="plan_access">
-                                        <option value="all" @selected(! $test->restricted_to_plans)>Tous les forfaits</option>
-                                        <option value="selected" @selected($test->restricted_to_plans)>Forfaits cochés ci-dessous</option>
-                                    </select>
-                                </div>
-                                <fieldset>
-                                    <legend>Forfaits autorisés</legend>
-                                    @foreach ($plans as $plan)
-                                        <label>
-                                            <input type="checkbox" name="plan_ids[]" value="{{ $plan->id }}" @checked($test->plans->contains($plan))>
-                                            {{ $plan->name }}
-                                        </label>
-                                    @endforeach
-                                </fieldset>
-                                <button class="button" type="submit">Enregistrer</button>
-                            </form>
-                        </details>
-                    </td>
-                </tr>
-            @empty
-                <tr><td colspan="7">Aucun test disponible.</td></tr>
-            @endforelse
-        </tbody>
-    </table></div>
-    {{ $catalog->links() }}
+
+    <nav class="adm-tabs" aria-label="Vue">
+        <a href="{{ route('admin.tests', ['view' => 'catalogue']) }}" @if ($view === 'catalogue') aria-current="page" @endif>
+            <span class="icon icon-library" aria-hidden="true"></span>Banque de tests <span class="adm-tab-count">{{ $catalog->total() }}</span>
+        </a>
+        <a href="{{ route('admin.tests') }}" @if ($view === 'attempts') aria-current="page" @endif>
+            <span class="icon icon-activity" aria-hidden="true"></span>Tentatives <span class="adm-tab-count">{{ $attempts->total() }}</span>
+        </a>
+    </nav>
+
+    @if ($view === 'attempts')
+        <section class="adm-card adm-card-flush">
+            <form method="GET" action="{{ route('admin.tests') }}" class="adm-toolbar" data-live-search="attempts-results">
+                <label class="adm-search">
+                    <span class="icon icon-search" aria-hidden="true"></span>
+                    <input name="q" type="search" value="{{ $search }}" placeholder="Nom ou e-mail du candidat…" aria-label="Rechercher un candidat" autocomplete="off">
+                    <span class="adm-spinner" aria-hidden="true"></span>
+                </label>
+                <div class="adm-select adm-select-wide">
+                    <select name="test" aria-label="Test">
+                        <option value="">Tous les tests</option>
+                        @foreach ($tests as $test)
+                            <option value="{{ $test->id }}" @selected($testId === $test->id)>{{ $test->title }}</option>
+                        @endforeach
+                    </select>
+                </div>
+                <div class="adm-select">
+                    <select name="plan" aria-label="Forfait">
+                        <option value="">Tous les forfaits</option>
+                        @foreach ($plans as $plan)
+                            <option value="{{ $plan->id }}" @selected($planId === $plan->id)>{{ $plan->name }}</option>
+                        @endforeach
+                    </select>
+                </div>
+                <div class="adm-segment" role="group" aria-label="Statut">
+                    @foreach (['' => 'Tous', 'in_progress' => 'En cours', 'submitted' => 'Terminés'] as $value => $label)
+                        <label><input type="radio" name="status" value="{{ $value }}" @checked($status === $value)><span>{{ $label }}</span></label>
+                    @endforeach
+                </div>
+                @if ($paymentId > 0)<input type="hidden" name="payment" value="{{ $paymentId }}">@endif
+                <button class="adm-btn adm-btn-primary adm-nojs" type="submit">Filtrer</button>
+            </form>
+            @if ($paymentId > 0)
+                <p class="adm-filter-note"><span class="icon icon-filter" aria-hidden="true"></span>Filtre actif · paiement nº {{ $paymentId }} <a class="adm-link" href="{{ route('admin.tests') }}">Tout afficher</a></p>
+            @endif
+            <div id="attempts-results" data-live-results aria-live="polite">
+                @include('admin.attempt-table')
+                {{ $attempts->links('admin.partials.pagination') }}
+            </div>
+        </section>
+    @else
+        <div class="adm-mini-stats">
+            <div><span class="icon icon-cloud" aria-hidden="true"></span><strong>{{ $pcloudCount }}</strong><small>séries importées de pCloud</small></div>
+            <div><span class="icon icon-info" aria-hidden="true"></span><small>Tout paiement confirmé ouvre les séries publiées. L’accès par forfait concerne les inscriptions sans paiement.</small></div>
+        </div>
+
+        <section class="adm-card adm-card-flush" id="catalogue">
+            <form method="GET" action="{{ route('admin.tests') }}" class="adm-toolbar" data-live-search="catalogue-results">
+                <input type="hidden" name="view" value="catalogue">
+                <label class="adm-search">
+                    <span class="icon icon-search" aria-hidden="true"></span>
+                    <input name="bank_q" type="search" value="{{ $catalogSearch }}" placeholder="Titre ou ID pCloud…" aria-label="Chercher une série" autocomplete="off">
+                    <span class="adm-spinner" aria-hidden="true"></span>
+                </label>
+                <div class="adm-segment" role="group" aria-label="Épreuve">
+                    @foreach (['' => 'Toutes', 'reading' => 'Écrite', 'listening' => 'Orale'] as $value => $label)
+                        <label><input type="radio" name="bank_skill" value="{{ $value }}" @checked($catalogSkill === $value)><span>{{ $label }}</span></label>
+                    @endforeach
+                </div>
+                <div class="adm-select">
+                    <select name="bank_source" aria-label="Source">
+                        <option value="">Toutes les sources</option>
+                        <option value="pcloud" @selected($catalogSource === 'pcloud')>pCloud</option>
+                        <option value="local" @selected($catalogSource === 'local')>Séries locales</option>
+                    </select>
+                </div>
+                <button class="adm-btn adm-btn-primary adm-nojs" type="submit">Chercher</button>
+            </form>
+
+            <div id="catalogue-results" data-live-results aria-live="polite">
+                <div class="adm-table-wrap">
+                    <table class="adm-table">
+                        <thead><tr><th>Série</th><th>Source</th><th>Questions</th><th class="is-num">Tentatives</th><th>Statut</th><th>Accès</th><th class="is-actions"><span class="sr-only">Actions</span></th></tr></thead>
+                        <tbody>
+                            @forelse ($catalog as $test)
+                                @php($ratio = $test->bank_questions_count > 0 ? round($test->questions_count * 100 / $test->bank_questions_count) : 0)
+                                <tr>
+                                    <td>
+                                        <a class="adm-series" href="{{ route('admin.tests.editor', $test) }}">
+                                            <span class="adm-series-icon {{ $test->skill === 'listening' ? 'is-listening' : '' }}"><span class="icon icon-{{ $test->skill === 'listening' ? 'headphones' : 'book-open' }}" aria-hidden="true"></span></span>
+                                            <span><strong>{{ $test->title }}</strong><small>{{ $test->skillLabel() }} · {{ $test->duration_minutes }} min</small></span>
+                                        </a>
+                                    </td>
+                                    <td>
+                                        @if ($test->pcloud_quiz_id !== null)
+                                            <span class="adm-pill pill-info"><span class="icon icon-cloud" aria-hidden="true"></span>pCloud</span>
+                                            <small class="adm-sub">ID {{ $test->pcloud_quiz_id }}</small>
+                                        @else
+                                            <span class="adm-pill pill-neutral">Locale</span>
+                                        @endif
+                                    </td>
+                                    <td>
+                                        <div class="adm-progress {{ $ratio === 100 ? 'is-full' : '' }}" title="{{ $test->questions_count }} disponibles sur {{ $test->bank_questions_count }}">
+                                            <span class="adm-progress-track"><span style="width: {{ $ratio }}%"></span></span>
+                                            <small>{{ $test->questions_count }} / {{ $test->bank_questions_count }}</small>
+                                        </div>
+                                    </td>
+                                    <td class="is-num"><a class="adm-count-link" href="{{ route('admin.tests', ['test' => $test->id]) }}">{{ $test->attempts_count }}</a></td>
+                                    <td>
+                                        @if ($test->published)
+                                            <span class="adm-pill pill-success"><span class="adm-dot is-on"></span>Publié</span>
+                                        @else
+                                            <span class="adm-pill pill-warning">Brouillon</span>
+                                        @endif
+                                    </td>
+                                    <td>
+                                        <details class="adm-menu adm-plan-menu">
+                                            <summary class="adm-plan-summary">
+                                                <span class="icon icon-key-round" aria-hidden="true"></span>
+                                                @if (! $test->restricted_to_plans)
+                                                    Tous les forfaits
+                                                @elseif ($test->plans->isNotEmpty())
+                                                    {{ \Illuminate\Support\Str::limit($test->plans->pluck('name')->join(', '), 28) }}
+                                                @else
+                                                    Aucun forfait
+                                                @endif
+                                                <span class="icon icon-chevron-down" aria-hidden="true"></span>
+                                            </summary>
+                                            <form class="adm-menu-panel adm-plan-form" method="POST" action="{{ route('admin.tests.plans.update', $test) }}">
+                                                @csrf
+                                                @method('PATCH')
+                                                <p class="adm-menu-title">Accès à « {{ \Illuminate\Support\Str::limit($test->title, 40) }} »</p>
+                                                <label class="adm-radio"><input type="radio" name="plan_access" value="all" @checked(! $test->restricted_to_plans)>Tous les forfaits</label>
+                                                <label class="adm-radio"><input type="radio" name="plan_access" value="selected" @checked($test->restricted_to_plans)>Forfaits cochés seulement</label>
+                                                <fieldset>
+                                                    <legend>Forfaits autorisés</legend>
+                                                    @foreach ($plans as $plan)
+                                                        <label class="adm-check"><input type="checkbox" name="plan_ids[]" value="{{ $plan->id }}" @checked($test->plans->contains($plan))>{{ $plan->name }}</label>
+                                                    @endforeach
+                                                </fieldset>
+                                                <button class="adm-btn adm-btn-primary adm-btn-sm" type="submit">Enregistrer</button>
+                                            </form>
+                                        </details>
+                                    </td>
+                                    <td class="is-actions">
+                                        <div class="adm-row-actions">
+                                            <a class="adm-icon-btn" href="{{ route('admin.tests.editor', $test) }}" title="Questions et images" aria-label="Questions de {{ $test->title }}"><span class="icon icon-images" aria-hidden="true"></span></a>
+                                            @if ($test->published)
+                                                <a class="adm-icon-btn" href="{{ route('tests.show', $test->slug) }}" target="_blank" rel="noopener" title="Ouvrir le test" aria-label="Ouvrir {{ $test->title }}"><span class="icon icon-external-link" aria-hidden="true"></span></a>
+                                            @endif
+                                        </div>
+                                    </td>
+                                </tr>
+                            @empty
+                                <tr><td colspan="7"><div class="adm-empty"><span class="icon icon-search" aria-hidden="true"></span><p>Aucune série ne correspond.</p></div></td></tr>
+                            @endforelse
+                        </tbody>
+                    </table>
+                </div>
+                {{ $catalog->links('admin.partials.pagination') }}
+            </div>
+        </section>
+    @endif
 @endsection

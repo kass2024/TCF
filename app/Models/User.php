@@ -42,7 +42,7 @@ class User extends Authenticatable
 
     public function activeEnrollment(?Test $test = null): ?Enrollment
     {
-        $enrollments = $this->enrollments()->active()->latest('starts_at');
+        $enrollments = $this->enrollments()->active()->latest('starts_at')->latest('id');
 
         if ($test?->restricted_to_plans) {
             $enrollments->where(fn (Builder $eligible) => $eligible

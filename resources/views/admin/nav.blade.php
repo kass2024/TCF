@@ -1,23 +1,43 @@
-<nav class="admin-sidebar-nav" aria-label="Administration">
-    <a href="{{ route('admin.dashboard') }}" @if (request()->routeIs('admin.dashboard')) aria-current="page" @endif>
-        <span class="icon icon-layout-dashboard" aria-hidden="true"></span>Tableau de bord
-    </a>
-    <a href="{{ route('admin.customers') }}" @if (request()->routeIs('admin.customers')) aria-current="page" @endif>
-        <span class="icon icon-users-round" aria-hidden="true"></span>Clients
-    </a>
-    <a href="{{ route('admin.payments') }}" @if (request()->routeIs('admin.payments')) aria-current="page" @endif>
-        <span class="icon icon-receipt-text" aria-hidden="true"></span>Paiements
-    </a>
-    <a href="{{ route('admin.enrollments') }}" @if (request()->routeIs('admin.enrollments')) aria-current="page" @endif>
-        <span class="icon icon-clipboard-list" aria-hidden="true"></span>Inscriptions et accès
-    </a>
-    <a href="{{ route('admin.tests') }}#catalogue" @if (request()->routeIs('admin.tests')) aria-current="page" @endif>
-        <span class="icon icon-book-open" aria-hidden="true"></span>Tests
-    </a>
-    <a href="{{ route('admin.settings') }}" @if (request()->routeIs('admin.settings')) aria-current="page" @endif>
-        <span class="icon icon-settings" aria-hidden="true"></span>Réglages
-    </a>
-    <a href="{{ route('home') }}">
-        <span class="icon icon-arrow-up-right" aria-hidden="true"></span>Voir le site
-    </a>
+@php
+    $pendingPayments = \App\Models\Enrollment::whereNotNull('payment_provider')->where('payment_status', 'pending')->count();
+    $draftSeries = \App\Models\Test::where('published', false)->count();
+    $testsView = request('view') === 'catalogue' || request()->routeIs('admin.tests.*', 'admin.questions.*') ? 'catalogue' : 'attempts';
+    $groups = [
+        'Pilotage' => [
+            ['admin.dashboard', [], 'layout-dashboard', 'Tableau de bord', request()->routeIs('admin.dashboard'), null],
+        ],
+        'Clients et ventes' => [
+            ['admin.customers', [], 'users-round', 'Clients', request()->routeIs('admin.customers'), null],
+            ['admin.payments', [], 'receipt-text', 'Paiements', request()->routeIs('admin.payments'), $pendingPayments ?: null],
+            ['admin.plans.index', [], 'tag', 'Forfaits', request()->routeIs('admin.plans.*'), null],
+            ['admin.enrollments', [], 'clipboard-list', 'Inscriptions et accès', request()->routeIs('admin.enrollments'), null],
+        ],
+        'Contenu pédagogique' => [
+            ['admin.tests', ['view' => 'catalogue'], 'library', 'Banque de tests', request()->routeIs('admin.tests', 'admin.tests.*', 'admin.questions.*') && $testsView === 'catalogue', $draftSeries ?: null],
+            ['admin.tests', [], 'activity', 'Tentatives', request()->routeIs('admin.tests') && $testsView === 'attempts', null],
+        ],
+        'Système' => [
+            ['admin.settings', [], 'settings', 'Réglages', request()->routeIs('admin.settings'), null],
+        ],
+    ];
+@endphp
+<nav class="adm-nav" aria-label="Administration">
+    @foreach ($groups as $label => $links)
+        <p class="adm-nav-label">{{ $label }}</p>
+        <ul>
+            @foreach ($links as [$route, $params, $icon, $text, $active, $count])
+                <li>
+                    <a href="{{ route($route, $params) }}" @if ($active) aria-current="page" @endif>
+                        <span class="icon icon-{{ $icon }}" aria-hidden="true"></span>
+                        <span class="adm-nav-text">{{ $text }}</span>
+                        @if ($count)<span class="adm-nav-count {{ $route === 'admin.payments' ? 'is-alert' : '' }}" title="{{ $route === 'admin.payments' ? 'Paiements en attente' : 'Brouillons' }}">{{ $count }}</span>@endif
+                    </a>
+                </li>
+            @endforeach
+        </ul>
+    @endforeach
+    <p class="adm-nav-label">Site public</p>
+    <ul>
+        <li><a href="{{ route('home') }}" target="_blank" rel="noopener"><span class="icon icon-arrow-up-right" aria-hidden="true"></span><span class="adm-nav-text">Voir le site</span></a></li>
+    </ul>
 </nav>

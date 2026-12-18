@@ -42,8 +42,7 @@
 <header class="site-header" data-site-header>
     <div class="container header-bar">
         <a class="brand" href="{{ route('home') }}" aria-label="Réussir TCF Canada, accueil">
-            <img src="{{ asset('media/logo-tcf-green.png') }}" alt="" width="74" height="48">
-            <span class="brand-word"><strong>Réussir</strong><span>TCF Canada</span></span>
+            <img class="brand-logo" src="{{ asset('media/logo-reussir.png') }}" alt="Réussir TCF-TEF Canada" width="900" height="300">
         </a>
 
         <nav class="primary-nav" aria-label="Navigation principale" data-desktop-nav>
@@ -168,8 +167,7 @@
 <aside class="drawer" id="mobile-menu" aria-label="Menu" data-drawer hidden>
     <div class="drawer-head">
         <a class="brand" href="{{ route('home') }}" aria-label="Réussir TCF Canada, accueil">
-            <img src="{{ asset('media/logo-tcf-green.png') }}" alt="" width="62" height="40">
-            <span class="brand-word"><strong>Réussir</strong><span>TCF Canada</span></span>
+            <img class="brand-logo" src="{{ asset('media/logo-reussir.png') }}" alt="Réussir TCF-TEF Canada" width="900" height="300">
         </a>
         <button class="icon-btn" type="button" aria-label="Fermer le menu" data-drawer-close><span class="icon icon-x" aria-hidden="true"></span></button>
     </div>

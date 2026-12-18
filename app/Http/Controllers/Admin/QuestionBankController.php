@@ -45,7 +45,7 @@ class QuestionBankController
             'title' => $test->title,
             'test' => $test,
             'editable' => $this->isEditable($test),
-            'questions' => $test->bankQuestions()->with('options')->paginate(25),
+            'questions' => $test->bankQuestions()->with('options')->paginate(100),
         ]);
     }
 
@@ -177,6 +177,32 @@ class QuestionBankController
         }
 
         return redirect()->route('admin.tests.editor', $test)->with('status', 'Question enregistrée.');
+    }
+
+    /**
+     * Quick image replacement from the series page (draft series only).
+     * The previous file is kept: revisions may still point to it.
+     */
+    public function image(Request $request, Test $test, Question $question): RedirectResponse
+    {
+        $request->validate([
+            'image_upload' => ['required', 'file', 'mimes:jpeg,png,webp,gif', 'max:12288'],
+        ]);
+
+        $path = $request->file('image_upload')->store('question-media', 'local');
+        abort_unless(is_string($path), 500);
+
+        try {
+            DB::transaction(function () use ($test, $question, $path): void {
+                $row = $this->lockEditable($test)->bankQuestions()->findOrFail($question->id);
+                $row->update(['image' => $path]);
+            }, 3);
+        } catch (Throwable $error) {
+            Storage::disk('local')->delete($path);
+            throw $error;
+        }
+
+        return back()->with('status', 'Image de la question '.$question->position.' mise à jour.');
     }
 
     public function destroy(Test $test, Question $question): RedirectResponse

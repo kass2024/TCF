@@ -13,18 +13,21 @@ class PlanSeeder extends Seeder
 
         foreach (config('tcf.groups', []) as $groupKey => $group) {
             foreach ($group['plans'] as $plan) {
-                Plan::updateOrCreate(['slug' => $plan['slug']], [
+                $package = Plan::firstOrNew(['slug' => $plan['slug']], [
                     'name' => $plan['name'],
-                    'group_key' => $groupKey,
                     'price_cents' => (int) round(((float) str_replace(',', '.', $plan['price'])) * 100),
-                    'currency' => 'cad',
                     'duration_days' => $this->durationInDays($plan['duration']),
                     'duration_label' => $plan['duration'],
+                ]);
+
+                $package->fill([
+                    'group_key' => $groupKey,
+                    'currency' => 'cad',
                     'usage_limit' => $this->usageLimit($plan['duration']),
-                    'features' => $this->features($plan),
+                    'features' => $this->features($plan, $package->duration_label ?? $package->accessDurationLabel()),
                     'active' => true,
                     'sort' => $sort++,
-                ]);
+                ])->save();
             }
         }
     }
@@ -47,13 +50,13 @@ class PlanSeeder extends Seeder
         return preg_match('/(\d+)\s*usages?/u', $label, $matches) ? (int) $matches[1] : null;
     }
 
-    private function features(array $plan): array
+    private function features(array $plan, string $durationLabel): array
     {
         $features = [];
 
         if (isset($plan['sessions'])) {
             $features[] = $plan['sessions'].' séances d’expression orale et d’expression écrite.';
-            $features[] = 'Durée de la formation : '.$plan['duration'].' (extensive), du lundi au samedi.';
+            $features[] = 'Durée de la formation : '.$durationLabel.' (extensive), du lundi au samedi.';
             $features[] = 'Entraînement sur des sujets adaptés au TCF Canada, niveau C1/C2.';
             $features[] = 'Cours théoriques, exercices et correction approfondie des rédactions.';
         }
@@ -71,7 +74,7 @@ class PlanSeeder extends Seeder
         }
 
         if (! isset($plan['sessions'])) {
-            $features[] = 'Accès : '.$plan['duration'].'.';
+            $features[] = 'Accès : '.(($plan['simulator'] ?? false) ? $plan['duration'] : $durationLabel).'.';
         }
 
         return $features;

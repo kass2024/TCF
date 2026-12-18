@@ -1,0 +1,5 @@
+Logos officiels des moyens de paiement
+
+Déposez ici les fichiers fournis par les prestataires, ils s affichent automatiquement sur la page de paiement :
+- stripe.svg (ou stripe.png)
+- momo.svg (ou momo.png, mtn-momo.svg, mtn-momo.png)

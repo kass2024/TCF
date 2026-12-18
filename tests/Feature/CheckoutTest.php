@@ -56,6 +56,75 @@ class CheckoutTest extends TestCase
         $this->assertSame(1, Enrollment::count());
     }
 
+    public function test_active_member_can_upgrade_and_keep_access_until_confirmation(): void
+    {
+        $user = User::factory()->create();
+        $current = $this->enroll($user, $this->makePlan(['name' => 'Essentiel']), [
+            'payment_provider' => 'stripe',
+            'payment_status' => 'paid',
+        ]);
+        $originalExpiry = $current->expires_at->toDateTimeString();
+        $upgrade = $this->makePlan(['name' => 'Premium', 'price_cents' => 14999, 'duration_days' => 45]);
+        $anotherPlan = $this->makePlan(['name' => 'Platinum', 'price_cents' => 19999]);
+        $test = $this->makeTest();
+        $stripe = new class extends StripeClient
+        {
+            public bool $paid = false;
+
+            public function isConfigured(): bool
+            {
+                return true;
+            }
+
+            public function createCheckoutSession(array $payload): array
+            {
+                if ($payload['line_items'][0]['price_data']['unit_amount'] !== 14999) {
+                    throw new \LogicException('Checkout must use the listed upgrade price.');
+                }
+
+                return ['id' => 'cs_test_upgrade', 'url' => 'https://checkout.stripe.com/c/cs_test_upgrade'];
+            }
+
+            public function retrieveCheckoutSession(string $id): array
+            {
+                return [
+                    'id' => $id, 'status' => $this->paid ? 'complete' : 'open',
+                    'payment_status' => $this->paid ? 'paid' : 'unpaid',
+                    'amount_total' => 14999, 'currency' => 'cad', 'livemode' => false,
+                    'url' => 'https://checkout.stripe.com/c/cs_test_upgrade',
+                ];
+            }
+        };
+        $this->app->instance(StripeClient::class, $stripe);
+
+        $this->actingAs($user)->get(route('dashboard'))->assertOk()
+            ->assertSee('Vue d’ensemble')->assertSee('Essentiel')->assertSee(route('member.billing'), false);
+        $this->get(route('member.tests'))->assertOk()->assertSee($test->title)->assertSee('Commencer');
+        $this->get(route('member.results'))->assertOk();
+        $this->get(route('member.plans'))->assertOk()->assertSee('Essentiel')
+            ->assertSee(route('forfait', $upgrade->slug), false);
+        $this->get(route('forfait', $upgrade->slug))->assertOk()->assertSee('Essentiel');
+        $this->post(route('checkout', $upgrade->slug))->assertRedirect('https://checkout.stripe.com/c/cs_test_upgrade');
+
+        $pending = $user->enrollments()->where('plan_id', $upgrade->id)->sole();
+        $this->assertSame($current->id, $pending->upgrade_from_id);
+        $this->assertSame($current->id, $user->activeEnrollment()->id);
+        $this->post(route('checkout', $anotherPlan->slug))->assertRedirect(route('member.billing'));
+        $this->assertDatabaseCount('enrollments', 2);
+        $this->post(route('member.payments.resume', $pending))->assertRedirect('https://checkout.stripe.com/c/cs_test_upgrade');
+
+        $stripe->paid = true;
+        $this->post(route('member.payments.refresh', $pending))->assertRedirect(route('member.billing'));
+        $this->assertSame($pending->id, $user->activeEnrollment()->id);
+        $this->assertSame($originalExpiry, $current->fresh()->expires_at->toDateTimeString());
+        $this->assertTrue($pending->fresh()->expires_at->equalTo($pending->fresh()->starts_at->addDays(45)));
+        $this->get(route('member.billing'))->assertOk()->assertSee('Premium')
+            ->assertSee('Mise à niveau depuis Essentiel')->assertSee('cs_test_upgrade');
+
+        $this->actingAs(User::factory()->create())->post(route('member.payments.refresh', $pending))->assertNotFound();
+        $this->post(route('member.payments.resume', $pending))->assertNotFound();
+    }
+
     public function test_repeated_checkout_resumes_the_original_stripe_session(): void
     {
         $user = User::factory()->create();

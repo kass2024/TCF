@@ -1,7 +1,7 @@
 <footer class="site-footer">
     <div class="container footer-grid">
         <div class="footer-brand">
-            <img src="{{ asset('media/logo-tcf-green.png') }}" alt="Réussir TCF Canada" width="118" height="76" loading="lazy">
+            <img class="footer-logo" src="{{ asset('media/logo-reussir-white.png') }}" alt="Réussir TCF-TEF Canada" width="900" height="300" loading="lazy">
             <p>Plateforme de préparation au TCF Canada avec des tests, des sujets récents et des formations.</p>
             <a href="{{ route('page', 'contactez-nous') }}#coordonnees">{{ config('tcf.phone') }}</a>
             <a href="mailto:{{ config('tcf.email') }}">{{ config('tcf.email') }}</a>

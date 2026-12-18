@@ -7,7 +7,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="description" content="@yield('description', 'Préparez les quatre épreuves du TCF Canada avec des sujets récents, des tests et des formations.')">
     <title>{{ $title }} | Réussir TCF Canada</title>
-    <link rel="icon" href="{{ asset('media/logo-tcf-green.png') }}" type="image/png">
+    <link rel="icon" href="{{ asset('media/favicon.png') }}" type="image/png">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="@yield('body-class')">

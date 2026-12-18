@@ -23,6 +23,9 @@ class DashboardController
             'paid' => (clone $recordedPayments)->whereIn('payment_status', $confirmedStatuses)->count(),
             'tests' => Test::published()->count(),
             'attempts' => Attempt::where('status', Attempt::STATUS_SUBMITTED)->count(),
+            'in_progress' => Attempt::where('status', Attempt::STATUS_IN_PROGRESS)->count(),
+            'drafts' => Test::where('published', false)->count(),
+            'new_customers' => User::where('role', 'student')->where('created_at', '>=', now()->subDays(7))->count(),
         ];
 
         $confirmed = (clone $recordedPayments)->whereNotNull('paid_at')

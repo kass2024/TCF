@@ -21,7 +21,7 @@
         </section>
     @elseif ($page['skill'] === 'ecoute')
         @include('partials.listening-preparation')
-        @include('partials.plans', ['groupId' => 'entrainement', 'group' => config('tcf.groups.entrainement')])
+        @include('partials.plans', ['groupId' => 'entrainement'])
     @else
         @php($guide = config('library.practice.'.$page['skill']))
         @include('partials.banner', ['intro' => $guide['format']])
@@ -42,6 +42,6 @@
                 </div>
             </div>
         </section>
-        @include('partials.plans', ['groupId' => 'entrainement', 'group' => config('tcf.groups.entrainement')])
+        @include('partials.plans', ['groupId' => 'entrainement'])
     @endif
 @endsection

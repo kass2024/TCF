@@ -53,7 +53,7 @@
         </div>
     </section>
     <section class="section section-tinted"><div class="container">@include('partials.skills')</div></section>
-    @foreach (config('tcf.groups') as $groupId => $group)
+    @foreach (\App\Support\PlanCatalog::groups() as $groupId => $group)
         @include('partials.plans', ['groupId' => $groupId, 'group' => $group])
     @endforeach
 @endsection

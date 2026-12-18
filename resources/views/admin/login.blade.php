@@ -1,35 +1,47 @@
 @extends('layouts.admin')
 
 @section('sign-in')
-    <section class="admin-login-panel">
-        <a class="admin-brand" href="{{ route('home') }}">
-            <span class="admin-brand-icon icon icon-shield-check" aria-hidden="true"></span>
-            <span><strong>Réussir TCF Canada</strong><small>Administration</small></span>
-        </a>
+    <div class="adm-auth-split">
+        <aside class="adm-auth-brand">
+            <img class="adm-auth-logo" src="{{ asset('media/logo-reussir-white.png') }}" alt="Réussir TCF-TEF Canada" width="900" height="300">
+            <div>
+                <h2>Espace d’administration</h2>
+                <p>Clients, paiements, inscriptions et banque de tests, réunis au même endroit.</p>
+            </div>
+            <ul>
+                <li><span class="icon icon-shield-check" aria-hidden="true"></span>Accès réservé aux administrateurs</li>
+                <li><span class="icon icon-library" aria-hidden="true"></span>Banque de questions avec images et audios</li>
+                <li><span class="icon icon-receipt-text" aria-hidden="true"></span>Suivi Stripe et MoPay</li>
+            </ul>
+        </aside>
 
-        <div class="admin-login-card">
+        <section class="adm-auth-card">
+            <img class="adm-auth-logo-dark" src="{{ asset('media/logo-reussir.png') }}" alt="Réussir TCF-TEF Canada" width="900" height="300">
             <h1>Connexion administrateur</h1>
             @auth
-                <p class="auth-sub">Vous êtes connecté à un compte candidat. Déconnectez-vous pour utiliser votre compte administrateur.</p>
-                <form method="POST" action="{{ route('logout', ['vers' => 'administration']) }}" class="auth-form">
+                <p class="adm-muted">Vous êtes connecté à un compte candidat. Déconnectez-vous pour utiliser votre compte administrateur.</p>
+                <form method="POST" action="{{ route('logout', ['vers' => 'administration']) }}" class="adm-form">
                     @csrf
-                    <button class="button auth-submit" type="submit">Changer de compte</button>
+                    <button class="adm-btn adm-btn-primary adm-btn-block" type="submit">Changer de compte</button>
                 </form>
             @else
-                <form method="POST" action="{{ route('admin.login.store') }}" class="auth-form">
+                <p class="adm-muted">Saisissez vos identifiants pour continuer.</p>
+                <form method="POST" action="{{ route('admin.login.store') }}" class="adm-form auth-form">
                     @csrf
                     @if ($errors->any())
-                        <p class="form-alert" role="alert">{{ $errors->first() }}</p>
+                        <div class="adm-banner is-danger" role="alert"><span class="icon icon-circle-alert" aria-hidden="true"></span><div><p>{{ $errors->first() }}</p></div></div>
                     @endif
-                    <div class="field">
+                    <div class="field adm-field adm-field-full">
                         <label for="admin-email">Adresse e-mail</label>
                         <input id="admin-email" name="email" type="email" value="{{ old('email') }}" autocomplete="username" required autofocus>
                     </div>
-                    <x-auth-password name="password" label="Mot de passe" autocomplete="current-password" />
-                    <button class="button auth-submit" type="submit">Accéder au tableau de bord</button>
+                    <div class="adm-field-full">
+                        <x-auth-password name="password" label="Mot de passe" autocomplete="current-password" />
+                    </div>
+                    <button class="adm-btn adm-btn-primary adm-btn-block adm-field-full" type="submit"><span class="icon icon-log-in" aria-hidden="true"></span>Accéder au tableau de bord</button>
                 </form>
-                <p class="auth-note"><a class="text-link" href="{{ route('login') }}">Connexion candidat</a></p>
+                <p class="adm-auth-note"><a class="adm-link" href="{{ route('login') }}">Connexion candidat</a> · <a class="adm-link" href="{{ route('home') }}">Retour au site</a></p>
             @endauth
-        </div>
-    </section>
+        </section>
+    </div>
 @endsection

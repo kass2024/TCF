@@ -36,6 +36,47 @@ class PcloudQuestionBankTest extends TestCase
             ->assertViewHas('catalog', fn ($catalog) => $catalog->total() === 1 && $catalog->first()->id === $local->id);
     }
 
+    public function test_paid_members_see_all_published_series_in_the_client_bank_without_pagination(): void
+    {
+        foreach (range(1, 16) as $number) {
+            $this->makeTest([
+                'title' => 'Série orale importée '.$number,
+                'skill' => 'listening',
+                'pcloud_quiz_id' => 100 + $number,
+                'sort' => $number,
+            ]);
+        }
+
+        $assignedPlan = $this->makePlan();
+        $last = $this->makeTest([
+            'title' => 'Série écrite importée finale',
+            'skill' => 'reading',
+            'pcloud_quiz_id' => 200,
+            'restricted_to_plans' => true,
+            'sort' => 1000,
+        ]);
+        $last->plans()->attach($assignedPlan);
+        $draft = $this->makeTest(['title' => 'Série importée brouillon', 'published' => false]);
+
+        foreach (['stripe' => 'formations', 'mopay' => 'simulateur'] as $provider => $group) {
+            $student = User::factory()->create();
+            $this->enroll($student, $this->makePlan(['group_key' => $group]), [
+                'payment_provider' => $provider, 'payment_status' => 'paid',
+            ]);
+
+            $this->actingAs($student)->get(route('member.tests'))->assertOk()
+                ->assertSee('17 séries · 17 questions disponibles')
+                ->assertSee('Série orale importée 16')->assertSee($last->title)
+                ->assertSee(route('tests.show', $last->slug), false)
+                ->assertDontSee($draft->title);
+            $this->get(route('tests.show', $last->slug))->assertOk();
+        }
+
+        $this->get(route('member.tests', ['skill' => 'reading', 'q' => 'finale']))->assertOk()
+            ->assertSee('1 série · 1 question disponible')
+            ->assertSee($last->title)->assertDontSee('Série orale importée 16');
+    }
+
     public function test_confirmed_active_payment_unlocks_package_restricted_questions_and_private_media(): void
     {
         Storage::fake('local');

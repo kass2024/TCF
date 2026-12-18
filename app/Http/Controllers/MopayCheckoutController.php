@@ -21,7 +21,7 @@ class MopayCheckoutController
     {
         abort_unless($plan->active, 404);
         $user = $request->user();
-        if ($user->hasPlatformAccess()) {
+        if ($user->isAdmin() || ! $plan->canBePurchased($user->activeEnrollment())) {
             return redirect()->route('dashboard');
         }
 
@@ -56,6 +56,10 @@ class MopayCheckoutController
             return redirect()->route('dashboard');
         }
         if (! $payment->wasRecentlyCreated) {
+            if ($payment->payment_provider !== 'mopay' || $payment->plan_id !== $plan->id) {
+                return redirect()->route('member.billing')->with('status', 'Un paiement est déjà en attente. Vérifiez son statut avant de payer à nouveau.');
+            }
+
             return redirect()->route('mopay.payment', $payment);
         }
         $status = $mopay->start($payment, $phone);

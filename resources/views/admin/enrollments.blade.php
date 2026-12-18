@@ -1,64 +1,78 @@
 @extends('layouts.admin')
 
 @section('content')
-    <div class="section-heading dash-heading">
-        <h1>Inscriptions et accès</h1>
-        <p>Recherchez un client, filtrez par statut et ajustez un accès en cas de besoin.</p>
+    @php
+        $statusLabels = ['pending' => 'En attente', 'active' => 'Actif', 'expired' => 'Expiré', 'cancelled' => 'Annulé', 'refunded' => 'Remboursé'];
+        $statusTone = ['pending' => 'pill-warning', 'active' => 'pill-success', 'expired' => 'pill-neutral', 'cancelled' => 'pill-neutral', 'refunded' => 'pill-danger'];
+    @endphp
+    <div class="adm-page-head">
+        <div>
+            <h1>Inscriptions et accès</h1>
+            <p>Recherchez un client, filtrez par statut et ajustez un accès en cas de besoin.</p>
+        </div>
+        <span class="adm-chip"><span class="icon icon-clipboard-list" aria-hidden="true"></span>{{ number_format($enrollments->total(), 0, ',', ' ') }} inscription{{ $enrollments->total() > 1 ? 's' : '' }}</span>
     </div>
 
-    <form method="GET" action="{{ route('admin.enrollments') }}" class="admin-filters">
-        <div class="field">
-            <label for="q">Recherche</label>
-            <input id="q" name="q" type="search" value="{{ $search }}" placeholder="E-mail ou nom">
-        </div>
-        <div class="field">
-            <label for="statut">Statut</label>
-            <select id="statut" name="statut">
-                <option value="">Tous</option>
-                @foreach (['pending', 'active', 'expired', 'cancelled', 'refunded'] as $option)
-                    <option value="{{ $option }}" @selected($status === $option)>{{ ucfirst($option) }}</option>
+    <section class="adm-card adm-card-flush">
+        <form method="GET" action="{{ route('admin.enrollments') }}" class="adm-toolbar" data-live-search="enrollments-results">
+            <label class="adm-search">
+                <span class="icon icon-search" aria-hidden="true"></span>
+                <input name="q" type="search" value="{{ $search }}" placeholder="E-mail ou nom…" aria-label="Rechercher une inscription" autocomplete="off">
+                <span class="adm-spinner" aria-hidden="true"></span>
+            </label>
+            <div class="adm-segment" role="group" aria-label="Statut">
+                <label><input type="radio" name="statut" value="" @checked($status === '')><span>Tous</span></label>
+                @foreach ($statusLabels as $option => $label)
+                    <label><input type="radio" name="statut" value="{{ $option }}" @checked($status === $option)><span>{{ $label }}</span></label>
                 @endforeach
-            </select>
+            </div>
+            <button class="adm-btn adm-btn-primary adm-nojs" type="submit">Filtrer</button>
+        </form>
+
+        <div id="enrollments-results" data-live-results aria-live="polite">
+            <div class="adm-table-wrap">
+                <table class="adm-table">
+                    <thead><tr><th>Client</th><th>Forfait</th><th>Montant</th><th>Statut</th><th>Période d’accès</th><th class="is-actions">Actions</th></tr></thead>
+                    <tbody>
+                        @forelse ($enrollments as $enrollment)
+                            @php($effective = $enrollment->effectiveStatus())
+                            <tr>
+                                <td>
+                                    <div class="adm-person">
+                                        <span class="adm-avatar adm-avatar-sm" aria-hidden="true">{{ mb_strtoupper(mb_substr($enrollment->user?->name ?? '?', 0, 1)) }}</span>
+                                        <span><strong>{{ $enrollment->user?->name ?? 'Compte supprimé' }}</strong><small>{{ $enrollment->user?->email }}</small></span>
+                                    </div>
+                                </td>
+                                <td><strong class="adm-cell-strong">{{ $enrollment->plan?->name ?? '—' }}</strong></td>
+                                <td><span class="adm-amount">{{ number_format($enrollment->amount_cents / 100, 2, ',', ' ') }} $</span></td>
+                                <td><span class="adm-pill {{ $statusTone[$effective] ?? 'pill-neutral' }}">{{ $statusLabels[$effective] ?? ucfirst($effective) }}</span></td>
+                                <td>
+                                    <span class="adm-period">
+                                        {{ $enrollment->starts_at?->translatedFormat('j M Y') ?? '—' }}
+                                        <span class="icon icon-arrow-right" aria-hidden="true"></span>
+                                        {{ $enrollment->expires_at?->translatedFormat('j M Y') ?? 'Sans fin' }}
+                                    </span>
+                                </td>
+                                <td class="is-actions">
+                                    <details class="adm-menu">
+                                        <summary class="adm-btn adm-btn-sm adm-btn-outline">Gérer <span class="icon icon-chevron-down" aria-hidden="true"></span></summary>
+                                        <form method="POST" action="{{ route('admin.enrollments.update', $enrollment) }}" class="adm-menu-panel">
+                                            @csrf
+                                            @method('PATCH')
+                                            <button name="action" value="activate" type="submit"><span class="icon icon-circle-check" aria-hidden="true"></span>Activer l’accès</button>
+                                            <button name="action" value="cancel" type="submit"><span class="icon icon-circle-slash" aria-hidden="true"></span>Annuler l’inscription</button>
+                                            <button class="is-danger" name="action" value="refund" type="submit" data-confirm="Retirer l’accès de {{ $enrollment->user?->name }} après remboursement ?"><span class="icon icon-undo-2" aria-hidden="true"></span>Retirer après remboursement</button>
+                                        </form>
+                                    </details>
+                                </td>
+                            </tr>
+                        @empty
+                            <tr><td colspan="6"><div class="adm-empty"><span class="icon icon-search" aria-hidden="true"></span><p>Aucune inscription ne correspond à cette recherche.</p></div></td></tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
+            {{ $enrollments->links('admin.partials.pagination') }}
         </div>
-        <button class="button" type="submit">Filtrer</button>
-    </form>
-
-    <div class="table-wrap">
-        <table>
-            <thead>
-                <tr><th>Client</th><th>Forfait</th><th>Montant</th><th>Statut</th><th>Accès</th><th>Actions</th></tr>
-            </thead>
-            <tbody>
-                @forelse ($enrollments as $enrollment)
-                    <tr>
-                        <td>
-                            {{ $enrollment->user?->name ?? 'Compte supprimé' }}<br>
-                            <small>{{ $enrollment->user?->email }}</small>
-                        </td>
-                        <td>{{ $enrollment->plan?->name ?? '—' }}</td>
-                        <td>{{ number_format($enrollment->amount_cents / 100, 2, ',', ' ') }} $</td>
-                        <td><span class="badge {{ $enrollment->isCurrentlyActive() ? 'badge-success' : 'badge-warning' }}">{{ ucfirst($enrollment->effectiveStatus()) }}</span></td>
-                        <td>
-                            {{ $enrollment->starts_at?->translatedFormat('j M Y') ?? '—' }}
-                            →
-                            {{ $enrollment->expires_at?->translatedFormat('j M Y') ?? '—' }}
-                        </td>
-                        <td>
-                            <form method="POST" action="{{ route('admin.enrollments.update', $enrollment) }}" class="admin-actions">
-                                @csrf
-                                @method('PATCH')
-                                <button name="action" value="activate" type="submit">Activer</button>
-                                <button name="action" value="cancel" type="submit">Annuler</button>
-                                <button name="action" value="refund" type="submit">Retirer l’accès après remboursement</button>
-                            </form>
-                        </td>
-                    </tr>
-                @empty
-                    <tr><td colspan="6">Aucune inscription ne correspond à cette recherche.</td></tr>
-                @endforelse
-            </tbody>
-        </table>
-    </div>
-
-    {{ $enrollments->links() }}
+    </section>
 @endsection

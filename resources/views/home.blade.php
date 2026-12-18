@@ -10,6 +10,7 @@
         'ecriture' => ['3 tâches', '60 min'],
         'oral' => ['3 tâches', '12 min'],
     ];
+    $planGroups = \App\Support\PlanCatalog::groups();
     $groupLabels = [
         'formations' => ['Formations', 'Séances avec un formateur', 'graduation-cap'],
         'entrainement' => ['Entraînement', 'Tests CE / CO en ligne', 'clipboard-check'],
@@ -216,7 +217,7 @@
 
         <div class="h-tabs" data-tabs>
             <div class="h-tablist" role="tablist" aria-label="Types de forfaits">
-                @foreach (config('tcf.groups') as $groupId => $group)
+                @foreach (array_keys($planGroups) as $groupId)
                     <button type="button" role="tab" id="tab-{{ $groupId }}" aria-controls="{{ $groupId }}" aria-selected="{{ $loop->first ? 'true' : 'false' }}">
                         <span class="icon icon-{{ $groupLabels[$groupId][2] }}" aria-hidden="true"></span>
                         <span><strong>{{ $groupLabels[$groupId][0] }}</strong><small>{{ $groupLabels[$groupId][1] }}</small></span>
@@ -224,7 +225,7 @@
                 @endforeach
             </div>
 
-            @foreach (config('tcf.groups') as $groupId => $group)
+            @foreach ($planGroups as $groupId => $group)
                 <div class="h-tabpanel" id="{{ $groupId }}" data-anchor="{{ $groupId }}" role="tabpanel" aria-labelledby="tab-{{ $groupId }}">
                     <h3 class="h-tabpanel-title">{{ $groupLabels[$groupId][0] }}</h3>
                     <p class="h-tabpanel-lead">{{ $group['description'] }}</p>
@@ -235,14 +236,14 @@
                             <article class="h-plan @if($featured) is-featured @endif">
                                 @if ($featured)<span class="h-plan-flag">Le plus populaire</span>@endif
                                 <h4>{{ $plan['name'] }}</h4>
-                                <p class="h-plan-duration">{{ isset($plan['sessions']) ? $plan['sessions'].' séances · '.$plan['duration'] : 'Accès : '.$plan['duration'] }}</p>
+                                <p class="h-plan-duration">{{ isset($plan['sessions']) ? $plan['sessions'].' séances · '.$plan['access_duration'] : 'Accès : '.$plan['access_duration'] }}</p>
                                 <div class="h-plan-price" aria-label="{{ $plan['price'] }} dollars">
                                     <span aria-hidden="true">$</span><strong aria-hidden="true">{{ $dollars }}</strong><span aria-hidden="true">,{{ $cents }}</span>
                                 </div>
                                 <ul class="h-plan-list">
                                     @isset($plan['sessions'])
                                         <li><strong>{{ $plan['sessions'] }} séances</strong> d’expression orale et écrite</li>
-                                        <li>Durée : {{ $plan['duration'] }} · du lundi au samedi</li>
+                                        <li>Durée : {{ $plan['access_duration'] }} · du lundi au samedi</li>
                                         <li>Sujets d’examen niveau avancé (C1/C2)</li>
                                         <li>Cours, exercices et correction approfondie</li>
                                     @endisset

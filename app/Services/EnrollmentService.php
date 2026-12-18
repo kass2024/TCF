@@ -12,14 +12,25 @@ class EnrollmentService
     public function reserveCheckout(User $user, Plan $plan, string $provider, array $payment): ?Enrollment
     {
         return DB::transaction(function () use ($user, $plan, $provider, $payment): ?Enrollment {
-            $user->newQuery()->whereKey($user->id)->lockForUpdate()->firstOrFail();
-            if ($user->hasPlatformAccess()) {
+            $user = $user->newQuery()->whereKey($user->id)->lockForUpdate()->firstOrFail();
+            $current = $user->activeEnrollment();
+            if ($user->isAdmin() || ! $plan->canBePurchased($current)) {
                 return null;
             }
 
-            return $user->enrollments()->awaitingPayment()->where('plan_id', $plan->id)
-                ->where('payment_provider', $provider)->latest()->first()
-                ?? $this->startPending($user, $plan, $provider, $payment);
+            $pending = $user->enrollments()->openPayment()
+                ->when($current === null, fn ($query) => $query->whereNotNull('upgrade_from_id'))
+                ->latest('id')->first();
+
+            if ($pending === null && $current === null) {
+                $pending = $user->enrollments()->awaitingPayment()->where('plan_id', $plan->id)
+                    ->where('payment_provider', $provider)->latest('id')->first();
+            }
+
+            return $pending ?? $this->startPending($user, $plan, $provider, [
+                ...$payment,
+                'upgrade_from_id' => $current?->id,
+            ]);
         }, 3);
     }
 
@@ -30,19 +41,23 @@ class EnrollmentService
             'status' => Enrollment::STATUS_PENDING,
             'amount_cents' => $plan->price_cents,
             'currency' => $plan->currency,
-            'metadata' => ['group' => $plan->group_key],
             'payment_provider' => $provider,
             'payment_status' => 'pending',
             'payment_currency' => $plan->currency,
             'payment_amount_minor' => $plan->price_cents,
             ...$payment,
+            'metadata' => [
+                'group' => $plan->group_key,
+                ...($payment['metadata'] ?? []),
+                'duration_days' => $plan->duration_days,
+            ],
         ]);
     }
 
     public function activate(Enrollment $enrollment): Enrollment
     {
         $startsAt = now();
-        $duration = $enrollment->plan->duration_days;
+        $duration = $enrollment->metadata['duration_days'] ?? $enrollment->plan->duration_days;
         $enrollment->forceFill([
             'status' => Enrollment::STATUS_ACTIVE,
             'starts_at' => $startsAt,

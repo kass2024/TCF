@@ -9,6 +9,12 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Test extends Model
 {
+    public const SKILL_LABELS = [
+        'listening' => 'Compréhension orale',
+        'reading' => 'Compréhension écrite',
+        'grammar' => 'Structures de la langue',
+    ];
+
     protected $fillable = [
         'slug', 'title', 'skill', 'description', 'duration_minutes',
         'level', 'pass_score', 'published', 'sort', 'restricted_to_plans', 'pcloud_quiz_id', 'revision_of_id',
@@ -64,11 +70,6 @@ class Test extends Model
 
     public function skillLabel(): string
     {
-        return match ($this->skill) {
-            'listening' => 'Compréhension orale',
-            'reading' => 'Compréhension écrite',
-            'grammar' => 'Structures de la langue',
-            default => ucfirst($this->skill),
-        };
+        return self::SKILL_LABELS[$this->skill] ?? ucfirst($this->skill);
     }
 }

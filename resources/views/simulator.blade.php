@@ -36,5 +36,5 @@
             </div>
         </div>
     </section>
-    @include('partials.plans', ['groupId' => 'simulateur', 'group' => config('tcf.groups.simulateur')])
+    @include('partials.plans', ['groupId' => 'simulateur'])
 @endsection

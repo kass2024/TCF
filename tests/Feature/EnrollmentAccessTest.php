@@ -60,6 +60,8 @@ class EnrollmentAccessTest extends TestCase
 
         $this->actingAs($candidate)->get(route('dashboard'))->assertOk()
             ->assertSee($shared->title)->assertDontSee($restricted->title);
+        $this->get(route('member.tests'))->assertOk()
+            ->assertSee($shared->title)->assertDontSee($restricted->title);
         $this->getJson(route('api.tests.index'))->assertOk()
             ->assertJsonCount(1, 'data')->assertJsonPath('data.0.slug', $shared->slug);
         $this->get(route('tests.show', $restricted->slug))->assertRedirect(route('dashboard'))

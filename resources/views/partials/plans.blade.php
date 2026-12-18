@@ -1,3 +1,5 @@
+@php($group ??= \App\Support\PlanCatalog::groups()[$groupId] ?? null)
+@if ($group)
 <section id="{{ $groupId }}" class="pricing" aria-labelledby="{{ $groupId }}-title">
     <div class="container pricing-container">
         <div class="pricing-heading">
@@ -34,12 +36,12 @@
                             <sup aria-hidden="true">$</sup><span aria-hidden="true">{{ $dollars }}</span><sup aria-hidden="true">{{ $cents }}</sup>
                         </div>
                         @isset($plan['sessions'])
-                            <p class="plan-duration">{{ $plan['duration'] }}</p>
+                            <p class="plan-duration">{{ $plan['access_duration'] }}</p>
                         @endisset
                         <ul class="plan-list">
                             @isset($plan['sessions'])
                                 <li><em>{{ $plan['sessions'] }}</em> séances (Expression orale, Expression écrite)</li>
-                                <li>Durée de la formation : {{ $plan['duration'] }} (Extensive)</li>
+                                <li>Durée de la formation : {{ $plan['access_duration'] }} (Extensive)</li>
                                 <li>Horaire de la formation : du lundi au samedi</li>
                                 <li>Entraînement sur des sujets d’examen adaptés au TCF Canada (niveau avancé : C1/C2)</li>
                                 <li>Cours théoriques, exercices et correction approfondie pour améliorer vos rédactions.</li>
@@ -60,7 +62,7 @@
                                 <li>Deux passages inclus par test</li>
                             @endif
                             @unless(isset($plan['sessions']))
-                                <li><strong>Accès : {{ $plan['duration'] }}</strong></li>
+                                <li><strong>Accès : {{ $plan['access_duration'] }}</strong></li>
                             @endunless
                         </ul>
                         <a class="button plan-action" href="{{ route('forfait', $plan['slug']) }}" aria-label="S’abonner au forfait {{ $plan['name'] }}">S’abonner</a>
@@ -73,3 +75,4 @@
         @endif
     </div>
 </section>
+@endif

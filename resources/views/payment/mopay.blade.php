@@ -16,7 +16,7 @@
                     <button class="button">Vérifier le paiement</button>
                 </form>
             @endif
-            <a class="button button-outline section-action" href="{{ route('dashboard') }}">Retour à mon espace</a>
+            <a class="button button-outline section-action" href="{{ route('member.billing') }}">Voir mes paiements</a>
         </div>
     </section>
 @endsection

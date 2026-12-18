@@ -2,6 +2,7 @@ import Alpine from '@alpinejs/csp';
 import './test-runner.js';
 import './navigation.js';
 import './motion.js';
+import './admin.js';
 
 
 

@@ -20,7 +20,7 @@ class Enrollment extends Model
     ];
 
     protected $fillable = [
-        'user_id', 'plan_id', 'status', 'amount_cents', 'currency',
+        'user_id', 'plan_id', 'upgrade_from_id', 'status', 'amount_cents', 'currency',
         'starts_at', 'expires_at', 'stripe_checkout_session_id',
         'stripe_payment_intent_id', 'stripe_customer_id', 'metadata',
         'payment_provider', 'payment_status', 'payment_mode', 'payment_currency',
@@ -64,6 +64,19 @@ class Enrollment extends Model
     public function plan(): BelongsTo
     {
         return $this->belongsTo(Plan::class);
+    }
+
+    public function previousEnrollment(): BelongsTo
+    {
+        return $this->belongsTo(self::class, 'upgrade_from_id');
+    }
+
+    public function scopeOpenPayment(Builder $query): Builder
+    {
+        return $query->where('payment_status', 'pending')->where(fn (Builder $open) => $open
+            ->whereNotNull('stripe_checkout_session_id')
+            ->orWhereNotNull('provider_reference')
+            ->orWhere('created_at', '>=', now()->subMinutes(2)));
     }
 
     public function scopeConfirmedPayment(Builder $query): Builder

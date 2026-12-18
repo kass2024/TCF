@@ -1,26 +1,47 @@
 @extends('layouts.admin')
 
 @section('content')
-    <div class="section-heading dash-heading">
-        <h1>Paiements</h1>
-        <p>Recherchez une transaction et vérifiez son statut auprès du prestataire.</p>
+    <div class="adm-page-head">
+        <div>
+            <h1>Paiements</h1>
+            <p>Recherchez une transaction et vérifiez son statut auprès du prestataire.</p>
+        </div>
+        <span class="adm-chip"><span class="icon icon-receipt-text" aria-hidden="true"></span>{{ number_format($payments->total(), 0, ',', ' ') }} transaction{{ $payments->total() > 1 ? 's' : '' }}</span>
     </div>
-    <form method="GET" action="{{ route('admin.payments') }}" class="admin-filters">
-        <div class="field"><label for="q">Recherche</label><input id="q" name="q" type="search" value="{{ $search }}" placeholder="Nom, e-mail ou référence"></div>
-        <div class="field"><label for="provider">Prestataire</label><select id="provider" name="provider">
-            <option value="">Tous</option><option value="stripe" @selected($provider === 'stripe')>Stripe</option><option value="mopay" @selected($provider === 'mopay')>MoPay</option>
-        </select></div>
-        <div class="field"><label for="status">Paiement</label><select id="status" name="status">
-            <option value="">Tous les statuts</option>
-            @foreach (\App\Models\Enrollment::PAYMENT_STATUSES as $key => $label)
-                <option value="{{ $key }}" @selected($status === $key)>{{ $label }}</option>
-            @endforeach
-        </select></div>
-        <div class="field"><label for="mode">Mode</label><select id="mode" name="mode">
-            <option value="">Tous</option><option value="test" @selected($mode === 'test')>Test</option><option value="live" @selected($mode === 'live')>Réel</option>
-        </select></div>
-        <button class="button" type="submit">Filtrer</button>
-    </form>
-    @include('admin.payment-table', ['showRefresh' => true])
-    {{ $payments->links() }}
+
+    <section class="adm-card adm-card-flush">
+        <form method="GET" action="{{ route('admin.payments') }}" class="adm-toolbar" data-live-search="payments-results">
+            <label class="adm-search">
+                <span class="icon icon-search" aria-hidden="true"></span>
+                <input name="q" type="search" value="{{ $search }}" placeholder="Nom, e-mail ou référence…" aria-label="Rechercher un paiement" autocomplete="off">
+                <span class="adm-spinner" aria-hidden="true"></span>
+            </label>
+            <div class="adm-select">
+                <select name="provider" aria-label="Prestataire">
+                    <option value="">Tous les prestataires</option>
+                    <option value="stripe" @selected($provider === 'stripe')>Stripe</option>
+                    <option value="mopay" @selected($provider === 'mopay')>MoPay</option>
+                </select>
+            </div>
+            <div class="adm-select">
+                <select name="status" aria-label="Statut du paiement">
+                    <option value="">Tous les statuts</option>
+                    @foreach (\App\Models\Enrollment::PAYMENT_STATUSES as $key => $label)
+                        <option value="{{ $key }}" @selected($status === $key)>{{ $label }}</option>
+                    @endforeach
+                </select>
+            </div>
+            <div class="adm-segment" role="group" aria-label="Mode">
+                @foreach (['' => 'Tous', 'live' => 'Réel', 'test' => 'Test'] as $value => $label)
+                    <label><input type="radio" name="mode" value="{{ $value }}" @checked($mode === $value)><span>{{ $label }}</span></label>
+                @endforeach
+            </div>
+            <button class="adm-btn adm-btn-primary adm-nojs" type="submit">Filtrer</button>
+        </form>
+
+        <div id="payments-results" data-live-results aria-live="polite">
+            @include('admin.payment-table', ['showRefresh' => true])
+            {{ $payments->links('admin.partials.pagination') }}
+        </div>
+    </section>
 @endsection

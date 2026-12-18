@@ -74,5 +74,5 @@
             </div>
         </div>
     </section>
-    @include('partials.plans', ['groupId' => 'entrainement', 'group' => config('tcf.groups.entrainement')])
+    @include('partials.plans', ['groupId' => 'entrainement'])
 @endsection

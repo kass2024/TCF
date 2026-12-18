@@ -1,125 +1,181 @@
 @extends('layouts.site')
 
+@php
+    // Official provider logos: drop the files you received from Stripe / MTN MoMo here and they appear automatically.
+    $brandLogo = function (array $names): ?string {
+        foreach ($names as $name) {
+            if (is_file(public_path('media/payments/'.$name))) {
+                return asset('media/payments/'.$name);
+            }
+        }
+
+        return null;
+    };
+    $stripeLogo = $brandLogo(['stripe.svg', 'stripe.png']);
+    $momoLogo = $brandLogo(['momo.svg', 'momo.png', 'mtn-momo.svg', 'mtn-momo.png']);
+    $mopayReady = $mopayAvailable && (! auth()->check() || $mopayQuote !== null);
+    [$priceMain, $priceCents] = array_pad(explode(',', preg_replace('/[^\d,]/', '', $plan->formatted_price)), 2, '00');
+@endphp
+
 @section('content')
     @include('partials.banner')
 
-    <div class="checkout-section">
-        <div class="container checkout-layout">
-            <section class="checkout-summary" aria-labelledby="checkout-summary-title">
-                <h2 class="checkout-heading" id="checkout-summary-title">
-                    <span class="icon icon-clipboard-list" aria-hidden="true"></span>
-                    Récapitulatif du forfait
-                </h2>
-                <dl class="checkout-facts">
-                    <div class="checkout-fact">
-                        <dt><span class="icon icon-layers" aria-hidden="true"></span>Forfait</dt>
-                        <dd>{{ $plan->name }}</dd>
-                    </div>
-                    <div class="checkout-fact">
-                        <dt><span class="icon icon-tag" aria-hidden="true"></span>Prix</dt>
-                        <dd>{{ $plan->formatted_price }}</dd>
-                    </div>
-                    <div class="checkout-fact">
-                        <dt><span class="icon icon-calendar-days" aria-hidden="true"></span>Accès</dt>
-                        <dd>{{ $plan->duration_label }}</dd>
-                    </div>
-                    @if ($plan->usage_limit)
-                        <div class="checkout-fact">
-                            <dt><span class="icon icon-ticket-check" aria-hidden="true"></span>Utilisations</dt>
-                            <dd>{{ $plan->usage_limit }}</dd>
-                        </div>
+    <div class="co-section">
+        <div class="container co-layout">
+            {{-- ============ Plan summary ============ --}}
+            <aside class="co-summary" aria-labelledby="co-summary-title">
+                <div class="co-plan">
+                    <span class="co-plan-tag"><span class="icon icon-layers" aria-hidden="true"></span>Votre forfait</span>
+                    <h2 id="co-summary-title">{{ $plan->name }}</h2>
+                    @if ($currentEnrollment)
+                        <p class="field-help">Forfait actuel · {{ $currentEnrollment->plan->name }}</p>
                     @endif
-                </dl>
-            </section>
+                    <p class="co-price" aria-label="{{ $plan->formatted_price }}">
+                        <span class="co-price-cur" aria-hidden="true">$</span><strong aria-hidden="true">{{ $priceMain }}</strong><span class="co-price-cents" aria-hidden="true">,{{ $priceCents }}</span>
+                        <small>{{ strtoupper($plan->currency ?? 'CAD') }} · forfait {{ $plan->accessDurationLabel() }}</small>
+                    </p>
+                    <dl class="co-facts">
+                        <div><dt><span class="icon icon-calendar-days" aria-hidden="true"></span>Accès</dt><dd>{{ $plan->accessDurationLabel() }}</dd></div>
+                        @if ($plan->usage_limit)
+                            <div><dt><span class="icon icon-ticket-check" aria-hidden="true"></span>Utilisations</dt><dd>{{ $plan->usage_limit }}</dd></div>
+                        @endif
+                        <div><dt><span class="icon icon-zap" aria-hidden="true"></span>Activation</dt><dd>Après confirmation du paiement</dd></div>
+                    </dl>
+                </div>
 
-            @if (! empty($plan->features))
-                <section aria-labelledby="checkout-features-title">
-                    <h2 class="checkout-heading" id="checkout-features-title">
-                        <span class="icon icon-book-open" aria-hidden="true"></span>
-                        Ce forfait comprend
-                    </h2>
-                    <ul class="checkout-features" role="list">
-                        @foreach ($plan->features as $feature)
-                            <li><span class="icon icon-check" aria-hidden="true"></span>{{ $feature }}</li>
-                        @endforeach
-                    </ul>
-                </section>
-            @endif
+                @if (! empty($plan->features))
+                    <div class="co-features">
+                        <h3>Ce forfait comprend</h3>
+                        <ul role="list">
+                            @foreach ($plan->features as $feature)
+                                <li><span class="icon icon-check" aria-hidden="true"></span>{{ $feature }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endif
+            </aside>
 
-            <section aria-labelledby="checkout-payment-title">
-                <h2 class="checkout-heading" id="checkout-payment-title">
-                    <span class="icon icon-credit-card" aria-hidden="true"></span>
-                    Choisissez votre mode de paiement
-                </h2>
-                <p class="checkout-description">Le paiement confirmé ouvre l’accès à toutes les séries publiées pendant la durée du forfait.</p>
+            {{-- ============ Payment ============ --}}
+            <section class="co-pay" aria-labelledby="co-pay-title">
+                <header class="co-pay-head">
+                    <span class="co-step"><span class="icon icon-wallet" aria-hidden="true"></span></span>
+                    <div>
+                        <h2 id="co-pay-title">Choisissez votre mode de paiement</h2>
+                        @if ($currentEnrollment)
+                            <p>Le nouveau forfait est payé au prix affiché et démarre à la confirmation. L’accès déjà payé reste valide jusqu’à son échéance.</p>
+                        @else
+                            <p>Le paiement confirmé ouvre l’accès à toutes les séries publiées pendant la durée du forfait.</p>
+                        @endif
+                    </div>
+                </header>
 
                 @if ($errors->any())
-                    <div class="form-alert checkout-description" role="alert">{{ $errors->first() }}</div>
+                    <div class="co-alert" role="alert"><span class="icon icon-circle-alert" aria-hidden="true"></span>{{ $errors->first() }}</div>
                 @endif
 
-                <div class="checkout-methods">
-                    <section class="checkout-method checkout-method-stripe" aria-labelledby="stripe-method">
-                        <div class="checkout-method-heading">
-                            <span class="icon icon-credit-card checkout-method-icon" aria-hidden="true"></span>
-                            <div>
-                                <h3 id="stripe-method">Stripe</h3>
-                                <p>Carte bancaire · {{ $plan->formatted_price }}</p>
+                <div class="co-methods">
+                    {{-- Card payment (Stripe) --}}
+                    <article class="co-method is-stripe" aria-labelledby="stripe-method">
+                        <div class="co-method-top">
+                            <span class="co-logo {{ $stripeLogo ? 'has-image' : '' }}">
+                                @if ($stripeLogo)
+                                    <img src="{{ $stripeLogo }}" alt="Stripe" loading="lazy">
+                                @else
+                                    <span class="icon icon-credit-card" aria-hidden="true"></span>
+                                @endif
+                            </span>
+                            <div class="co-method-text">
+                                <h3 id="stripe-method">Carte bancaire</h3>
+                                <p>Paiement sécurisé par Stripe</p>
                             </div>
+                            <span class="co-method-amount">{{ $plan->formatted_price }}</span>
                         </div>
+                        <ul class="co-chips" aria-label="Cartes acceptées">
+                            <li>Visa</li><li>Mastercard</li><li>American Express</li>
+                        </ul>
                         @auth
-                            <form method="POST" action="{{ route('checkout', $plan->slug) }}">
+                            <form method="POST" action="{{ route('checkout', $plan->slug) }}" class="co-form">
                                 @csrf
-                                <button class="button" type="submit">Payer avec Stripe <span class="icon icon-arrow-right" aria-hidden="true"></span></button>
+                                <button class="co-btn co-btn-stripe" type="submit">
+                                    <span class="icon icon-lock-keyhole" aria-hidden="true"></span>Payer {{ $plan->formatted_price }} par carte
+                                </button>
                             </form>
                         @endauth
-                    </section>
+                    </article>
 
-                    <section class="checkout-method checkout-method-mopay" aria-labelledby="mopay-method">
-                        <div class="checkout-method-heading">
-                            <span class="icon icon-smartphone-nfc checkout-method-icon" aria-hidden="true"></span>
-                            <div>
-                                <h3 id="mopay-method">MoPay</h3>
-                                <p>Mobile Money au Rwanda · paiement en RWF</p>
-                            </div>
-                        </div>
-                        @if (! $mopayAvailable || (auth()->check() && $mopayQuote === null))
-                            <p class="checkout-method-status">
-                                <span class="icon icon-info" aria-hidden="true"></span>
-                                {{ ! $mopayAvailable ? 'MoPay est temporairement indisponible.' : 'Le taux CAD vers RWF est temporairement indisponible.' }}
-                            </p>
-                        @elseif (auth()->check())
-                            <form method="POST" action="{{ route('mopay.start', $plan->slug) }}">
-                                @csrf
-                                <input type="hidden" name="quote_rwf" value="{{ $mopayQuote }}">
-                                <div class="field">
-                                    <label for="mopay-phone">Votre numéro Mobile Money</label>
-                                    <input id="mopay-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="07XXXXXXXX" value="{{ old('phone') }}" maxlength="30" required>
+                    {{-- Mobile Money (MoPay) --}}
+                        <article class="co-method is-momo" aria-labelledby="mopay-method">
+                            <div class="co-method-top">
+                                <span class="co-logo {{ $momoLogo ? 'has-image' : '' }}">
+                                    @if ($momoLogo)
+                                        <img src="{{ $momoLogo }}" alt="MTN Mobile Money" loading="lazy">
+                                    @else
+                                        <span class="icon icon-smartphone-nfc" aria-hidden="true"></span>
+                                    @endif
+                                </span>
+                                <div class="co-method-text">
+                                    <h3 id="mopay-method">Mobile Money</h3>
+                                    <p>Rwanda · paiement en RWF via MoPay</p>
                                 </div>
-                                <button class="button" type="submit">Payer {{ \App\Models\Enrollment::formatMoney($mopayQuote, 'RWF') }} avec MoPay <span class="icon icon-arrow-right" aria-hidden="true"></span></button>
-                                <small><a class="text-link" href="https://www.exchangerate-api.com">Taux fourni par ExchangeRate-API</a></small>
-                            </form>
-                        @endif
-                    </section>
+                                @if ($mopayQuote)
+                                    <span class="co-method-amount">{{ \App\Models\Enrollment::formatMoney($mopayQuote, 'RWF') }}</span>
+                                @endif
+                            </div>
+                            <ul class="co-chips" aria-label="Moyens acceptés">
+                                <li>MTN MoMo</li><li>Confirmation sur votre téléphone</li>
+                            </ul>
+                            @if (auth()->check() && $mopayReady)
+                                <form method="POST" action="{{ route('mopay.start', $plan->slug) }}" class="co-form">
+                                    @csrf
+                                    <input type="hidden" name="quote_rwf" value="{{ $mopayQuote }}">
+                                    <label class="co-field">
+                                        <span>Votre numéro Mobile Money</span>
+                                        <span class="co-input">
+                                            <span class="co-input-prefix" aria-hidden="true"><span class="icon icon-phone"></span></span>
+                                            <input id="mopay-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="07X XXX XXXX" value="{{ old('phone') }}" maxlength="30" required>
+                                        </span>
+                                    </label>
+                                    <button class="co-btn co-btn-momo" type="submit">
+                                        <span class="icon icon-smartphone" aria-hidden="true"></span>Payer {{ \App\Models\Enrollment::formatMoney($mopayQuote, 'RWF') }}
+                                    </button>
+                                    <small class="co-fine">Taux de change : <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">ExchangeRate-API</a></small>
+                                </form>
+                            @elseif (auth()->check())
+                                <div class="co-form">
+                                    <p class="co-fine co-fine-left">Payez par Mobile Money avec l’aide de notre équipe : nous vous envoyons le montant en RWF et confirmons votre accès.</p>
+                                    <a class="co-btn co-btn-momo" href="https://wa.me/{{ preg_replace('/\D/', '', config('tcf.phone')) }}?text={{ rawurlencode('Bonjour, je souhaite payer le forfait '.$plan->name.' par Mobile Money MTN.') }}" target="_blank" rel="noopener">
+                                        <span class="icon icon-message-circle" aria-hidden="true"></span>Payer par MoMo via WhatsApp
+                                    </a>
+                                </div>
+                            @endif
+                        </article>
                 </div>
 
                 @guest
-                    <div class="checkout-account">
-                        <p class="checkout-note">
-                            <span class="icon icon-user-round" aria-hidden="true"></span>
-                            Connectez-vous ou créez un compte pour payer et retrouver vos tests.
-                        </p>
-                        <div class="button-row">
-                            <a class="button" href="{{ route('login') }}"><span class="icon icon-log-in" aria-hidden="true"></span>Se connecter</a>
-                            <a class="button button-outline" href="{{ route('registration') }}"><span class="icon icon-user-round-plus" aria-hidden="true"></span>Créer un compte</a>
+                    <div class="co-account">
+                        <span class="co-account-icon"><span class="icon icon-user-round" aria-hidden="true"></span></span>
+                        <div>
+                            <strong>Connectez-vous pour payer</strong>
+                            <p>Créez un compte ou connectez-vous pour payer et retrouver vos tests.</p>
+                        </div>
+                        <div class="co-account-actions">
+                            <a class="co-btn co-btn-primary" href="{{ route('login') }}"><span class="icon icon-log-in" aria-hidden="true"></span>Se connecter</a>
+                            <a class="co-btn co-btn-ghost" href="{{ route('registration') }}"><span class="icon icon-user-round-plus" aria-hidden="true"></span>Créer un compte</a>
                         </div>
                     </div>
                 @endguest
-            </section>
 
-            <p class="checkout-note checkout-policy">
-                <span class="icon icon-info" aria-hidden="true"></span>
-                <span>Les conditions d’annulation sont précisées dans la <a href="{{ route('page', 'politique-de-retour') }}">politique de retour</a>.</span>
-            </p>
+                <ul class="co-trust">
+                    <li><span class="icon icon-shield-check" aria-hidden="true"></span>Paiement chiffré et sécurisé</li>
+                    <li><span class="icon icon-badge-check" aria-hidden="true"></span>Accès activé après confirmation</li>
+                    <li><span class="icon icon-headset" aria-hidden="true"></span>Aide par WhatsApp</li>
+                </ul>
+
+                <p class="co-policy">
+                    <span class="icon icon-info" aria-hidden="true"></span>
+                    <span>Les conditions d’annulation sont précisées dans la <a href="{{ route('page', 'politique-de-retour') }}">politique de retour</a>.</span>
+                </p>
+            </section>
         </div>
     </div>
 @endsection

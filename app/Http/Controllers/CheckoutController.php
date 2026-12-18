@@ -22,7 +22,7 @@ class CheckoutController
         abort_unless($plan->active, 404);
 
         $user = $request->user();
-        if ($user->hasPlatformAccess()) {
+        if ($user->isAdmin() || ! $plan->canBePurchased($user->activeEnrollment())) {
             return redirect()->route('dashboard');
         }
 
@@ -50,8 +50,8 @@ class CheckoutController
                 'line_items' => [[
                     'quantity' => 1,
                     'price_data' => [
-                        'currency' => $plan->currency,
-                        'unit_amount' => $plan->price_cents,
+                        'currency' => $enrollment->currency,
+                        'unit_amount' => $enrollment->amount_cents,
                         'product_data' => [
                             'name' => $plan->name,
                             'description' => 'Réussir TCF Canada — '.$plan->group_key,
@@ -70,7 +70,10 @@ class CheckoutController
                     ],
                 ],
             ]);
-        } catch (StripeException $exception) {
+            if (empty($session['id']) || empty($session['url'])) {
+                throw new StripeException('Réponse de création de session incomplète.');
+            }
+        } catch (StripeException) {
             $enrollments->cancel($enrollment, 'failed');
             Log::warning('Stripe checkout failed', ['user_id' => $user->id, 'plan' => $plan->slug]);
 
@@ -80,6 +83,23 @@ class CheckoutController
         $enrollment->forceFill(['stripe_checkout_session_id' => $session['id'] ?? null])->save();
 
         return redirect()->away($session['url']);
+    }
+
+    public function resumePayment(
+        Request $request,
+        Enrollment $enrollment,
+        StripeClient $stripe,
+        EnrollmentService $enrollments,
+    ): RedirectResponse {
+        $user = $request->user();
+        abort_unless($enrollment->user_id === $user->id && $enrollment->payment_provider === 'stripe', 404);
+
+        if ($enrollment->payment_status !== 'pending' || ! $enrollment->stripe_checkout_session_id
+            || ! $enrollment->plan->canBePurchased($user->activeEnrollment()) || ! $stripe->isConfigured()) {
+            return redirect()->route('member.billing');
+        }
+
+        return $this->resume($enrollment, $enrollment->plan, $stripe, $enrollments);
     }
 
     private function resume(Enrollment $payment, Plan $plan, StripeClient $stripe, EnrollmentService $enrollments): RedirectResponse
@@ -103,6 +123,6 @@ class CheckoutController
             }
         }
 
-        return redirect()->route('dashboard')->with('status', 'Un paiement est déjà en attente. Vérifiez son statut dans votre historique.');
+        return redirect()->route('member.billing')->with('status', 'Un paiement est déjà en attente. Vérifiez son statut avant de payer à nouveau.');
     }
 }

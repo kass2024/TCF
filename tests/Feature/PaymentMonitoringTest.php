@@ -118,7 +118,7 @@ class PaymentMonitoringTest extends TestCase
         $plan = $this->makePlan();
 
         $this->actingAs(User::factory()->create())->get(route('forfait', $plan->slug))->assertOk()
-            ->assertSee('Payer avec Stripe')->assertSee('MoPay est temporairement indisponible.')
+            ->assertSee(route('checkout', $plan->slug), false)->assertSee('Payer par MoMo via WhatsApp')
             ->assertDontSee('id="mopay-phone"', false);
         $this->post(route('mopay.start', $plan->slug), ['phone' => '0781234567', 'quote_rwf' => 29990])
             ->assertSessionHasErrors('mopay');
@@ -169,7 +169,8 @@ class PaymentMonitoringTest extends TestCase
 
         $this->get(route('dashboard'))->assertOk()->assertSee('Choisir un mode de paiement');
         $this->get(route('forfait', $plan->slug))->assertOk()
-            ->assertSee('Payer avec Stripe')->assertSee('avec MoPay')->assertSee('id="mopay-phone"', false);
+            ->assertSee(route('checkout', $plan->slug), false)
+            ->assertSee(route('mopay.start', $plan->slug), false)->assertSee('id="mopay-phone"', false);
 
         $form = ['phone' => '0781234567', 'quote_rwf' => 29990, 'mopay_receiver' => '250789000333'];
         $this->post(route('mopay.start', $plan->slug), $form)->assertRedirect();
@@ -196,5 +197,41 @@ class PaymentMonitoringTest extends TestCase
 
         config(['services.mopay.base_url' => 'http://mopay.example.test']);
         $this->assertFalse(app(MopayClient::class)->configured());
+    }
+
+    public function test_mopay_can_upgrade_an_active_plan_and_confirm_it_from_member_billing(): void
+    {
+        config(['services.mopay.base_url' => 'https://mopay.example.test', 'services.mopay.auth_key' => 'fake-test-key']);
+        PaymentSetting::create(['id' => PaymentSetting::CURRENT, 'mopay_receiver' => '250788000111']);
+        Http::preventStrayRequests();
+        Http::fake([
+            'https://open.er-api.com/v6/latest/CAD' => Http::response([
+                'result' => 'success', 'base_code' => 'CAD', 'time_last_update_unix' => now()->timestamp,
+                'rates' => ['RWF' => 1000],
+            ]),
+            'https://mopay.example.test/api/v1/payment' => Http::response(['status' => 'pending']),
+            'https://mopay.example.test/api/v1/momo/transactionstatus/*' => Http::response([
+                'data' => ['transactionStatus' => 'successful', 'amount' => 49990, 'currency' => 'RWF'],
+            ]),
+        ]);
+
+        $student = User::factory()->create();
+        $current = $this->enroll($student, $this->makePlan(['name' => 'Essentiel']), [
+            'payment_provider' => 'stripe', 'payment_status' => 'paid',
+        ]);
+        $upgrade = $this->makePlan(['name' => 'Premium', 'price_cents' => 4999]);
+
+        $this->actingAs($student)->post(route('mopay.start', $upgrade->slug), [
+            'phone' => '0781234567', 'quote_rwf' => 49990,
+        ])->assertRedirect();
+
+        $payment = $student->enrollments()->where('plan_id', $upgrade->id)->sole();
+        $this->assertSame($current->id, $payment->upgrade_from_id);
+        $this->assertSame('pending', $payment->payment_status);
+        $this->assertSame($current->id, $student->activeEnrollment()->id);
+        $this->post(route('member.payments.refresh', $payment))->assertRedirect(route('member.billing'));
+        $this->assertSame($payment->id, $student->activeEnrollment()->id);
+        $this->get(route('member.billing'))->assertOk()->assertSee('49 990 RWF')
+            ->assertSee('Mise à niveau depuis Essentiel');
     }
 }
