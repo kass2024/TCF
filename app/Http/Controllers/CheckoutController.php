@@ -3,16 +3,47 @@
 namespace App\Http\Controllers;
 
 use App\Models\Enrollment;
+use App\Models\PaymentSetting;
 use App\Models\Plan;
 use App\Services\EnrollmentService;
+use App\Services\Payments\MopayClient;
+use App\Services\Payments\RwandanFrancQuote;
 use App\Services\Stripe\StripeClient;
 use App\Services\Stripe\StripeException;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
+use Illuminate\View\View;
 
 class CheckoutController
 {
+    public function show(
+        Request $request,
+        Plan $plan,
+        MopayClient $mopay,
+        RwandanFrancQuote $quote,
+    ): View|RedirectResponse {
+        abort_unless($plan->active, 404);
+
+        $member = $request->user();
+        $currentEnrollment = $member?->activeEnrollment();
+        if ($member?->isAdmin() || ! $plan->canBePurchased($currentEnrollment)) {
+            return redirect()->route('dashboard');
+        }
+
+        $mopayAvailable = $mopay->configured() && PaymentSetting::mopayReceiver() !== null;
+
+        return view('checkout', [
+            'title' => 'Forfait '.$plan->name,
+            'plan' => $plan,
+            'currentEnrollment' => $currentEnrollment,
+            'enrollment' => $currentEnrollment,
+            'memberLayout' => $member !== null && ! $member->isAdmin(),
+            'mopayAvailable' => $mopayAvailable,
+            'mopayQuote' => $mopayAvailable && $member !== null ? $quote->amountFor($plan) : null,
+        ]);
+    }
+
     public function store(
         Request $request,
         Plan $plan,

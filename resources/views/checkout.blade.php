@@ -1,4 +1,4 @@
-@extends('layouts.site')
+@extends(($memberLayout ?? false) ? 'layouts.member' : 'layouts.site')
 
 @php
     // Official provider logos: drop the files you received from Stripe / MTN MoMo here and they appear automatically.
@@ -18,7 +18,9 @@
 @endphp
 
 @section('content')
-    @include('partials.banner')
+    @unless ($memberLayout ?? false)
+        @include('partials.banner')
+    @endunless
 
     <div class="co-section">
         <div class="container co-layout">

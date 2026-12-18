@@ -94,11 +94,18 @@ class DashboardController
 
     public function plans(Request $request): View
     {
-        $enrollment = $request->user()->activeEnrollment()?->load('plan');
+        $user = $request->user();
+        $enrollment = $user->activeEnrollment()?->load('plan');
         $plans = Plan::active()->orderBy('sort')->orderBy('id')->get()
             ->filter(fn (Plan $plan) => $plan->canBePurchased($enrollment))->groupBy('group_key');
+        $pending = $user->enrollments()->openPayment()->latest('id')->first();
 
-        return view('member.plans', ['title' => 'Mon forfait', 'enrollment' => $enrollment, 'plans' => $plans]);
+        return view('member.plans', [
+            'title' => 'Mon forfait',
+            'enrollment' => $enrollment,
+            'plans' => $plans,
+            'pending' => $pending?->payment_status === 'pending' ? $pending->load('plan') : null,
+        ]);
     }
 
     public function billing(Request $request): View

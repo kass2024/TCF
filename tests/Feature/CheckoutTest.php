@@ -45,6 +45,30 @@ class CheckoutTest extends TestCase
         ]);
     }
 
+    public function test_client_panel_shows_current_plan_and_offers_upgrade_payment(): void
+    {
+        $user = User::factory()->create();
+        $current = $this->enroll($user, $this->makePlan(['name' => 'Essentiel', 'price_cents' => 9999]), [
+            'payment_provider' => 'stripe',
+            'payment_status' => 'paid',
+        ]);
+        $upgrade = $this->makePlan(['name' => 'Premium', 'price_cents' => 14999, 'duration_days' => 30]);
+
+        $this->actingAs($user)->get(route('member.plans'))
+            ->assertOk()
+            ->assertSee('Forfait actuel')
+            ->assertSee('Essentiel')
+            ->assertSee('Mettre à niveau')
+            ->assertSee('Payer 149,99 $')
+            ->assertSee(route('forfait', $upgrade->slug), false);
+
+        $this->get(route('forfait', $upgrade->slug))
+            ->assertOk()
+            ->assertSee('member-shell', false)
+            ->assertSee('Forfait actuel · Essentiel')
+            ->assertSee('Payer 149,99 $ par carte', false);
+    }
+
     public function test_an_active_member_is_redirected_away_from_either_checkout(): void
     {
         $user = $this->enrolledUser();

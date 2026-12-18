@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 
 use App\Http\Controllers\Admin\CustomerController as AdminCustomerController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
@@ -17,21 +17,17 @@ use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\MopayCheckoutController;
-use App\Services\Payments\MopayClient;
-use App\Services\Payments\RwandanFrancQuote;
 use App\Http\Controllers\StripeWebhookController;
 use App\Http\Controllers\QuestionMediaController;
 use App\Http\Controllers\TestRunnerController;
 use App\Http\Controllers\TrialTestController;
 use App\Http\Middleware\EnsureMember;
-use App\Models\PaymentSetting;
-use App\Models\Plan;
 use App\Support\SubjectArchive;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
-Route::view('/', 'home', ['title' => 'Réussir son TCF Canada'])->name('home');
-Route::view('/entrainement', 'practice', ['title' => 'Tests d’entraînement'])->name('practice');
+Route::view('/', 'home', ['title' => 'RÃ©ussir son TCF Canada'])->name('home');
+Route::view('/entrainement', 'practice', ['title' => 'Tests dâ€™entraÃ®nement'])->name('practice');
 Route::view('/simulateur', 'simulator', ['title' => 'Simulateur TCF Canada'])->name('simulator');
 
 Route::get('/comprehension-orale-test-{series}', [TrialTestController::class, 'listening'])
@@ -163,24 +159,7 @@ Route::middleware(['auth', 'single.device', 'admin'])->prefix('admin')->name('ad
 | Public content (unchanged)
 |--------------------------------------------------------------------------
 */
-Route::get('/forfaits/{plan:slug}', function (Plan $plan, MopayClient $mopay, RwandanFrancQuote $quote) {
-    abort_unless($plan->active, 404);
-    $member = auth()->user();
-    $currentEnrollment = $member?->activeEnrollment();
-    if ($member?->isAdmin() || ! $plan->canBePurchased($currentEnrollment)) {
-        return redirect()->route('dashboard');
-    }
-
-    $mopayAvailable = $mopay->configured() && PaymentSetting::mopayReceiver() !== null;
-
-    return view('checkout', [
-        'title' => 'Forfait '.$plan->name,
-        'plan' => $plan,
-        'currentEnrollment' => $currentEnrollment,
-        'mopayAvailable' => $mopayAvailable,
-        'mopayQuote' => $mopayAvailable && auth()->check() ? $quote->amountFor($plan) : null,
-    ]);
-})->name('forfait');
+Route::get('/forfaits/{plan:slug}', [CheckoutController::class, 'show'])->name('forfait');
 
 Route::get('/{year}/{month}/{day}/{post}', function (string $year, string $month, string $day, string $post) {
     $published = "$year-$month-$day";
@@ -227,7 +206,7 @@ Route::get('/{topic}', function (string $topic) {
     abort_if($month === null, 404);
 
     return view('topic', [
-        'title' => config('tcf.skills.'.$month['skill'].'.title').' – '.$month['label'],
+        'title' => config('tcf.skills.'.$month['skill'].'.title').' â€“ '.$month['label'],
         'month' => $month,
         'guide' => config('library.practice.'.$month['skill']),
     ]);
