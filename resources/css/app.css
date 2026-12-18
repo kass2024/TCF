@@ -211,6 +211,12 @@ section[id] { scroll-margin-top: 100px; }
 .month-grid a:hover { border-color: var(--green-500); background: var(--tint); }
 .month-grid .icon { color: var(--green-600); }
 .month-grid .icon:last-child { margin-left: auto; color: var(--muted); }
+.archive-section .container { max-width: 1020px; }
+.archive-months { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 1.4rem; }
+.archive-month { display: flex; align-items: center; justify-content: center; gap: .3rem; min-height: 62px; padding: 1rem 1.3rem; border: 1px solid #0a8055; border-radius: 10px; background: linear-gradient(180deg, #0e9a66, #0b8a5c); color: #fff; font-family: var(--font-body); font-size: 1.2rem; font-weight: 500; box-shadow: 3px 4px 10px rgb(15 23 42 / 24%); transition: background .18s ease, transform .18s ease, box-shadow .18s ease; }
+.archive-month:hover { background: linear-gradient(180deg, #0c8b5c, #087a50); transform: translateY(-3px); box-shadow: 3px 7px 16px rgb(15 23 42 / 28%); }
+.archive-chevrons { display: inline-flex; align-items: center; font-size: .82em; }
+.archive-chevrons .icon + .icon { margin-left: -.55em; }
 .guide-card h2 { font-size: 1.22rem; }
 
 /* ---------- Contact ---------- */
@@ -312,6 +318,8 @@ section[id] { scroll-margin-top: 100px; }
     .split-section, .contact-grid, .guide-grid, .review-grid, .blog-grid { grid-template-columns: 1fr; }
     .section-heading { margin-bottom: 1.6rem; }
     .review-grid, .guide-grid, .blog-grid { gap: .8rem; }
+    .archive-months { grid-template-columns: 1fr; gap: .8rem; }
+    .archive-month { min-height: 56px; font-size: 1.05rem; }
 }
 @media (max-width: 390px) {
     .contact-form { grid-template-columns: 1fr; }

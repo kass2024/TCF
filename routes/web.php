@@ -91,6 +91,12 @@ Route::middleware(['auth', 'single.device'])->group(function () {
 
         return redirect()->route('tests.show', ['test' => 'comprehension-orale-'.$series]);
     })->name('listening.test');
+
+    Route::get('/comprehension-ecrite-test-{series}', function (string $series) {
+        abort_unless(in_array($series, ['1', '2', '3'], true), 404);
+
+        return redirect()->route('tests.show', ['test' => 'comprehension-ecrite-'.$series]);
+    })->name('reading.test');
 });
 
 Route::post('/stripe/webhook', StripeWebhookController::class)->name('stripe.webhook');

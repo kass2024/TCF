@@ -25,6 +25,8 @@ return [
         'expression-orale' => ['title' => 'Expression orale', 'view' => 'archive', 'skill' => 'oral'],
         'tcf-methodologie-expression-ecrite' => ['title' => 'Méthodologie de l’expression écrite', 'view' => 'skill', 'skill' => 'ecriture'],
         'expression-orale-la-methodologie' => ['title' => 'Expression orale', 'view' => 'skill', 'skill' => 'oral'],
+        'correction-des-sujets-dexpression-ecrite-v-pro' => ['title' => "Correction des sujets d’expression écrite", 'view' => 'archive', 'skill' => 'ecriture'],
+        'correction-des-sujets-dexpression-orale-v-pro' => ['title' => "Correction des sujets d’expression orale", 'view' => 'archive', 'skill' => 'oral'],
         'contactez-nous' => ['title' => 'Contactez-nous', 'view' => 'contact'],
         'consultation-tcf-canada' => ['title' => 'Consultation TCF Canada', 'view' => 'contact'],
         'blog' => ['title' => 'Blog', 'view' => 'blog'],

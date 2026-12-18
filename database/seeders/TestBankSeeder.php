@@ -25,6 +25,7 @@ class TestBankSeeder extends Seeder
                     'prompt' => $question['question'],
                     'document' => null,
                     'audio_script' => $question['document'] ?? null,
+                    'audio' => $question['audio'] ?? null,
                     'image' => $question['image'] ?? null,
                     'explanation' => $question['explanation'] ?? null,
                     'options' => $question['options'],
@@ -67,8 +68,10 @@ class TestBankSeeder extends Seeder
                     'prompt' => $question['prompt'],
                     'document' => $question['document'] ?? null,
                     'audio_script' => $question['audio_script'] ?? null,
+                    'audio' => $question['audio'] ?? null,
                     'image' => $question['image'] ?? null,
                     'explanation' => $question['explanation'] ?? null,
+                    'available' => $question['available'] ?? true,
                 ],
             );
 

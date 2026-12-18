@@ -70,7 +70,7 @@ class AdminPlanTest extends TestCase
             ->assertSee('Simulation Découverte')->assertSee('27,40 dollars')->assertSee('Accès : 20 jours');
         $this->get(route('page', 'page-formation'))->assertOk()->assertSee('Formation Express')->assertSee('105,50 dollars')->assertSee('21 jours');
         $this->get(route('practice'))->assertOk()->assertSee('Entraînement Express')->assertSee('35,25 dollars')->assertSee('Accès : 1 jour');
-        $this->get(route('page', 'comprehension-ecrite-gr'))->assertOk()->assertSee('Entraînement Express');
+        $this->get(route('page', 'comprehension-ecrite-gr'))->assertOk()->assertSee('Simulation Découverte')->assertSee('Formation Express');
         $this->get(route('simulator'))->assertOk()->assertSee('Simulation Découverte')->assertSee('27,40 dollars')
             ->assertSee('Accès : 20 jours')->assertSee('5 usages');
 

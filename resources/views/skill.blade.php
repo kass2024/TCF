@@ -3,12 +3,16 @@
 @php($skill = config('tcf.skills.'.$page['skill']))
 @php($methodology = config('content.methodology.'.$page['skill']))
 
-@if ($page['skill'] === 'ecoute')
-    @section('body-class', 'listening-page')
+@if (in_array($page['skill'], ['lecture', 'ecoute'], true))
+    @section('body-class', 'listening-page comprehension-page')
 @endif
 
 @section('content')
-    @if ($methodology)
+    @if (in_array($page['skill'], ['lecture', 'ecoute'], true))
+        @include('partials.comprehension-preparation', ['mode' => $page['skill']])
+        @include('partials.plans', ['groupId' => 'simulateur'])
+        @include('partials.plans', ['groupId' => 'formations'])
+    @elseif ($methodology)
         @include('partials.banner', ['intro' => $methodology['intro']])
         <section class="section">
             <div class="container article-body">
@@ -19,9 +23,6 @@
                 </div>
             </div>
         </section>
-    @elseif ($page['skill'] === 'ecoute')
-        @include('partials.listening-preparation')
-        @include('partials.plans', ['groupId' => 'entrainement'])
     @else
         @php($guide = config('library.practice.'.$page['skill']))
         @include('partials.banner', ['intro' => $guide['format']])

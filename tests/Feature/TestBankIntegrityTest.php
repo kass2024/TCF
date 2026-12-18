@@ -20,7 +20,7 @@ class TestBankIntegrityTest extends TestCase
         $this->seed(TestBankSeeder::class);
 
         $this->assertSame(11, Test::count());
-        $this->assertSame(110, Question::count());
+        $this->assertSame(284, Question::count());
 
         $this->assertSame(5, Test::where('skill', 'listening')->count());
         $this->assertSame(3, Test::where('skill', 'reading')->count());

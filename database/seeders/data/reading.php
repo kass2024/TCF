@@ -1,468 +1,1795 @@
 <?php
 
-return [
-    [
-        'slug' => 'comprehension-ecrite-1',
-        'title' => 'Compréhension écrite — Série 1',
-        'skill' => 'reading',
-        'duration_minutes' => 20,
-        'level' => 'B1-B2',
-        'description' => 'Dix documents courts de la vie quotidienne au Canada : courriels, annonces, articles et messages, avec des questions de compréhension détaillée, d’inférence et de vocabulaire.',
-        'questions' => [
-            [
-                'document' => "Objet : Confirmation de votre entrevue d'embauche
-
-Bonjour Mme Tremblay,
-
-Nous avons bien reçu votre candidature au poste de coordonnatrice des admissions à l'Université de Moncton. Nous sommes heureux de vous inviter à une entrevue qui aura lieu le mardi 14 mai à 9 h 30, dans nos bureaux du campus, au pavillon Léopold-Taillon, bureau 214. L'entrevue durera environ quarante-cinq minutes. Veuillez apporter une copie de votre curriculum vitæ ainsi que deux références professionnelles. Si l'horaire ne vous convient pas, écrivez-nous avant le vendredi 11 mai pour convenir d'une autre date.
-
-Cordialement,
-Service des ressources humaines",
-                'prompt' => "Que doit faire Mme Tremblay si l'horaire proposé ne lui convient pas ?",
-                'options' => [
-                    'A' => "Se présenter quand même à l'entrevue pour expliquer la situation",
-                    'B' => "Écrire à l'université avant le 11 mai pour proposer une autre date",
-                    'C' => "Appeler le bureau 214 le matin même de l'entrevue",
-                    'D' => "Envoyer un nouveau curriculum vitæ avec d'autres références",
-                ],
-                'answer' => 'B',
-                'explanation' => "Le courriel indique : « écrivez-nous avant le vendredi 11 mai pour convenir d'une autre date ». Il faut donc écrire avant le 11 mai, et non se présenter sans prévenir ni apporter de nouveaux documents.",
-            ],
-            [
-                'document' => "À LOUER : beau 4 et demi rénové, rue Fabre, plateau Mont-Royal. Deux chambres fermées, salon lumineux, cuisine équipée avec lave-vaisselle inclus, balcon arrière. Loyer de 1 650 $ par mois, électricité non incluse. L'appartement n'est pas meublé. Les animaux de compagnie sont acceptés sous certaines conditions : les chats oui, les chiens non. Disponible dès le 1er juillet. La laverie commune se trouve au sous-sol. Visites sur rendez-vous uniquement le samedi, entre 10 h et 16 h. Pour prendre rendez-vous, communiquez avec Marc au 514 555-0192. Le premier mois de loyer doit être payé à la signature du bail.",
-                'prompt' => "Quel énoncé au sujet de l'appartement est exact ?",
-                'options' => [
-                    'A' => 'Il est entièrement meublé.',
-                    'B' => 'Les chiens y sont acceptés sans condition.',
-                    'C' => 'Il sera disponible au début du mois de juillet.',
-                    'D' => "On peut le visiter n'importe quel jour de la semaine.",
-                ],
-                'answer' => 'C',
-                'explanation' => "L'annonce précise « Disponible dès le 1er juillet ». L'appartement n'est pas meublé, les chiens ne sont pas acceptés et les visites se font uniquement le samedi sur rendez-vous.",
-            ],
-            [
-                'document' => "À partir de l'automne prochain, la ligne bleue du métro montréalais comptera cinq nouvelles stations. L'extension vers l'arrondissement de Saint-Léonard et la ville d'Anjou vise à désengorger la ligne verte, actuellement la plus achalandée du réseau. Selon l'agence régionale des transports, plus de 120 000 voyageurs supplémentaires pourraient emprunter le réseau chaque jour. Le projet, évalué à près de quatre milliards de dollars, comprendra aussi des stationnements incitatifs et des arrêts d'autobus réaménagés. Les travaux, entamés il y a trois ans, se poursuivront de nuit afin de limiter les dérangements pour les résidents. L'inauguration officielle est prévue en décembre.",
-                'prompt' => "Quelle est l'idée principale de ce texte ?",
-                'options' => [
-                    'A' => 'La ligne bleue sera prolongée pour répondre à la très forte demande de transport.',
-                    'B' => 'Le métro de Montréal est le réseau le plus fréquenté du pays.',
-                    'C' => 'Les travaux de nuit dérangent énormément les résidents de Saint-Léonard.',
-                    'D' => 'Le projet coûtera plus de cent vingt millions de dollars.',
-                ],
-                'answer' => 'A',
-                'explanation' => "Tout le texte tourne autour du prolongement de la ligne bleue : son objectif (« désengorger la ligne verte »), ses conséquences attendues et ses modalités. Les autres options reprennent un détail ou déforment l'information.",
-            ],
-            [
-                'document' => "Bonjour Mme Diallo, ceci est un message du CLSC des Faubourgs. Un rappel pour votre rendez-vous de vaccination, jeudi le 6 juin à 14 h, au 3e étage, local 312. Veuillez arriver une quinzaine de minutes avant l'heure prévue afin de remplir un formulaire. Apportez votre carte d'assurance maladie et, si possible, votre carnet de vaccination. Si vous ne pouvez pas vous présenter, merci de nous en aviser au moins 24 heures à l'avance, afin que nous puissions offrir cette plage horaire à un autre patient. Des places sont aussi disponibles en soirée si cet horaire ne vous convient pas.",
-                'prompt' => "Que peut-on déduire de ce message ?",
-                'options' => [
-                    'A' => 'La vaccination coûtera plus cher si Mme Diallo choisit un créneau du soir.',
-                    'B' => 'Mme Diallo doit payer un dépôt pour conserver sa réservation.',
-                    'C' => 'Le CLSC accepte volontiers les patients qui arrivent en retard.',
-                    'D' => 'Un retard important pourrait faire perdre sa place à Mme Diallo.',
-                ],
-                'answer' => 'D',
-                'explanation' => "Le message demande d'arriver quinze minutes à l'avance et de prévenir 24 heures à l'avance « afin que nous puissions offrir cette plage horaire à un autre patient ». On en déduit que les retards et absences non signalées entraînent la perte du rendez-vous. Le message ne parle ni de dépôt ni de frais.",
-            ],
-            [
-                'document' => "Rappel aux usagers de la bibliothèque municipale de Gatineau : depuis le 1er avril, les prêts sont limités à vingt documents par carte. Les livres dont le prêt est en souffrance, c'est-à-dire non retournés à la date convenue, entraînent la suspension des privilèges d'emprunt. De plus, tout usager qui endommage un document sera tenu de rembourser le coût du remplacement. La bibliothèque offre par ailleurs un service gratuit de prêt de lecteurs de livres numériques pour les personnes ayant de la difficulté à lire les caractères imprimés. L'accès aux salles d'étude reste libre, sans réservation, du lundi au samedi.",
-                'prompt' => "Dans ce texte, que signifie l'expression « en souffrance » ?",
-                'options' => [
-                    'A' => 'très populaire auprès des lecteurs de la bibliothèque',
-                    'B' => 'prêté en ce moment à un autre usager',
-                    'C' => "en attente d'être acheté par la bibliothèque",
-                    'D' => 'non retourné à la date convenue',
-                ],
-                'answer' => 'D',
-                'explanation' => "Le texte donne lui-même la définition : « en souffrance, c'est-à-dire non retourné à la date convenue ». Ces prêts entraînent la suspension des privilèges d'emprunt.",
-            ],
-            [
-                'document' => "Objet : Le bruit nocturne
-
-Bonjour M. Leduc,
-
-Je vous écris en tant que locataire de l'appartement 3 depuis deux ans. Depuis le début du mois, la ventilation du restaurant du rez-de-chaussée fonctionne toute la nuit et le bruit constant m'empêche de dormir. J'ai déjà mentionné le problème à votre concierge à deux reprises, mais rien n'a changé. Je vous demande donc de faire inspecter l'appareil par un technicien dans les meilleurs délais. Si la situation ne s'améliore pas d'ici deux semaines, je me verrai dans l'obligation de déposer une plainte officielle auprès du Tribunal administratif du logement. Je reste toutefois confiant que nous pourrons régler cette situation à l'amiable.
-
-Bien à vous,
-Samira Ouellet",
-                'prompt' => "Quelle est l'intention principale de l'autrice de ce courriel ?",
-                'options' => [
-                    'A' => 'Remercier le propriétaire pour la réparation déjà effectuée',
-                    'B' => 'Inviter le propriétaire à venir dîner au restaurant',
-                    'C' => 'Obtenir une intervention rapide du propriétaire pour régler le problème',
-                    'D' => 'Annoncer son déménagement à la fin du mois',
-                ],
-                'answer' => 'C',
-                'explanation' => "L'autrice demande « de faire inspecter l'appareil par un technicien dans les meilleurs délais » et n'envisage une plainte officielle que si rien ne change. Son but est donc d'obtenir une action rapide, pas de déménager ni de remercier.",
-            ],
-            [
-                'document' => "Poste : commis à la comptabilité (temps plein, 35 heures par semaine)
-
-L'entreprise Les Produits du Nord, basée à Chicoutimi, recherche un commis à la comptabilité. Tâches : saisie des factures, rapprochement bancaire mensuel, préparation des paies. Exigences : diplôme d'études professionnelles en comptabilité, excellente maîtrise d'Excel, français écrit impeccable ; l'anglais est un atout. Expérience minimale : deux ans dans un poste similaire. Salaire : de 45 000 $ à 52 000 $ selon l'expérience, assurance collective après trois mois et quatre semaines de vacances après deux ans. Télétravail possible deux jours par semaine. Les personnes intéressées doivent faire parvenir leur candidature avant le 20 du mois courant ; les entrevues se tiendront en personne à notre bureau.",
-                'prompt' => "Lequel des avantages suivants N'EST PAS offert pour ce poste ?",
-                'options' => [
-                    'A' => 'Une assurance collective',
-                    'B' => 'Quatre semaines de vacances',
-                    'C' => 'La possibilité de télétravailler une partie de la semaine',
-                    'D' => 'Le remboursement des frais de déménagement à Chicoutimi',
-                ],
-                'answer' => 'D',
-                'explanation' => "L'annonce mentionne l'assurance collective, les quatre semaines de vacances et le télétravail partiel, mais elle ne parle à aucun moment du remboursement des frais de déménagement.",
-            ],
-            [
-                'document' => "Chers nouveaux étudiants et nouvelles étudiantes,
-
-Bienvenue au collège La Cité! Votre journée d'accueil aura lieu le 29 août, de 9 h à 15 h, au campus principal. Au programme : présentation des programmes, visite des laboratoires, rencontre des professeurs et information sur les services aux étudiants, dont l'aide financière et le centre d'aide en français. Vous recevrez votre horaire définitif ainsi que votre carte étudiante, qui donne accès à la bibliothèque, au centre sportif et aux tarifs réduits en transport en commun. Cette journée est facultative, mais fortement recommandée, car elle facilite grandement l'intégration. Aucune inscription n'est nécessaire : présentez-vous simplement à l'auditorium à 9 h.",
-                'prompt' => "Quel est le sujet principal de ce courriel ?",
-                'options' => [
-                    'A' => 'Les modalités de paiement des frais de scolarité',
-                    'B' => "La présentation de la journée d'accueil destinée aux nouveaux étudiants",
-                    'C' => "Les règles d'utilisation de la bibliothèque du collège",
-                    'D' => "Le calendrier des examens de la session d'automne",
-                ],
-                'answer' => 'B',
-                'explanation' => "Le courriel présente la journée d'accueil du 29 août : son horaire, son contenu et son utilité. Les cartes étudiantes et les services ne sont mentionnés qu'en tant que détails de cette journée.",
-            ],
-            [
-                'document' => "Salut Karim! Nouvelles de mon déménagement à Sherbrooke : tout s'est bien passé, sauf que le camion de location coûtait le double du prix annoncé. Heureusement, mes cousins m'ont aidé à porter les meubles, sinon j'aurais encore payé pour une deuxième journée de location. L'appartement est plus petit que sur les photos, mais le balcon donne sur la rivière, alors je pardonne. Le voisin du dessus semble tranquille, on verra bien. Viens me visiter quand tu veux : j'ai une chambre d'amis — enfin, un matelas au sol, mais tu es le bienvenu! À bientôt, Lise.",
-                'prompt' => "Que peut-on déduire du message de Lise ?",
-                'options' => [
-                    'A' => 'Elle regrette complètement son déménagement à Sherbrooke.',
-                    'B' => "Elle n'a pas encore réussi à s'installer dans son nouvel appartement.",
-                    'C' => 'Elle est globalement satisfaite malgré quelques désagréments.',
-                    'D' => "Elle a payé ses cousins pour l'aider à transporter ses meubles.",
-                ],
-                'answer' => 'C',
-                'explanation' => "Malgré le prix du camion et un appartement plus petit que prévu, Lise écrit « alors je pardonne » et invite Karim à venir visiter. Elle est donc globalement contente. Ses cousins l'ont aidée gratuitement (« heureusement, mes cousins m'ont aidé »).",
-            ],
-            [
-                'document' => "Objet : Réception de votre demande d'assurance habitation
-
-Madame, Monsieur,
-
-Nous confirmons la réception de votre demande. Avant d'émettre la police, notre agent devra inspecter le logement à une date qui vous conviendra. Notez que toute modification apportée aux renseignements fournis doit nous être signalée sans délai, faute de quoi la police pourrait être annulée. La prime annuelle de 620 $ est payable en deux versements égaux, ou en un seul paiement si vous préférez bénéficier d'un escompte de 5 %. Nous vous transmettrons la proposition détaillée d'ici cinq jours ouvrables.",
-                'prompt' => "Dans ce courriel, que signifie le mot « prime » ?",
-                'options' => [
-                    'A' => "Le montant à payer pour la couverture d'assurance",
-                    'B' => 'Un bonus offert aux clients fidèles',
-                    'C' => 'La première année du contrat',
-                    'D' => 'Une pénalité en cas de paiement en retard',
-                ],
-                'answer' => 'A',
-                'explanation' => "La « prime annuelle de 620 $ » est payable en versements : il s'agit donc du prix de la couverture d'assurance pour une année, et non d'un bonus, d'une pénalité ou d'une durée de contrat.",
-            ],
-        ],
-    ],
-    [
-        'slug' => 'comprehension-ecrite-2',
-        'title' => 'Compréhension écrite — Série 2',
-        'skill' => 'reading',
-        'duration_minutes' => 25,
-        'level' => 'B2',
-        'description' => 'Dix documents administratifs et professionnels canadiens : immigration, santé, études, travail et consommation, avec des questions de détail, d’inférence et de vocabulaire plus exigeantes.',
-        'questions' => [
-            [
-                'document' => "Objet : Mise à jour de votre dossier d'immigration
-
-Bonjour,
-
-Votre demande de résidence permanente, présentée dans le cadre d'Entrée express, a fait l'objet d'une mise à jour. Vous avez soumis votre preuve de fonds le 3 mars ; toutefois, la lettre de votre institution financière ne précisait pas le montant en dollars canadiens ni le taux de conversion utilisé. Veuillez nous faire parvenir, dans les trente jours suivant ce message, une nouvelle attestation indiquant clairement le solde disponible, le taux de change appliqué et la date du calcul. À défaut de réponse dans ce délai, votre dossier pourrait être considéré comme abandonné. Vous pouvez déposer le document directement dans votre compte en ligne.",
-                'prompt' => "Que doit faire le destinataire de ce courriel ?",
-                'options' => [
-                    'A' => 'Payer des frais additionnels pour que le traitement continue',
-                    'B' => 'Transmettre une nouvelle attestation financière dans un délai de trente jours',
-                    'C' => "Se présenter en personne à un bureau d'immigration",
-                    'D' => 'Confirmer son adresse postale dans son compte en ligne',
-                ],
-                'answer' => 'B',
-                'explanation' => "Le courriel demande « une nouvelle attestation indiquant clairement le solde disponible » dans « les trente jours suivant ce message ». Aucun frais ni rendez-vous en personne n'est demandé.",
-            ],
-            [
-                'document' => "Objet : Admissibilité conditionnelle au baccalauréat en administration
-
-Chère candidate,
-
-Nous avons le plaisir de vous informer que votre admission au baccalauréat en administration des affaires de l'Université Laval est acceptée à titre conditionnel. Pour que votre admission devienne définitive, vous devrez nous faire parvenir, avant le 1er septembre, le relevé de notes final de votre dernier semestre et réussir le cours de français langue seconde FLS-2104 avec une note minimale de 70 %. Par ailleurs, votre offre d'admission inclut une bourse d'entrée de 3 000 $, renouvelable une fois si vous maintenez une moyenne de 3,5 sur 4,3. Aucune autre condition ne s'applique. Félicitations!",
-                'prompt' => "À quelle condition la bourse d'entrée pourra-t-elle être renouvelée ?",
-                'options' => [
-                    'A' => "Si la candidate termine son premier semestre sans échec",
-                    'B' => 'Si la candidate réussit le cours FLS-2104 avec 70 %',
-                    'C' => "Si la candidate maintient une moyenne élevée à l'université",
-                    'D' => "Si la candidate fait parvenir son relevé de notes final avant le 1er septembre",
-                ],
-                'answer' => 'C',
-                'explanation' => "Le courriel précise que la bourse est « renouvelable une fois si vous maintenez une moyenne de 3,5 sur 4,3 ». Les autres éléments (relevé de notes, cours FLS-2104) sont des conditions d'admission, pas de renouvellement de la bourse.",
-            ],
-            [
-                'document' => "Objet : Couverture d'assurance maladie — nouvelle arrivante
-
-Madame Nguyen,
-
-Le régime d'assurance maladie vous informe que votre période d'attente pour la couverture provinciale prendra fin le 15 juillet. À partir de cette date, vous et les membres de votre famille inscrits sur votre demande serez admissibles aux services assurés. Vous recevrez vos cartes par la poste dans les trois semaines suivantes. En attendant, conservez le présent courriel : les hôpitaux peuvent l'accepter comme preuve d'admissibilité en cas de besoin médical urgent. Notez que certains services, comme les soins dentaires et les médicaments sur ordonnance, ne sont pas couverts par le régime provincial. Des assurances privées complémentaires existent.",
-                'prompt' => "Selon le courriel, que devrait faire une personne couverte qui n'a pas encore reçu sa carte ?",
-                'options' => [
-                    'A' => 'Attendre la réception de la carte avant de consulter un médecin',
-                    'B' => "Présenter le courriel comme preuve d'admissibilité",
-                    'C' => 'Payer les services et demander un remboursement plus tard',
-                    'D' => "Souscrire obligatoirement une assurance privée complémentaire",
-                ],
-                'answer' => 'B',
-                'explanation' => "Le courriel indique : « En attendant, conservez le présent courriel : les hôpitaux peuvent l'accepter comme preuve d'admissibilité en cas de besoin médical urgent ». La personne couverte n'a donc pas besoin d'attendre sa carte.",
-            ],
-            [
-                'document' => "Objet : Changements à l'horaire de la ligne 26
-
-Chers usagers,
-
-À la suite des nombreux commentaires reçus depuis la rentrée, le service des transports de la ville de Longueuil a pris la décision d'ajouter trois départs supplémentaires à la ligne 26 en période de pointe du matin. Nous sommes conscients que l'affluence des étudiants rendait certains trajets inconfortables, voire impraticables. Ces nouveaux départs prendront effet le 8 octobre. Nous remercions tous ceux qui ont pris le temps de nous faire part de leur expérience : c'est elle qui guide nos ajustements. Continuez à nous écrire — chaque observation est consignée et analysée.",
-                'prompt' => "Pourquoi l'auteur a-t-il rédigé ce message ?",
-                'options' => [
-                    'A' => 'Pour annoncer une amélioration du service à la suite des commentaires des usagers',
-                    'B' => "Pour expliquer pourquoi la ligne 26 sera supprimée en octobre",
-                    'C' => 'Pour annoncer une hausse du prix des titres de transport',
-                    'D' => "Pour inviter les usagers à une assemblée publique sur la circulation",
-                ],
-                'answer' => 'A',
-                'explanation' => "L'auteur annonce l'ajout de « trois départs supplémentaires » grâce aux « nombreux commentaires reçus » et remercie les usagers. Il s'agit donc d'une amélioration du service issue des plaintes, et non d'une suppression de ligne ni d'une hausse tarifaire.",
-            ],
-            [
-                'document' => "Objet : Votre candidature au poste d'agent de communications
-
-Monsieur Bouchard,
-
-Nous vous remercions d'avoir soumis votre candidature. Après une évaluation approfondie, nous regrettons de ne pas pouvoir retenir votre dossier pour ce poste. Votre parcours a suscité un vif intérêt chez notre comité et votre entrevue a été fort appréciée ; cependant, la candidate retenue possédait une expérience directe de la gestion de crise, compétence jugée essentielle pour les fonctions à pourvoir. Nous conserverons votre dossier dans notre banque de candidatures pour une période de six mois et vous invitons à postuler à toute future occasion correspondant à votre profil.",
-                'prompt' => "Que peut-on déduire de cette lettre ?",
-                'options' => [
-                    'A' => "Monsieur Bouchard a mal réussi son entrevue.",
-                    'B' => "L'entreprise ne recrutera plus pendant six mois.",
-                    'C' => "La décision de l'entreprise repose sur une compétence précise qui manquait au candidat.",
-                    'D' => "Monsieur Bouchard devrait changer complètement de domaine professionnel.",
-                ],
-                'answer' => 'C',
-                'explanation' => "La lettre précise que la candidate retenue « possédait une expérience directe de la gestion de crise, compétence jugée essentielle ». Le refus repose donc sur un manque précis, alors que l'entrevue a été « fort appréciée ».",
-            ],
-            [
-                'document' => "Le bail au Québec : ce que tout locataire devrait savoir
-
-Au Québec, le bail est un contrat qui lie le locataire et le propriétaire. Pour un logement non meublé, le locataire doit donner un préavis d'au moins trois mois avant de quitter un logement de huit unités ou plus; ce délai est d'un mois pour un logement meublé. Le propriétaire, quant à lui, ne peut pas augmenter le loyer en cours de bail : toute hausse doit être proposée à la reconduction, généralement trois à six mois avant la fin du bail pour un logement non meublé. Le locataire peut refuser l'augmentation; il doit alors s'adresser au Tribunal administratif du logement dans un délai d'un mois.",
-                'prompt' => "Combien de temps de préavis un locataire doit-il donner pour un logement meublé ?",
-                'options' => [
-                    'A' => 'Trois mois',
-                    'B' => 'Six mois',
-                    'C' => 'Un an',
-                    'D' => 'Un mois',
-                ],
-                'answer' => 'D',
-                'explanation' => "Le texte indique que le préavis est « d'au moins trois mois » pour un logement non meublé, mais « d'un mois pour un logement meublé ».",
-            ],
-            [
-                'document' => "Objet : Appareil défectueux — demande de remboursement
-
-Madame, Monsieur,
-
-Le 12 juin dernier, j'ai acheté un aspirateur robot dans votre succursale de la rue Sainte-Catherine. Dès la première utilisation, l'appareil s'arrêtait sans raison et retournait à sa base sans avoir terminé le nettoyage. Après plusieurs essais et une réinitialisation conforme aux instructions du fabricant, les problèmes persistent. L'appareil est manifestement défectueux et, à ce titre, je demande son remboursement complet plutôt qu'une réparation, la panne étant survenue moins de dix jours après l'achat. Vous trouverez en pièce jointe une copie du reçu ainsi qu'une vidéo démontrant le problème. J'attends une réponse rapide.",
-                'prompt' => "Dans ce courriel, que signifie le mot « défectueux » ?",
-                'options' => [
-                    'A' => "Qui coûte trop cher pour son usage réel",
-                    'B' => "Qui présente un défaut de fonctionnement",
-                    'C' => "Qui n'est plus disponible en magasin",
-                    'D' => "Qui a été endommagé pendant le transport",
-                ],
-                'answer' => 'B',
-                'explanation' => "L'appareil « s'arrêtait sans raison » et les problèmes « persistent » malgré la réinitialisation : « défectueux » signifie donc qui ne fonctionne pas correctement, sans que le client ne soit responsable du défaut.",
-            ],
-            [
-                'document' => "Avis aux citoyens — Nouveau calendrier de collecte
-
-La Ville de Terrebonne informe ses citoyens qu'à partir du 1er janvier, la collecte des matières recyclables passera d'une fois par semaine à une fois toutes les deux semaines. Cette modification s'inscrit dans le cadre de la nouvelle entente intermunicipale de traitement, qui permettra de réduire les coûts tout en modernisant les installations. Les bacs bruns pour les matières organiques continueront d'être ramassés chaque semaine, et ce, toute l'année. Des calendriers détaillés seront distribués dans toutes les boîtes aux lettres avant les Fêtes. Les citoyens sont invités à consulter le site Web de la Ville pour toute question.",
-                'prompt' => "Quel est le message principal de cet avis ?",
-                'options' => [
-                    'A' => "La collecte du recyclage sera moins fréquente à compter du nouvel an.",
-                    'B' => "La ville abolit la collecte des matières organiques.",
-                    'C' => "Les citoyens devront acheter de nouveaux bacs bruns.",
-                    'D' => "La collecte des déchets deviendra payante en janvier.",
-                ],
-                'answer' => 'A',
-                'explanation' => "L'annonce centrale de l'avis est que « la collecte des matières recyclables passera d'une fois par semaine à une fois toutes les deux semaines » à partir du 1er janvier. La collecte organique, elle, continue chaque semaine.",
-            ],
-            [
-                'document' => "Objet : Annulation du cours de natation du samedi
-
-Bonjour à tous,
-
-Le cours de natation du samedi 22 septembre, prévu de 10 h à 11 h à la piscine du centre communautaire, est malheureusement annulé en raison d'une fuite d'eau majeure détectée dans le bassin principal vendredi soir. Les techniciens doivent vider partiellement le bassin et vérifier la plomberie. Le cours sera reprogrammé et un message vous sera envoyé dès que le nouveau créneau sera confirmé. Les cours de mardi et de jeudi ne sont pas touchés et auront lieu normalement. Vos frais pour la séance du 22 seront crédités automatiquement sur votre compte.",
-                'prompt' => "Que peut-on conclure au sujet de la fuite d'eau ?",
-                'options' => [
-                    'A' => 'Elle rendra la piscine fermée pendant plusieurs mois.',
-                    'B' => 'Elle a déjà été complètement réparée par les techniciens.',
-                    'C' => "Sa gravité exige une vérification de l'installation avant de rouvrir le bassin.",
-                    'D' => "Elle a été causée par les nageurs du cours précédent.",
-                ],
-                'answer' => 'C',
-                'explanation' => "La fuite est qualifiée de « majeure » et les techniciens « doivent vider partiellement le bassin et vérifier la plomberie ». On conclut donc qu'une inspection est nécessaire avant la réouverture. Le texte ne dit ni qu'elle est réparée, ni qu'elle causera une fermeture de plusieurs mois.",
-            ],
-            [
-                'document' => "Objet : Grille salariale en vigueur
-
-Chers employés,
-
-La nouvelle grille salariale entrera en vigueur le 1er avril et sera appliquée automatiquement sur la paie du 15 avril. Cette grille prévoit une augmentation moyenne de 3,2 %, échelonnée selon les années de service. Les employés comptant moins de deux ans d'ancienneté recevront 2 %, tandis que ceux dépassant dix ans obtiendront jusqu'à 4,1 %. Les heures supplémentaires seront dorénavant payées à temps et demi après quarante heures hebdomadaires, conformément aux normes du travail. Les échelles seront affichées dans la salle du personnel. Contactez les ressources humaines pour toute question.",
-                'prompt' => "Que signifie l'expression « en vigueur » dans ce courriel ?",
-                'options' => [
-                    'A' => "En cours d'application",
-                    'B' => "En cours de négociation",
-                    'C' => "Réservée aux employés syndiqués",
-                    'D' => "Annulée pour l'année en cours",
-                ],
-                'answer' => 'A',
-                'explanation' => "La grille « entrera en vigueur le 1er avril et sera appliquée automatiquement sur la paie du 15 avril » : être en vigueur, c'est donc être appliqué officiellement.",
-            ],
-        ],
-    ],
-    [
-        'slug' => 'comprehension-ecrite-3',
-        'title' => 'Compréhension écrite — Série 3',
-        'skill' => 'reading',
-        'duration_minutes' => 25,
-        'level' => 'B2-C1',
-        'description' => 'Dix textes plus complexes : articles d’opinion, avis officiels et courriels professionnels exigeant une compréhension fine des idées, des intentions et du vocabulaire.',
-        'questions' => [
-            [
-                'document' => "Chaque année, des milliers de nouveaux arrivants choisissent le Canada pour bâtir leur avenir. Or, trop d'entre eux se heurtent à un obstacle que les statistiques ignorent : la reconnaissance des diplômes étrangers. On compte dans nos hôpitaux des infirmières formées ailleurs qui occupent des postes de préposées aux bénéficiaires, et dans nos rues des ingénieurs qui conduisent des taxis. Il ne suffit pas d'ouvrir nos frontières ; encore faut-il ouvrir nos ordres professionnels, alléger les procédures et offrir des cours de perfectionnement adaptés. Le talent ne connaît pas de nationalité — mais sans reconnaissance des qualifications, notre pays se prive des compétences mêmes qu'il est allé chercher ailleurs.",
-                'prompt' => "Quel est le but principal de l'auteur de ce texte ?",
-                'options' => [
-                    'A' => "Féliciter le gouvernement pour ses politiques d'immigration",
-                    'B' => "Dénoncer la lenteur des infirmières formées à l'étranger",
-                    'C' => "Critiquer les nouveaux arrivants qui refusent les emplois offerts",
-                    'D' => "Plaider pour une meilleure reconnaissance des qualifications acquises à l'étranger",
-                ],
-                'answer' => 'D',
-                'explanation' => "L'auteur soutient qu'il faut « ouvrir nos ordres professionnels, alléger les procédures et offrir des cours de perfectionnement adaptés ». Son plaidoyer porte donc sur la reconnaissance des diplômes étrangers, qu'il présente comme un « obstacle » injuste.",
-            ],
-            [
-                'document' => "Programme d'aide financière pour l'énergie
-
-Les ménages à faible revenu peuvent obtenir une aide allant jusqu'à 1 200 $ pour des travaux d'isolation ou le remplacement d'un système de chauffage. Pour être admissibles, les demandeurs doivent occuper leur résidence à titre de propriétaire occupant, faire partie d'un ménage dont le revenu est sous le seuil fixé et obtenir, avant les travaux, une évaluation énergétique réalisée par un conseiller certifié. De plus, la résidence doit avoir été construite avant 1990. Les locataires ne sont pas admissibles, mais peuvent diriger leur propriétaire vers le programme. La demande se fait en ligne, avec une preuve de revenu et les soumissions des entrepreneurs. Les travaux doivent être terminés dans les douze mois suivant l'approbation.",
-                'prompt' => "Qui peut présenter une demande dans le cadre de ce programme ?",
-                'options' => [
-                    'A' => "Un propriétaire occupant d'une résidence construite avant 1990",
-                    'B' => "Tout locataire dont le loyer dépasse 30 % de son revenu",
-                    'C' => "Un locataire dont le propriétaire a déjà reçu une aide similaire",
-                    'D' => "Un ménage qui fait construire une maison neuve cette année",
-                ],
-                'answer' => 'A',
-                'explanation' => "Le texte énumère les conditions : « occuper leur résidence à titre de propriétaire occupant » et « la résidence doit avoir été construite avant 1990 ». Le texte précise d'ailleurs que « les locataires ne sont pas admissibles ».",
-            ],
-            [
-                'document' => "Objet : Aménagement des heures de travail
-
-Bonjour Mme Caron,
-
-Comme convenu lors de notre rencontre de mardi, je vous confirme ma demande écrite : je sollicite un aménagement de mes heures de travail afin de débuter à 7 h et de terminer à 15 h, et ce, à compter du 1er octobre. Comme je vous l'ai expliqué, les traitements médicaux de mon conjoint se déroulent chaque semaine en fin d'après-midi, et j'aimerais pouvoir l'accompagner sans épuiser mes congés. Mes collègues sont au courant et la répartition de mes tâches est déjà assurée : Nadia reprendra la permanence de 15 h à 16 h. Je demeure bien entendu disponible pour toute heure supplémentaire au besoin. Merci de votre compréhension.",
-                'prompt' => "Que peut-on déduire de ce courriel ?",
-                'options' => [
-                    'A' => "La demande a déjà été discutée en personne auparavant.",
-                    'B' => "L'employée compte démissionner d'ici peu.",
-                    'C' => "Nadia a refusé de remplacer l'employée en fin de journée.",
-                    'D' => "Mme Caron a déjà refusé une première demande similaire.",
-                ],
-                'answer' => 'A',
-                'explanation' => "Le courriel commence par « Comme convenu lors de notre rencontre de mardi » et « Comme je vous l'ai expliqué » : la demande a donc déjà été abordée en personne avant la confirmation écrite. Rien n'indique un refus ni une démission.",
-            ],
-            [
-                'document' => "Dans plusieurs villes canadiennes, la transformation des bureaux en logements suscite de plus en plus d'enthousiasme. Depuis la pandémie, le télétravail a laissé vide une part importante des tours du centre-ville, et les municipalités y voient une occasion de répondre à la pénurie de logements. Les partisans du projet soulignent que ces bâtiments, déjà raccordés aux services, permettraient de créer des appartements au cœur de quartiers animés. Les sceptiques répondent que la conversion coûte cher : plomberie à refaire, fenêtres à ajouter, planchers profonds qui limitent la lumière naturelle. Toronto et Calgary ont néanmoins lancé des programmes d'incitation, et les premiers projets pilotes livreront leurs unités d'ici deux ans.",
-                'prompt' => "Quelle est l'idée principale de ce texte ?",
-                'options' => [
-                    'A' => "Le télétravail a ruiné l'économie des centres-villes canadiens.",
-                    'B' => "La conversion de bureaux en logements est présentée comme une réponse à la crise du logement, malgré des défis importants.",
-                    'C' => "Toronto et Calgary ont abandonné leurs projets de conversion.",
-                    'D' => "Les conversions de bureaux coûtent toujours moins cher que les constructions neuves.",
-                ],
-                'answer' => 'B',
-                'explanation' => "Le texte expose d'abord l'intérêt de la transformation des bureaux vides « pour répondre à la pénurie de logements », puis présente les objections des « sceptiques ». L'idée principale combine donc l'opportunité et les défis de cette solution.",
-            ],
-            [
-                'document' => "Le conseil municipal a approuvé, à l'unanimité, la subvention demandée pour la restauration de l'ancien théâtre du boulevard Saint-Laurent. Le bâtiment, vétuste depuis des années, avait vu son toit se dégrader au point que la Ville en avait exigé la fermeture en 2019. Les travaux, qui débuteront au printemps, prévoient le renforcement de la structure, la réfection complète de la toiture et la remise en état de la façade d'origine, dont les briques seront nettoyées une à une. Le théâtre devrait rouvrir ses portes dans trois ans, avec une salle de 420 places et un volet jeunesse. La Ville estime que les retombées touristiques seront importantes pour le quartier.",
-                'prompt' => "Dans ce texte, le mot « vétuste » signifie :",
-                'options' => [
-                    'A' => "Trop grand pour le nombre de ses usagers",
-                    'B' => "Protégé par une loi municipale",
-                    'C' => "Transformé pour un autre usage",
-                    'D' => "En mauvais état à cause de sa vieillesse",
-                ],
-                'answer' => 'D',
-                'explanation' => "Le texte précise que le bâtiment « vétuste depuis des années » avait « son toit se dégrader » jusqu'à la fermeture en 2019. « Vétuste » désigne donc un édifice usé et délabré par le vieillissement.",
-            ],
-            [
-                'document' => "Objet : Renouvellement de votre permis de stationnement résidentiel
-
-Madame, Monsieur,
-
-Votre permis de stationnement résidentiel expire le 31 mars. Le renouvellement s'effectue uniquement en ligne, sur le portail citoyen, et ne peut être fait plus de trente jours avant la date d'expiration. Munissez-vous du certificat d'immatriculation du véhicule et d'une preuve de résidence de moins de trois mois. Le tarif annuel demeure de 84 $ ; toutefois, les véhicules électriques bénéficient d'une exemption de la moitié des frais. Une fois la demande approuvée, l'autocollant sera expédié sous cinq jours ouvrables. Notez que les permis ne sont pas transférables entre véhicules ni entre résidents.",
-                'prompt' => "Quel avantage les propriétaires de véhicules électriques obtiennent-ils ?",
-                'options' => [
-                    'A' => "Un permis entièrement gratuit",
-                    'B' => "Un délai de renouvellement plus long",
-                    'C' => "Une réduction de la moitié des frais",
-                    'D' => "Un stationnement prioritaire près des services",
-                ],
-                'answer' => 'C',
-                'explanation' => "Le courriel indique que « les véhicules électriques bénéficient d'une exemption de la moitié des frais ». Ils paient donc 42 $ au lieu de 84 $, mais pas un permis gratuit.",
-            ],
-            [
-                'document' => "Vous préparez le TCF Canada? Ne laissez pas la compréhension écrite réduire vos chances! Nos ateliers du samedi matin, donnés par des professeurs certifiés, vous entraînent sur des textes authentiques : annonces, courriels professionnels, articles de presse. En huit semaines, vous apprendrez à repérer les informations clés, à gérer votre temps et à éviter les pièges des questions à choix multiples. Les groupes sont limités à douze personnes afin que chacun reçoive une rétroaction personnalisée. Nos anciens participants améliorent en moyenne leur score de deux niveaux. Les places partent vite chaque session — inscrivez-vous dès aujourd'hui et bénéficiez du tarif hâtif jusqu'au 15 du mois!",
-                'prompt' => "Quel est le principal objectif de ce texte ?",
-                'options' => [
-                    'A' => "Informer les candidats sur les dates des prochaines sessions d'examen",
-                    'B' => "Expliquer en détail le fonctionnement de l'examen TCF Canada",
-                    'C' => "Recruter des professeurs certifiés pour donner les ateliers",
-                    'D' => "Convaincre le lecteur de s'inscrire rapidement à l'atelier",
-                ],
-                'answer' => 'D',
-                'explanation' => "Le texte est publicitaire : il utilise des phrases incitative comme « inscrivez-vous dès aujourd'hui », « Les places partent vite » et promet des résultats concrets. Son but est de pousser le lecteur à s'inscrire vite, pas d'expliquer l'examen.",
-            ],
-            [
-                'document' => "Les files d'attente dans les salles d'urgence de la province continuent de s'allonger. Selon les plus récentes données, un patient sur quatre a attendu plus de huit heures avant d'être vu par un médecin. Les autorités répliquent que la situation reflète surtout le mauvais usage des urgences : une grande partie des consultations pourrait être traitée dans une clinique sans rendez-vous ou par le service d'info-santé téléphonique. Les groupes de patients rappellent toutefois que le manque de médecins de famille force des centaines de milliers de résidents à n'avoir d'autre choix que l'urgence, faute de suivi régulier. Un programme d'ajout de patients aux pratiques médicales est en cours de déploiement.",
-                'prompt' => "Quelle cause profonde des longues attentes le texte suggère-t-il ?",
-                'options' => [
-                    'A' => "La lenteur du service téléphonique d'info-santé",
-                    'B' => "Le manque de médecins de famille pour assurer un suivi régulier",
-                    'C' => "La réticence des patients à se déplacer jusqu'aux cliniques",
-                    'D' => "L'absence totale de cliniques sans rendez-vous dans la province",
-                ],
-                'answer' => 'B',
-                'explanation' => "Les groupes de patients rappellent que « le manque de médecins de famille force des centaines de milliers de résidents à n'avoir d'autre choix que l'urgence, faute de suivi régulier ». C'est la cause profonde présentée par le texte.",
-            ],
-            [
-                'document' => "Objet : Suivi du projet d'implantation
-
-Bonjour à toutes et à tous,
-
-Voici l'échéancier révisé du projet d'implantation du nouveau système de gestion. La phase de conception est terminée et la migration des données débutera le 4 novembre, pour une durée estimée à trois semaines. Veuillez noter que le système actuel sera inaccessible le week-end du 16 et 17 novembre ; planifiez vos tâches en conséquence. Les formations du personnel auront lieu à distance, par blocs de deux heures, entre le 25 novembre et le 6 décembre. Chaque service doit confirmer la participation de ses employés auprès de son représentant d'ici vendredi. La date de mise en production complète demeure fixée au 13 janvier.",
-                'prompt' => "Dans ce courriel, que signifie le mot « échéancier » ?",
-                'options' => [
-                    'A' => "Un budget prévisionnel du projet",
-                    'B' => "Un calendrier des étapes et des dates du projet",
-                    'C' => "Une liste des employés à former",
-                    'D' => "Un rapport de fin de projet",
-                ],
-                'answer' => 'B',
-                'explanation' => "L'« échéancier révisé » énumère des étapes avec leurs dates : migration « le 4 novembre », formation « entre le 25 novembre et le 6 décembre », mise en production « le 13 janvier ». Il s'agit donc d'un calendrier de réalisation.",
-            ],
-            [
-                'document' => "Bénévoles recherchés — Banque alimentaire du quartier
-
-La Banque alimentaire Saint-Pierre cherche des bénévoles pour la période des Fêtes. Les tâches comprennent le tri des dons, la préparation des paniers et l'accueil des familles. Aucune expérience n'est requise ; une courte formation d'une heure est offerte sur place. Nous demandons un minimum d'un quart de travail de trois heures par semaine, du 1er décembre au 15 janvier. Les quarts sont disponibles du mardi au samedi, en matinée ou en après-midi. Un certificat de bénévolat est remis sur demande — utile pour un dossier de demande de citoyenneté ou de résidence permanente, ou tout simplement pour l'expérience. Écrivez-nous pour vous inscrire.",
-                'prompt' => "Quel engagement minimal les bénévoles doivent-ils accepter ?",
-                'options' => [
-                    'A' => "Trois heures par semaine pendant la période des Fêtes",
-                    'B' => "Un quart de travail chaque jour ouvrable",
-                    'C' => "Une formation payée de dix heures en classe",
-                    'D' => "Deux week-ends complets par mois",
-                ],
-                'answer' => 'A',
-                'explanation' => "L'annonce demande « un minimum d'un quart de travail de trois heures par semaine, du 1er décembre au 15 janvier ». La formation d'une heure est offerte gratuitement sur place et n'est pas un engagement supplémentaire.",
-            ],
-        ],
-    ],
-];
+return array (
+  0 =>
+  array (
+    'slug' => 'comprehension-ecrite-1',
+    'title' => 'Compréhension écrite test 1',
+    'skill' => 'reading',
+    'duration_minutes' => 60,
+    'level' => 'A1-C2',
+    'description' => 'Série 1 : 39 questions au format TCF Canada.',
+    'questions' =>
+    array (
+      0 =>
+      array (
+        'prompt' => 'À quelle heure va arriver Julie ?',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833351366',
+        'options' =>
+        array (
+          'A' => 'À 19 heures.',
+          'B' => 'À 17 heures.',
+          'C' => 'À 21 heures.',
+          'D' => 'À 20 heures.',
+        ),
+        'answer' => 'A',
+        'explanation' => NULL,
+      ),
+      1 =>
+      array (
+        'prompt' => 'Que propose Anne dans ce message ?',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833385769',
+        'options' =>
+        array (
+          'A' => 'Un emploi.',
+          'B' => 'Une aide.',
+          'C' => 'Un service.',
+          'D' => 'Un rendez-vous.',
+        ),
+        'answer' => 'D',
+        'explanation' => NULL,
+      ),
+      2 =>
+      array (
+        'prompt' => 'Ce Pass est valable :',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833383098',
+        'options' =>
+        array (
+          'A' => 'Une semaine.',
+          'B' => 'Un an.',
+          'C' => 'Un jour.',
+          'D' => 'Un mois.',
+        ),
+        'answer' => 'C',
+        'explanation' => NULL,
+      ),
+      3 =>
+      array (
+        'prompt' => 'Que doit faire Loïc ?',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833384083',
+        'options' =>
+        array (
+          'A' => 'Réserver une place.',
+          'B' => 'Prendre un train.',
+          'C' => 'Acheter un billet.',
+          'D' => 'Allez à la gare.',
+        ),
+        'answer' => 'D',
+        'explanation' => NULL,
+      ),
+      4 =>
+      array (
+        'prompt' => 'Pourquoi Sarah a écrit ce message ?',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833383829',
+        'options' =>
+        array (
+          'A' => 'Pour annuler un dîner au restaurant avec son ami.',
+          'B' => 'Pour changer la date d’un rendez-vous au cinéma.',
+          'C' => 'Pour demander une confirmation de rendez-vous.',
+          'D' => 'Pour donner un rendez-vous à son ami.',
+        ),
+        'answer' => 'C',
+        'explanation' => NULL,
+      ),
+      5 =>
+      array (
+        'prompt' => 'Pourquoi la personne écrit-elle ce message ?',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833382586',
+        'options' =>
+        array (
+          'A' => 'Pour répondre à une invitation.',
+          'B' => 'Pour demander des renseignements.',
+          'C' => 'Pour obtenir une confirmation.',
+          'D' => 'Pour faire une réclamation.',
+        ),
+        'answer' => 'A',
+        'explanation' => NULL,
+      ),
+      6 =>
+      array (
+        'prompt' => 'Que représente ce document ?',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833383159',
+        'options' =>
+        array (
+          'A' => 'Une publicité.',
+          'B' => 'Une notice.',
+          'C' => 'Une consigne de sécurité.',
+          'D' => 'Une invitation.',
+        ),
+        'answer' => 'A',
+        'explanation' => NULL,
+      ),
+      7 =>
+      array (
+        'prompt' => 'Ce panneau se trouve dans :',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833383392',
+        'options' =>
+        array (
+          'A' => 'Un théâtre.',
+          'B' => 'Une piscine.',
+          'C' => 'Une bibliothèque.',
+          'D' => 'Un musée.',
+        ),
+        'answer' => 'D',
+        'explanation' => NULL,
+      ),
+      8 =>
+      array (
+        'prompt' => 'Que doit faire Omar ?',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833384150',
+        'options' =>
+        array (
+          'A' => 'Faire des courses.',
+          'B' => 'Nourrir le chat.',
+          'C' => 'Dîner avec Ali.',
+          'D' => 'Préparer le repas.',
+        ),
+        'answer' => 'B',
+        'explanation' => NULL,
+      ),
+      9 =>
+      array (
+        'prompt' => 'Que fête Marie ?',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833384239',
+        'options' =>
+        array (
+          'A' => 'Son emménagement.',
+          'B' => 'La fin des cours.',
+          'C' => 'Son anniversaire.',
+          'D' => 'L’achat de sa voiture.',
+        ),
+        'answer' => 'B',
+        'explanation' => NULL,
+      ),
+      10 =>
+      array (
+        'prompt' => 'Que fait M. Ribaud ?',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833385418',
+        'options' =>
+        array (
+          'A' => 'Il rappelle un événement',
+          'B' => 'Il demande un repos.',
+          'C' => 'Il annonce une naissance.',
+          'D' => 'Il cherche du travail.',
+        ),
+        'answer' => 'B',
+        'explanation' => NULL,
+      ),
+      11 =>
+      array (
+        'prompt' => 'Que feront les Français cet été ?',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833385487',
+        'options' =>
+        array (
+          'A' => 'La moitié d’entre eux restera à la maison.',
+          'B' => 'La moitié d’entre eux partira en vacances.',
+          'C' => 'La majorité d’entre eux restera à la maison.',
+          'D' => 'La majorité d’entre eux partira en vacances.',
+        ),
+        'answer' => 'C',
+        'explanation' => NULL,
+      ),
+      12 =>
+      array (
+        'prompt' => 'Quelle information est communiquée à la personne qui reçoit cette lettre ?',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833351687',
+        'options' =>
+        array (
+          'A' => 'Le changement des dates.',
+          'B' => 'Les conditions d’acceptation.',
+          'C' => 'Les procédures de recrutement.',
+          'D' => 'La suite donnée à son dossier.',
+        ),
+        'answer' => 'D',
+        'explanation' => NULL,
+      ),
+      13 =>
+      array (
+        'prompt' => 'Que propose le magazine ?',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833385130',
+        'options' =>
+        array (
+          'A' => 'Des histoires drôles tirées de la vie quotidienne.',
+          'B' => 'Des caricatures de la presse internationale.',
+          'C' => 'Des réflexions sur les grands thèmes d’actualité.',
+          'D' => 'Des nouvelles pour être partagées sur internet.',
+        ),
+        'answer' => 'A',
+        'explanation' => NULL,
+      ),
+      14 =>
+      array (
+        'prompt' => 'Quel est le but de cette annonce ?',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833385296',
+        'options' =>
+        array (
+          'A' => 'Informer sur la création d’un nouveau diplôme.',
+          'B' => 'Présenter une nouvelle méthode de rédaction de CV.',
+          'C' => 'Proposer l’organisation d’une conférence.',
+          'D' => 'Annoncer un événement de recrutement.',
+        ),
+        'answer' => 'D',
+        'explanation' => NULL,
+      ),
+      15 =>
+      array (
+        'prompt' => 'L’annonce s’adresse à',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833383301',
+        'options' =>
+        array (
+          'A' => 'De futurs médecins spécialisés dans la collecte de sang et plaquettes.',
+          'B' => 'Des patients en attente d’une transfusion.',
+          'C' => 'Des donneurs potentiels.',
+          'D' => 'Un centre de transfusion sanguine.',
+        ),
+        'answer' => 'C',
+        'explanation' => NULL,
+      ),
+      16 =>
+      array (
+        'prompt' => 'Cette carte indique que :',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833383515',
+        'options' =>
+        array (
+          'A' => 'L’acheteur pourra gagner de 10 à 50 euros en cadeaux.',
+          'B' => 'L’acheteur aura de bons cadeaux s’il dépense 50 euros au moins.',
+          'C' => 'L’acheteur recevra de bons cadeaux s’il dépense au moins 10 euros.',
+          'D' => 'L’acheteur sera remboursé de 10 euros à partir de 50 euros d’achat.',
+        ),
+        'answer' => 'B',
+        'explanation' => NULL,
+      ),
+      17 =>
+      array (
+        'prompt' => 'L’affiche informe que :',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833383624',
+        'options' =>
+        array (
+          'A' => 'Le cours aura lieu demain.',
+          'B' => 'Le cours a eu lieu aujourd’hui.',
+          'C' => 'M. Poulain est souffrant.',
+          'D' => 'Le cours aura lieu à une autre date.',
+        ),
+        'answer' => 'D',
+        'explanation' => NULL,
+      ),
+      18 =>
+      array (
+        'prompt' => 'Quelle est la particularité de cette émission ?',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833384366',
+        'options' =>
+        array (
+          'A' => 'Elle a été réalisée à la demande du public.',
+          'B' => 'Elle a été produite en une semaine.',
+          'C' => 'Elle a été tournée dans un théâtre.',
+          'D' => 'Elle a été rediffusée sept fois.',
+        ),
+        'answer' => 'A',
+        'explanation' => NULL,
+      ),
+      19 =>
+      array (
+        'prompt' => 'Qu’affirme le conseiller linguistique de Radio-Canada ?',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833385686',
+        'options' =>
+        array (
+          'A' => 'Les journalistes peuvent, de manière raisonnable, se permettre certaines familiarités.',
+          'B' => 'Les journalistes parlent un français soutenu et beaucoup plus convenable qu’avant.',
+          'C' => 'Les journalistes devraient davantage improviser et rendre leur français moins familier.',
+          'D' => 'Les journalistes devraient rendre leur français moins convivial et surtout plus simple.',
+        ),
+        'answer' => 'A',
+        'explanation' => NULL,
+      ),
+      20 =>
+      array (
+        'prompt' => 'Sur quoi portera cette conférence ?',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833385069',
+        'options' =>
+        array (
+          'A' => 'Sur la façon de mieux aborder l’entretien de recrutement.',
+          'B' => 'Sur la présentation des prochains postes à pourvoir.',
+          'C' => 'Sur l’intérêt de se diriger vers une filière scientifique.',
+          'D' => 'Sur le compte rendu annuel du moral des recruteurs.',
+        ),
+        'answer' => 'A',
+        'explanation' => NULL,
+      ),
+      21 =>
+      array (
+        'prompt' => 'Pourquoi est-il conseillé de se rendre au restaurant de Chryssoula?',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833357890',
+        'options' =>
+        array (
+          'A' => 'Il est unique dans le quartier.',
+          'B' => 'Il offre une cuisine authentique.',
+          'C' => 'Il propose des prix intéressants.',
+          'D' => 'Il reçoit une clientèle jeune.',
+        ),
+        'answer' => 'B',
+        'explanation' => NULL,
+      ),
+      22 =>
+      array (
+        'prompt' => 'Que peut-on expérimenter à partir du 5 avril prochain au Futuroscope ?',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833383898',
+        'options' =>
+        array (
+          'A' => 'Voyager dans le temps afin d’observer des animaux préhistoriques.',
+          'B' => 'Entrer dans le monde virtuel de la faune du futur.',
+          'C' => 'Faire un safari au milieu d’un parc zoologique exceptionnel.',
+          'D' => 'Voir une exposition sur les nouvelles technologies d’anticipation.',
+        ),
+        'answer' => 'B',
+        'explanation' => NULL,
+      ),
+      23 =>
+      array (
+        'prompt' => 'Quelle est la phrase qui correspond le mieux aux propos du journaliste ?',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833383938',
+        'options' =>
+        array (
+          'A' => 'Michel Foucault a toujours aimé les controverses anciennes/modernes.',
+          'B' => 'Michel Foucault a laissé de nombreux écrits sur la vie philosophique.',
+          'C' => 'Michel Foucault est redécouvert grâce à de nouvelles publications.',
+          'D' => 'Michel Foucault est mort juste après son dernier cours.',
+        ),
+        'answer' => 'C',
+        'explanation' => NULL,
+      ),
+      24 =>
+      array (
+        'prompt' => 'Quelle est l’origine de la surprise des scientifiques ?',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833383970',
+        'options' =>
+        array (
+          'A' => 'Ils pensaient que l’Antarctique était une région plus froide dans sa partie est.',
+          'B' => 'Ils se doutaient qu’un réchauffement climatique général se produisait depuis dix ans.',
+          'C' => 'Les statistiques montrent qu’une partie de l’Antarctique se réchauffe plus vite qu’initialement constaté.',
+          'D' => 'Ils comprennent mal le phénomène de réchauffement dans la partie Ouest.',
+        ),
+        'answer' => 'D',
+        'explanation' => NULL,
+      ),
+      25 =>
+      array (
+        'prompt' => 'Quel regard sur les deux villes a été choisi ?',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833384410',
+        'options' =>
+        array (
+          'A' => 'Journalistique.',
+          'B' => 'Linguistique.',
+          'C' => 'Cinématographique.',
+          'D' => 'Politique.',
+        ),
+        'answer' => 'A',
+        'explanation' => NULL,
+      ),
+      26 =>
+      array (
+        'prompt' => 'Quel titre résume le parcours d’Angèle ?',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833384482',
+        'options' =>
+        array (
+          'A' => 'Des décisions difficiles.',
+          'B' => 'Une émigration réussie.',
+          'C' => 'L’adaptation à la vie citadine.',
+          'D' => 'La dure leçon du photographe.',
+        ),
+        'answer' => 'B',
+        'explanation' => NULL,
+      ),
+      27 =>
+      array (
+        'prompt' => 'De quoi traite cet article ?',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833384561',
+        'options' =>
+        array (
+          'A' => 'D’un restaurant raffiné.',
+          'B' => 'D’un voyage organisé.',
+          'C' => 'D’un événement culturel.',
+          'D' => 'D’un service consulaire.',
+        ),
+        'answer' => 'A',
+        'explanation' => NULL,
+      ),
+      28 =>
+      array (
+        'prompt' => 'Pourquoi est-il difficile de choisir un restaurant à Séoul ?',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833384640',
+        'options' =>
+        array (
+          'A' => 'Les guides manquent de précisions.',
+          'B' => 'Les adresses sont mal indiquées.',
+          'C' => 'Les noms des plats sont inconnus.',
+          'D' => 'Les établissements sont innombrables.',
+        ),
+        'answer' => 'D',
+        'explanation' => NULL,
+      ),
+      29 =>
+      array (
+        'prompt' => 'Que dénonce principalement l’auteur de cet article ?',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833373759',
+        'options' =>
+        array (
+          'A' => 'La durée arbitraire de l’exclusion bancaire décidée par les banques à l’encontre de leurs clients.',
+          'B' => 'La décision des banques d’exclure systématiquement les plus démunis des moyens de paiement courants.',
+          'C' => 'La dépendance des banques à la conjoncture économique générale qui les empêche d’agir librement.',
+          'D' => 'La décision arbitraire de banques de donner accès ou non à leurs services à certaines personnes.',
+        ),
+        'answer' => 'D',
+        'explanation' => NULL,
+      ),
+      30 =>
+      array (
+        'prompt' => 'Quel est le bilan de ces voyageurs au terme de leur aventure ?',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833373788',
+        'options' =>
+        array (
+          'A' => 'Les seniors redoutent les services proposés sur internet.',
+          'B' => 'Les seniors regrettent les services fournis autrefois par les secrétaires.',
+          'C' => 'Les seniors se sentent délaissés par l’Union européenne.',
+          'D' => 'Les seniors sont friands d’apprendre l’usage d’internet.',
+        ),
+        'answer' => 'D',
+        'explanation' => NULL,
+      ),
+      31 =>
+      array (
+        'prompt' => 'Quelle est la proposition qui correspond le mieux à ce contrat d’assurance ?',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833383689',
+        'options' =>
+        array (
+          'A' => 'L’assuré est le seul conducteur autorisé par l’assurance.',
+          'B' => 'L’assuré est couvert lors d’un usage personnel de son véhicule.',
+          'C' => 'Les frais sont intégralement pris en charge en cas d’accident de la route.',
+          'D' => 'L’assurance rembourse tous les frais de dépannage qu’elle que soit la distance entre le lieu d’assistance et le domicile.',
+        ),
+        'answer' => 'B',
+        'explanation' => NULL,
+      ),
+      32 =>
+      array (
+        'prompt' => 'Pourquoi l’assuré doit-il prolonger la validité de sa carte ?',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833383751',
+        'options' =>
+        array (
+          'A' => 'Il a changé de statut.',
+          'B' => 'Elle permet l’émission d’une nouvelle carte.',
+          'C' => 'Il ne peut pas le faire directement à une borne.',
+          'D' => 'Elle était périmée.',
+        ),
+        'answer' => 'A',
+        'explanation' => NULL,
+      ),
+      33 =>
+      array (
+        'prompt' => 'Quel est le but de Jean-Louis É tienne ?',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833382453',
+        'options' =>
+        array (
+          'A' => 'Conserver à la langue française son caractère international.',
+          'B' => 'Expliquer aux citoyens que la planète est en danger.',
+          'C' => 'Aider à relativiser l’impact du changement climatique.',
+          'D' => 'Convaincre les lycéens de faire des études en sciences.',
+        ),
+        'answer' => 'B',
+        'explanation' => NULL,
+      ),
+      34 =>
+      array (
+        'prompt' => 'À quel enjeu la ville de São Paulo se confronte-t-elle ?',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833384744',
+        'options' =>
+        array (
+          'A' => 'Faciliter la circulation dans la ville.',
+          'B' => 'Résorber les accidents dans la ville.',
+          'C' => 'Rénover le parc automobile de la ville.',
+          'D' => 'Limiter le nombre de vélos en ville.',
+        ),
+        'answer' => 'A',
+        'explanation' => NULL,
+      ),
+      35 =>
+      array (
+        'prompt' => 'De quoi le marquis est-il prévenu ?',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833384878',
+        'options' =>
+        array (
+          'A' => 'D’une calamité cosmique.',
+          'B' => 'D’une catastrophe climatique.',
+          'C' => 'D’une maladie terrible.',
+          'D' => 'D’une malédiction divine.',
+        ),
+        'answer' => 'C',
+        'explanation' => NULL,
+      ),
+      36 =>
+      array (
+        'prompt' => 'De quoi est-il question dans cet article ?',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833385621',
+        'options' =>
+        array (
+          'A' => 'L’amélioration des conditions des étudiants de langues.',
+          'B' => 'La réforme en France pour s’aligner sur le système européen.',
+          'C' => 'Les dispositions pour attirer des étudiants européens.',
+          'D' => 'La réfection entière du système d’enseignement.',
+        ),
+        'answer' => 'D',
+        'explanation' => NULL,
+      ),
+      37 =>
+      array (
+        'prompt' => 'Selon cet article, pourquoi l’huître est-elle menacée ?',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833383878',
+        'options' =>
+        array (
+          'A' => 'À cause de la concurrence étrangère.',
+          'B' => 'À cause de mesures sanitaires trop strictes.',
+          'C' => 'Parce qu’elle est délaissée par les consommateurs.',
+          'D' => 'Parce qu’elle est touchée par une maladie.',
+        ),
+        'answer' => 'D',
+        'explanation' => NULL,
+      ),
+      38 =>
+      array (
+        'prompt' => 'Selon l’auteur, avec quoi rime la prise de risque ?',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833384996',
+        'options' =>
+        array (
+          'A' => 'L’audace.',
+          'B' => 'L’intuition.',
+          'C' => 'L’avidité.',
+          'D' => 'L’inconséquence.',
+        ),
+        'answer' => 'A',
+        'explanation' => NULL,
+      ),
+    ),
+  ),
+  1 =>
+  array (
+    'slug' => 'comprehension-ecrite-2',
+    'title' => 'Compréhension écrite test 2',
+    'skill' => 'reading',
+    'duration_minutes' => 60,
+    'level' => 'A1-C2',
+    'description' => 'Série 2 : 39 questions au format TCF Canada.',
+    'questions' =>
+    array (
+      0 =>
+      array (
+        'prompt' => 'Où va Delphine ?',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833385842',
+        'options' =>
+        array (
+          'A' => 'Chez le docteur.',
+          'B' => 'En ville.',
+          'C' => 'À la maison.',
+          'D' => 'Au cinéma.',
+        ),
+        'answer' => 'D',
+        'explanation' => NULL,
+      ),
+      1 =>
+      array (
+        'prompt' => 'Pourquoi le professeur laisse-t-il ce message ?',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833386699',
+        'options' =>
+        array (
+          'A' => 'Pour préciser les devoirs à faire.',
+          'B' => 'Pour indiquer un changement de salle.',
+          'C' => 'Pour donner la date de l’examen.',
+          'D' => 'Pour annuler la classe du jour.',
+        ),
+        'answer' => 'B',
+        'explanation' => NULL,
+      ),
+      2 =>
+      array (
+        'prompt' => 'Quand le client peut-il aller dans ce salon ?',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833387357',
+        'options' =>
+        array (
+          'A' => 'Le lundi à 14h.',
+          'B' => 'Le mercredi à 13h.',
+          'C' => 'Le vendredi à 14h.',
+          'D' => 'Le jeudi à 10h.',
+        ),
+        'answer' => 'C',
+        'explanation' => NULL,
+      ),
+      3 =>
+      array (
+        'prompt' => 'Que propose Sami ?',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833388370',
+        'options' =>
+        array (
+          'A' => 'D’acheter un cadeau.',
+          'B' => 'D’aller à Bruxelles.',
+          'C' => 'D’écrire à Mina.',
+          'D' => 'D’organiser une fête.',
+        ),
+        'answer' => 'A',
+        'explanation' => NULL,
+      ),
+      4 =>
+      array (
+        'prompt' => 'Que propose ce document ?',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833388570',
+        'options' =>
+        array (
+          'A' => 'Des consignes de sécurité.',
+          'B' => 'Des idées de vacances.',
+          'C' => 'Des informations pratiques.',
+          'D' => 'Des conseils pour touristes.',
+        ),
+        'answer' => 'C',
+        'explanation' => NULL,
+      ),
+      5 =>
+      array (
+        'prompt' => 'Que demande-t-on dans cette lettre ?',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833388644',
+        'options' =>
+        array (
+          'A' => 'La réception d’un produit.',
+          'B' => 'L’arrêt d’un abonnement.',
+          'C' => 'Le remboursement d’un article.',
+          'D' => 'L’envoi d’un magazine.',
+        ),
+        'answer' => 'B',
+        'explanation' => NULL,
+      ),
+      6 =>
+      array (
+        'prompt' => 'Laquelle de ces affirmations est correcte ?',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833388725',
+        'options' =>
+        array (
+          'A' => 'Le voyageur se rend à Paris.',
+          'B' => 'Le voyageur se rend à Lyon.',
+          'C' => 'Le voyageur voyage en première classe.',
+          'D' => 'Le voyage a une correspondance.',
+        ),
+        'answer' => 'A',
+        'explanation' => NULL,
+      ),
+      7 =>
+      array (
+        'prompt' => 'Que propose cette annonce ?',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833388786',
+        'options' =>
+        array (
+          'A' => 'Un tarif promotionnel pour un voyage en janvier 2009.',
+          'B' => 'Une croisière à bas prix si vous réservez en 2008.',
+          'C' => 'Un vol en charter de Paris pour la Scandinavie.',
+          'D' => 'Une promotion valable à l’automne 2009.',
+        ),
+        'answer' => 'B',
+        'explanation' => NULL,
+      ),
+      8 =>
+      array (
+        'prompt' => 'Qu’est-ce que le message propose ?',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833388909',
+        'options' =>
+        array (
+          'A' => 'De jouer sur internet.',
+          'B' => 'De participer à un cours.',
+          'C' => 'De gagner un dictionnaire.',
+          'D' => 'D’assister à un match.',
+        ),
+        'answer' => 'A',
+        'explanation' => NULL,
+      ),
+      9 =>
+      array (
+        'prompt' => 'Que propose cette carte ?',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833385925',
+        'options' =>
+        array (
+          'A' => 'Des salades.',
+          'B' => 'Des desserts.',
+          'C' => 'Des plats du jour.',
+          'D' => 'Des menus enfants.',
+        ),
+        'answer' => 'B',
+        'explanation' => NULL,
+      ),
+      10 =>
+      array (
+        'prompt' => 'Quelle est la caractéristique de la Foire de Paris ?',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833385993',
+        'options' =>
+        array (
+          'A' => 'Elle expose des objets fabriqués en France.',
+          'B' => 'Elle présente une grande variété de produits.',
+          'C' => 'Elle rassemble un petit nombre de stands.',
+          'D' => 'Elle regroupe les arts du monde entier.',
+        ),
+        'answer' => 'B',
+        'explanation' => NULL,
+      ),
+      11 =>
+      array (
+        'prompt' => 'Quel est l’objet de ce texte ?',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833386034',
+        'options' =>
+        array (
+          'A' => 'Une explication des projets.',
+          'B' => 'Une demande d’informations.',
+          'C' => 'Une proposition d’embauche.',
+          'D' => 'Une annonce pour un emploi.',
+        ),
+        'answer' => 'C',
+        'explanation' => NULL,
+      ),
+      12 =>
+      array (
+        'prompt' => 'Pour quelle raison ce message est-il diffusé ?',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833386095',
+        'options' =>
+        array (
+          'A' => 'Pour mettre à jour les coordonnées des lecteurs.',
+          'B' => 'Pour demander l’avis des lecteurs du magazine.',
+          'C' => 'Pour informer du changement de format du magazine.',
+          'D' => 'Pour annoncer la suppression du magazine.',
+        ),
+        'answer' => 'B',
+        'explanation' => NULL,
+      ),
+      13 =>
+      array (
+        'prompt' => 'Qu’annonce ce message ?',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833386246',
+        'options' =>
+        array (
+          'A' => 'Des consignes de travail',
+          'B' => 'Des mesures temporaires d’accès aux étages.',
+          'C' => 'Le début de travaux dans l’aile ouest.',
+          'D' => 'De nouvelles mesures de sécurité.',
+        ),
+        'answer' => 'B',
+        'explanation' => NULL,
+      ),
+      14 =>
+      array (
+        'prompt' => 'Que dit cette annonce ?',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833386391',
+        'options' =>
+        array (
+          'A' => 'Les commerces à l’exception de ceux du 2e arrondissement, ouvrent généralement le dimanche.',
+          'B' => 'Une majorité de commerces ouvrira dimanche prochain.',
+          'C' => 'Exceptionnellement, tous les commerces ouvriront dimanche prochain.',
+          'D' => 'Les commerces ouvriront prochainement le dimanche.',
+        ),
+        'answer' => 'B',
+        'explanation' => NULL,
+      ),
+      15 =>
+      array (
+        'prompt' => 'Quel est le but de cet événement culturel ?',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833386440',
+        'options' =>
+        array (
+          'A' => 'Présenter l’univers médiéval sous un angle original.',
+          'B' => 'Assister à un défilé de mode.',
+          'C' => 'Vendre des objets d’art médiéval.',
+          'D' => 'Proposer une conférence – promenade.',
+        ),
+        'answer' => 'A',
+        'explanation' => NULL,
+      ),
+      16 =>
+      array (
+        'prompt' => 'Que propose le loueur ?',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833386571',
+        'options' =>
+        array (
+          'A' => 'Un appartement sur deux niveaux.',
+          'B' => 'Un appartement au rez-de-chaussée.',
+          'C' => 'Un appartement avec terrasse.',
+          'D' => 'Un appartement en étage élevé.',
+        ),
+        'answer' => 'D',
+        'explanation' => NULL,
+      ),
+      17 =>
+      array (
+        'prompt' => 'Que propose cette annonce ?',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833373739',
+        'options' =>
+        array (
+          'A' => 'Des activités pour apprendre le français en ligne.',
+          'B' => 'Des livres de grammaire à acheter sur Internet.',
+          'C' => 'Des jeux pédagogiques pour les langues étrangères.',
+          'D' => 'Des cours de perfectionnement pour enseignants.',
+        ),
+        'answer' => 'A',
+        'explanation' => NULL,
+      ),
+      18 =>
+      array (
+        'prompt' => 'Que font les compagnies aériennes partenaires de TV5Monde ?',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833386646',
+        'options' =>
+        array (
+          'A' => 'Elles retransmettent des émissions de TV5Monde durant le vol.',
+          'B' => 'Elles transportent les gagnants d’un concours du site TV5Monde.',
+          'C' => 'Elles proposent des billets d’avion sur le site de TV5Monde.',
+          'D' => 'Elles présentent de la publicité pour TV5Monde sur leur site.',
+        ),
+        'answer' => 'A',
+        'explanation' => NULL,
+      ),
+      19 =>
+      array (
+        'prompt' => 'Dans cet article, quel conseil est donné aux jeunes qui veulent faire des études à Paris ?',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833386764',
+        'options' =>
+        array (
+          'A' => 'Bien respecter les délais d’inscription à l’université.',
+          'B' => 'S’inscrire dans plus d’universités qu’il est demandé.',
+          'C' => 'Respecter rigoureusement les procédures d’inscription.',
+          'D' => 'S’inscrire dans une université dans une autre région.',
+        ),
+        'answer' => 'C',
+        'explanation' => NULL,
+      ),
+      20 =>
+      array (
+        'prompt' => 'Qu’apprend-on sur la tradition du muguet ?',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833386804',
+        'options' =>
+        array (
+          'A' => 'Elle a changé de signification avec le temps.',
+          'B' => 'Elle est plus populaire de nos jours qu’avant.',
+          'C' => 'Elle a été remplacée par une autre coutume.',
+          'D' => 'Elle trouve son origine dans l’Histoire de France.',
+        ),
+        'answer' => 'D',
+        'explanation' => NULL,
+      ),
+      21 =>
+      array (
+        'prompt' => 'Quel message principal fait passer le journaliste ?',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833386830',
+        'options' =>
+        array (
+          'A' => 'Le luxe est l’industrie française la plus rentable de toutes.',
+          'B' => 'Le luxe est la meilleure des industries françaises.',
+          'C' => 'L’industrie du luxe fait d’abord travailler des Français.',
+          'D' => 'Le luxe représente le vrai savoir-faire à la française.',
+        ),
+        'answer' => 'C',
+        'explanation' => NULL,
+      ),
+      22 =>
+      array (
+        'prompt' => 'Quel est l’objectif de ce message ?',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833386923',
+        'options' =>
+        array (
+          'A' => 'Prévenir de la suppression de l’abonnement.',
+          'B' => 'Expliquer l’envoi du mauvais magazine.',
+          'C' => 'Informer des problèmes de livraison.',
+          'D' => 'S’excuser du délai tardif de la réponse.',
+        ),
+        'answer' => 'C',
+        'explanation' => NULL,
+      ),
+      23 =>
+      array (
+        'prompt' => 'Quel aspect de la ville d’Amsterdam est mis en valeur ?',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833386978',
+        'options' =>
+        array (
+          'A' => 'La balade piétonne.',
+          'B' => 'La petitesse des maisons.',
+          'C' => 'L’état des canaux.',
+          'D' => 'Les dangers de la circulation à vélo.',
+        ),
+        'answer' => 'A',
+        'explanation' => NULL,
+      ),
+      24 =>
+      array (
+        'prompt' => 'Cette appréciation sur la pièce de théâtre est :',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833387111',
+        'options' =>
+        array (
+          'A' => 'Franchement négative.',
+          'B' => 'Franchement positive.',
+          'C' => 'Neutre.',
+          'D' => 'Mitigée.',
+        ),
+        'answer' => 'A',
+        'explanation' => NULL,
+      ),
+      25 =>
+      array (
+        'prompt' => 'Qu’est-ce qui a modifié le recrutement des pompiers ?',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833387171',
+        'options' =>
+        array (
+          'A' => 'L’intervention de l’État.',
+          'B' => 'Des contraintes plus lourdes pour les centres.',
+          'C' => 'Une vie professionnelle plus prenante.',
+          'D' => 'Les changements qui touchent les compagnes.',
+        ),
+        'answer' => 'D',
+        'explanation' => NULL,
+      ),
+      26 =>
+      array (
+        'prompt' => 'D’après cet article, pourquoi des actions doivent être menées ?',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833387259',
+        'options' =>
+        array (
+          'A' => 'Parce que ce vin ne s’exporte pas assez.',
+          'B' => 'Pour rassembler les différents domaines.',
+          'C' => 'Pour améliorer les conditions de production des vignobles.',
+          'D' => 'Pour souligner la qualité et la variété de ce vin.',
+        ),
+        'answer' => 'D',
+        'explanation' => NULL,
+      ),
+      27 =>
+      array (
+        'prompt' => 'Que propose le magazine à ses lecteurs ?',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833387300',
+        'options' =>
+        array (
+          'A' => 'De fêter le sixième anniversaire de la publication.',
+          'B' => 'De participer à la rédaction des articles.',
+          'C' => 'De découvrir des changements éditoriaux.',
+          'D' => 'De donner leur opinion sur leur journal.',
+        ),
+        'answer' => 'D',
+        'explanation' => NULL,
+      ),
+      28 =>
+      array (
+        'prompt' => 'Que souhaitait faire le docteur Marrande ?',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833387330',
+        'options' =>
+        array (
+          'A' => 'Faire observer un de ses patients à ses pairs.',
+          'B' => 'Recueillir l’avis de non-spécialistes.',
+          'C' => 'Démontrer l’efficacité d’une thérapie originale.',
+          'D' => 'Inaugurer un nouveau type d’établissement.',
+        ),
+        'answer' => 'A',
+        'explanation' => NULL,
+      ),
+      29 =>
+      array (
+        'prompt' => 'De quoi se plaint l’auteur de cet article ?',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833387509',
+        'options' =>
+        array (
+          'A' => 'De bruit que font les touristes.',
+          'B' => 'Des installations électroniques.',
+          'C' => 'De l’isolement de ce village.',
+          'D' => 'De rien en particulier.',
+        ),
+        'answer' => 'B',
+        'explanation' => NULL,
+      ),
+      30 =>
+      array (
+        'prompt' => 'Qu’explique l’article sur les liens entre le prénom porté et l’individu ?',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833387614',
+        'options' =>
+        array (
+          'A' => 'La familiarité peut être créée grâce au fait de porter un prénom rare.',
+          'B' => 'Une autoévaluation permet d’accepter un prénom qui n’est pas aimé.',
+          'C' => 'L’attirance pour quelqu’un est renforcée par la consonance du prénom.',
+          'D' => 'La répétition du prénom influe sur l’humeur de l’interlocuteur.',
+        ),
+        'answer' => 'C',
+        'explanation' => NULL,
+      ),
+      31 =>
+      array (
+        'prompt' => 'À quel genre littéraire appartient cet extrait ?',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833387660',
+        'options' =>
+        array (
+          'A' => 'Au journal intime.',
+          'B' => 'À la biographie.',
+          'C' => 'Au mémoire.',
+          'D' => 'À l’autobiographie.',
+        ),
+        'answer' => 'D',
+        'explanation' => NULL,
+      ),
+      32 =>
+      array (
+        'prompt' => 'Que nous apprend cet article ?',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833387737',
+        'options' =>
+        array (
+          'A' => 'Le gilet jaune est un accessoire que les usagers rejettent pour son manque d’efficacité.',
+          'B' => 'Le gilet jaune a ses détracteurs, mais est utilisé en dehors du cadre obligatoire.',
+          'C' => 'Le gilet jaune est un accessoire chic et plébiscité par tous.',
+          'D' => 'Le règlement stipule que le gilet jaune doit être utilisé par les cyclistes circulant en ville et par les chaussures.',
+        ),
+        'answer' => 'B',
+        'explanation' => NULL,
+      ),
+      33 =>
+      array (
+        'prompt' => 'Quelle est la démarche adoptée par les responsables de cette exposition ?',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833387761',
+        'options' =>
+        array (
+          'A' => 'Recueillir et diffuser les témoignages des visiteurs.',
+          'B' => 'Mettre en scène des migrants dans différents lieux.',
+          'C' => 'Présenter une série d’entretiens filmés dans les rues.',
+          'D' => 'Photographier les ressemblances entre les habitants.',
+        ),
+        'answer' => 'D',
+        'explanation' => NULL,
+      ),
+      34 =>
+      array (
+        'prompt' => 'Quel pari professionnel a fait Vincent ?',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833387789',
+        'options' =>
+        array (
+          'A' => 'Redéfinir sa stratégie commerciale.',
+          'B' => 'Diversifier ses services à la clientèle.',
+          'C' => 'Implanter son entreprise à l’étranger.',
+          'D' => 'Vendre ses produits à perte, au début.',
+        ),
+        'answer' => 'C',
+        'explanation' => NULL,
+      ),
+      35 =>
+      array (
+        'prompt' => 'Que présente le rapport sur l’avenir des retraites ?',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833388085',
+        'options' =>
+        array (
+          'A' => 'Une harmonisation du mode de calcul pour tous les salariés.',
+          'B' => 'Une indemnisation fixe par tranche d’années travaillées.',
+          'C' => 'Une revalorisation du montant des primes de retraite.',
+          'D' => 'Une réduction des écarts entre les secteurs publics et privés.',
+        ),
+        'answer' => 'D',
+        'explanation' => NULL,
+      ),
+      36 =>
+      array (
+        'prompt' => 'Qu’explique le texte à propos de l’innovation sur la bouteille de champagne ?',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833388130',
+        'options' =>
+        array (
+          'A' => 'Le modèle reste inchangé.',
+          'B' => 'La bouteille imite celle des vins.',
+          'C' => 'Le changement est imperceptible.',
+          'D' => 'Le matériau est plus résistant.',
+        ),
+        'answer' => 'C',
+        'explanation' => NULL,
+      ),
+      37 =>
+      array (
+        'prompt' => 'Dans cet essai, pourquoi Baudelaire critique-t-il les peintres de son époque ?',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833388213',
+        'options' =>
+        array (
+          'A' => 'Ils méprisent l’héritage antique.',
+          'B' => 'Ils vouent une admiration trop importante aux œuvres anciennes.',
+          'C' => 'Ils créent des œuvres auxquelles il manque l’éternel et l’immuable.',
+          'D' => 'Ils n’intègrent pas la modernité à leurs représentations',
+        ),
+        'answer' => 'D',
+        'explanation' => NULL,
+      ),
+      38 =>
+      array (
+        'prompt' => 'Que recouvre l’engouement actuel des séjours à la montagne ?',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833388293',
+        'options' =>
+        array (
+          'A' => 'La quête de défis.',
+          'B' => 'La communion dans l’effort.',
+          'C' => 'La soif de liberté.',
+          'D' => 'La nostalgie de la nature.',
+        ),
+        'answer' => 'A',
+        'explanation' => NULL,
+      ),
+    ),
+  ),
+  2 =>
+  array (
+    'slug' => 'comprehension-ecrite-3',
+    'title' => 'Compréhension écrite test 3',
+    'skill' => 'reading',
+    'duration_minutes' => 60,
+    'level' => 'A1-C2',
+    'description' => 'Série 3 : 39 questions au format TCF Canada.',
+    'questions' =>
+    array (
+      0 =>
+      array (
+        'prompt' => 'Lisez le document et choisissez la bonne réponse.',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833302551',
+        'options' =>
+        array (
+          'A' => 'D’un anniversaire',
+          'B' => 'D’un décès',
+          'C' => 'D’un mariage',
+          'D' => 'D’une naissance',
+        ),
+        'answer' => 'D',
+        'explanation' => NULL,
+      ),
+      1 =>
+      array (
+        'prompt' => 'Lisez le document et choisissez la bonne réponse.',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833304368',
+        'options' =>
+        array (
+          'A' => 'Elle étudie son français',
+          'B' => 'Elle invite son ami Rémi',
+          'C' => 'Elle reste chez elle',
+          'D' => 'Elle va à la bibliothèque',
+        ),
+        'answer' => 'C',
+        'explanation' => NULL,
+      ),
+      2 =>
+      array (
+        'prompt' => 'Lisez le document et choisissez la bonne réponse.',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833306642',
+        'options' =>
+        array (
+          'A' => 'Aller voir un film',
+          'B' => 'Diner avec Fred',
+          'C' => 'Passer chez un ami',
+          'D' => 'Rester au travail',
+        ),
+        'answer' => 'A',
+        'explanation' => NULL,
+      ),
+      3 =>
+      array (
+        'prompt' => 'Lisez le document et choisissez la bonne réponse.',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833308935',
+        'options' =>
+        array (
+          'A' => 'Elle chante',
+          'B' => 'Elle court',
+          'C' => 'Elle étudie',
+          'D' => 'Elle nage',
+        ),
+        'answer' => 'D',
+        'explanation' => NULL,
+      ),
+      4 =>
+      array (
+        'prompt' => 'Lisez le document et choisissez la bonne réponse.',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833309084',
+        'options' =>
+        array (
+          'A' => 'De jeunes enfants',
+          'B' => 'Des femmes et des enfants',
+          'C' => 'De jeunes mamans',
+          'D' => 'Des parents avec leurs enfants',
+        ),
+        'answer' => 'C',
+        'explanation' => NULL,
+      ),
+      5 =>
+      array (
+        'prompt' => 'Lisez le document et choisissez la bonne réponse.',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833309249',
+        'options' =>
+        array (
+          'A' => 'Bien choisir ses vêtements',
+          'B' => 'Chercher les horaires du bus',
+          'C' => 'Envoyer un courriel à Sam',
+          'D' => 'Trouver une location de vacances',
+        ),
+        'answer' => 'A',
+        'explanation' => NULL,
+      ),
+      6 =>
+      array (
+        'prompt' => 'Lisez le document et choisissez la bonne réponse.',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833309300',
+        'options' =>
+        array (
+          'A' => 'Aller à un anniversaire',
+          'B' => 'Diner avec son amie',
+          'C' => 'Partir en Week-end',
+          'D' => 'Regarder des films',
+        ),
+        'answer' => 'D',
+        'explanation' => NULL,
+      ),
+      7 =>
+      array (
+        'prompt' => 'Lisez le document et choisissez la bonne réponse.',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833309377',
+        'options' =>
+        array (
+          'A' => 'De l’inscription des élèves',
+          'B' => 'Des horaires de sortie',
+          'C' => 'Des repas à la cantine',
+          'D' => 'Du temps de repos',
+        ),
+        'answer' => 'B',
+        'explanation' => NULL,
+      ),
+      8 =>
+      array (
+        'prompt' => 'Lisez le document et choisissez la bonne réponse.',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833309759',
+        'options' =>
+        array (
+          'A' => 'L’alimentation',
+          'B' => 'L’éducation',
+          'C' => 'La cuisine',
+          'D' => 'Le commerce',
+        ),
+        'answer' => 'A',
+        'explanation' => NULL,
+      ),
+      9 =>
+      array (
+        'prompt' => 'Lisez le document et choisissez la bonne réponse.',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833302720',
+        'options' =>
+        array (
+          'A' => 'D’envoyer des photos',
+          'B' => 'D’inventer une recette',
+          'C' => 'De créer un spectacle',
+          'D' => 'De découvrir une langue',
+        ),
+        'answer' => 'A',
+        'explanation' => NULL,
+      ),
+      10 =>
+      array (
+        'prompt' => 'Lisez le document et choisissez la bonne réponse.',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833302967',
+        'options' =>
+        array (
+          'A' => 'Dialoguer avec le personnel enseignant',
+          'B' => 'Écouter une présentation du directeur',
+          'C' => 'Participer à une conférence sur l’éducation',
+          'D' => 'Répondre à un questionnaire sur tes cours',
+        ),
+        'answer' => 'A',
+        'explanation' => NULL,
+      ),
+      11 =>
+      array (
+        'prompt' => 'Lisez le document et choisissez la bonne réponse.',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833303046',
+        'options' =>
+        array (
+          'A' => 'D’utiliser des crèmes solaires à base de chocolat',
+          'B' => 'De diminuer sa consommation de chocolat',
+          'C' => 'De manger quotidiennement du chocolat',
+          'D' => 'De suivre un traitement de pilules au chocolat',
+        ),
+        'answer' => 'C',
+        'explanation' => NULL,
+      ),
+      12 =>
+      array (
+        'prompt' => 'Lisez le document et choisissez la bonne réponse.',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833303128',
+        'options' =>
+        array (
+          'A' => 'Elles adorent utiliser Facebook',
+          'B' => 'Elles enseignent dans la même école',
+          'C' => 'Elles habitent dans le même pays',
+          'D' => 'Elles ont la même famille adoptive',
+        ),
+        'answer' => 'C',
+        'explanation' => NULL,
+      ),
+      13 =>
+      array (
+        'prompt' => 'Lisez le document et choisissez la bonne réponse.',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833303424',
+        'options' =>
+        array (
+          'A' => 'La difficulté de trouver un stage à travailler',
+          'B' => 'La nécessite de s’exiler pour pouvoir travailler',
+          'C' => 'Le manque de formation des jeunes diplômés',
+          'D' => 'Le niveau trop faible des salaires proposés',
+        ),
+        'answer' => 'B',
+        'explanation' => NULL,
+      ),
+      14 =>
+      array (
+        'prompt' => 'Lisez le document et choisissez la bonne réponse.',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833303832',
+        'options' =>
+        array (
+          'A' => 'D’alléger les emplois du temps le lundi pour les professeurs',
+          'B' => 'De permettre aux enfants de faire leur travail du soir en classe',
+          'C' => 'De supprimer totalement le travail à la maison pour les élèves',
+          'D' => 'D’inviter les parents à des visites régulières de l’établissement',
+        ),
+        'answer' => 'B',
+        'explanation' => NULL,
+      ),
+      15 =>
+      array (
+        'prompt' => 'Lisez le document et choisissez la bonne réponse.',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833303953',
+        'options' =>
+        array (
+          'A' => 'De faciliter les rencontres avec des sportifs handicapés',
+          'B' => 'De trouver des entraineurs spécialisés en handisport',
+          'C' => 'D’encourager les personnes handicapées à faire du sport',
+          'D' => 'D’organiser les matches avec des sportifs handicapés',
+        ),
+        'answer' => 'C',
+        'explanation' => NULL,
+      ),
+      16 =>
+      array (
+        'prompt' => 'Lisez le document et choisissez la bonne réponse.',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833304004',
+        'options' =>
+        array (
+          'A' => 'Leur curiosité',
+          'B' => 'Leur imagination',
+          'C' => 'Leur mémoire',
+          'D' => 'Leur obéissance',
+        ),
+        'answer' => 'A',
+        'explanation' => NULL,
+      ),
+      17 =>
+      array (
+        'prompt' => 'Lisez le document et choisissez la bonne réponse.',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833304144',
+        'options' =>
+        array (
+          'A' => 'Des idées de stages en entreprises',
+          'B' => 'Un guide des démarches d’inscription',
+          'C' => 'Une méthode pour choisir une formation',
+          'D' => 'Une sélection des meilleures universités',
+        ),
+        'answer' => 'C',
+        'explanation' => NULL,
+      ),
+      18 =>
+      array (
+        'prompt' => 'Lisez le document et choisissez la bonne réponse.',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833304308',
+        'options' =>
+        array (
+          'A' => 'Annuler un rendez-vous',
+          'B' => 'Chercher des documents',
+          'C' => 'Envoyer un curriculum vitae',
+          'D' => 'Téléphoner à l’entreprise',
+        ),
+        'answer' => 'D',
+        'explanation' => NULL,
+      ),
+      19 =>
+      array (
+        'prompt' => 'Lisez le document et choisissez la bonne réponse.',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833304797',
+        'options' =>
+        array (
+          'A' => 'Annoncer l’achat d’un appartement',
+          'B' => 'Donner des nouvelles à des amis',
+          'C' => 'Envoyer des vœux de nouvel an',
+          'D' => 'Organiser un voyage en Corse',
+        ),
+        'answer' => 'C',
+        'explanation' => NULL,
+      ),
+      20 =>
+      array (
+        'prompt' => 'Lisez le document et choisissez la bonne réponse.',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833304855',
+        'options' =>
+        array (
+          'A' => 'La priorité donnée à l’aspect écologique.',
+          'B' => 'La prise en compte de l’opinion publique.',
+          'C' => 'Le caractère provisoire de l’installation',
+          'D' => 'Le choix des matériaux de fabrication',
+        ),
+        'answer' => 'B',
+        'explanation' => NULL,
+      ),
+      21 =>
+      array (
+        'prompt' => 'Lisez le document et choisissez la bonne réponse.',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833301241',
+        'options' =>
+        array (
+          'A' => 'Ils éloignent les jeunes du monde des adultes.',
+          'B' => 'Ils entrainent des comportements de type additif.',
+          'C' => 'Ils ont tendance à couper les adolescents du réel.',
+          'D' => 'Ils peuvent être utilisés comme outils de contrôle.',
+        ),
+        'answer' => 'D',
+        'explanation' => NULL,
+      ),
+      22 =>
+      array (
+        'prompt' => 'Lisez le document et choisissez la bonne réponse.',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833305291',
+        'options' =>
+        array (
+          'A' => 'Le résultat d’une lutte menée par des gens orgueilleux et intolérants.',
+          'B' => 'Le triomphe d’une opinion émise par Apollinaire mais autrefois combattue.',
+          'C' => 'Un miracle dû à la persévérance des archéologues sur plusieurs continents.',
+          'D' => 'La consécration des œuvres européennes jusqu’alors remisées dans les musées.',
+        ),
+        'answer' => 'B',
+        'explanation' => NULL,
+      ),
+      23 =>
+      array (
+        'prompt' => 'Lisez le document et choisissez la bonne réponse.',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833305354',
+        'options' =>
+        array (
+          'A' => 'La fréquence de ses congénères.',
+          'B' => 'L’amélioration de son habitat naturel.',
+          'C' => 'Les mutations de son organisme.',
+          'D' => 'L’extermination des autres espèces.',
+        ),
+        'answer' => 'A',
+        'explanation' => NULL,
+      ),
+      24 =>
+      array (
+        'prompt' => 'Lisez le document et choisissez la bonne réponse.',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833305481',
+        'options' =>
+        array (
+          'A' => 'Elle aura un meilleur pouvoir d’achat sous peu.',
+          'B' => 'Elle se débrouille sans l’aide de personne.',
+          'C' => 'Elle trouvera facilement un emploi après l’université.',
+          'D' => 'Elle va habiter près de chez ses parents.',
+        ),
+        'answer' => 'A',
+        'explanation' => NULL,
+      ),
+      25 =>
+      array (
+        'prompt' => 'Lisez le document et choisissez la bonne réponse.',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833305529',
+        'options' =>
+        array (
+          'A' => 'La consommation de gaz dans le monde augmente.',
+          'B' => 'La demande croissante en gaz a des effets sur le climat.',
+          'C' => 'Les besoins en gaz des Américains sont supérieurs à l’offre.',
+          'D' => 'Les ressources en gaz à l’échelle mondiale s’accroissent.',
+        ),
+        'answer' => 'D',
+        'explanation' => NULL,
+      ),
+      26 =>
+      array (
+        'prompt' => 'Lisez le document et choisissez la bonne réponse.',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833305689',
+        'options' =>
+        array (
+          'A' => 'Un obstacle pour les bateaux de pêche.',
+          'B' => 'Un réchauffement dramatique des eaux.',
+          'C' => 'Un risque d’intoxication des populations du Pacifique.',
+          'D' => 'Une diminution de la diversité de la faune océanique.',
+        ),
+        'answer' => 'D',
+        'explanation' => NULL,
+      ),
+      27 =>
+      array (
+        'prompt' => 'Lisez le document et choisissez la bonne réponse.',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833306119',
+        'options' =>
+        array (
+          'A' => 'La manipulation des clients par les industriels.',
+          'B' => 'L’attitude imprévisible des consommateurs.',
+          'C' => 'L’uniformisation des saveurs des goûts.',
+          'D' => 'L’utilisation abusive des produits de synthèse.',
+        ),
+        'answer' => 'A',
+        'explanation' => NULL,
+      ),
+      28 =>
+      array (
+        'prompt' => 'Lisez le document et choisissez la bonne réponse.',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833306440',
+        'options' =>
+        array (
+          'A' => 'Aux hôtes du parlement.',
+          'B' => 'Aux idées débattues.',
+          'C' => 'Aux pays représentés.',
+          'D' => 'Aux projets de loi votés.',
+        ),
+        'answer' => 'B',
+        'explanation' => NULL,
+      ),
+      29 =>
+      array (
+        'prompt' => 'Lisez le document et choisissez la bonne réponse.',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833306807',
+        'options' =>
+        array (
+          'A' => 'Il commente une loi.',
+          'B' => 'Il donne un conseil.',
+          'C' => 'Il formule une plainte.',
+          'D' => 'Il raconte une anecdote.',
+        ),
+        'answer' => 'B',
+        'explanation' => NULL,
+      ),
+      30 =>
+      array (
+        'prompt' => 'Lisez le document et choisissez la bonne réponse.',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833307215',
+        'options' =>
+        array (
+          'A' => 'Les coûts élevés des investissements.',
+          'B' => 'Les faibles qualifications des employés.',
+          'C' => 'Les réticences émises par la clientèle.',
+          'D' => 'Les spécificités de certains métiers.',
+        ),
+        'answer' => 'C',
+        'explanation' => NULL,
+      ),
+      31 =>
+      array (
+        'prompt' => 'Lisez le document et choisissez la bonne réponse.',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833307359',
+        'options' =>
+        array (
+          'A' => 'Aider les femmes à se battre pour améliorer leur situation familiale.',
+          'B' => 'Amener les spectateurs à s’émouvoir d’un quotidien douloureux.',
+          'C' => 'Démontrer que la condition de la femme dans les cités est désastreuse.',
+          'D' => 'Informer des difficultés que peuvent rencontrer les enfants des cités.',
+        ),
+        'answer' => 'B',
+        'explanation' => NULL,
+      ),
+      32 =>
+      array (
+        'prompt' => 'Lisez le document et choisissez la bonne réponse.',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833307487',
+        'options' =>
+        array (
+          'A' => 'Les familles dont opposées à toute modification.',
+          'B' => 'Les impacts financiers demeurent insurmontables.',
+          'C' => 'Les intérêts en jeu sont difficilement compatibles.',
+          'D' => 'Les opinions des experts sont en tout désaccord.',
+        ),
+        'answer' => 'C',
+        'explanation' => NULL,
+      ),
+      33 =>
+      array (
+        'prompt' => 'Lisez le document et choisissez la bonne réponse.',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833307672',
+        'options' =>
+        array (
+          'A' => 'Donner une dimension nouvelle aux lieux mis en scène.',
+          'B' => 'Permettre la réhabilitation des monuments historiques.',
+          'C' => 'Transformer de manière durable les bâtiments illumines.',
+          'D' => 'Valoriser culturellement des zones urbaines délaissées.',
+        ),
+        'answer' => 'A',
+        'explanation' => NULL,
+      ),
+      34 =>
+      array (
+        'prompt' => 'Lisez le document et choisissez la bonne réponse.',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833307895',
+        'options' =>
+        array (
+          'A' => 'À gagner du temps.',
+          'B' => 'À minimiser les aléas.',
+          'C' => 'À réduire les frais.',
+          'D' => 'À simplifier les procédures',
+        ),
+        'answer' => 'B',
+        'explanation' => NULL,
+      ),
+      35 =>
+      array (
+        'prompt' => 'Lisez le document et choisissez la bonne réponse.',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833308019',
+        'options' =>
+        array (
+          'A' => 'Il apaise les tensions de la société.',
+          'B' => 'Il insiste sur le point de vue matériel.',
+          'C' => 'Il propose des programmes utopiques.',
+          'D' => 'Il traite les problèmes liés aux sols.',
+        ),
+        'answer' => 'B',
+        'explanation' => NULL,
+      ),
+      36 =>
+      array (
+        'prompt' => 'Lisez le document et choisissez la bonne réponse.',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833301364',
+        'options' =>
+        array (
+          'A' => 'Il est complet.',
+          'B' => 'Il est concis.',
+          'C' => 'Il est innovant.',
+          'D' => 'Il est irréfutable',
+        ),
+        'answer' => 'A',
+        'explanation' => NULL,
+      ),
+      37 =>
+      array (
+        'prompt' => 'Lisez le document et choisissez la bonne réponse.',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833308852',
+        'options' =>
+        array (
+          'A' => 'Elle demande de posséder des talents d’acteur.',
+          'B' => 'Elle dessert le travail d’écriture du romancier.',
+          'C' => 'Elle est particulièrement adaptée au petit écran.',
+          'D' => 'Elle rend les émissions littéraires prétentieuses.',
+        ),
+        'answer' => 'B',
+        'explanation' => NULL,
+      ),
+      38 =>
+      array (
+        'prompt' => 'Lisez le document et choisissez la bonne réponse.',
+        'document' => NULL,
+        'image' => 'pcloud-bank/mirror/97833302177',
+        'options' =>
+        array (
+          'A' => 'Former des scientifiques à la prévention des risques écologiques.',
+          'B' => 'Innover dans les moyens de lutter contre les pollutions fluviales.',
+          'C' => 'Observer l’écosystème dans une région de grands fleuves.',
+          'D' => 'Représerver le gouvernement français lors d’une rencontre.',
+        ),
+        'answer' => 'C',
+        'explanation' => NULL,
+      ),
+    ),
+  ),
+);
