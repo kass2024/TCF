@@ -42,10 +42,12 @@ class QuestionMediaController
         $response = response()->file(Storage::disk('local')->path($path), [
             'Content-Type' => $mime,
             'X-Content-Type-Options' => 'nosniff',
-            'Cache-Control' => 'private, no-store',
+            'Cache-Control' => 'private, max-age=604800, immutable',
         ]);
         $response->setPrivate();
-        $response->headers->addCacheControlDirective('no-store');
+        $response->headers->addCacheControlDirective('max-age', 604800);
+        $response->headers->addCacheControlDirective('immutable');
+        $response->setAutoEtag();
 
         return $response;
     }

@@ -18,6 +18,14 @@ if (runner) {
     const timerEl = runner.querySelector('[data-timer]');
     const timerWrap = timerEl.closest('.test-timer');
     const questions = Array.from(form.querySelectorAll('[data-question]'));
+
+    const preloadAudio = (index, mode = 'auto') => {
+        const audio = questions[index]?.querySelector('audio');
+        if (!audio) return;
+
+        if (audio.preload !== mode) audio.preload = mode;
+        if (audio.readyState === 0) audio.load();
+    };
     const navButtons = Array.from(runner.querySelectorAll('[data-goto]'));
     const previous = form.querySelector('[data-prev]');
     const next = form.querySelector('[data-next]');
@@ -91,6 +99,8 @@ if (runner) {
         questions.forEach((question, position) => { question.hidden = position !== current; });
         previous.disabled = current === 0;
         next.disabled = current === questions.length - 1;
+        preloadAudio(current, 'auto');
+        preloadAudio(current + 1, 'auto');
         refresh();
     };
 
@@ -360,5 +370,7 @@ if (runner) {
         synthesis.speak(utterance);
     });
 
+    preloadAudio(0, 'auto');
+    preloadAudio(1, 'auto');
     start();
 }

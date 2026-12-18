@@ -48,7 +48,7 @@
                         @endif
 
                         @if ($question->audio)
-                            <audio class="test-recording" controls preload="none" src="{{ $question->audioSource() }}" aria-label="Audio de la question {{ $question->position }}"></audio>
+                            <audio class="test-recording" controls preload="{{ $loop->index < 2 ? 'auto' : 'none' }}" src="{{ $question->audioSource() }}" aria-label="Audio de la question {{ $question->position }}"></audio>
                         @elseif ($question->audio_script)
                             <div class="test-player" data-player>
                                 <button type="button" class="test-play" data-play data-document="{{ $question->audio_script }}">

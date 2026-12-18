@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Support\Facades\Storage;
 
 class Question extends Model
 {
@@ -36,7 +37,17 @@ class Question extends Model
 
     private function mediaRoute(string $kind): string
     {
-        return route('tests.media', ['test' => $this->test->slug, 'question' => $this->id, 'kind' => $kind]);
+        $path = $kind === 'audio' ? $this->audio : $this->image;
+        $parameters = ['test' => $this->test->slug, 'question' => $this->id, 'kind' => $kind];
+
+        if ($path !== null) {
+            $modified = @filemtime(Storage::disk('local')->path($path));
+            if ($modified !== false) {
+                $parameters['v'] = $modified;
+            }
+        }
+
+        return route('tests.media', $parameters);
     }
 
     public function test(): BelongsTo
