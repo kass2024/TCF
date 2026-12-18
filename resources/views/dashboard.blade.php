@@ -83,7 +83,7 @@
                 <div class="section-heading dash-heading">
                     <p class="eyebrow">Forfaits</p>
                     <h2>Débloquez votre accès</h2>
-                    <p>Votre forfait ouvre l’accès aux séries d’entraînement qu’il comprend.</p>
+                    <p>Un paiement confirmé donne accès à toutes les séries publiées pendant la durée du forfait.</p>
                 </div>
 
                 @foreach ($plans as $groupKey => $groupPlans)

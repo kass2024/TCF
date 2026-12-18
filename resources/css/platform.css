@@ -100,7 +100,9 @@
 .test-document { margin: 16px 0 18px; padding: 1rem 1.15rem; border-left: 4px solid var(--green-500); border-radius: 10px; background: var(--tint); color: var(--ink); font-size: .92rem; line-height: 1.65; white-space: pre-line; }
 .test-loading { padding: 2rem 1.5rem; color: var(--muted); text-align: center; }
 .test-review-prompt { margin-top: .35rem; color: var(--ink); font-size: .88rem; }
-.test-question.is-image .test-option-text { display: none; }
+.bank-question-fields { display: grid; gap: .8rem; width: min(100%, 52rem); margin: 0; padding: 0; border: 0; }
+.bank-question-fields textarea { width: 100%; padding: .65rem .8rem; border: 1px solid var(--border); border-radius: 12px; background: var(--white); color: var(--ink); resize: vertical; }
+.test-recording { display: block; max-width: 100%; width: 100%; margin: 1rem 0; }
 .test-question.is-image .test-options { max-width: 540px; }
 
 /* ---------- Administration ---------- */

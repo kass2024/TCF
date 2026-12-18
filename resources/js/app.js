@@ -1,22 +1,9 @@
 import Alpine from '@alpinejs/csp';
 import './test-runner.js';
+import './navigation.js';
+import './motion.js';
 
-Alpine.data('navigation', () => ({
-    isOpen: false,
 
-    get navClass() {
-        return { 'menu-open': this.isOpen };
-    },
-
-    toggle() {
-        this.isOpen = !this.isOpen;
-    },
-
-    close() {
-        this.isOpen = false;
-        this.$root.querySelector('.menu-button').focus();
-    },
-}));
 
 const photosToReveal = document.querySelectorAll('[data-photo-reveal]');
 

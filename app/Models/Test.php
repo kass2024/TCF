@@ -11,7 +11,7 @@ class Test extends Model
 {
     protected $fillable = [
         'slug', 'title', 'skill', 'description', 'duration_minutes',
-        'level', 'pass_score', 'published', 'sort', 'restricted_to_plans',
+        'level', 'pass_score', 'published', 'sort', 'restricted_to_plans', 'pcloud_quiz_id', 'revision_of_id',
     ];
 
     protected function casts(): array
@@ -31,7 +31,7 @@ class Test extends Model
 
     public function scopeAvailableTo(Builder $query, User $user): Builder
     {
-        if ($user->isAdmin()) {
+        if ($user->isAdmin() || $user->enrollments()->active()->confirmedPayment()->exists()) {
             return $query;
         }
 
@@ -44,7 +44,12 @@ class Test extends Model
 
     public function questions(): HasMany
     {
-        return $this->hasMany(Question::class)->orderBy('position');
+        return $this->bankQuestions()->where('available', true);
+    }
+
+    public function bankQuestions(): HasMany
+    {
+        return $this->hasMany(Question::class)->chaperone()->orderBy('position');
     }
 
     public function attempts(): HasMany

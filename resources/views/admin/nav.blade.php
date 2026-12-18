@@ -11,7 +11,7 @@
     <a href="{{ route('admin.enrollments') }}" @if (request()->routeIs('admin.enrollments')) aria-current="page" @endif>
         <span class="icon icon-clipboard-list" aria-hidden="true"></span>Inscriptions et accès
     </a>
-    <a href="{{ route('admin.tests') }}" @if (request()->routeIs('admin.tests')) aria-current="page" @endif>
+    <a href="{{ route('admin.tests') }}#catalogue" @if (request()->routeIs('admin.tests')) aria-current="page" @endif>
         <span class="icon icon-book-open" aria-hidden="true"></span>Tests
     </a>
     <a href="{{ route('admin.settings') }}" @if (request()->routeIs('admin.settings')) aria-current="page" @endif>

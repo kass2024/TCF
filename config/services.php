@@ -1,6 +1,7 @@
 <?php
 
 return [
+    'pcloud' => ['access_token' => env('PCLOUD_ACCESS_TOKEN')],
     'mopay' => [
         'base_url' => env('MOPAY_SERVER_BASE_URL'),
         'auth_key' => env('MOPAY_AUTH_KEY'),

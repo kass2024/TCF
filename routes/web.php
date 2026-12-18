@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\EnrollmentController as AdminEnrollmentController;
 use App\Http\Controllers\Admin\PaymentController as AdminPaymentController;
 use App\Http\Controllers\Admin\TestActivityController;
+use App\Http\Controllers\Admin\QuestionBankController;
 use App\Http\Controllers\Api\V1\AttemptController as ApiAttemptController;
 use App\Http\Controllers\Api\V1\MeController as ApiMeController;
 use App\Http\Controllers\Api\V1\TestController as ApiTestController;
@@ -17,6 +18,7 @@ use App\Http\Controllers\MopayCheckoutController;
 use App\Services\Payments\MopayClient;
 use App\Services\Payments\RwandanFrancQuote;
 use App\Http\Controllers\StripeWebhookController;
+use App\Http\Controllers\QuestionMediaController;
 use App\Http\Controllers\TestRunnerController;
 use App\Models\PaymentSetting;
 use App\Models\Plan;
@@ -67,6 +69,8 @@ Route::middleware(['auth', 'single.device'])->group(function () {
     Route::get('/tests/{test:slug}', [TestRunnerController::class, 'show'])
         ->middleware('enrolled')
         ->name('tests.show');
+    Route::get('/tests/{test:slug}/media/{question}/{kind}', QuestionMediaController::class)
+        ->whereIn('kind', ['image', 'audio'])->middleware('enrolled')->name('tests.media');
 
     Route::get('/comprehension-orale-test-{series}', function (string $series) {
         abort_unless(in_array($series, ['1', '2', '3'], true), 404);
@@ -118,6 +122,16 @@ Route::middleware(['auth', 'single.device', 'admin'])->prefix('admin')->name('ad
     Route::patch('/paiements/mopay', [AdminPaymentController::class, 'updateMopayReceiver'])->name('payments.mopay.update');
     Route::post('/paiements/{enrollment}/verifier', [AdminPaymentController::class, 'refresh'])->middleware('throttle:20,1')->name('payments.refresh');
     Route::get('/tests', TestActivityController::class)->name('tests');
+    Route::get('/tests/creer', [QuestionBankController::class, 'create'])->name('tests.new');
+    Route::post('/tests/creer', [QuestionBankController::class, 'store'])->name('tests.create');
+    Route::get('/tests/{test}/editeur', [QuestionBankController::class, 'edit'])->name('tests.editor');
+    Route::post('/tests/{test}/reviser', [QuestionBankController::class, 'revise'])->name('tests.revise');
+    Route::post('/tests/{test}/publier', [QuestionBankController::class, 'publish'])->name('tests.publish');
+    Route::get('/tests/{test}/questions/ajouter', [QuestionBankController::class, 'question'])->name('questions.create');
+    Route::post('/tests/{test}/questions', [QuestionBankController::class, 'save'])->name('questions.store');
+    Route::get('/tests/{test}/questions/{question}', [QuestionBankController::class, 'question'])->name('questions.edit');
+    Route::patch('/tests/{test}/questions/{question}', [QuestionBankController::class, 'save'])->name('questions.update');
+    Route::delete('/tests/{test}/questions/{question}', [QuestionBankController::class, 'destroy'])->name('questions.destroy');
     Route::patch('/tests/{test}/forfaits', [TestActivityController::class, 'updatePlans'])->name('tests.plans.update');
     Route::get('/inscriptions', [AdminEnrollmentController::class, 'index'])->name('enrollments');
     Route::patch('/inscriptions/{enrollment}', [AdminEnrollmentController::class, 'update'])->name('enrollments.update');

@@ -66,6 +66,11 @@ class Enrollment extends Model
         return $this->belongsTo(Plan::class);
     }
 
+    public function scopeConfirmedPayment(Builder $query): Builder
+    {
+        return $query->whereIn('payment_status', ['paid', 'partially_refunded']);
+    }
+
     public function scopeAwaitingPayment(Builder $query): Builder
     {
         return $query->where('payment_status', 'pending')->where(function (Builder $query): void {

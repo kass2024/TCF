@@ -31,8 +31,6 @@ class AttemptController
 
     public function store(Request $request, Test $test): JsonResponse
     {
-        abort_unless($test->published, 404);
-
         $attempt = $request->user()->attempts()
             ->where('test_id', $test->id)
             ->where('status', Attempt::STATUS_IN_PROGRESS)
@@ -42,6 +40,8 @@ class AttemptController
         $created = false;
 
         if ($attempt === null) {
+            abort_unless($test->published, 404);
+
             $attempt = $request->user()->attempts()->create([
                 'test_id' => $test->id,
                 'enrollment_id' => $request->attributes->get('test_enrollment_id'),

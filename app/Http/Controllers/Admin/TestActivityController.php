@@ -49,10 +49,27 @@ class TestActivityController
             ->when($search !== '', fn ($query) => $query->whereHas('user', fn ($user) => $user
                 ->where('email', 'like', '%'.$search.'%')->orWhere('name', 'like', '%'.$search.'%')));
 
+        $catalogSearch = $request->string('bank_q')->trim()->limit(100, '')->toString();
+        $catalogSkill = $request->string('bank_skill')->toString();
+        $catalogSource = $request->string('bank_source')->toString();
+        $catalog = Test::with('plans')->withCount(['questions', 'bankQuestions', 'attempts'])
+            ->when($catalogSearch !== '', fn ($query) => $query->where(fn ($test) => $test
+                ->where('title', 'like', '%'.$catalogSearch.'%')
+                ->when(ctype_digit($catalogSearch), fn ($matching) => $matching->orWhere('pcloud_quiz_id', (int) $catalogSearch))))
+            ->when(in_array($catalogSkill, ['reading', 'listening'], true), fn ($query) => $query->where('skill', $catalogSkill))
+            ->when($catalogSource === 'pcloud', fn ($query) => $query->whereNotNull('pcloud_quiz_id'))
+            ->when($catalogSource === 'local', fn ($query) => $query->whereNull('pcloud_quiz_id'))
+            ->orderByRaw('CASE WHEN pcloud_quiz_id IS NULL THEN 1 ELSE 0 END')
+            ->orderBy('sort')->orderBy('id');
+
         return view('admin.tests', [
             'title' => 'Suivi des tests',
             'attempts' => $attempts->paginate(25, ['*'], 'attempts')->withQueryString(),
-            'catalog' => Test::with('plans')->withCount(['questions', 'attempts'])->orderBy('sort')->paginate(15, ['*'], 'catalog')->withQueryString(),
+            'catalog' => $catalog->paginate(100, ['*'], 'catalog')->withQueryString()->fragment('catalogue'),
+            'catalogSource' => $catalogSource,
+            'pcloudCount' => Test::whereNotNull('pcloud_quiz_id')->count(),
+            'catalogSearch' => $catalogSearch,
+            'catalogSkill' => $catalogSkill,
             'tests' => Test::orderBy('sort')->get(['id', 'title']),
             'plans' => Plan::orderBy('sort')->get(['id', 'name']),
             'search' => $search,

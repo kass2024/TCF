@@ -26,7 +26,7 @@
             <div class="test-toolbar" data-toolbar hidden>
                 <div class="test-nav" role="group" aria-label="Aller à une question">
                     @foreach ($test->questions as $index => $question)
-                        <button type="button" class="test-nav-btn" data-goto="{{ $index }}" aria-label="Question {{ $index + 1 }}">{{ $index + 1 }}</button>
+                        <button type="button" class="test-nav-btn" data-goto="{{ $index }}" aria-label="Question {{ $question->position }}">{{ $question->position }}</button>
                     @endforeach
                 </div>
                 <div class="test-legend">
@@ -40,14 +40,16 @@
 
             <form class="test-form" data-runner-form novalidate hidden>
                 @foreach ($test->questions as $index => $question)
-                    <fieldset class="test-question @if ($question->image) is-image @endif" data-question="{{ $index }}" data-question-id="{{ $question->id }}" @if ($index > 0) hidden @endif>
-                        <legend class="test-question-legend">Question {{ $index + 1 }} :</legend>
+                    <fieldset class="test-question @if ($question->image) is-image @endif" data-question="{{ $index }}" data-question-id="{{ $question->id }}" data-position="{{ $question->position }}" @if ($index > 0) hidden @endif>
+                        <legend class="test-question-legend">Question {{ $question->position }} :</legend>
 
                         @if ($question->image)
-                            <img class="test-image" src="{{ asset($question->image) }}" alt="Illustration de la question {{ $index + 1 }}" width="1024" height="768">
+                            <img class="test-image" src="{{ asset($question->imageSource()) }}" alt="Illustration de la question {{ $question->position }}" loading="lazy" width="1024" height="768">
                         @endif
 
-                        @if ($question->audio_script)
+                        @if ($question->audio)
+                            <audio class="test-recording" controls preload="none" src="{{ $question->audioSource() }}" aria-label="Audio de la question {{ $question->position }}"></audio>
+                        @elseif ($question->audio_script)
                             <div class="test-player" data-player>
                                 <button type="button" class="test-play" data-play data-document="{{ $question->audio_script }}">
                                     <span class="test-play-icon" aria-hidden="true"></span>
@@ -67,7 +69,9 @@
                                 <label class="test-option">
                                     <input type="radio" name="q{{ $question->id }}" value="{{ $option->id }}" data-option-id="{{ $option->id }}">
                                     <span class="test-option-key">{{ $option->label }}</span>
-                                    <span class="test-option-text">{{ $option->text }}</span>
+                                    @if ($option->text !== $option->label)
+                                        <span class="test-option-text">{{ $option->text }}</span>
+                                    @endif
                                 </label>
                             @endforeach
                         </div>

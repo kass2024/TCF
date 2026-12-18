@@ -2,15 +2,17 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Plan;
+use App\Models\Attempt;
 use App\Models\Test;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class TestRunnerController
 {
-    public function show(Test $test): View
+    public function show(Request $request, Test $test): View
     {
-        abort_unless($test->published, 404);
+        abort_unless($test->published || $test->attempts()->where('user_id', $request->user()->id)
+            ->where('status', Attempt::STATUS_IN_PROGRESS)->exists(), 404);
 
         return view('tests.show', [
             'title' => $test->title,

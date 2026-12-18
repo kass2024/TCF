@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -44,7 +45,9 @@ class User extends Authenticatable
         $enrollments = $this->enrollments()->active()->latest('starts_at');
 
         if ($test?->restricted_to_plans) {
-            $enrollments->whereIn('plan_id', $test->plans()->select('plans.id'));
+            $enrollments->where(fn (Builder $eligible) => $eligible
+                ->whereIn('plan_id', $test->plans()->select('plans.id'))
+                ->orWhere(fn (Builder $paid) => $paid->confirmedPayment()));
         }
 
         return $enrollments->first();

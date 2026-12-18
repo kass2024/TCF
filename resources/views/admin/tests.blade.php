@@ -32,16 +32,36 @@
     {{ $attempts->links() }}
 
     <div class="section-heading dash-heading" id="catalogue">
-        <h2>Catalogue des tests</h2>
-        <p>Choisissez les forfaits qui donnent accès à chaque série.</p>
+        <div class="admin-panel-heading admin-panel-heading-split">
+            <h2>Catalogue des tests</h2>
+            <a class="button button-outline" href="{{ route('admin.tests.new') }}">Nouvelle série</a>
+        </div>
+        <p><strong>{{ $catalog->total() }}</strong> séries dans les résultats · <strong>{{ $pcloudCount }}</strong> séries importées de pCloud dans le catalogue.</p>
+        <p>Tout paiement confirmé ouvre les séries publiées. L’accès par forfait ci-dessous concerne les inscriptions sans paiement.</p>
     </div>
+    <form method="GET" action="{{ route('admin.tests') }}#catalogue" class="admin-filters">
+        <div class="field"><label for="bank-q">Chercher une série</label><input id="bank-q" name="bank_q" type="search" value="{{ $catalogSearch }}" placeholder="Titre ou ID pCloud"></div>
+        <div class="field"><label for="bank-skill">Épreuve du catalogue</label><select id="bank-skill" name="bank_skill">
+            <option value="">Toutes</option>
+            <option value="reading" @selected($catalogSkill === 'reading')>Compréhension écrite</option>
+            <option value="listening" @selected($catalogSkill === 'listening')>Compréhension orale</option>
+        </select></div>
+        <div class="field"><label for="bank-source">Source</label><select id="bank-source" name="bank_source">
+            <option value="">Toutes les sources</option>
+            <option value="pcloud" @selected($catalogSource === 'pcloud')>pCloud</option>
+            <option value="local" @selected($catalogSource === 'local')>Séries locales</option>
+        </select></div>
+        <button class="button button-outline" type="submit">Chercher</button>
+    </form>
     <div class="table-wrap"><table>
-        <thead><tr><th>Test</th><th>Épreuve</th><th>Questions</th><th>Tentatives</th><th>Publication</th><th>Accès par forfait</th></tr></thead>
+        <thead><tr><th>Test</th><th>Épreuve</th><th>Source</th><th>Questions</th><th>Tentatives</th><th>Publication</th><th>Accès par forfait</th></tr></thead>
         <tbody>
             @forelse ($catalog as $test)
                 <tr><td>{{ $test->title }}
+                    <br><a class="text-link" href="{{ route('admin.tests.editor', $test) }}">Gérer les questions</a>
                     @if ($test->published)<br><a class="text-link" href="{{ route('tests.show', $test->slug) }}">Ouvrir le test</a>@endif
-                </td><td>{{ $test->skill }}</td><td>{{ $test->questions_count }}</td>
+                </td><td>{{ $test->skillLabel() }}</td>
+                    <td>{{ $test->pcloud_quiz_id !== null ? 'pCloud' : 'Locale' }}</td><td>{{ $test->questions_count }} / {{ $test->bank_questions_count }}</td>
                     <td><a class="text-link" href="{{ route('admin.tests', ['test' => $test->id]) }}">{{ $test->attempts_count }}</a></td>
                     <td>{{ $test->published ? 'Publié' : 'Brouillon' }}</td>
                     <td>
@@ -80,7 +100,7 @@
                     </td>
                 </tr>
             @empty
-                <tr><td colspan="6">Aucun test disponible.</td></tr>
+                <tr><td colspan="7">Aucun test disponible.</td></tr>
             @endforelse
         </tbody>
     </table></div>

@@ -83,7 +83,10 @@ if (runner) {
 
     const show = (index) => {
         const target = Math.max(0, Math.min(index, questions.length - 1));
-        if (target !== current) stopPlayback?.();
+        if (target !== current) {
+            stopPlayback?.();
+            questions[current]?.querySelector('audio')?.pause();
+        }
         current = target;
         questions.forEach((question, position) => { question.hidden = position !== current; });
         previous.disabled = current === 0;
@@ -170,7 +173,7 @@ if (runner) {
 
         reviewList.innerHTML = '';
 
-        payload.questions.forEach((question, index) => {
+        payload.questions.forEach((question) => {
             const item = document.createElement('li');
             const selected = question.options.find((option) => option.id === question.selected_option_id);
             const isCorrect = question.is_correct === true;
@@ -178,7 +181,7 @@ if (runner) {
             const title = document.createElement('p');
             title.className = 'test-review-title';
             const label = document.createElement('span');
-            label.textContent = `Question ${index + 1}`;
+            label.textContent = `Question ${question.position}`;
             const state = document.createElement('span');
             state.className = 'test-review-state ' + (selected ? (isCorrect ? 'is-correct' : 'is-wrong') : 'is-empty');
             state.textContent = selected ? (isCorrect ? 'Correcte' : 'Incorrecte') : 'Sans réponse';
@@ -210,6 +213,7 @@ if (runner) {
         finished = true;
         stopClock();
         stopPlayback?.();
+        questions[current]?.querySelector('audio')?.pause();
         statusEl.textContent = 'Correction en cours…';
 
         try {
@@ -276,7 +280,7 @@ if (runner) {
             return;
         }
 
-        statusEl.textContent = `Première question sans réponse : ${missing + 1}.`;
+        statusEl.textContent = `Première question sans réponse : ${questions[missing].dataset.position}.`;
         show(missing);
     });
 
@@ -289,6 +293,7 @@ if (runner) {
         results.hidden = true;
         card.hidden = false;
         form.reset();
+        form.querySelectorAll('audio').forEach((audio) => { audio.currentTime = 0; });
         form.querySelectorAll('[data-play]').forEach(resetPlayer);
         finished = false;
         attempt = null;

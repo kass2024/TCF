@@ -8,3 +8,4 @@
 /public/storage
 /database/*.sqlite*
 *.log
+/storage/framework/testing/

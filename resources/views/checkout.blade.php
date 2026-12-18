@@ -51,7 +51,7 @@
                     <span class="icon icon-credit-card" aria-hidden="true"></span>
                     Choisissez votre mode de paiement
                 </h2>
-                <p class="checkout-description">Le paiement confirmé ouvre l’accès aux séries incluses pendant la durée du forfait.</p>
+                <p class="checkout-description">Le paiement confirmé ouvre l’accès à toutes les séries publiées pendant la durée du forfait.</p>
 
                 @if ($errors->any())
                     <div class="form-alert checkout-description" role="alert">{{ $errors->first() }}</div>

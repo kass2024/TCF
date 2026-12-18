@@ -32,9 +32,15 @@ Configurez la base MySQL et les prestataires dans `.env`, puis lancez `php artis
 
 Les candidats peuvent choisir Stripe ou MoPay sur la page de leur forfait. Pour activer MoPay, configurez une passerelle HTTPS et les identifiants du prestataire dans la configuration locale. Enregistrez ensuite un numéro Mobile Money rwandais autorisé par MoPay dans **Administration → Réception MoPay**. Les nouveaux paiements utilisent ce numéro et sont facturés en RWF au taux affiché avant validation.
 
+## Banque pCloud
+
+Le dossier privé local `storage/app/private/pcloud-bank` contient `questions.json`, `inventory.json` et les documents sous `mirror/<fileid>`. Exécutez `php artisan tcf:import-pcloud` après les migrations. Le rapport privé conserve les positions et les références manquantes. L’option `--verify-local` exige que les tailles de tous les fichiers du dossier de sauvegarde correspondent à l’inventaire. Configurez `PCLOUD_ACCESS_TOKEN` localement pour mettre en cache au premier accès les documents encore absents du disque.
+
+Depuis **Administration → Tests → Catalogue des tests**, ouvrez **Gérer les questions**. Préparez une révision pour éditer une série publiée, puis publiez le brouillon. Les anciennes tentatives conservent leur série d’origine.
+
 ## Accès aux séries par forfait
 
-Dans **Administration → Tests → Catalogue des tests**, ouvrez **Accès par forfait** pour chaque série. Les séries existantes sont initialement incluses dans tous les forfaits actifs. En sélectionnant **Forfaits cochés ci-dessous**, vous pouvez limiter l’accès à un ou plusieurs forfaits. Laissez la liste vide pour réserver la série aux administrateurs.
+Dans **Administration → Tests → Catalogue des tests**, ouvrez **Accès par forfait** pour chaque série. Tout paiement confirmé avec un accès actif ouvre la totalité des séries publiées. Les restrictions par forfait concernent les accès accordés sans paiement confirmé. En sélectionnant **Forfaits cochés ci-dessous**, vous pouvez limiter l’accès à un ou plusieurs forfaits. Laissez la liste vide pour réserver la série aux administrateurs.
 
 ## Tests blancs
 

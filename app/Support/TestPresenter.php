@@ -32,7 +32,8 @@ class TestPresenter
                 'prompt' => $question->prompt,
                 'document' => $question->document,
                 'audio_script' => $question->audio_script,
-                'image' => $question->image,
+                'image' => $question->imageSource(),
+                'audio' => $question->audioSource(),
                 'options' => $question->options->map(fn ($option) => [
                     'id' => $option->id,
                     'label' => $option->label,
@@ -59,7 +60,8 @@ class TestPresenter
                 'prompt' => $question->prompt,
                 'document' => $question->document,
                 'audio_script' => $question->audio_script,
-                'image' => $question->image,
+                'image' => $question->imageSource(),
+                'audio' => $question->audioSource(),
                 'options' => $question->options->map(fn ($option) => [
                     'id' => $option->id,
                     'label' => $option->label,
