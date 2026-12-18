@@ -20,7 +20,7 @@ while [ $# -gt 0 ]; do
 done
 
 cd "$ROOT"
-umask 077
+umask 022
 compose() { docker compose --project-name "$PROJECT" "$@"; }
 
 # 1. Pull the source from Git.
@@ -33,6 +33,7 @@ git -C source symbolic-ref HEAD "refs/heads/$BRANCH"
 git -C source update-ref "refs/heads/$BRANCH" "origin/$BRANCH"
 git -C source reset --hard -q "origin/$BRANCH"
 git -C source clean -fdq -e .env -e public/build
+chmod -R u+rwX,go+rX source
 SHA="$(git -C source rev-parse --short HEAD)"
 echo "Source at $SHA ($BRANCH)"
 
