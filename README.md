@@ -1,4 +1,4 @@
-# Réussir TCF Canada
+﻿# Réussir TCF Canada
 
 Frontend public en français, construit avec Laravel 12, Blade, Tailwind CSS 4, Alpine.js et Vite.
 
@@ -57,7 +57,7 @@ Le serveur `66.29.135.120` exécute le projet sous `/opt/reussir-tcf-tef-canada`
 Le script `scripts/deploy.sh` est installé sur le serveur sous `/opt/reussir-tcf-tef-canada/deploy.sh` et se charge de tout : `git fetch/reset` de la branche `project-function-analysis`, reconstruction de l'image taguée avec le SHA court, redémarrage des services, migrations et vérification de `/up`.
 
 ```bash
-ssh root@66.29.135.120 /opt/reussir-tcf-tef-canada/deploy.sh                 # code uniquement
-ssh root@66.29.135.120 /opt/reussir-tcf-tef-canada/deploy.sh --seed          # + TestBankSeeder
-ssh root@66.29.135.120 /opt/reussir-tcf-tef-canada/deploy.sh --db dump.sql   # + restauration MySQL
+ssh -i ~/.ssh/tcf_vps_ed25519 root@66.29.135.120 /opt/reussir-tcf-tef-canada/deploy.sh                 # code uniquement
+ssh -i ~/.ssh/tcf_vps_ed25519 root@66.29.135.120 /opt/reussir-tcf-tef-canada/deploy.sh --seed          # + TestBankSeeder
+ssh -i ~/.ssh/tcf_vps_ed25519 root@66.29.135.120 /opt/reussir-tcf-tef-canada/deploy.sh --db dump.sql   # + restauration MySQL
 ```
