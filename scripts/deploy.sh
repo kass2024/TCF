@@ -29,7 +29,8 @@ if [ ! -d source/.git ]; then
 fi
 git -C source remote set-url origin "$REPO" 2>/dev/null || git -C source remote add origin "$REPO"
 git -C source fetch --prune origin "$BRANCH"
-git -C source checkout -q -B "$BRANCH" "origin/$BRANCH"
+git -C source symbolic-ref HEAD "refs/heads/$BRANCH"
+git -C source update-ref "refs/heads/$BRANCH" "origin/$BRANCH"
 git -C source reset --hard -q "origin/$BRANCH"
 git -C source clean -fdq -e .env -e public/build
 SHA="$(git -C source rev-parse --short HEAD)"

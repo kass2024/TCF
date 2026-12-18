@@ -49,3 +49,15 @@ La banque conserve les séries existantes et ajoute six séries originales de co
 Pour générer de nouvelles séries, configurez `GEMINI_API_KEY` et, si nécessaire, `GEMINI_MODEL` dans le `.env` local. Exécutez `node --env-file=.env scripts/generate-gemini-practice.mjs --series 1 --from 4`. Relisez les documents et les corrigés avant d’importer les nouvelles séries avec `php artisan db:seed --class=GeneratedPracticeSeeder`. Les séries déjà importées conservent leurs questions et leurs corrigés.
 
 La mise en page de l’accueil suit les captures de référence. Montserrat et Roboto sont hébergées localement, ainsi que le logo, la photo de formation et la photo de Nabil Mroussi. Les deux photographies de fond de remplacement sont créditées dans `public/licenses/photos.txt`.
+
+## Déploiement VPS
+
+Le serveur `66.29.135.120` exécute le projet sous `/opt/reussir-tcf-tef-canada` avec Docker Compose (Apache hôte en reverse proxy HTTPS vers `127.0.0.1:8097`).
+
+Le script `scripts/deploy.sh` est installé sur le serveur sous `/opt/reussir-tcf-tef-canada/deploy.sh` et se charge de tout : `git fetch/reset` de la branche `project-function-analysis`, reconstruction de l'image taguée avec le SHA court, redémarrage des services, migrations et vérification de `/up`.
+
+```bash
+ssh root@66.29.135.120 /opt/reussir-tcf-tef-canada/deploy.sh                 # code uniquement
+ssh root@66.29.135.120 /opt/reussir-tcf-tef-canada/deploy.sh --seed          # + TestBankSeeder
+ssh root@66.29.135.120 /opt/reussir-tcf-tef-canada/deploy.sh --db dump.sql   # + restauration MySQL
+```
