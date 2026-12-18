@@ -47,7 +47,7 @@ class Question extends Model
             }
         }
 
-        return route('tests.media', $parameters);
+        return route($this->test->isTrial() ? 'trials.media' : 'tests.media', $parameters);
     }
 
     public function test(): BelongsTo

@@ -68,6 +68,12 @@ class Test extends Model
         return $query->where('published', true);
     }
 
+    public function isTrial(): bool
+    {
+        return $this->pcloud_quiz_id === null
+            && preg_match('~\Acomprehension-(?:orale|ecrite)-[1-3]\z~', (string) $this->slug) === 1;
+    }
+
     public function skillLabel(): string
     {
         return self::SKILL_LABELS[$this->skill] ?? ucfirst($this->skill);

@@ -6,6 +6,7 @@ if (runner) {
     const submitTemplate = runner.dataset.submitUrl;
     const dashboardUrl = runner.dataset.dashboardUrl;
     const duration = Math.max(1, Number(runner.dataset.duration) || 20) * 60;
+    const isPublic = runner.hasAttribute('data-public');
 
     const card = runner.querySelector('[data-runner-card]');
     const toolbar = runner.querySelector('[data-toolbar]');
@@ -34,6 +35,7 @@ if (runner) {
     const csrf = document.querySelector('meta[name="csrf-token"]')?.content ?? '';
 
     let attempt = null;
+    let localStartedAt = null;
     let current = 0;
     let countdown = null;
     let finished = false;
@@ -113,9 +115,10 @@ if (runner) {
 
     const startClock = () => {
         stopClock();
-        if (!attempt) return;
+        const startedAt = attempt?.started_at ? new Date(attempt.started_at).getTime() : localStartedAt;
+        if (!startedAt) return;
 
-        const deadline = new Date(attempt.started_at).getTime() + duration * 1000;
+        const deadline = startedAt + duration * 1000;
 
         const update = () => {
             const remaining = Math.max(0, Math.round((deadline - Date.now()) / 1000));
@@ -142,6 +145,10 @@ if (runner) {
     };
 
     const saveAnswer = (questionId, optionId) => {
+        if (isPublic) {
+            statusEl.textContent = 'Réponse enregistrée.';
+            return;
+        }
         if (!attempt) return;
 
         saving = saving
@@ -169,6 +176,49 @@ if (runner) {
         button.querySelector('.test-play-label').textContent = 'Écouter le document';
         player.classList.remove('is-fallback');
         player.querySelector('[data-player-note]').textContent = 'Réécoute possible';
+    };
+
+    const describeAnswer = (label, text) => (text && text !== label ? `${label} — ${text}` : (label || ''));
+
+    const collectTrialResults = () => {
+        const items = questions.map((fieldset) => {
+            const prompt = fieldset.querySelector('.test-prompt')?.textContent ?? '';
+            const inputs = Array.from(fieldset.querySelectorAll('input[type="radio"]'));
+            const options = inputs.map((input) => {
+                const label = input.closest('label');
+                return {
+                    id: Number(input.value),
+                    label: label?.querySelector('.test-option-key')?.textContent?.trim() ?? '',
+                    text: label?.querySelector('.test-option-text')?.textContent?.trim() ?? '',
+                };
+            });
+            const selectedInput = inputs.find((input) => input.checked) ?? null;
+            const selectedId = selectedInput ? Number(selectedInput.value) : null;
+            const correctId = Number(fieldset.dataset.correctId);
+            const correct = options.find((option) => option.id === correctId);
+
+            return {
+                id: Number(fieldset.dataset.questionId),
+                position: Number(fieldset.dataset.position),
+                prompt,
+                options,
+                selected_option_id: selectedId,
+                is_correct: selectedId !== null && selectedId === correctId,
+                correct_option_id: correctId,
+                correct_label: correct?.label ?? '',
+                correct_text: correct?.text ?? '',
+                explanation: fieldset.dataset.explanation ?? '',
+            };
+        });
+
+        const score = items.filter((item) => item.is_correct).length;
+
+        return {
+            score,
+            total: items.length,
+            score_percent: items.length ? Math.round((score / items.length) * 100) : 0,
+            questions: items,
+        };
     };
 
     const showResults = (payload) => {
@@ -203,8 +253,8 @@ if (runner) {
 
             const answerLine = document.createElement('p');
             answerLine.className = 'test-review-answer';
-            answerLine.textContent = `Votre réponse : ${selected ? `${selected.label} — ${selected.text}` : 'aucune'}`
-                + (isCorrect ? '' : ` · Bonne réponse : ${question.correct_label} — ${question.correct_text}`);
+            answerLine.textContent = `Votre réponse : ${selected ? describeAnswer(selected.label, selected.text) : 'aucune'}`
+                + (isCorrect ? '' : ` · Bonne réponse : ${describeAnswer(question.correct_label, question.correct_text)}`);
 
             const explanation = document.createElement('p');
             explanation.className = 'test-review-explanation';
@@ -218,12 +268,18 @@ if (runner) {
     };
 
     const finish = async () => {
-        if (finished || !attempt) return;
+        if (finished || (!attempt && !isPublic)) return;
 
         finished = true;
         stopClock();
         stopPlayback?.();
         questions[current]?.querySelector('audio')?.pause();
+
+        if (isPublic) {
+            showResults(collectTrialResults());
+            return;
+        }
+
         statusEl.textContent = 'Correction en cours…';
 
         try {
@@ -238,6 +294,17 @@ if (runner) {
     };
 
     const start = async () => {
+        if (isPublic) {
+            loading.hidden = true;
+            toolbar.hidden = false;
+            form.hidden = false;
+            show(0);
+            localStartedAt = Date.now();
+            startClock();
+            statusEl.textContent = 'Entraînement gratuit : vos réponses restent dans votre navigateur.';
+            return;
+        }
+
         loading.hidden = false;
         loading.textContent = 'Chargement de votre test…';
 
@@ -307,6 +374,7 @@ if (runner) {
         form.querySelectorAll('[data-play]').forEach(resetPlayer);
         finished = false;
         attempt = null;
+        localStartedAt = null;
         statusEl.textContent = '';
         await start();
         card.scrollIntoView({ behavior: 'smooth', block: 'start' });

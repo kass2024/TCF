@@ -22,6 +22,7 @@ use App\Services\Payments\RwandanFrancQuote;
 use App\Http\Controllers\StripeWebhookController;
 use App\Http\Controllers\QuestionMediaController;
 use App\Http\Controllers\TestRunnerController;
+use App\Http\Controllers\TrialTestController;
 use App\Http\Middleware\EnsureMember;
 use App\Models\PaymentSetting;
 use App\Models\Plan;
@@ -32,6 +33,13 @@ use Illuminate\Support\Facades\Route;
 Route::view('/', 'home', ['title' => 'Réussir son TCF Canada'])->name('home');
 Route::view('/entrainement', 'practice', ['title' => 'Tests d’entraînement'])->name('practice');
 Route::view('/simulateur', 'simulator', ['title' => 'Simulateur TCF Canada'])->name('simulator');
+
+Route::get('/comprehension-orale-test-{series}', [TrialTestController::class, 'listening'])
+    ->whereIn('series', ['1', '2', '3'])->name('listening.test');
+Route::get('/comprehension-ecrite-test-{series}', [TrialTestController::class, 'reading'])
+    ->whereIn('series', ['1', '2', '3'])->name('reading.test');
+Route::get('/entrainement-gratuit/{test:slug}/media/{question}/{kind}', [QuestionMediaController::class, 'trial'])
+    ->whereIn('kind', ['image', 'audio'])->name('trials.media');
 
 /*
 |--------------------------------------------------------------------------
@@ -85,18 +93,6 @@ Route::middleware(['auth', 'single.device'])->group(function () {
         ->name('tests.show');
     Route::get('/tests/{test:slug}/media/{question}/{kind}', QuestionMediaController::class)
         ->whereIn('kind', ['image', 'audio'])->middleware('enrolled')->name('tests.media');
-
-    Route::get('/comprehension-orale-test-{series}', function (string $series) {
-        abort_unless(in_array($series, ['1', '2', '3'], true), 404);
-
-        return redirect()->route('tests.show', ['test' => 'comprehension-orale-'.$series]);
-    })->name('listening.test');
-
-    Route::get('/comprehension-ecrite-test-{series}', function (string $series) {
-        abort_unless(in_array($series, ['1', '2', '3'], true), 404);
-
-        return redirect()->route('tests.show', ['test' => 'comprehension-ecrite-'.$series]);
-    })->name('reading.test');
 });
 
 Route::post('/stripe/webhook', StripeWebhookController::class)->name('stripe.webhook');

@@ -14,9 +14,13 @@
 
     <div class="test-wrap"
         data-test-runner
-        data-start-url="{{ route('api.attempts.store', ['test' => $test->slug]) }}"
-        data-answers-url="{{ route('api.attempts.answers', ['attempt' => '__ATTEMPT__']) }}"
-        data-submit-url="{{ route('api.attempts.submit', ['attempt' => '__ATTEMPT__']) }}"
+        @if ($trial ?? false)
+            data-public="1"
+        @else
+            data-start-url="{{ route('api.attempts.store', ['test' => $test->slug]) }}"
+            data-answers-url="{{ route('api.attempts.answers', ['attempt' => '__ATTEMPT__']) }}"
+            data-submit-url="{{ route('api.attempts.submit', ['attempt' => '__ATTEMPT__']) }}"
+        @endif
         data-dashboard-url="{{ route('dashboard') }}"
         data-duration="{{ $test->duration_minutes }}">
 
@@ -40,7 +44,7 @@
 
             <form class="test-form" data-runner-form novalidate hidden>
                 @foreach ($test->questions as $index => $question)
-                    <fieldset class="test-question @if ($question->image) is-image @endif" data-question="{{ $index }}" data-question-id="{{ $question->id }}" data-position="{{ $question->position }}" @if ($index > 0) hidden @endif>
+                    <fieldset class="test-question @if ($question->image) is-image @endif" data-question="{{ $index }}" data-question-id="{{ $question->id }}" data-position="{{ $question->position }}" @if ($trial ?? false) data-correct-id="{{ $question->options->firstWhere('is_correct', true)?->id }}" data-explanation="{{ $question->explanation }}" @endif @if ($index > 0) hidden @endif>
                         <legend class="test-question-legend">Question {{ $question->position }} :</legend>
 
                         @if ($question->image)
@@ -97,7 +101,7 @@
             <ol class="test-review-list" data-review-list></ol>
             <div class="test-results-actions">
                 <button type="button" class="test-finish" data-restart>Recommencer le test</button>
-                <a class="test-step" href="{{ route('dashboard') }}">Retour à mon espace</a>
+                <a class="test-step" href="{{ $returnUrl ?? route('dashboard') }}">{{ $returnLabel ?? 'Retour à mon espace' }}</a>
             </div>
         </section>
     </div>

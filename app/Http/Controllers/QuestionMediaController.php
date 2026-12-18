@@ -19,6 +19,19 @@ class QuestionMediaController
         abort_unless($user->isAdmin() || ($question->available && ($test->published
             || $test->attempts()->where('user_id', $user->id)->exists())), 404);
 
+        return $this->serve($question, $kind, $cloud);
+    }
+
+    public function trial(Test $test, Question $question, string $kind, PcloudBankMedia $cloud): BinaryFileResponse
+    {
+        abort_unless($test->isTrial() && $test->published, 404);
+        abort_unless($question->test_id === $test->id && $question->available, 404);
+
+        return $this->serve($question, $kind, $cloud);
+    }
+
+    private function serve(Question $question, string $kind, PcloudBankMedia $cloud): BinaryFileResponse
+    {
         $path = $kind === 'audio' ? $question->audio : $question->image;
         abort_unless(Question::isPrivateMedia($path), 404);
 
