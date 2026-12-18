@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\CustomerController as AdminCustomerController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\EnrollmentController as AdminEnrollmentController;
 use App\Http\Controllers\Admin\PaymentController as AdminPaymentController;
@@ -35,9 +36,14 @@ Route::view('/simulateur', 'simulator', ['title' => 'Simulateur TCF Canada'])->n
 Route::middleware('guest')->group(function () {
     Route::get('/connexion', [LoginController::class, 'create'])->name('login');
     Route::post('/connexion', [LoginController::class, 'store'])->name('login.store');
+    Route::post('/admin/connexion', [LoginController::class, 'storeAdmin'])->name('admin.login.store');
     Route::get('/inscription', [RegisterController::class, 'create'])->name('registration');
     Route::post('/inscription', [RegisterController::class, 'store'])->name('registration.store');
 });
+
+Route::get('/admin/connexion', [LoginController::class, 'createAdmin'])
+    ->middleware('single.device')
+    ->name('admin.login');
 
 Route::post('/deconnexion', [LoginController::class, 'destroy'])
     ->middleware('auth')
@@ -105,6 +111,9 @@ Route::prefix('api/v1')->name('api.')->middleware(['auth', 'single.device', 'thr
 */
 Route::middleware(['auth', 'single.device', 'admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/', AdminDashboardController::class)->name('dashboard');
+    Route::get('/reglages', [AdminPaymentController::class, 'settings'])->name('settings');
+    Route::post('/deconnexion', [LoginController::class, 'destroy'])->name('logout');
+    Route::get('/clients', [AdminCustomerController::class, 'index'])->name('customers');
     Route::get('/paiements', [AdminPaymentController::class, 'index'])->name('payments');
     Route::patch('/paiements/mopay', [AdminPaymentController::class, 'updateMopayReceiver'])->name('payments.mopay.update');
     Route::post('/paiements/{enrollment}/verifier', [AdminPaymentController::class, 'refresh'])->middleware('throttle:20,1')->name('payments.refresh');

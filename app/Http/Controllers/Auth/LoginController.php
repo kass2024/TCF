@@ -18,7 +18,26 @@ class LoginController
         return view('auth.login', ['title' => 'Se connecter']);
     }
 
+    public function createAdmin(Request $request): View|RedirectResponse
+    {
+        if ($request->user()?->isAdmin()) {
+            return redirect()->route('admin.dashboard');
+        }
+
+        return view('admin.login', ['title' => 'Connexion administrateur']);
+    }
+
     public function store(Request $request, SessionSecurity $security): RedirectResponse
+    {
+        return $this->authenticate($request, $security);
+    }
+
+    public function storeAdmin(Request $request, SessionSecurity $security): RedirectResponse
+    {
+        return $this->authenticate($request, $security, adminOnly: true);
+    }
+
+    private function authenticate(Request $request, SessionSecurity $security, bool $adminOnly = false): RedirectResponse
     {
         $credentials = $request->validate([
             'email' => ['required', 'string', 'email', 'max:254'],
@@ -33,6 +52,10 @@ class LoginController
             ]);
         }
 
+        if ($adminOnly) {
+            $credentials['role'] = 'admin';
+        }
+
         if (! Auth::attempt($credentials, false)) {
             RateLimiter::hit($throttleKey, 60);
 
@@ -44,9 +67,19 @@ class LoginController
         RateLimiter::clear($throttleKey);
 
         $request->session()->regenerate();
-        $security->claim($request->user(), $request);
+        $user = $request->user();
+        $security->claim($user, $request);
 
-        return redirect()->intended(route('dashboard'));
+        $adminUrl = route('admin.dashboard');
+        $intended = $request->session()->get('url.intended');
+        if (is_string($intended)) {
+            $intendedIsAdmin = $intended === $adminUrl || Str::startsWith($intended, [$adminUrl.'/', $adminUrl.'?']);
+            if ($user->isAdmin() !== $intendedIsAdmin) {
+                $request->session()->forget('url.intended');
+            }
+        }
+
+        return redirect()->intended($user->isAdmin() ? $adminUrl : route('dashboard'));
     }
 
     public function destroy(Request $request, SessionSecurity $security): RedirectResponse
@@ -59,6 +92,8 @@ class LoginController
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect()->route('home');
+        $adminDestination = $request->routeIs('admin.logout') || $request->query('vers') === 'administration';
+
+        return redirect()->route($adminDestination ? 'admin.login' : 'home');
     }
 }

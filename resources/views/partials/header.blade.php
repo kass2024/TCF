@@ -53,9 +53,10 @@
                 @endforeach
                 <div class="nav-account">
                     @auth
-                        <a href="{{ route('dashboard') }}"><span class="icon icon-user-round" aria-hidden="true"></span>Mon espace</a>
                         @if (auth()->user()->isAdmin())
-                            <a href="{{ route('admin.dashboard') }}"><span class="icon icon-badge-check" aria-hidden="true"></span>Admin</a>
+                            <a href="{{ route('admin.dashboard') }}"><span class="icon icon-badge-check" aria-hidden="true"></span>Administration</a>
+                        @else
+                            <a href="{{ route('dashboard') }}"><span class="icon icon-user-round" aria-hidden="true"></span>Mon espace</a>
                         @endif
                         <form method="POST" action="{{ route('logout') }}">
                             @csrf

@@ -39,7 +39,8 @@ class EnsureSingleDevice
                     return response()->json(['message' => $message, 'code' => 'session_conflict'], 401);
                 }
 
-                return redirect()->route('login')->withErrors(['email' => $message]);
+                return redirect()->route($request->routeIs('admin.*') ? 'admin.login' : 'login')
+                    ->withErrors(['email' => $message]);
             }
         }
 

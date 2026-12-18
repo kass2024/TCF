@@ -6,6 +6,7 @@ use App\Models\Enrollment;
 use App\Models\PaymentSetting;
 use App\Services\Payments\MopayClient;
 use App\Services\Payments\PaymentReconciler;
+use App\Services\Stripe\StripeClient;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
@@ -42,6 +43,18 @@ class PaymentController
         ]);
     }
 
+    public function settings(StripeClient $stripe, MopayClient $mopay): View
+    {
+        return view('admin.settings', [
+            'title' => 'Réglages',
+            'stripeMode' => $stripe->paymentMode(),
+            'stripeWebhook' => filled(config('services.stripe.webhook_secret')),
+            'mopayReady' => $mopay->configured(),
+            'mopaySettings' => PaymentSetting::find(PaymentSetting::CURRENT),
+            'mopayHasCredential' => $mopay->hasCredential(),
+        ]);
+    }
+
     public function updateMopayReceiver(Request $request): RedirectResponse
     {
         $data = $request->validate(['mopay_receiver' => ['required', 'string', 'max:30']]);
@@ -55,7 +68,7 @@ class PaymentController
             ['mopay_receiver' => $receiver, 'updated_by' => $request->user()->id],
         );
 
-        return redirect(route('admin.dashboard').'#mopay-settings')->with('status', 'Numéro de réception MoPay enregistré.');
+        return redirect(route('admin.settings').'#mopay-settings')->with('status', 'Numéro de réception MoPay enregistré.');
     }
 
     public function refresh(Enrollment $enrollment, PaymentReconciler $payments): RedirectResponse

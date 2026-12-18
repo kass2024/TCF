@@ -54,3 +54,10 @@
 .icon-smartphone-nfc:before { content: "\e3c7"; }
 .icon-tag:before { content: "\e182"; }
 .icon-ticket-check:before { content: "\e5b2"; }
+.icon-activity:before { content: "\e038"; }
+.icon-layout-dashboard:before { content: "\e1c0"; }
+.icon-lock-keyhole:before { content: "\e535"; }
+.icon-log-out:before { content: "\e111"; }
+.icon-receipt-text:before { content: "\e5b0"; }
+.icon-settings:before { content: "\e157"; }
+.icon-shield-check:before { content: "\e1fe"; }

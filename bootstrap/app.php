@@ -3,6 +3,7 @@
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
+use Illuminate\Http\Request;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -16,6 +17,13 @@ return Application::configure(basePath: dirname(__DIR__))
             'enrolled' => \App\Http\Middleware\EnsureActiveEnrollment::class,
             'single.device' => \App\Http\Middleware\EnsureSingleDevice::class,
         ]);
+
+        $middleware->redirectGuestsTo(fn (Request $request) => route(
+            $request->routeIs('admin.*') ? 'admin.login' : 'login',
+        ));
+        $middleware->redirectUsersTo(fn (Request $request) => route(
+            $request->user()?->isAdmin() ? 'admin.dashboard' : 'dashboard',
+        ));
 
         // Stripe signs its webhooks with HMAC, not with a CSRF token.
         $middleware->validateCsrfTokens(except: ['stripe/webhook']);

@@ -18,6 +18,8 @@ class AdminTest extends TestCase
 
         $this->actingAs($student)->get('/admin')->assertForbidden();
         $this->actingAs($student)->get('/admin/inscriptions')->assertForbidden();
+        $this->get(route('admin.customers'))->assertForbidden();
+        $this->get(route('admin.settings'))->assertForbidden();
         $this->patch(route('admin.payments.mopay.update'), ['mopay_receiver' => '0788000111'])->assertForbidden();
         $this->assertDatabaseCount('payment_settings', 0);
     }
@@ -29,7 +31,30 @@ class AdminTest extends TestCase
         $this->actingAs($admin)
             ->get('/admin')
             ->assertOk()
-            ->assertSee('Tableau de bord');
+            ->assertSee('Tableau de bord')
+            ->assertSee('admin-sidebar', false)
+            ->assertSee(route('admin.settings'), false)
+            ->assertDontSee('MON ESPACE');
+
+        $this->get(route('dashboard'))->assertRedirect(route('admin.dashboard'));
+    }
+
+    public function test_administrators_can_find_customers_with_and_without_a_purchase(): void
+    {
+        $admin = User::factory()->admin()->create();
+        $unpaid = User::factory()->create(['name' => 'Candidate sans achat', 'phone' => '0788000444']);
+        $paid = User::factory()->create(['name' => 'Candidate avec achat']);
+        $plan = $this->makePlan(['name' => 'Premium']);
+        $this->enroll($paid, $plan, ['payment_provider' => 'stripe', 'payment_status' => 'paid']);
+
+        $this->actingAs($admin)->get(route('admin.customers'))->assertOk()
+            ->assertSee($unpaid->name)->assertSee($paid->name)->assertSee($plan->name)
+            ->assertSee(route('admin.payments', ['q' => $paid->email]), false)
+            ->assertDontSee($admin->email);
+        $this->get(route('admin.customers', ['access' => 'active']))->assertOk()
+            ->assertSee($paid->name)->assertDontSee($unpaid->name);
+        $this->get(route('admin.customers', ['q' => '0788000444']))->assertOk()
+            ->assertSee($unpaid->name)->assertDontSee($paid->name);
     }
 
     public function test_an_administrator_can_set_the_mopay_receiving_number(): void
@@ -42,13 +67,13 @@ class AdminTest extends TestCase
         $this->assertDatabaseCount('payment_settings', 0);
 
         $this->patch(route('admin.payments.mopay.update'), ['mopay_receiver' => '+250 788 000 111'])
-            ->assertRedirect(route('admin.dashboard').'#mopay-settings');
+            ->assertRedirect(route('admin.settings').'#mopay-settings');
         $this->assertDatabaseHas('payment_settings', [
             'id' => PaymentSetting::CURRENT,
             'mopay_receiver' => '250788000111',
             'updated_by' => $admin->id,
         ]);
-        $this->get(route('admin.dashboard'))->assertOk()->assertSee('250788000111');
+        $this->get(route('admin.settings'))->assertOk()->assertSee('250788000111');
     }
 
     public function test_only_an_administrator_can_assign_tests_to_packages(): void
