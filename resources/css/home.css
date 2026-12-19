@@ -310,19 +310,48 @@
 .h-tef-table tbody td { color: var(--muted); }
 .h-tef-table tbody tr:nth-child(even) { background: var(--tint); }
 .h-tef-table tbody tr:last-child th, .h-tef-table tbody tr:last-child td { border-bottom: 0; }
+.h-tef-table-note { display: flex; align-items: flex-start; gap: .5rem; margin-top: 1rem; font-size: .84rem; line-height: 1.55; }
+.h-tef-table-note .icon { margin-top: .15rem; color: var(--green-600); }
+.h-tef-steps { margin-top: clamp(2.5rem, 5vw, 3.5rem); }
+.h-tef-steps-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem; }
+.h-tef-step {
+    padding: 1.5rem 1.4rem;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: var(--white);
+    box-shadow: var(--shadow-sm);
+    transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.h-tef-step:hover { transform: translateY(-4px); border-color: rgb(25 189 109 / 45%); box-shadow: var(--shadow-lg); }
+.h-tef-step > .icon {
+    display: grid;
+    width: 46px;
+    height: 46px;
+    place-items: center;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--mint), var(--sky));
+    color: var(--green-700);
+    font-size: 1.25rem;
+    transition: background .3s ease, color .3s ease;
+}
+.h-tef-step:hover > .icon { background: linear-gradient(135deg, var(--green-500), var(--green-700)); color: #fff; }
+.h-tef-step h4 { margin-top: 1rem; color: var(--ink); font-family: var(--font-display); font-size: 1.02rem; font-weight: 750; }
+.h-tef-step p { margin-top: .45rem; font-size: .86rem; line-height: 1.6; }
+.h-tef-links { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem 1.6rem; margin-top: 1.6rem; }
 
 @media (max-width: 1140px) {
     .h-tef-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 980px) {
     .h-tef-panel { grid-template-columns: 1fr; }
-    .h-tef-info { grid-template-columns: 1fr; }
+    .h-tef-info, .h-tef-steps-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 600px) {
     .h-tef-panel { padding: 1.3rem; border-radius: 22px; }
     .h-tef-grid, .h-tef-facts { grid-template-columns: 1fr; }
     .h-tef-compare { padding: 1.2rem; border-radius: 20px; }
     .h-tef-panel-copy .h-actions-row .btn { flex: 1 1 100%; }
+    .h-tef-links { flex-direction: column; align-items: center; }
 }
 
 /* ---------- Steps ---------- */

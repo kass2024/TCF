@@ -60,6 +60,11 @@
         ['Expression orale', '3 tâches · 12 min', '2 sections · 15 min'],
         ['Validité du certificat', '2 ans', '2 ans'],
     ];
+    $tefSteps = [
+        ['target', 'Préparation ciblée', 'Comprenez la structure du TEF (compréhension orale, compréhension écrite, expression écrite et orale) et identifiez vos points faibles grâce à des modules courts.'],
+        ['activity', 'Simulations identiques', 'Entraînez-vous avec des examens blancs chronométrés conçus pour reproduire le format officiel, le timing et le niveau de difficulté réel.'],
+        ['map-pin', 'Réservez votre centre agréé', 'Choisissez un centre d’examen officiel et vérifiez les dates disponibles au moins 4 à 6 semaines à l’avance pour passer les quatre épreuves le même jour.'],
+    ];
 @endphp
 
 @section('content')
@@ -75,9 +80,9 @@
     <span class="h-aurora h-aurora-c" aria-hidden="true"></span>
     <div class="container h-hero-inner">
         <div class="h-hero-copy">
-            <span class="h-pill"><span class="icon icon-badge-check" aria-hidden="true"></span>Préparation au TCF Canada</span>
+            <span class="h-pill"><span class="icon icon-badge-check" aria-hidden="true"></span>Préparation au TCF &amp; TEF Canada</span>
             <h1 id="home-title">Réussir son <em>TCF Canada</em>, épreuve par épreuve</h1>
-            <p class="h-hero-lead">Plateforme spécialisée dans la préparation au TCF Canada. Entraînez-vous sur ordinateur, tablette ou téléphone avec des tests adaptés et des sujets mis à jour.</p>
+            <p class="h-hero-lead">Plateforme spécialisée dans la préparation au TCF Canada et au TEF Canada. Entraînez-vous sur ordinateur, tablette ou téléphone avec des tests adaptés et des sujets mis à jour.</p>
             <div class="h-hero-actions">
                 <a class="btn btn-primary btn-lg" href="{{ route('page', 'expression-ecrite') }}">Sujets d’expression écrite <span class="icon icon-pen-line" aria-hidden="true"></span></a>
                 <a class="btn btn-glass btn-lg" href="{{ route('page', 'expression-orale') }}">Sujets d’expression orale <span class="icon icon-mic" aria-hidden="true"></span></a>
@@ -222,6 +227,28 @@
                     </tbody>
                 </table>
             </div>
+            <p class="h-tef-table-note"><span class="icon icon-info" aria-hidden="true"></span>Pour l’immigration au Québec, le TEFAQ (version québécoise du TEF) et le TCF Québec sont utilisés. Nos formations vous préparent aux formats officiels TCF et TEF.</p>
+        </div>
+
+        <div class="h-tef-steps">
+            <div class="h-tef-head" data-reveal>
+                <span class="eyebrow">Préparer le TEF Canada</span>
+                <h3>Trois leviers pour <em>réussir le TEF Canada</em></h3>
+                <p>Une méthode structurée pour progresser rapidement et aborder l’examen avec confiance.</p>
+            </div>
+            <div class="h-tef-steps-grid">
+                @foreach ($tefSteps as [$icon, $title, $copy])
+                    <article class="h-tef-step" data-reveal>
+                        <span class="icon icon-{{ $icon }}" aria-hidden="true"></span>
+                        <h4>{{ $title }}</h4>
+                        <p>{{ $copy }}</p>
+                    </article>
+                @endforeach
+            </div>
+            <div class="centered h-tef-links" data-reveal>
+                <a class="text-link" href="{{ route('page', 'centres-dexamen') }}">Trouver un centre d’examen agréé <span class="icon icon-arrow-right" aria-hidden="true"></span></a>
+                <a class="text-link" href="{{ route('page', 'faq') }}">Consulter la FAQ <span class="icon icon-arrow-right" aria-hidden="true"></span></a>
+            </div>
         </div>
     </div>
 </section>
@@ -266,7 +293,7 @@
         <div class="h-split-copy" data-reveal>
             <span class="eyebrow">Nos formations</span>
             <h2 id="formation-title">Préparation complète au <em>TCF Canada</em></h2>
-            <p>Cette formation regroupe les quatre types d’épreuves, avec des cours théoriques, des exercices et une correction approfondie de vos productions.</p>
+            <p>Cette formation regroupe les quatre types d’épreuves, avec des cours théoriques, des exercices et une correction approfondie de vos productions. Elle prépare aussi bien au TCF Canada qu’au TEF Canada et au TEFAQ.</p>
             <div class="h-chips">
                 @foreach (['lecture', 'ecoute', 'ecriture', 'oral'] as $key)
                     <a href="{{ route('page', $skills[$key]['path']) }}"><span class="icon icon-{{ $skills[$key]['icon'] }}" aria-hidden="true"></span>{{ $skills[$key]['title'] }}</a>
