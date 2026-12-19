@@ -5,8 +5,33 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#04241a">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <meta name="description" content="@yield('description', 'Préparez les quatre épreuves du TCF Canada avec des sujets récents, des tests et des formations.')">
-    <title>{{ $title }} | Réussir TCF Canada</title>
+    @php
+        $metaTitle = trim($title ?? 'Réussir TCF-TEF Canada');
+        $metaDescription = trim($__env->yieldContent('description'))
+            ?: 'Préparez le TCF Canada et le TEF Canada avec des sujets récents, des tests et des formations.';
+        $metaImage = asset('media/og-reussir-tcf-tef-canada.png');
+        $metaUrl = url()->current();
+        $fullTitle = $metaTitle.' | Réussir TCF-TEF Canada';
+    @endphp
+    <meta name="description" content="{{ $metaDescription }}">
+    <title>{{ $fullTitle }}</title>
+    <link rel="canonical" href="{{ $metaUrl }}">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Réussir TCF-TEF Canada">
+    <meta property="og:title" content="{{ $fullTitle }}">
+    <meta property="og:description" content="{{ $metaDescription }}">
+    <meta property="og:url" content="{{ $metaUrl }}">
+    <meta property="og:image" content="{{ $metaImage }}">
+    <meta property="og:image:secure_url" content="{{ $metaImage }}">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Réussir TCF-TEF Canada — préparation au TCF Canada et au TEF Canada">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ $fullTitle }}">
+    <meta name="twitter:description" content="{{ $metaDescription }}">
+    <meta name="twitter:image" content="{{ $metaImage }}">
     <link rel="icon" href="{{ asset('media/favicon.png') }}" type="image/png">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>

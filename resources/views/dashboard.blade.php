@@ -11,13 +11,6 @@
 
     @include('member.current-plan')
 
-    @if ($pending)
-        <aside class="member-pending">
-            <div><strong>Paiement en attente</strong><p>{{ $pending->plan->name }} · {{ \App\Models\Enrollment::formatMoney($pending->payment_amount_minor ?? $pending->amount_cents, $pending->payment_currency ?? $pending->currency) }}</p></div>
-            <a class="text-link" href="{{ route('member.billing') }}">Suivre le paiement <span class="icon icon-arrow-right" aria-hidden="true"></span></a>
-        </aside>
-    @endif
-
     <section class="member-metrics" aria-label="Progression">
         <div class="member-card member-metric"><span><span class="icon icon-clipboard-list" aria-hidden="true"></span>Tests terminés</span><strong>{{ $stats['attempts'] }}</strong></div>
         <div class="member-card member-metric"><span><span class="icon icon-activity" aria-hidden="true"></span>Moyenne</span><strong>{{ $stats['average'] !== null ? $stats['average'].' %' : '—' }}</strong></div>

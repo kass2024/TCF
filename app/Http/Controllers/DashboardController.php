@@ -153,7 +153,9 @@ class DashboardController
         return view('member.billing', [
             'title' => 'Facturation et paiements',
             'enrollment' => $user->activeEnrollment()?->load('plan'),
-            'payments' => $user->enrollments()->whereNotNull('payment_provider')->with(['plan', 'previousEnrollment.plan'])
+            'payments' => $user->enrollments()->whereNotNull('payment_provider')
+                ->whereIn('payment_status', ['paid', 'partially_refunded', 'refunded'])
+                ->with(['plan', 'previousEnrollment.plan'])
                 ->latest('id')->paginate(15),
         ]);
     }

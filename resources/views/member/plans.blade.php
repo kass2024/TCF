@@ -7,13 +7,6 @@
     </header>
     @include('member.current-plan')
 
-    @if ($pending)
-        <aside class="member-pending">
-            <div><strong>Paiement en attente</strong><p>{{ $pending->plan->name }} à {{ \App\Models\Enrollment::formatMoney($pending->payment_amount_minor ?? $pending->amount_cents, $pending->payment_currency ?? $pending->currency) }}</p></div>
-            <a class="text-link" href="{{ route('member.billing') }}">Suivre le paiement <span class="icon icon-arrow-right" aria-hidden="true"></span></a>
-        </aside>
-    @endif
-
     @if ($enrollment)
         <p class="member-plan-terms">Le forfait supérieur est facturé au prix affiché et démarre après confirmation de son paiement. Votre forfait précédent reste valable jusqu’à son échéance.</p>
     @endif

@@ -27,7 +27,7 @@ use App\Support\SubjectArchive;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
-Route::view('/', 'home', ['title' => 'RÃ©ussir son TCF Canada'])->name('home');
+Route::view('/', 'home', ['title' => 'Réussir son TCF & TEF Canada'])->name('home');
 Route::view('/entrainement', 'practice', ['title' => 'Tests dâ€™entraÃ®nement'])->name('practice');
 Route::view('/simulateur', 'simulator', ['title' => 'Simulateur TCF Canada'])->name('simulator');
 
