@@ -60,16 +60,17 @@ class TestApiTest extends TestCase
             ->postJson('/api/v1/attempts/'.$attemptId.'/submit')
             ->assertOk();
 
-        $result->assertJsonPath('data.score', 1);
-        $result->assertJsonPath('data.total', 1);
+        $result->assertJsonPath('data.score', 3);
+        $result->assertJsonPath('data.total', 3);
         $result->assertJsonPath('data.score_percent', 100);
+        $result->assertJsonPath('data.correct_count', 1);
         $result->assertJsonPath('data.questions.0.is_correct', true);
         $result->assertJsonPath('data.questions.0.correct_option_id', $correct->id);
 
         $this->actingAs($user)
             ->getJson('/api/v1/attempts/'.$attemptId.'/results')
             ->assertOk()
-            ->assertJsonPath('data.score', 1);
+            ->assertJsonPath('data.score', 3);
     }
 
     public function test_an_attempt_is_resumed_instead_of_duplicated(): void

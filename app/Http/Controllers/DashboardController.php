@@ -8,6 +8,8 @@ use App\Models\Plan;
 use App\Models\Test;
 use App\Models\User;
 use App\Services\Payments\PaymentReconciler;
+use App\Services\TcfProfileService;
+use App\Services\TcfResultService;
 use App\Support\TestPresenter;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
@@ -70,25 +72,61 @@ class DashboardController
         ]);
     }
 
-    public function results(Request $request): View
+    public function results(Request $request, TcfProfileService $profiles): View
     {
         $user = $request->user();
+        $mode = $request->query('mode') === 'best' ? 'best' : 'latest';
 
         return view('member.results', [
             'title' => 'Résultats',
             'enrollment' => $user->activeEnrollment()?->load('plan'),
             'attempts' => $user->attempts()->with('test')->latest('started_at')->latest('id')->paginate(15),
+            'history' => $profiles->history($user),
+            'profile' => $profiles->profile($user, $mode === 'best'),
+            'mode' => $mode,
         ]);
     }
 
-    public function result(Request $request, Attempt $attempt): View
+    public function result(Request $request, Attempt $attempt, TcfResultService $results): View
     {
-        abort_unless($attempt->user_id === $request->user()->id && $attempt->isSubmitted(), 404);
+        abort_unless($attempt->user_id === $request->user()->id, 404);
+        $attempt = $results->autoSubmitIfExpired($attempt);
+        abort_unless($attempt->isSubmitted(), 404);
 
         return view('member.result', [
-            'title' => 'Correction',
+            'title' => 'Résultats',
             'enrollment' => $request->user()->activeEnrollment()?->load('plan'),
-            'result' => TestPresenter::attempt($attempt),
+            'attempt' => $attempt,
+            'result' => TestPresenter::attempt($attempt->refresh()),
+        ]);
+    }
+
+    public function certificate(Request $request, Attempt $attempt, TcfResultService $results): View
+    {
+        abort_unless($attempt->user_id === $request->user()->id, 404);
+        $attempt = $results->autoSubmitIfExpired($attempt);
+        abort_unless($attempt->isSubmitted() && ! $attempt->isPendingGrading(), 404);
+
+        $result = TestPresenter::attempt($attempt->refresh());
+
+        return view('member.certificate', [
+            'title' => 'Attestation de test — '.$result['test']['title'],
+            'result' => $result,
+            'user' => $request->user(),
+            'attempt' => $attempt,
+            'reference' => strtoupper($result['section']).'-TEST-'.str_pad((string) $attempt->id, 6, '0', STR_PAD_LEFT),
+        ]);
+    }
+
+    public function profile(Request $request, TcfProfileService $profiles): View
+    {
+        $mode = $request->query('mode') === 'best' ? 'best' : 'latest';
+
+        return view('member.profile', [
+            'title' => 'Profil TCF',
+            'enrollment' => $request->user()->activeEnrollment()?->load('plan'),
+            'profile' => $profiles->profile($request->user(), $mode === 'best'),
+            'mode' => $mode,
         ]);
     }
 

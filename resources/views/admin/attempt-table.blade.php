@@ -33,13 +33,31 @@
                     </td>
                     <td>
                         @if ($attempt->isSubmitted())
-                            <span class="adm-pill pill-success"><span class="icon icon-check" aria-hidden="true"></span>Terminé</span>
+                            @if ($attempt->isPendingGrading())
+                                <span class="adm-pill pill-warning">En cours de correction</span>
+                            @else
+                                <span class="adm-pill pill-success"><span class="icon icon-check" aria-hidden="true"></span>Terminé</span>
+                            @endif
                         @else
                             <span class="adm-pill pill-info"><span class="adm-dot is-live"></span>En cours</span>
                         @endif
                     </td>
                     <td>
-                        @if ($score === null)
+                        @if ($attempt->isPendingGrading())
+                            <details class="adm-menu" style="margin-bottom:.35rem">
+                                <summary class="adm-plan-summary">Corriger l’expression</summary>
+                                <form class="adm-menu-panel" method="POST" action="{{ route('admin.results.grade', $attempt) }}" style="display:grid;gap:.4rem;min-width:220px">
+                                    @csrf
+                                    <label>Note tâche 1 <input type="number" name="task_grades[]" min="0" max="20" required style="width:100%"></label>
+                                    <label>Note tâche 2 <input type="number" name="task_grades[]" min="0" max="20" required style="width:100%"></label>
+                                    <label>Note tâche 3 <input type="number" name="task_grades[]" min="0" max="20" required style="width:100%"></label>
+                                    <label>Note finale /20 <input type="number" name="final_grade" min="0" max="20" style="width:100%"></label>
+                                    <input type="hidden" name="grading_source" value="human">
+                                    <button class="adm-btn adm-btn-primary adm-btn-sm" type="submit">Enregistrer</button>
+                                </form>
+                            </details>
+                            <span class="adm-muted">En attente</span>
+                        @elseif ($score === null)
                             <span class="adm-muted">—</span>
                         @else
                             <div class="adm-score {{ $score >= 70 ? 'is-good' : ($score >= 50 ? 'is-mid' : 'is-low') }}">

@@ -22,6 +22,8 @@
             data-submit-url="{{ route('api.attempts.submit', ['attempt' => '__ATTEMPT__']) }}"
         @endif
         data-dashboard-url="{{ route('dashboard') }}"
+        data-login-url="{{ route('login') }}"
+        data-scoring="{{ json_encode($scoring ?? [], JSON_UNESCAPED_UNICODE) }}"
         data-duration="{{ $test->duration_minutes }}">
 
         <div class="test-card" data-runner-card>
@@ -96,12 +98,15 @@
             <div class="test-results-head">
                 <h2 id="test-results-title">Résultats — {{ $test->title }}</h2>
                 <p class="test-score" data-score></p>
-                <p class="test-results-note">Chaque question n’a qu’une seule bonne réponse. Relisez les explications pour progresser.</p>
+                <div class="test-result-badges" data-result-badges></div>
+                <p class="test-results-note" data-disclaimer>{{ $scoring['disclaimer'] ?? "Score indicatif calculé selon une pondération d'entraînement. Seule l'attestation officielle de France Éducation international fait foi." }}</p>
             </div>
+            <div class="test-result-breakdown" data-result-breakdown></div>
+            <div class="test-result-extra" data-result-extra></div>
             <ol class="test-review-list" data-review-list></ol>
             <div class="test-results-actions">
-                <button type="button" class="test-finish" data-restart>Recommencer le test</button>
-                <a class="test-step" href="{{ $returnUrl ?? route('dashboard') }}">{{ $returnLabel ?? 'Retour à mon espace' }}</a>
+                <button type="button" class="test-finish" data-restart>Refaire le test</button>
+                <a class="test-step" href="{{ $returnUrl ?? route('dashboard') }}" data-return>{{ $returnLabel ?? 'Retour à mon espace' }}</a>
             </div>
         </section>
     </div>

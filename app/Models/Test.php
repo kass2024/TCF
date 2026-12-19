@@ -12,12 +12,15 @@ class Test extends Model
     public const SKILL_LABELS = [
         'listening' => 'Compréhension orale',
         'reading' => 'Compréhension écrite',
+        'writing' => 'Expression écrite',
+        'speaking' => 'Expression orale',
         'grammar' => 'Structures de la langue',
     ];
 
     protected $fillable = [
         'slug', 'title', 'skill', 'description', 'duration_minutes',
-        'level', 'pass_score', 'published', 'sort', 'restricted_to_plans', 'pcloud_quiz_id', 'revision_of_id',
+        'level', 'pass_score', 'scoring_weights', 'published', 'sort',
+        'restricted_to_plans', 'pcloud_quiz_id', 'revision_of_id',
     ];
 
     protected function casts(): array
@@ -27,6 +30,7 @@ class Test extends Model
             'restricted_to_plans' => 'boolean',
             'duration_minutes' => 'integer',
             'pass_score' => 'integer',
+            'scoring_weights' => 'array',
         ];
     }
 
@@ -77,5 +81,24 @@ class Test extends Model
     public function skillLabel(): string
     {
         return self::SKILL_LABELS[$this->skill] ?? ucfirst($this->skill);
+    }
+
+    public function section(): string
+    {
+        return \App\Support\TcfScoring::section($this->skill);
+    }
+
+    public function isExpression(): bool
+    {
+        return \App\Support\TcfScoring::isExpressionSkill($this->skill);
+    }
+
+    public function scoringBands(): array
+    {
+        return \App\Support\TcfScoring::normalizeWeights(
+            $this->scoring_weights
+                ?? config('tcf_results.test_overrides.'.$this->slug)
+                ?? \App\Support\TcfScoring::weights()
+        );
     }
 }

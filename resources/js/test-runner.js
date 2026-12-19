@@ -5,8 +5,11 @@ if (runner) {
     const answersTemplate = runner.dataset.answersUrl;
     const submitTemplate = runner.dataset.submitUrl;
     const dashboardUrl = runner.dataset.dashboardUrl;
+    const loginUrl = runner.dataset.loginUrl || '/connexion';
     const duration = Math.max(1, Number(runner.dataset.duration) || 20) * 60;
     const isPublic = runner.hasAttribute('data-public');
+    let scoring = {};
+    try { scoring = JSON.parse(runner.dataset.scoring || '{}'); } catch (error) { scoring = {}; }
 
     const card = runner.querySelector('[data-runner-card]');
     const toolbar = runner.querySelector('[data-toolbar]');
@@ -14,6 +17,9 @@ if (runner) {
     const loading = runner.querySelector('[data-loading]');
     const results = runner.querySelector('[data-results]');
     const scoreEl = runner.querySelector('[data-score]');
+    const badgesEl = runner.querySelector('[data-result-badges]');
+    const breakdownEl = runner.querySelector('[data-result-breakdown]');
+    const extraEl = runner.querySelector('[data-result-extra]');
     const reviewList = runner.querySelector('[data-review-list]');
     const statusEl = runner.querySelector('[data-status]');
     const timerEl = runner.querySelector('[data-timer]');
@@ -180,6 +186,43 @@ if (runner) {
 
     const describeAnswer = (label, text) => (text && text !== label ? `${label} — ${text}` : (label || ''));
 
+    const weightForPosition = (position) => {
+        const bands = Array.isArray(scoring.weights) ? scoring.weights : [];
+        const band = bands.find((item) => position >= Number(item.from) && position <= Number(item.to));
+        return band ? Number(band.points) : 0;
+    };
+
+    const bandLabel = (type, value) => {
+        const bands = scoring.cefr?.[type] ?? [];
+        const band = bands.find((item) => value >= Number(item.min) && value <= Number(item.max));
+        return band ? band.label : '';
+    };
+
+    const nclcFor = (section, value) => {
+        const key = String(section || 'CO').toLowerCase();
+        const bands = scoring.nclc?.[key] ?? [];
+        const band = bands.find((item) => value >= Number(item.min) && value <= Number(item.max));
+        return band ? String(band.nclc) : (scoring.below_min || '< NCLC 4');
+    };
+
+    const bandBreakdown = (items) => {
+        const bands = Array.isArray(scoring.weights) ? scoring.weights : [];
+        return bands.map((band) => {
+            const from = Number(band.from);
+            const to = Number(band.to);
+            const bandItems = items.filter((item) => item.position >= from && item.position <= to);
+            if (!bandItems.length) return null;
+            const correct = bandItems.filter((item) => item.is_correct).length;
+            return {
+                level: band.level,
+                correct,
+                total: bandItems.length,
+                points: correct * Number(band.points),
+                max_points: bandItems.length * Number(band.points),
+            };
+        }).filter(Boolean);
+    };
+
     const collectTrialResults = () => {
         const items = questions.map((fieldset) => {
             const prompt = fieldset.querySelector('.test-prompt')?.textContent ?? '';
@@ -211,25 +254,103 @@ if (runner) {
             };
         });
 
-        const score = items.filter((item) => item.is_correct).length;
+        const correctCount = items.filter((item) => item.is_correct).length;
+        const score = items.reduce((sum, item) => sum + (item.is_correct ? weightForPosition(item.position) : 0), 0);
+        const total = items.reduce((sum, item) => sum + weightForPosition(item.position), 0);
+        const section = scoring.section || 'CO';
+        const cefr = bandLabel('qcm', score);
+        const nclc = nclcFor(section, score);
 
         return {
             score,
-            total: items.length,
-            score_percent: items.length ? Math.round((score / items.length) * 100) : 0,
+            total,
+            correct_count: correctCount,
+            cefr,
+            nclc,
+            section,
+            target_nclc: Number(scoring.target_nclc || 7),
+            target_nclc_met: Number(nclc) >= Number(scoring.target_nclc || 7),
+            score_percent: total ? Math.round((score / total) * 100) : 0,
+            bands: bandBreakdown(items),
+            is_public: true,
             questions: items,
         };
     };
 
+    const renderSummary = (payload) => {
+        const correct = payload.score ?? 0;
+        const total = payload.total ?? 0;
+        scoreEl.textContent = `${correct} / ${total}`
+            + (payload.score_percent !== null && payload.score_percent !== undefined ? ` (${payload.score_percent} %)` : '');
+
+        if (badgesEl) {
+            badgesEl.innerHTML = '';
+            if (payload.cefr) {
+                const badge = document.createElement('span');
+                badge.className = 'test-badge';
+                badge.textContent = `CECR : ${payload.cefr}`;
+                badgesEl.append(badge);
+            }
+            if (payload.nclc) {
+                const badge = document.createElement('span');
+                badge.className = 'test-badge';
+                badge.textContent = `NCLC : ${payload.nclc}`;
+                badgesEl.append(badge);
+            }
+            if (payload.nclc) {
+                const target = document.createElement('span');
+                target.className = 'test-badge ' + (payload.target_nclc_met ? 'is-success' : 'is-warning');
+                target.textContent = `Objectif NCLC ${payload.target_nclc ?? 7} : ${payload.target_nclc_met ? '✅' : '❌'}`;
+                badgesEl.append(target);
+            }
+        }
+
+        if (breakdownEl) {
+            breakdownEl.innerHTML = '';
+            (payload.bands ?? []).forEach((band) => {
+                const row = document.createElement('div');
+                row.className = 'test-band';
+                const label = document.createElement('span');
+                label.textContent = `${band.level} ${band.correct}/${band.total}`;
+                const bar = document.createElement('span');
+                bar.className = 'test-band-bar';
+                const fill = document.createElement('span');
+                fill.style.width = `${band.total ? Math.round((band.correct / band.total) * 100) : 0}%`;
+                bar.append(fill);
+                const points = document.createElement('span');
+                points.textContent = `${band.points}/${band.max_points} pts`;
+                row.append(label, bar, points);
+                breakdownEl.append(row);
+            });
+        }
+
+        if (extraEl) {
+            extraEl.innerHTML = '';
+            if (payload.is_public) {
+                const note = document.createElement('p');
+                note.className = 'test-save-hint';
+                note.textContent = 'Connectez-vous pour sauvegarder vos résultats et générer votre attestation d’entraînement.';
+                const link = document.createElement('a');
+                link.className = 'test-finish';
+                link.href = loginUrl;
+                link.textContent = 'Connectez-vous pour sauvegarder';
+                extraEl.append(note, link);
+            }
+        }
+    };
+
     const showResults = (payload) => {
+        if (!isPublic && payload.result_url) {
+            window.location.assign(payload.result_url);
+            return;
+        }
+
         finished = true;
         stopClock();
         card.hidden = true;
         results.hidden = false;
 
-        const correct = payload.score ?? 0;
-        scoreEl.textContent = `${correct} bonne${correct > 1 ? 's' : ''} réponse${correct > 1 ? 's' : ''} sur ${payload.total}`
-            + (payload.score_percent !== null ? ` (${payload.score_percent} %)` : '');
+        renderSummary(payload);
 
         reviewList.innerHTML = '';
 

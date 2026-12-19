@@ -11,9 +11,13 @@ class Attempt extends Model
     public const STATUS_IN_PROGRESS = 'in_progress';
     public const STATUS_SUBMITTED = 'submitted';
 
+    public const GRADE_PENDING = 'pending';
+    public const GRADE_GRADED = 'graded';
+
     protected $fillable = [
-        'user_id', 'test_id', 'enrollment_id', 'status', 'started_at', 'submitted_at',
-        'score', 'total', 'duration_seconds',
+        'user_id', 'test_id', 'enrollment_id', 'section', 'status', 'started_at', 'submitted_at',
+        'completed_at', 'score', 'total', 'correct_count', 'cefr', 'nclc', 'task_grades',
+        'grade_status', 'grading_source', 'duration_seconds',
     ];
 
     protected function casts(): array
@@ -21,8 +25,11 @@ class Attempt extends Model
         return [
             'started_at' => 'datetime',
             'submitted_at' => 'datetime',
+            'completed_at' => 'datetime',
             'score' => 'integer',
             'total' => 'integer',
+            'correct_count' => 'integer',
+            'task_grades' => 'array',
         ];
     }
 
@@ -58,5 +65,22 @@ class Attempt extends Model
         }
 
         return (int) round($this->score / $this->total * 100);
+    }
+
+    public function isPendingGrading(): bool
+    {
+        return $this->isSubmitted()
+            && ($this->grade_status === self::GRADE_PENDING || $this->score === null);
+    }
+
+    public function isExpression(): bool
+    {
+        return in_array($this->section, ['EE', 'EO'], true)
+            || ($this->section === null && $this->test !== null && $this->test->isExpression());
+    }
+
+    public function completedAt()
+    {
+        return $this->completed_at ?? $this->submitted_at;
     }
 }

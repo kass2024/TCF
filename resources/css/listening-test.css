@@ -86,6 +86,18 @@
 .test-review-explanation { margin-top: 6px; color: #6d7c74; font-size: 12px; }
 .test-results-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 22px; }
 .test-results-actions .test-step { display: inline-flex; align-items: center; }
+.test-result-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.test-badge { display: inline-flex; align-items: center; padding: 5px 10px; border-radius: 999px; background: #e8f6ee; color: #0b6a43; font-size: 11px; font-weight: 700; }
+.test-badge.is-success { background: #d1fae5; color: #065f46; }
+.test-badge.is-warning { background: #fee2e2; color: #991b1b; }
+.test-result-breakdown { display: grid; gap: 7px; margin-top: 14px; }
+.test-band { display: grid; grid-template-columns: 5rem minmax(0, 1fr) 5rem; align-items: center; gap: 8px; font-size: 11px; color: #4d6358; }
+.test-band-bar { height: 9px; border-radius: 999px; background: #edf3f0; overflow: hidden; }
+.test-band-bar span { display: block; height: 100%; border-radius: 999px; background: #0f7a4f; }
+.test-band span:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+.test-result-extra { margin-top: 12px; }
+.test-save-hint { margin-bottom: 8px; color: #4d6358; font-size: 12px; }
+.test-result-extra .test-finish { display: inline-flex; align-items: center; }
 
 @keyframes test-wave {
     from { opacity: .55; }

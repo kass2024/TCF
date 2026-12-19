@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\EnrollmentController as AdminEnrollmentController;
 use App\Http\Controllers\Admin\PaymentController as AdminPaymentController;
 use App\Http\Controllers\Admin\PlanController as AdminPlanController;
+use App\Http\Controllers\Admin\AttemptGradeController;
 use App\Http\Controllers\Admin\TestActivityController;
 use App\Http\Controllers\Admin\QuestionBankController;
 use App\Http\Controllers\Admin\SearchController as AdminSearchController;
@@ -68,7 +69,9 @@ Route::middleware(['auth', 'single.device'])->group(function () {
         Route::get('/', DashboardController::class)->name('dashboard');
         Route::get('/tests', [DashboardController::class, 'tests'])->name('member.tests');
         Route::get('/resultats', [DashboardController::class, 'results'])->name('member.results');
+        Route::get('/profil-tcf', [DashboardController::class, 'profile'])->name('member.profile');
         Route::get('/resultats/{attempt}', [DashboardController::class, 'result'])->middleware('enrolled')->name('member.result');
+        Route::get('/resultats/{attempt}/attestation', [DashboardController::class, 'certificate'])->middleware('enrolled')->name('member.certificate');
         Route::get('/forfaits', [DashboardController::class, 'plans'])->name('member.plans');
         Route::get('/facturation', [DashboardController::class, 'billing'])->name('member.billing');
         Route::post('/facturation/{enrollment}/verifier', [DashboardController::class, 'refreshPayment'])
@@ -118,6 +121,8 @@ Route::prefix('api/v1')->name('api.')->middleware(['auth', 'single.device', 'thr
         Route::post('/attempts/{attempt}/submit', [ApiAttemptController::class, 'submit'])->name('attempts.submit');
         Route::get('/attempts/{attempt}/results', [ApiAttemptController::class, 'results'])->name('attempts.results');
     });
+
+    Route::post('/attempts/{attempt}/grade', [ApiAttemptController::class, 'grade'])->name('attempts.grade');
 });
 
 /*
@@ -138,6 +143,7 @@ Route::middleware(['auth', 'single.device', 'admin'])->prefix('admin')->name('ad
     Route::patch('/paiements/mopay', [AdminPaymentController::class, 'updateMopayReceiver'])->name('payments.mopay.update');
     Route::post('/paiements/{enrollment}/verifier', [AdminPaymentController::class, 'refresh'])->middleware('throttle:20,1')->name('payments.refresh');
     Route::get('/tests', TestActivityController::class)->name('tests');
+    Route::post('/resultats/{attempt}/corriger', AttemptGradeController::class)->name('results.grade');
     Route::get('/tests/creer', [QuestionBankController::class, 'create'])->name('tests.new');
     Route::post('/tests/creer', [QuestionBankController::class, 'store'])->name('tests.create');
     Route::get('/tests/{test}/editeur', [QuestionBankController::class, 'edit'])->name('tests.editor');
