@@ -140,14 +140,15 @@
                                     <button class="co-btn co-btn-momo" type="submit">
                                         <span class="icon icon-smartphone" aria-hidden="true"></span>Payer {{ \App\Models\Enrollment::formatMoney($mopayQuote, 'RWF') }}
                                     </button>
-                                    <small class="co-fine">Taux de change : <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">ExchangeRate-API</a></small>
+                                    <small class="co-fine">Après validation, une demande de confirmation s’affiche directement sur votre téléphone. Taux de change : <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">ExchangeRate-API</a></small>
                                 </form>
+                            @elseif (auth()->check() && ! $mopayAvailable)
+                                <div class="co-form">
+                                    <p class="co-fine co-fine-left">Le paiement Mobile Money est temporairement indisponible.</p>
+                                </div>
                             @elseif (auth()->check())
                                 <div class="co-form">
-                                    <p class="co-fine co-fine-left">Payez par Mobile Money avec l’aide de notre équipe : nous vous envoyons le montant en RWF et confirmons votre accès.</p>
-                                    <a class="co-btn co-btn-momo" href="https://wa.me/{{ preg_replace('/\D/', '', config('tcf.phone')) }}?text={{ rawurlencode('Bonjour, je souhaite payer le forfait '.$plan->name.' par Mobile Money MTN.') }}" target="_blank" rel="noopener">
-                                        <span class="icon icon-message-circle" aria-hidden="true"></span>Payer par MoMo via WhatsApp
-                                    </a>
+                                    <p class="co-fine co-fine-left">Le montant Mobile Money est en cours de vérification. Rechargez la page pour réessayer.</p>
                                 </div>
                             @endif
                         </article>
@@ -170,7 +171,7 @@
                 <ul class="co-trust">
                     <li><span class="icon icon-shield-check" aria-hidden="true"></span>Paiement chiffré et sécurisé</li>
                     <li><span class="icon icon-badge-check" aria-hidden="true"></span>Accès activé après confirmation</li>
-                    <li><span class="icon icon-headset" aria-hidden="true"></span>Aide par WhatsApp</li>
+                    <li><span class="icon icon-headset" aria-hidden="true"></span>Assistance par e-mail</li>
                 </ul>
 
                 <p class="co-policy">
