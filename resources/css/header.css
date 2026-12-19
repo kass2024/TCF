@@ -59,8 +59,8 @@
 .utility-nav a { color: #b9d8c8; font-size: 11px; font-weight: 600; letter-spacing: .03em; text-transform: uppercase; white-space: nowrap; transition: color .18s ease; }
 .utility-nav a:hover { color: #fff; }
 .utility-social { display: flex; align-items: center; gap: .15rem; padding-left: 1rem; border-left: 1px solid rgb(255 255 255 / 14%); }
-.utility-social a { display: grid; width: 28px; height: 28px; place-items: center; border-radius: 8px; color: #b9d8c8; font-size: 14px; transition: background .18s ease, color .18s ease; }
-.utility-social a:hover { background: rgb(255 255 255 / 9%); color: #fff; }
+.utility-social a, .utility-social .social-link { display: grid; width: 28px; height: 28px; place-items: center; border-radius: 8px; color: #b9d8c8; font-size: 14px; transition: background .18s ease, color .18s ease; }
+.utility-social a:hover, .utility-social .social-link:hover { background: rgb(255 255 255 / 9%); color: #fff; }
 .utility-social .social-icon { width: 14px; height: 14px; }
 
 /* ---------- Main header ---------- */

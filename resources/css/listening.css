@@ -6,7 +6,7 @@
 .listening-page .topbar p { font-size: 10px; }
 .listening-page .topbar p .icon { display: none; }
 .listening-page .topbar-menu a { padding-inline: 8px; font-size: 9px; letter-spacing: 0; color: #fff; }
-.listening-page .topbar-social a { width: 24px; color: #fff; }
+.listening-page .topbar-social a, .listening-page .topbar-social .social-link { width: 24px; color: #fff; }
 .listening-page .topbar .icon { font-size: 12px; }
 .listening-page .site-header { position: relative; background: #fff; backdrop-filter: none; border-bottom: 1px solid #eee; }
 .listening-page .header-inner { max-width: 1140px; min-height: 78px; }

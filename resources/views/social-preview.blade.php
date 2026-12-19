@@ -11,7 +11,6 @@
                     <span class="skill-icon"><span class="icon icon-youtube" aria-hidden="true"></span></span>
                     <h2>YouTube</h2>
                     <p>Exemples corrigés et méthodes pour l’expression écrite et orale.</p>
-                    <a class="text-link" href="https://www.youtube.com/channel/UCtuW2wwSbIPD4dbiS7IkaKg" target="_blank" rel="noopener">Voir la chaîne <span class="icon icon-arrow-right" aria-hidden="true"></span></a>
                 </article>
                 <article class="guide-card" id="whatsapp">
                     <span class="skill-icon"><span class="icon icon-message-circle" aria-hidden="true"></span></span>

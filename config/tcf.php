@@ -1,15 +1,15 @@
 <?php
 
 return [
-    'phone' => '+1 438-703-0350',
-    'email' => 'info@visaconsultantcanada.com',
-    'location' => 'Montréal, Canada',
+    'phone' => '+15877429630',
+    'email' => 'infos@reussir-tcf-tef-canada.ca',
+    'location' => 'MontrAcal, Canada',
     'social' => [
-        'instagram' => 'https://www.instagram.com/moveabroadwithparrot',
-        'tiktok' => 'https://www.tiktok.com/@moveabroadwithparrot',
-        'linkedin' => 'https://www.linkedin.com/company/parrotcanadavisa/',
-        'facebook' => 'https://www.facebook.com/profile.php?id=61587384671286',
-        'youtube' => 'https://www.youtube.com/channel/UCtuW2wwSbIPD4dbiS7IkaKg',
+        'instagram',
+        'tiktok',
+        'linkedin',
+        'facebook',
+        'youtube',
     ],
     'skills' => [
         'lecture' => ['title' => 'Compréhension écrite', 'path' => 'comprehension-ecrite-gr', 'icon' => 'book-open', 'description' => 'Lisez des textes variés et repérez les informations qui répondent à chaque question.'],

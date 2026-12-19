@@ -175,7 +175,7 @@ return [
                 [
                     'title' => "Responsable du traitement",
                     'paragraphs' => [
-                        "Le responsable du traitement est Réussir TCF Canada LTD, Montréal, Canada. Pour toute question relative à vos données, écrivez à info@visaconsultantcanada.com.",
+                        "Le responsable du traitement est Réussir TCF Canada LTD, Montréal, Canada. Pour toute question relative à vos données, écrivez à infos@reussir-tcf-tef-canada.ca.",
                     ],
                 ],
                 [
@@ -211,13 +211,13 @@ return [
                 [
                     'title' => "Vos droits",
                     'paragraphs' => [
-                        "Conformément au RGPD, vous disposez d’un droit d’accès, de rectification, d’effacement, de limitation et d’opposition au traitement de vos données. Pour exercer ces droits, contactez-nous à info@visaconsultantcanada.com. Vous pouvez également introduire une réclamation auprès de l’autorité de contrôle compétente.",
+                        "Conformément au RGPD, vous disposez d’un droit d’accès, de rectification, d’effacement, de limitation et d’opposition au traitement de vos données. Pour exercer ces droits, contactez-nous à infos@reussir-tcf-tef-canada.ca. Vous pouvez également introduire une réclamation auprès de l’autorité de contrôle compétente.",
                     ],
                 ],
                 [
                     'title' => "Contact",
                     'paragraphs' => [
-                        "Par e-mail : info@visaconsultantcanada.com — par téléphone : +1 438-703-0350 — par courrier : Réussir TCF Canada LTD, Montréal, Canada.",
+                        "Par e-mail : infos@reussir-tcf-tef-canada.ca — par téléphone : +15877429630 — par courrier : Réussir TCF Canada LTD, Montréal, Canada.",
                     ],
                 ],
             ],
@@ -230,7 +230,7 @@ return [
                     'title' => "Droit d’annulation",
                     'paragraphs' => [
                         "Vous pouvez annuler votre commande dans un délai de trois jours à compter de la date de souscription, sans avoir à justifier votre décision. Le pack Bronze ne bénéficie pas de cette garantie.",
-                        "Pour exercer ce droit, informez-nous de votre décision par une déclaration claire, exclusivement par e-mail à info@visaconsultantcanada.com.",
+                        "Pour exercer ce droit, informez-nous de votre décision par une déclaration claire, exclusivement par e-mail à infos@reussir-tcf-tef-canada.ca.",
                     ],
                 ],
                 [
@@ -248,7 +248,7 @@ return [
                 [
                     'title' => "Contact",
                     'paragraphs' => [
-                        "Pour toute question relative à cette politique : info@visaconsultantcanada.com, formulaire de contact du site ou +1 438-703-0350.",
+                        "Pour toute question relative à cette politique : infos@reussir-tcf-tef-canada.ca, formulaire de contact du site ou +15877429630.",
                     ],
                 ],
             ],
@@ -270,7 +270,7 @@ return [
                 [
                     'title' => "Contact",
                     'paragraphs' => [
-                        "E-mail : info@visaconsultantcanada.com — téléphone : +1 438-703-0350. Nous nous engageons à répondre dans les meilleurs délais à toutes les demandes relatives au site et aux services.",
+                        "E-mail : infos@reussir-tcf-tef-canada.ca — téléphone : +15877429630. Nous nous engageons à répondre dans les meilleurs délais à toutes les demandes relatives au site et aux services.",
                     ],
                 ],
                 [
@@ -282,7 +282,7 @@ return [
                 [
                     'title' => "Protection des données personnelles",
                     'paragraphs' => [
-                        "Les informations recueillies via le site sont destinées à améliorer nos services et à offrir une expérience utilisateur optimale. Conformément au RGPD, vous disposez d’un droit d’accès, de rectification et de suppression de vos données. Pour exercer ces droits, écrivez à info@visaconsultantcanada.com.",
+                        "Les informations recueillies via le site sont destinées à améliorer nos services et à offrir une expérience utilisateur optimale. Conformément au RGPD, vous disposez d’un droit d’accès, de rectification et de suppression de vos données. Pour exercer ces droits, écrivez à infos@reussir-tcf-tef-canada.ca.",
                     ],
                 ],
                 [

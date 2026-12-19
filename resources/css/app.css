@@ -304,7 +304,7 @@ section[id] { scroll-margin-top: 100px; }
 .footer-brand a { display: block; }
 .footer-location { margin: .5rem 0 0; }
 .footer-social { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .75rem; }
-.footer-social a { display: grid; width: 30px; height: 30px; place-items: center; border: 1px solid rgb(255 255 255 / 18%); border-radius: 8px; }
+.footer-social a, .footer-social .social-link { display: grid; width: 30px; height: 30px; place-items: center; border: 1px solid rgb(255 255 255 / 18%); border-radius: 8px; }
 .footer-social .social-icon { width: 16px; height: 16px; }
 .payments { margin-top: .7rem; border-radius: 8px; }
 .copyright { padding-block: .95rem; border-top: 1px solid rgb(255 255 255 / 12%); font-size: .78rem; }
