@@ -196,6 +196,9 @@ class PaymentMonitoringTest extends TestCase
         $this->assertTrue($payment->fresh()->isCurrentlyActive());
 
         config(['services.mopay.base_url' => 'http://mopay.example.test']);
+        $this->assertTrue(app(MopayClient::class)->configured());
+
+        config(['services.mopay.base_url' => 'http://user:pass@mopay.example.test']);
         $this->assertFalse(app(MopayClient::class)->configured());
     }
 

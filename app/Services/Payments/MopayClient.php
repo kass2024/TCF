@@ -5,7 +5,9 @@ namespace App\Services\Payments;
 use App\Models\Enrollment;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Client\PendingRequest;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
+use Throwable;
 
 class MopayClient
 {
@@ -13,8 +15,12 @@ class MopayClient
     {
         $url = parse_url((string) config('services.mopay.base_url'));
 
-        return is_array($url) && ($url['scheme'] ?? null) === 'https' && isset($url['host'])
-            && ! isset($url['user']) && ! isset($url['pass']) && $this->hasCredential();
+        return is_array($url)
+            && in_array($url['scheme'] ?? null, ['http', 'https'], true)
+            && isset($url['host'])
+            && ! isset($url['user'])
+            && ! isset($url['pass'])
+            && $this->hasCredential();
     }
 
     public function hasCredential(): bool
@@ -122,13 +128,92 @@ class MopayClient
 
     private function client(): PendingRequest
     {
-        $bearer = trim((string) config('services.mopay.bearer_token'));
-        $authorization = $bearer === '' ? config('services.mopay.auth_key')
-            : (str_starts_with(strtolower($bearer), 'bearer ') ? $bearer : 'Bearer '.$bearer);
-
-        return Http::baseUrl(rtrim(config('services.mopay.base_url'), '/'))
+        return Http::baseUrl(rtrim((string) config('services.mopay.base_url'), '/'))
             ->acceptJson()->asJson()->withoutRedirecting()
-            ->withHeaders(['Authorization' => $authorization, 'category' => config('services.mopay.category')])
+            ->withHeaders([
+                'Authorization' => $this->authorizationHeader(),
+                'category' => config('services.mopay.category'),
+            ])
             ->connectTimeout(5)->timeout(12);
+    }
+
+    private function authorizationHeader(): string
+    {
+        $bearer = trim((string) config('services.mopay.bearer_token'));
+        if ($bearer !== '') {
+            return str_starts_with(strtolower($bearer), 'bearer ') ? $bearer : 'Bearer '.$bearer;
+        }
+
+        $cached = Cache::get($this->tokenCacheKey());
+        if (is_array($cached) && ! empty($cached['access_token'])
+            && ! empty($cached['expires_at']) && time() < ((int) $cached['expires_at'] - 60)) {
+            return 'Bearer '.$cached['access_token'];
+        }
+
+        $authKey = trim((string) config('services.mopay.auth_key'));
+        if ($authKey === '') {
+            return '';
+        }
+
+        $fallback = Cache::get($this->tokenCacheKey().':fallback');
+        if (is_array($fallback) && time() < (int) ($fallback['until'] ?? 0)) {
+            return $authKey;
+        }
+
+        $token = $this->fetchAccessToken($authKey);
+        if ($token !== null) {
+            return 'Bearer '.$token;
+        }
+
+        Cache::put($this->tokenCacheKey().':fallback', ['until' => time() + 300], 300);
+
+        return $authKey;
+    }
+
+    private function fetchAccessToken(string $authKey): ?string
+    {
+        $basicCredential = $authKey;
+        if (stripos($basicCredential, 'basic ') === 0) {
+            $basicCredential = trim(substr($basicCredential, 6));
+        }
+
+        $base = rtrim((string) config('services.mopay.base_url'), '/');
+        $urls = array_values(array_unique(array_filter([
+            config('services.mopay.token_url'),
+            $base !== '' ? $base.'/token' : null,
+            $base !== '' ? preg_replace('#^http://#i', 'https://', $base).'/token' : null,
+            'https://preproduction-gateway.bizao.com/token',
+        ])));
+
+        foreach ($urls as $url) {
+            try {
+                $response = Http::acceptJson()->asForm()
+                    ->withHeaders(['Authorization' => 'Basic '.$basicCredential])
+                    ->connectTimeout(5)->timeout(10)
+                    ->post($url, ['grant_type' => 'client_credentials']);
+
+                $body = $response->json();
+                if (! $response->successful() || ! is_array($body) || empty($body['access_token'])) {
+                    continue;
+                }
+
+                $expiresIn = max(60, (int) ($body['expires_in'] ?? 3600));
+                Cache::put($this->tokenCacheKey(), [
+                    'access_token' => (string) $body['access_token'],
+                    'expires_at' => time() + $expiresIn,
+                ], $expiresIn);
+
+                return (string) $body['access_token'];
+            } catch (Throwable) {
+                continue;
+            }
+        }
+
+        return null;
+    }
+
+    private function tokenCacheKey(): string
+    {
+        return 'mopay:token:'.sha1((string) config('services.mopay.base_url').'|'.(string) config('services.mopay.auth_key'));
     }
 }
