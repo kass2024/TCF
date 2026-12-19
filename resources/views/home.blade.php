@@ -29,6 +29,36 @@
         ['Combien de temps durent les épreuves ?', 'Les quatre épreuves sont obligatoires : compréhension orale (35 min), compréhension écrite (60 min), expression écrite (60 min) et expression orale (12 min).'],
         ['Quel niveau NCLC dois-je viser ?', 'Le niveau requis dépend de votre programme d’immigration. Nous vous aidons à fixer un objectif réaliste et à suivre votre progression épreuve par épreuve.'],
         ['Puis-je m’entraîner sur mon téléphone ?', 'Oui. La plateforme fonctionne sur ordinateur, tablette et téléphone : vous retrouvez vos tests et vos résultats dans votre espace.'],
+        ['Qu’est-ce que le TEF Canada ?', 'Le TEF Canada est la version canadienne du Test d’évaluation de français, délivré par la CCI Paris Île-de-France. Reconnu par l’IRCC depuis 2002, il sert aux démarches d’immigration fédérale, de citoyenneté et de reconnaissance professionnelle au Canada.'],
+        ['Quelle est la différence entre le TCF Canada et le TEF Canada ?', 'Les deux tests évaluent les mêmes quatre compétences et sont reconnus par l’IRCC. Le TCF Canada est conçu par France Éducation international, tandis que le TEF Canada est proposé par la CCI Paris Île-de-France. Leurs formats et durées diffèrent légèrement : choisissez celui qui correspond à vos besoins et aux dates disponibles dans votre centre agréé.'],
+        ['Le TEF Canada est-il valable pour le Québec ?', 'Le TEF Canada et le TCF Canada concernent les démarches d’immigration fédérale. Pour l’immigration au Québec, on utilise le TEFAQ (version québécoise du TEF) ou le TCF Québec. Nous vous préparons aux formats officiels TEF et TCF.'],
+        ['Combien de temps faut-il pour préparer le TEF Canada ?', 'La durée dépend de votre niveau de départ et de votre objectif NCLC. Avec un entraînement régulier et un suivi adapté, la plupart des candidats progressent sur 2 à 8 semaines avant l’examen.'],
+    ];
+    $tefFacts = [
+        ['calendar-days', '2 ans', 'de validité pour votre certificat'],
+        ['badge-check', 'IRCC', 'reconnu depuis 2002'],
+        ['map-pin', '500+ centres', 'dans plus de 110 pays'],
+        ['list-checks', '4 épreuves', 'obligatoires pour l’immigration'],
+    ];
+    $tefExams = [
+        ['icon' => 'headphones', 'badge' => 'CO', 'title' => 'Compréhension orale', 'meta' => ['40 questions', '40 min'], 'description' => 'Écoutez des documents audio et répondez à un questionnaire à choix multiples pour mesurer votre compréhension du français parlé.'],
+        ['icon' => 'book-open', 'badge' => 'CE', 'title' => 'Compréhension écrite', 'meta' => ['40 questions', '60 min'], 'description' => 'Lisez des documents écrits variés et répondez à 40 questions à choix multiples pour évaluer votre compréhension de l’écrit.'],
+        ['icon' => 'pen-line', 'badge' => 'EE', 'title' => 'Expression écrite', 'meta' => ['2 sections', '60 min'], 'description' => 'Section A (25 min) : écrire la suite d’un article, 80 mots minimum. Section B (35 min) : exprimer et justifier son point de vue, 200 mots minimum.'],
+        ['icon' => 'mic', 'badge' => 'EO', 'title' => 'Expression orale', 'meta' => ['2 sections', '15 min'], 'description' => 'Section A (5 min) : obtenir des informations. Section B (10 min) : présenter un argumentaire pour convaincre un interlocuteur.'],
+    ];
+    $tefNotes = [
+        ['calendar-check', 'Le même jour, au même centre', 'Toutes les épreuves doivent être passées le même jour pour que votre certificat TEF Canada soit reconnu par les autorités canadiennes.'],
+        ['target', 'Des objectifs NCLC selon votre projet', 'NCLC 7 en compréhension et expression pour Entrée Express, NCLC 5 pour la Mobilité Francophone et NCLC 4 à l’oral pour la citoyenneté.'],
+        ['clock', 'Résultats et validité', 'Les résultats sont envoyés sous environ deux semaines et le certificat TEF Canada est valable deux ans à partir de sa date de délivrance.'],
+    ];
+    $tefComparison = [
+        ['Organisme', 'France Éducation international', 'CCI Paris Île-de-France'],
+        ['Épreuves obligatoires', '4 épreuves (CO, CE, EE, EO)', '4 épreuves (CO, CE, EE, EO)'],
+        ['Compréhension orale', '39 questions · 35 min', '40 questions · 40 min'],
+        ['Compréhension écrite', '39 questions · 60 min', '40 questions · 60 min'],
+        ['Expression écrite', '3 tâches · 60 min', '2 sections · 60 min (80 puis 200 mots)'],
+        ['Expression orale', '3 tâches · 12 min', '2 sections · 15 min'],
+        ['Validité du certificat', '2 ans', '2 ans'],
     ];
 @endphp
 
@@ -56,6 +86,7 @@
                 <li><span class="icon icon-circle-check" aria-hidden="true"></span>Sujets mis à jour chaque mois</li>
                 <li><span class="icon icon-circle-check" aria-hidden="true"></span>Format officiel</li>
                 <li><span class="icon icon-circle-check" aria-hidden="true"></span>Note NCLC par épreuve</li>
+                <li><span class="icon icon-circle-check" aria-hidden="true"></span>TCF et TEF Canada</li>
             </ul>
         </div>
     </div>
@@ -103,6 +134,94 @@
                     </div>
                 </article>
             @endforeach
+        </div>
+    </div>
+</section>
+
+{{-- ================= TEF CANADA ================= --}}
+<section id="tef-canada" class="h-section h-tef" aria-labelledby="tef-title">
+    <div class="container">
+        <div class="h-tef-panel" data-reveal>
+            <div class="h-tef-panel-copy">
+                <span class="eyebrow">TEF Canada</span>
+                <h2 id="tef-title">Réussir aussi le <em>TEF Canada</em>, une autre voie vers le Canada</h2>
+                <p>Le <strong>Test d’évaluation de français (TEF)</strong> est délivré par la CCI Paris Île-de-France. Sa version <strong>TEF Canada</strong> est reconnue par Immigration, Réfugiés et Citoyenneté Canada (IRCC) depuis 2002 pour l’immigration, la citoyenneté et les ordres professionnels canadiens.</p>
+                <p>Comme le TCF Canada, il évalue vos compétences dans les quatre mêmes domaines. Le choix entre les deux dépend surtout du format qui vous convient et des dates disponibles dans votre centre agréé. Notre préparation couvre les formats officiels TCF et TEF pour vous aider à atteindre votre objectif NCLC.</p>
+                <div class="h-actions-row">
+                    <a class="btn btn-primary btn-lg" href="{{ route('page', 'page-formation') }}">Voir nos formations <span class="icon icon-arrow-right" aria-hidden="true"></span></a>
+                    <a class="btn btn-soft btn-lg" href="#tarifs">Voir les tarifs</a>
+                </div>
+            </div>
+            <ul class="h-tef-facts">
+                @foreach ($tefFacts as [$icon, $value, $label])
+                    <li>
+                        <span class="icon icon-{{ $icon }}" aria-hidden="true"></span>
+                        <strong>{{ $value }}</strong>
+                        <span>{{ $label }}</span>
+                    </li>
+                @endforeach
+            </ul>
+        </div>
+
+        <div class="h-tef-head" data-reveal>
+            <h3>Les 4 épreuves obligatoires du <em>TEF Canada</em></h3>
+            <p>Pour une demande d’immigration au Canada, les quatre épreuves sont obligatoires et doivent être passées le même jour.</p>
+        </div>
+
+        <div class="h-tef-grid">
+            @foreach ($tefExams as $exam)
+                <article class="h-tef-card" data-reveal>
+                    <div class="h-tef-card-top">
+                        <span class="h-tef-card-icon icon icon-{{ $exam['icon'] }}" aria-hidden="true"></span>
+                        <span class="h-tef-card-badge">{{ $exam['badge'] }}</span>
+                    </div>
+                    <h4>{{ $exam['title'] }}</h4>
+                    <ul class="h-tef-meta">
+                        <li><span class="icon icon-list-checks" aria-hidden="true"></span>{{ $exam['meta'][0] }}</li>
+                        <li><span class="icon icon-timer" aria-hidden="true"></span>{{ $exam['meta'][1] }}</li>
+                    </ul>
+                    <p>{{ $exam['description'] }}</p>
+                </article>
+            @endforeach
+        </div>
+
+        <div class="h-tef-info">
+            @foreach ($tefNotes as [$icon, $title, $copy])
+                <article class="h-tef-note" data-reveal>
+                    <span class="icon icon-{{ $icon }}" aria-hidden="true"></span>
+                    <div>
+                        <h4>{{ $title }}</h4>
+                        <p>{{ $copy }}</p>
+                    </div>
+                </article>
+            @endforeach
+        </div>
+
+        <div class="h-tef-compare" data-reveal>
+            <div class="h-tef-compare-head">
+                <span class="eyebrow">TCF Canada ou TEF Canada ?</span>
+                <h3>Deux tests reconnus, <em>un même objectif</em></h3>
+            </div>
+            <div class="h-tef-table-wrap">
+                <table class="h-tef-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Critère</th>
+                            <th scope="col">TCF Canada</th>
+                            <th scope="col">TEF Canada</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach ($tefComparison as [$criterion, $tcf, $tef])
+                            <tr>
+                                <th scope="row">{{ $criterion }}</th>
+                                <td>{{ $tcf }}</td>
+                                <td>{{ $tef }}</td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
         </div>
     </div>
 </section>
