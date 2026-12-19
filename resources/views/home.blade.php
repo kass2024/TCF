@@ -331,7 +331,7 @@
                     </div>
                 </div>
                 <figure class="h-why-photo">
-                    <img data-photo-reveal="right" src="{{ asset('media/nabil-mroussi-green.jpg') }}" alt="Nabil Mroussi, formateur Réussir TCF Canada" width="1024" height="652" loading="lazy">
+                    <img data-photo-reveal="right" src="{{ asset('media/formatrice-tcf-green.jpg') }}" alt="Formatrice Réussir TCF-TEF Canada" width="1024" height="652" loading="lazy">
                 </figure>
             </div>
             <div class="h-benefits">
