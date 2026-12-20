@@ -177,6 +177,27 @@ class AdminPlanTest extends TestCase
         $this->assertSame('Forfait test', $plan->name);
     }
 
+    public function test_every_plan_can_be_deleted_when_it_has_no_customers(): void
+    {
+        $admin = User::factory()->admin()->create();
+        $unused = $this->makePlan(['name' => 'Forfait à supprimer']);
+        $withCustomer = $this->makePlan(['name' => 'Forfait avec client']);
+        $this->enroll(User::factory()->create(), $withCustomer);
+
+        $this->actingAs($admin)->get(route('admin.plans.index'))->assertOk()
+            ->assertSee(route('admin.plans.destroy', $unused), false)
+            ->assertSee(route('admin.plans.destroy', $withCustomer), false);
+
+        $this->delete(route('admin.plans.destroy', $unused))
+            ->assertRedirect(route('admin.plans.index'));
+        $this->assertNull(Plan::find($unused->id));
+
+        $this->from(route('admin.plans.index'))->delete(route('admin.plans.destroy', $withCustomer))
+            ->assertRedirect(route('admin.plans.index'))
+            ->assertSessionHasErrors('plan');
+        $this->assertNotNull(Plan::find($withCustomer->id));
+    }
+
     public function test_existing_training_and_simulator_package_editing_still_works(): void
     {
         $this->seed(PlanSeeder::class);

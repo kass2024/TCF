@@ -159,6 +159,7 @@ Route::middleware(['auth', 'single.device', 'admin'])->prefix('admin')->name('ad
     Route::delete('/forfaits/formation/{plan}', [AdminFormationPlanController::class, 'destroy'])->name('formation-plans.destroy');
     Route::get('/forfaits/{plan}/modifier', [AdminPlanController::class, 'edit'])->name('plans.edit');
     Route::patch('/forfaits/{plan}', [AdminPlanController::class, 'update'])->name('plans.update');
+    Route::delete('/forfaits/{plan}', [AdminPlanController::class, 'destroy'])->name('plans.destroy');
     Route::patch('/paiements/mopay', [AdminPaymentController::class, 'updateMopayReceiver'])->name('payments.mopay.update');
     Route::post('/paiements/{enrollment}/verifier', [AdminPaymentController::class, 'refresh'])->middleware('throttle:20,1')->name('payments.refresh');
     Route::get('/tests', TestActivityController::class)->name('tests');

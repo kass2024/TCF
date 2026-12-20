@@ -89,4 +89,19 @@ class PlanController
 
         return redirect()->route('admin.plans.index')->with('status', 'Le forfait a été enregistré.');
     }
+
+    public function destroy(Plan $plan): RedirectResponse
+    {
+        if ($plan->enrollments()->exists()) {
+            return back()->withErrors(['plan' => 'Impossible de supprimer ce forfait : des clients y sont rattachés. Désactivez-le à la place.']);
+        }
+
+        if ($plan->tests()->exists()) {
+            $plan->tests()->detach();
+        }
+
+        $plan->delete();
+
+        return redirect()->route('admin.plans.index')->with('status', 'Forfait supprimé.');
+    }
 }

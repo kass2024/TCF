@@ -118,6 +118,13 @@
                                             <span class="icon icon-external-link" aria-hidden="true"></span>
                                         </a>
                                     @endif
+                                    <form method="POST" action="{{ route('admin.plans.destroy', $plan) }}" data-confirm="Supprimer ce forfait ?">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button class="adm-icon-btn" type="submit" title="Supprimer" aria-label="Supprimer {{ $plan->name }}">
+                                            <span class="icon icon-trash-2" aria-hidden="true"></span>
+                                        </button>
+                                    </form>
                                 </div>
                             </article>
                         @endforeach
