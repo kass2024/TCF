@@ -6,7 +6,7 @@
         <input
             id="{{ $name }}"
             name="{{ $name }}"
-            type="password"
+            type="password" placeholder="Votre mot de passe"
             autocomplete="{{ $autocomplete }}"
             @if ($minimum !== null) minlength="{{ $minimum }}" @endif
             @if ($help !== null) aria-describedby="{{ $name }}-help" @endif

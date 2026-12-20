@@ -1,21 +1,14 @@
 @extends('layouts.site')
 
+@section('body-class', 'figma-account')
+@section('compact-label', 'Retour au site')
+@section('compact-link', route('home'))
+
 @section('content')
     <section class="auth-section">
         <div class="container auth-grid">
-            <div class="auth-intro">
-                <p class="eyebrow">Nouveau compte</p>
-                <h1>Créez votre espace de préparation.</h1>
-                <p>Un compte vous permet de suivre vos résultats, de reprendre un test interrompu et de gérer votre forfait. Votre connexion est liée à un seul appareil à la fois.</p>
-                <ul class="auth-points">
-                    <li><span class="icon icon-check" aria-hidden="true"></span> Progression enregistrée automatiquement</li>
-                    <li><span class="icon icon-check" aria-hidden="true"></span> Corrigés et explications après chaque test</li>
-                    <li><span class="icon icon-check" aria-hidden="true"></span> Paiement sécurisé par Stripe</li>
-                </ul>
-            </div>
-
             <div class="auth-card">
-                <h2>Créer un compte</h2>
+                <h1>Créer un compte</h1>
                 <p class="auth-sub">Déjà inscrit ? <a class="text-link" href="{{ route('login') }}">Se connecter</a></p>
 
                 <form method="POST" action="{{ route('registration.store') }}" class="auth-form" novalidate>
@@ -33,17 +26,17 @@
 
                     <div class="field">
                         <label for="name">Nom complet</label>
-                        <input id="name" name="name" type="text" value="{{ old('name') }}" autocomplete="name" required autofocus>
+                        <input id="name" name="name" type="text" value="{{ old('name') }}" placeholder="Ex. : Marie Tremblay" autocomplete="name" required autofocus>
                     </div>
 
                     <div class="field">
                         <label for="email">Adresse e-mail</label>
-                        <input id="email" name="email" type="email" value="{{ old('email') }}" autocomplete="email" required>
+                        <input id="email" name="email" type="email" value="{{ old('email') }}" placeholder="nom@exemple.com" autocomplete="email" required>
                     </div>
 
                     <div class="field">
                         <label for="phone">Téléphone <span class="field-optional">(facultatif)</span></label>
-                        <input id="phone" name="phone" type="tel" value="{{ old('phone') }}" autocomplete="tel">
+                        <input id="phone" name="phone" type="tel" value="{{ old('phone') }}" placeholder="Ex. : +1 514 555 0123" autocomplete="tel">
                     </div>
 
                     <x-auth-password
@@ -67,7 +60,9 @@
 
                     <button class="button auth-submit" type="submit">Créer mon compte</button>
                 </form>
+                <p class="auth-note">Votre compte fonctionne sur un seul appareil à la fois.</p>
             </div>
+            @include('partials.account-illustration', ['accountTitle' => 'Créez votre espace de préparation', 'accountText' => 'Suivez vos résultats, reprenez un test interrompu et gérez votre forfait.'])
         </div>
     </section>
 @endsection

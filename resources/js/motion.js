@@ -74,3 +74,39 @@ if (timer && !reduce) {
         timer.textContent = `${m}:${s}`;
     }, 1000);
 }
+
+/* Start below-the-fold prototype motion when the relevant section is visible. */
+if (!reduce && 'IntersectionObserver' in window) {
+    const targets = document.querySelectorAll('.design-nclc, .design-steps');
+    if (targets.length) {
+        const observer = new IntersectionObserver((entries) => {
+            for (const entry of entries) {
+                if (!entry.isIntersecting) continue;
+                entry.target.classList.add('is-in-view');
+                observer.unobserve(entry.target);
+            }
+        }, { threshold: 0.15 });
+        targets.forEach((target) => observer.observe(target));
+    }
+}
+
+const goals = document.querySelectorAll('[data-nclc-goal]');
+const chart = document.querySelector('[data-nclc-chart]');
+if (chart && goals.length) {
+    for (const goal of goals) {
+        goal.addEventListener('click', () => {
+            const target = Number(goal.dataset.nclcGoal);
+            for (const button of goals) {
+                const selected = button === goal;
+                button.setAttribute('aria-pressed', String(selected));
+                button.parentElement.classList.toggle('is-highlighted', selected);
+            }
+            for (const bar of chart.querySelectorAll('[data-nclc-level]')) {
+                const level = Number(bar.dataset.nclcLevel);
+                bar.classList.toggle('is-reached', level <= target);
+                bar.classList.toggle('is-highlighted', level === target);
+            }
+            chart.setAttribute('aria-label', `Échelle NCLC de 4 à 10 : objectif ${target}`);
+        });
+    }
+}

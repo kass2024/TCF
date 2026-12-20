@@ -1,17 +1,10 @@
 @extends('layouts.site')
 
-@section('body-class', 'listening-page test-page')
+@section('body-class', 'listening-page test-page figma-runner')
+@section('compact-label', ($trial ?? false) ? 'Retour à l’entraînement' : 'Retour aux tests')
+@section('compact-link', ($trial ?? false) ? ($returnUrl ?? route('practice')) : route('member.tests'))
 
 @section('content')
-    <section class="test-hero" aria-labelledby="test-title">
-        <img src="{{ asset('media/listening-headway.jpg') }}" alt="" aria-hidden="true">
-        <div class="test-hero-inner">
-            <p class="test-hero-eyebrow">{{ $test->skillLabel() }}</p>
-            <h1 id="test-title">{{ $test->title }}</h1>
-            <p class="test-hero-meta">{{ $test->questions->count() }} questions · {{ $test->duration_minutes }} minutes · {{ $test->level }}</p>
-        </div>
-    </section>
-
     <div class="test-wrap"
         data-test-runner
         @if ($trial ?? false)
@@ -26,10 +19,41 @@
         data-scoring="{{ json_encode($scoring ?? [], JSON_UNESCAPED_UNICODE) }}"
         data-duration="{{ $test->duration_minutes }}">
 
-        <div class="test-card" data-runner-card>
+        <section class="figma-test-intro" data-test-intro>
+            <p class="eyebrow">TCF Canada · {{ ($trial ?? false) ? 'Essai gratuit' : $test->skillLabel() }}</p>
+            <h1>{{ $test->title }}</h1>
+            <p>{{ $test->skillLabel() }}. Installez-vous au calme avant de commencer.</p>
+            <div class="member-metrics" aria-label="Format du test">
+                <div class="member-mini"><strong>{{ $test->questions->count() }}</strong><span>questions</span></div>
+                <div class="member-mini"><strong>{{ $test->duration_minutes }}</strong><span>minutes</span></div>
+            </div>
+            <article>
+                <h2>Avant de commencer</h2>
+                <ul>
+                    @if ($test->skill === 'listening')
+                        <li>Réglez le volume avant d’écouter les extraits.</li>
+                        <li>Vous pouvez réécouter les documents sonores pendant cet entraînement.</li>
+                    @endif
+                    <li>Consultez le minuteur pendant l’épreuve.</li>
+                    <li>Utilisez la navigation pour retrouver ou marquer une question.</li>
+                </ul>
+            </article>
+            <div class="button-row">
+                <button type="button" class="button" data-test-start>Commencer le test</button>
+                <a class="button button-outline" href="{{ $returnUrl ?? route('member.tests') }}">Retour aux tests</a>
+            </div>
+            <noscript><p>Activez JavaScript pour démarrer le test.</p></noscript>
+        </section>
+        <header class="figma-test-heading" data-test-heading hidden>
+            <div><h1>{{ $test->title }}</h1><p>{{ $test->skillLabel() }} · <span data-test-position>Question 1 sur {{ $test->questions->count() }}</span></p></div>
+            <p class="test-timer"><span class="icon icon-clock" aria-hidden="true"></span><output data-timer aria-label="Temps restant">--:--</output></p>
+            <a class="text-link" href="{{ $returnUrl ?? route('member.tests') }}">{{ ($trial ?? false) ? 'Quitter' : 'Enregistrer et quitter' }}</a>
+        </header>
+        <div class="test-card" data-runner-card hidden>
             <p class="test-loading" data-loading>Chargement de votre test…</p>
 
             <div class="test-toolbar" data-toolbar hidden>
+                <div class="figma-question-header"><h2>Questions</h2><span class="test-progress" data-progress>0 / {{ $test->questions->count() }} répondues</span></div>
                 <div class="test-nav" role="group" aria-label="Aller à une question">
                     @foreach ($test->questions as $index => $question)
                         <button type="button" class="test-nav-btn" data-goto="{{ $index }}" aria-label="Question {{ $question->position }}">{{ $question->position }}</button>
@@ -39,15 +63,18 @@
                     <span><i class="test-dot is-current" aria-hidden="true"></i>Actuel</span>
                     <span><i class="test-dot is-answered" aria-hidden="true"></i>Répondu</span>
                     <span><i class="test-dot" aria-hidden="true"></i>À répondre</span>
-                    <span class="test-progress" data-progress>0 / {{ $test->questions->count() }} répondues</span>
+                    <span><i class="test-dot is-review" aria-hidden="true"></i>À revoir</span>
                 </div>
-                <button type="button" class="test-review" data-review>Question de révision</button>
+                <button type="button" class="test-finish test-finish-secondary" data-test-confirm>Terminer le test</button>
+                <button type="button" class="text-link figma-first-unanswered" data-review>Première question sans réponse</button>
+                @unless ($trial ?? false)<p class="figma-test-note">Vos réponses sont enregistrées automatiquement.</p>@endunless
             </div>
 
-            <form class="test-form" data-runner-form novalidate hidden>
+            <form id="test-answer-form" class="test-form" data-runner-form novalidate hidden>
+                <div class="figma-mark-review"><button type="button" class="test-review" data-test-flag aria-pressed="false"><span aria-hidden="true">⚐</span> <span>Marquer à revoir</span></button></div>
                 @foreach ($test->questions as $index => $question)
                     <fieldset class="test-question @if ($question->image) is-image @endif" data-question="{{ $index }}" data-question-id="{{ $question->id }}" data-position="{{ $question->position }}" @if ($trial ?? false) data-correct-id="{{ $question->options->firstWhere('is_correct', true)?->id }}" data-explanation="{{ $question->explanation }}" @endif @if ($index > 0) hidden @endif>
-                        <legend class="test-question-legend">Question {{ $question->position }} :</legend>
+                        <legend class="test-question-legend">Question {{ $question->position }}</legend>
 
                         @if ($question->image)
                             <img class="test-image" src="{{ asset($question->imageSource()) }}" alt="Illustration de la question {{ $question->position }}" loading="lazy" width="1024" height="768">
@@ -86,13 +113,20 @@
 
                 <div class="test-footer">
                     <button type="button" class="test-step" data-prev>← Précédent</button>
-                    <p class="test-timer"><span>Limite de temps</span> <output data-timer>--:--</output></p>
                     <button type="button" class="test-step" data-next>Suivant →</button>
-                    <button type="submit" class="test-finish">Terminer le test</button>
                 </div>
                 <p class="test-status" data-status role="status"></p>
             </form>
         </div>
+
+        <dialog class="figma-finish-dialog" data-finish-dialog aria-labelledby="finish-heading">
+            <h2 id="finish-heading">Terminer le test ?</h2>
+            <p data-finish-summary></p>
+            <div class="button-row section-action">
+                <form method="dialog"><button class="button button-outline" type="submit">Revenir au test</button></form>
+                <button class="button" type="submit" form="test-answer-form">Terminer et voir mon résultat</button>
+            </div>
+        </dialog>
 
         <section class="test-results" data-results hidden aria-labelledby="test-results-title">
             <div class="test-results-head">

@@ -28,7 +28,7 @@ class AdminPlanTest extends TestCase
         $this->get(route('home'))->assertOk()
             ->assertSee('Essentiel')->assertSee('Progression')->assertSee('Intensif')
             ->assertSee('4 cours particuliers')->assertSee('8 cours particuliers')->assertSee('12 cours particuliers')
-            ->assertSee('LE PLUS POPULAIRE')->assertSee('Choisir ce forfait');
+            ->assertSee('Le plus populaire')->assertSee('Choisir ce forfait');
 
         $this->get(route('page', 'page-formation'))->assertOk()
             ->assertSee('Nos forfaits de')->assertSee('formation individuelle')

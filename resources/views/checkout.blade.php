@@ -17,10 +17,11 @@
     [$priceMain, $priceCents] = array_pad(explode(',', preg_replace('/[^\d,]/', '', $plan->formatted_price)), 2, '00');
 @endphp
 
+@section('body-class', 'figma-checkout')
+@section('compact-label', 'Retour aux forfaits')
+@section('compact-link', route('home', ['vue' => 'tarifs']))
+
 @section('content')
-    @unless ($memberLayout ?? false)
-        @include('partials.banner')
-    @endunless
 
     <div class="co-section">
         <div class="container co-layout">
@@ -28,7 +29,7 @@
             <aside class="co-summary" aria-labelledby="co-summary-title">
                 <div class="co-plan">
                     <span class="co-plan-tag"><span class="icon icon-layers" aria-hidden="true"></span>Votre forfait</span>
-                    <h2 id="co-summary-title">{{ $plan->name }}</h2>
+                    <h2 id="co-summary-title">Forfait {{ $plan->name }}</h2>
                     @if ($currentEnrollment)
                         <p class="field-help">Forfait actuel · {{ $currentEnrollment->plan->name }}</p>
                     @endif
@@ -59,10 +60,27 @@
 
             {{-- ============ Payment ============ --}}
             <section class="co-pay" aria-labelledby="co-pay-title">
+                <h1>{{ auth()->check() ? 'Finalisez votre paiement' : 'Connectez-vous pour payer' }}</h1>
+                @auth
+                    <div class="figma-pay-account"><div><small>Votre compte</small><strong>{{ auth()->user()->email }}</strong></div><a class="text-link" href="{{ route('member.billing') }}">Mes paiements</a></div>
+                @endauth
+                @guest
+                    <div class="co-account">
+                        <span class="co-account-icon"><span class="icon icon-user-round" aria-hidden="true"></span></span>
+                        <div>
+                            <p>Créez un compte ou connectez-vous pour payer et retrouver vos tests.</p>
+                        </div>
+                        <div class="co-account-actions">
+                            <a class="co-btn co-btn-primary" href="{{ route('login') }}"><span class="icon icon-log-in" aria-hidden="true"></span>Se connecter</a>
+                            <a class="co-btn co-btn-ghost" href="{{ route('registration') }}"><span class="icon icon-user-round-plus" aria-hidden="true"></span>Créer un compte</a>
+                        </div>
+                    </div>
+                @endguest
+
                 <header class="co-pay-head">
                     <span class="co-step"><span class="icon icon-wallet" aria-hidden="true"></span></span>
                     <div>
-                        <h2 id="co-pay-title">Choisissez votre mode de paiement</h2>
+                        <h2 id="co-pay-title">Comment payer</h2>
                         @if ($currentEnrollment)
                             <p>Le nouveau forfait est payé au prix affiché et démarre à la confirmation. L’accès déjà payé reste valide jusqu’à son échéance.</p>
                         @else
@@ -153,20 +171,6 @@
                             @endif
                         </article>
                 </div>
-
-                @guest
-                    <div class="co-account">
-                        <span class="co-account-icon"><span class="icon icon-user-round" aria-hidden="true"></span></span>
-                        <div>
-                            <strong>Connectez-vous pour payer</strong>
-                            <p>Créez un compte ou connectez-vous pour payer et retrouver vos tests.</p>
-                        </div>
-                        <div class="co-account-actions">
-                            <a class="co-btn co-btn-primary" href="{{ route('login') }}"><span class="icon icon-log-in" aria-hidden="true"></span>Se connecter</a>
-                            <a class="co-btn co-btn-ghost" href="{{ route('registration') }}"><span class="icon icon-user-round-plus" aria-hidden="true"></span>Créer un compte</a>
-                        </div>
-                    </div>
-                @endguest
 
                 <ul class="co-trust">
                     <li><span class="icon icon-shield-check" aria-hidden="true"></span>Paiement chiffré et sécurisé</li>

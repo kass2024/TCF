@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#04241a">
+    <meta name="theme-color" content="#033f3a">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     @php
         $metaTitle = trim($title ?? 'Réussir TCF-TEF Canada');
@@ -35,15 +35,19 @@
     <link rel="icon" href="{{ asset('media/favicon.png') }}" type="image/png">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="@yield('body-class')">
+<body class="site-ui @yield('body-class')">
     <a class="skip-link" href="#content">Aller au contenu</a>
-    @include('partials.header')
+    @hasSection('compact-label')
+        @include('partials.compact-header')
+    @else
+        @include('partials.header')
+    @endif
     @if (session('status'))
         <div class="container">
             <p class="flash flash-success" role="status">{{ session('status') }}</p>
         </div>
     @endif
-    @if ($errors->any() && ! request()->routeIs('login', 'registration'))
+    @if ($errors->any() && ! request()->routeIs('login', 'registration', 'forfait'))
         <div class="container">
             <p class="flash flash-error" role="alert">{{ $errors->first() }}</p>
         </div>
@@ -51,6 +55,10 @@
     <main id="content" tabindex="-1">
         @yield('content')
     </main>
-    @include('partials.footer')
+    @hasSection('compact-label')
+        @include('partials.compact-footer')
+    @else
+        @include('partials.footer')
+    @endif
 </body>
 </html>

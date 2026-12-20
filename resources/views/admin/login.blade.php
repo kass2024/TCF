@@ -3,7 +3,7 @@
 @section('sign-in')
     <div class="adm-auth-split">
         <aside class="adm-auth-brand">
-            <img class="adm-auth-logo" src="{{ asset('media/logo-reussir-white.png') }}" alt="Réussir TCF-TEF Canada" width="900" height="300">
+            <img class="adm-auth-logo" src="{{ asset('media/design/figma-logo.webp') }}" alt="Réussir TCF-TEF Canada" width="520" height="164">
             <div>
                 <h2>Espace d’administration</h2>
                 <p>Clients, paiements, inscriptions et banque de tests, réunis au même endroit.</p>
@@ -16,7 +16,7 @@
         </aside>
 
         <section class="adm-auth-card">
-            <img class="adm-auth-logo-dark" src="{{ asset('media/logo-reussir.png') }}" alt="Réussir TCF-TEF Canada" width="900" height="300">
+            <img class="adm-auth-logo-dark" src="{{ asset('media/design/figma-logo.webp') }}" alt="Réussir TCF-TEF Canada" width="520" height="164">
             <h1>Connexion administrateur</h1>
             @auth
                 <p class="adm-muted">Vous êtes connecté à un compte candidat. Déconnectez-vous pour utiliser votre compte administrateur.</p>

@@ -9,7 +9,26 @@
         @if ($user->active_device)<span class="member-device"><span class="icon icon-user-round" aria-hidden="true"></span>{{ $user->active_device }}</span>@endif
     </header>
 
-    @include('member.current-plan')
+    @php
+        $inProgress = $recent->firstWhere('status', \App\Models\Attempt::STATUS_IN_PROGRESS);
+    @endphp
+    <div class="dashboard-priority">
+        @if ($inProgress && $inProgress->test && $enrollment)
+            <article class="member-card dashboard-resume">
+                <p>Test en cours</p>
+                <h2>{{ $inProgress->test->title }}</h2>
+                <a class="button button-white" href="{{ route('tests.show', $inProgress->test->slug) }}">Reprendre le test</a>
+            </article>
+        @else
+            <article class="member-card dashboard-resume">
+                <p>Votre préparation</p>
+                <h2>{{ $stats['attempts'] ? 'Continuez votre entraînement' : 'Passez votre premier test' }}</h2>
+                <p>Entraînez-vous en compréhension orale et écrite, à votre rythme.</p>
+                <a class="button button-white" href="{{ route('member.tests') }}">Voir les tests</a>
+            </article>
+        @endif
+        @include('member.current-plan')
+    </div>
 
     @if ($formationEnrollment)
         @php

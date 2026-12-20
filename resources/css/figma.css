@@ -1,0 +1,321 @@
+/* TFC-TEC-CANADA design tokens and layouts shared by the server-rendered screens. */
+@font-face {
+    font-family: "Schibsted Grotesk";
+    src: url("../fonts/schibsted-grotesk-latin.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400 900;
+    font-display: swap;
+}
+:root:root {
+    --font-display: "Schibsted Grotesk", Inter, system-ui, sans-serif;
+    --font-body: var(--font-display);
+    --forest-900: #043f3a;
+    --green-700: #00735c;
+    --mint: #8fe0bf;
+    --tint: #eff5f2;
+    --ink: #0c2b28;
+    --muted: #4e6663;
+    --border: #d5dfdc;
+    --red-700: #c8102e;
+    --figma-page: 1200px;
+    --figma-card-shadow: 0 10px 28px rgb(4 63 58 / 13%);
+}
+body { font-size: 1.0625rem; line-height: 1.55; }
+h1 { font-size: clamp(2.125rem, 4vw, 2.75rem); font-weight: 600; line-height: 1.1; letter-spacing: -.045em; }
+h2 { font-size: clamp(1.5rem, 3vw, 2.75rem); font-weight: 600; line-height: 1.1; }
+h3 { font-weight: 600; }
+:where(.site-ui, .member-body, .admin-body) button { transition: background-color .2s ease, color .2s ease, border-color .2s ease; }
+.site-ui :is(.design-hero, .design-section) .container,
+.figma-account .container, .figma-checkout .container, .figma-payment .container,
+.figma-compact-header .container, .figma-compact-footer .container {
+    width: min(var(--figma-page), calc(100% - 40px));
+}
+.figma-compact-header { background: #fff; border-bottom: 1px solid var(--border); }
+.figma-compact-header .container { min-height: 88px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.figma-compact-header img { width: 158px; height: auto; }
+.figma-compact-header .text-link { font-size: 1rem; white-space: nowrap; }
+.figma-compact-footer { border-top: 1px solid var(--border); background: #fff; }
+.figma-compact-footer .container { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .6rem 1.25rem; padding-block: 1.6rem; font-size: .9375rem; color: var(--muted); }
+.figma-compact-footer nav { display: flex; flex-wrap: wrap; gap: .25rem .85rem; }
+.figma-compact-footer a:hover { text-decoration: underline; }
+
+.site-ui.figma-account .auth-section { background: linear-gradient(to right, white 55.55%, var(--tint) 55.55%); padding: 0; }
+.figma-account .auth-grid { display: grid; grid-template-columns: 56.67% minmax(0, 1fr); gap: 0; align-items: stretch; min-height: 900px; }
+.figma-account .auth-card { width: min(480px, 92%); padding: 70px 0; border: 0; background: transparent; box-shadow: none; }
+.figma-account .auth-card h1 { margin-bottom: .75rem; }
+.figma-account .auth-sub { margin: 0 0 2.1rem; }
+.figma-account .auth-form { display: grid; gap: 1.3rem; }
+.figma-account .field label { font-weight: 600; color: var(--ink); }
+.figma-account .field input { height: 52px; border: 1px solid var(--muted); background: white; }
+.figma-account .auth-submit { min-height: 52px; font-weight: 600; }
+.figma-account .auth-note { margin-top: 1.6rem; }
+.account-help { margin-top: -.55rem; color: var(--green-700); font-size: .9375rem; }
+.account-help summary { width: fit-content; list-style: none; font-weight: 600; cursor: pointer; }
+.account-help summary::-webkit-details-marker { display: none; }
+.account-help p { margin-top: .5rem; }
+.account-illustration { position: relative; z-index: 0; padding: 64px 0 0 64px; }
+.account-illustration h2 { position: relative; z-index: 1; font-size: 2rem; color: var(--ink); }
+.account-illustration > p { position: relative; z-index: 1; margin-top: .7rem; }
+.account-art { position: absolute; z-index: 0; inset: 12rem calc((min(var(--figma-page), 100vw - 40px) - 100vw) / 2) 0 0; overflow: hidden; }
+.account-art > img:not(.account-ring) { position: absolute; left: -35px; bottom: 0; width: min(530px, 89%); }
+.account-art > .account-candidate-front { z-index: 2; }
+.account-ring { position: absolute; left: -45px; bottom: -100px; width: min(535px, 91%); aspect-ratio: 1;  }
+.account-art .account-demo { position: absolute; z-index: 3; top: 16%; left: 6%; width: min(294px, 83%); padding: 1rem; transform: rotate(-4deg); }
+.account-art .design-candidate-note { right: 7%; bottom: 1rem; z-index: 4; }
+.figma-account .form-alert { border-color: var(--red-700); }
+
+.figma-pricing .figma-pricing-intro { padding-bottom: 0; }
+.figma-pricing h1 { font-size: clamp(2.25rem, 5vw, 4rem); }
+.figma-pricing .fp-grid { margin-top: 2.6rem; }
+.figma-price-jumps, .figma-price-policies { display: grid; gap: 1.5rem; grid-template-columns: repeat(2,minmax(0,1fr)); margin-top: 2.6rem; }
+.figma-price-jumps > a, .figma-price-policies article { position: relative; border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; }
+.figma-price-jumps :is(strong,span) { display: block; }
+.figma-price-jumps a:hover { background: var(--tint); }
+.figma-price-jumps .icon { position: absolute; right: 1.3rem; top: 50%; color: var(--green-700); }
+.figma-price-policies { grid-template-columns: repeat(4,minmax(0,1fr)); }
+.figma-price-policies p { margin-top: .5rem; }
+
+.figma-checkout .co-section, .figma-member .co-section { background: white; }
+.figma-checkout .co-layout, .figma-member .co-layout { grid-template-columns: minmax(0, 1.51fr) minmax(0, 1fr); gap: clamp(1.5rem, 6.7vw, 6rem); align-items: start; }
+.figma-checkout .co-pay, .figma-member .co-pay { grid-column: 1; grid-row: 1; padding: 0; border: 0; background: transparent; }
+.figma-checkout .co-summary, .figma-member .co-summary { grid-column: 2; grid-row: 1; position: static; display: grid; gap: 0; border-radius: 12px; overflow: hidden; background: var(--tint); }
+.figma-checkout .co-summary :is(.co-plan,.co-features), .figma-member .co-summary :is(.co-plan,.co-features) { background: transparent; color: var(--ink); box-shadow: none; border: 0; border-radius: 0; }
+.figma-checkout .co-summary :is(h2,h3,p,dt,dd,small,span), .figma-member .co-summary :is(h2,h3,p,dt,dd,small,span) { color: var(--ink); }
+:is(.figma-checkout,.figma-member) :is(.co-plan-tag,.co-step,.co-plan::before,.co-plan::after) { display: none; }
+:is(.figma-checkout,.figma-member) .co-plan .co-facts { border-color: var(--border); }
+:is(.figma-checkout,.figma-member) .co-pay h1 { margin-bottom: 2rem; text-wrap: pretty; }
+:is(.figma-checkout,.figma-member) .co-pay-head h2 { font-size: 1.3rem; }
+:is(.figma-checkout,.figma-member) .co-methods { grid-template-columns: minmax(0,1fr); }
+:is(.figma-checkout,.figma-member) .co-method { border: 1px solid var(--border); background: white; box-shadow: none; }
+:is(.figma-checkout,.figma-member) .co-account { margin: 0 0 2rem; padding: 0; background: transparent; border: 0; }
+:is(.figma-checkout,.figma-member) .co-account-icon { display: none; }
+:is(.figma-checkout,.figma-member) .co-account p { margin-top: 0; }
+.figma-pay-account { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-bottom: 1.45rem; margin-bottom: 2rem; border-bottom: 1px solid var(--border); }
+.figma-pay-account :is(small,strong) { display: block; overflow-wrap: anywhere; }
+.figma-pay-account small { color: var(--muted); }
+
+.payment-status-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(2rem, 7vw, 6rem); min-height: 540px; align-items: start; }
+.payment-status-grid h1 { margin-block: 1.2rem; }
+.payment-status-mark { display: grid; place-items: center; width: 56px; aspect-ratio: 1; border-radius: 100%; background: var(--green-700); color: white; font-size: 1.375rem; }
+.payment-status-mark.is-pending { background: var(--mint); color: var(--forest-900); }
+.payment-status-mark.is-failed { background: var(--red-700); }
+.payment-status-card { padding: 2rem; border-radius: 12px; background: var(--tint); }
+.payment-status-card h2 { font-size: 1.5rem; }
+.payment-status-card dl { display: grid; gap: .7rem; margin-top: 1.25rem; }
+.payment-status-card dl div { display: flex; justify-content: space-between; gap: 1rem; }
+.payment-status-card dt { color: var(--muted); }
+.payment-status-card dd { text-align: right; font-weight: 600; overflow-wrap: anywhere; }
+.payment-status-card .payment-total { margin-top: .6rem; padding-top: 1rem; border-top: 1px solid var(--border); }
+.payment-status-card .payment-total dd { font-size: 1.65rem; letter-spacing: -.04em; }
+.payment-status-links { display: grid; gap: .7rem; margin-top: 2.2rem; }
+.payment-status-links :is(a,article) { display: block; padding: 1.1rem 1.25rem; border: 1px solid var(--border); border-radius: 12px; }
+.payment-status-links a:hover { border-color: var(--green-700); background: var(--tint); }
+.payment-status-links p { margin-top: .25rem; }
+
+
+.member-shell.figma-member { display: block; min-height: 100dvh; }
+.figma-member .member-workspace { margin: 0; }
+.figma-member-header { background: white; border-bottom: 1px solid var(--border); }
+.figma-member-bar { display: flex; align-items: center; gap: 2rem; width: min(var(--figma-page), calc(100% - 40px)); min-height: 82px; }
+.figma-member-logo { flex: 0 0 min(158px, 40%); }
+.figma-member-logo img { width: 100%; height: auto; }
+.figma-member-nav { display: flex; align-items: center; gap: clamp(.8rem, 2.3vw, 2rem); align-self: stretch; font-size: .9375rem; font-weight: 600; }
+.figma-member-nav > a { display: flex; align-items: center; position: relative; white-space: nowrap; }
+.figma-member-nav a[aria-current]::after { content: ""; position: absolute; inset: auto 0 16px; height: 2px; background: var(--green-700); }
+.figma-member-nav :is(a:hover,a[aria-current]) { color: var(--green-700); }
+.figma-member-nav :is(.icon,.figma-nav-short) { display: none; }
+.figma-member-account { margin-left: auto; display: flex; align-items: center; gap: clamp(.7rem, 2.5vw, 2rem); }
+.figma-member-plan-label { color: var(--muted); font-size: .9375rem; }
+.figma-member-menu { position: relative; }
+.figma-member-menu summary { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: var(--forest-900); color: white; font-size: .9rem; font-weight: 600; cursor: pointer; list-style: none; }
+.figma-member-menu summary::-webkit-details-marker { display: none; }
+.figma-member-menu-panel { position: absolute; z-index: 10; top: calc(100% + .6rem); right: 0; display: grid; width: min(250px, calc(100vw - 40px)); padding: .6rem; border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--figma-card-shadow); background: white; font-size: .95rem; }
+.figma-member-menu-panel :is(strong,a,button) { display: block; padding: .65rem .75rem; border-radius: 6px; }
+.figma-member-menu-panel button { width: 100%; text-align: left; }
+.figma-member-menu-panel :is(a,button):hover { background: var(--tint); }
+.figma-member .member-main { width: min(var(--figma-page), calc(100% - 40px)); margin: auto; padding: clamp(2.2rem, 4.5vw, 4rem) 0 5rem; }
+.figma-member .member-heading { margin-bottom: 2.6rem; }
+.figma-member .member-heading h1 { font-weight: 600; }
+.figma-member .member-section { margin-top: 2.85rem; }
+.dashboard-priority { display: grid; grid-template-columns: minmax(0, 1.94fr) minmax(0, 1fr); gap: 1.5rem; margin-bottom: 2.8rem; }
+.figma-member .dashboard-priority .dashboard-resume { display: grid; align-content: start; gap: .7rem; min-height: 260px; padding: 2rem; border-color: transparent; background: var(--forest-900); }
+.dashboard-resume h2 { color: white; font-size: clamp(1.5rem, 2.4vw, 2rem); }
+.dashboard-resume p { color: #b4cfc8; }
+.dashboard-resume .button { justify-self: start; margin-top: 1rem; }
+.figma-member .dashboard-priority .member-plan-summary { display: grid; align-content: start; gap: 1rem; margin: 0; padding: 2rem; border: 1px solid var(--border); background: white; color: var(--ink); }
+.figma-member .dashboard-priority .member-plan-summary :is(h2,p) { color: var(--ink); }
+.figma-member .dashboard-priority .member-plan-summary .button { justify-self: start; border-color: var(--ink); }
+.figma-member .member-card { background: white; border-color: var(--border); }
+.figma-member .member-test-grid { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 1.5rem; }
+.figma-member .member-test { min-width: 0; padding: 1.25rem; }
+.figma-member .member-test h3 { margin: .25rem 0; }
+.figma-member .member-test p { padding-top: .8rem; border-top: 3px solid var(--border); }
+.bank-skill-tabs { display: flex; flex-wrap: wrap; gap: .25rem; width: fit-content; padding: 4px; border-radius: 6px; background: white; }
+.bank-skill-tabs a { padding: .55rem .85rem; font-size: .9375rem; font-weight: 600; border-radius: 4px; }
+.bank-skill-tabs a[aria-current] { background: var(--forest-900); color: white; }
+.bank-skill-tabs a:not([aria-current]):hover { background: var(--tint); }
+.figma-member .member-filter { margin-top: 1.15rem; }
+.figma-member .result-score-card { display: flex; min-height: 320px; flex-direction: column; align-items: start; justify-content: space-between; background: var(--mint); border-radius: 12px; color: var(--forest-900); text-align: left; }
+.figma-member .result-score-card :is(p,strong) { color: var(--forest-900); }
+.figma-member .result-score-card .result-big { font-size: clamp(3rem, 8vw, 7rem); font-weight: 600; }
+.figma-member :is(.result-mini,.result-bands,.result-section,.result-question) { border-color: var(--border); box-shadow: none; }
+.admin-body { --adm-bg: var(--tint); --adm-text: var(--ink); --adm-line: var(--border); --adm-forest: var(--forest-900); --adm-muted: var(--muted); font-family: var(--font-body); }
+
+.figma-runner .test-wrap { width: min(var(--figma-page), calc(100% - 40px)); margin: 0 auto 5rem; }
+.figma-test-heading { display: flex; align-items: center; gap: 1.5rem; padding: 1.1rem 0; margin-bottom: clamp(1.4rem, 4vw, 3rem); border-bottom: 3px solid var(--border); }
+.figma-test-heading h1 { font-size: 1.0625rem; line-height: 1.4; letter-spacing: 0; }
+.figma-test-heading p { font-size: .9375rem; }
+.figma-test-heading .test-timer { flex: none; order: 0; margin-left: auto; padding: .4rem .7rem; border-radius: 6px; background: var(--tint); align-items: center; color: var(--ink); }
+.figma-test-heading .text-link { font-size: .9375rem; }
+.figma-runner .test-card { display: grid; grid-template-columns: minmax(0, 2.32fr) minmax(290px, 1fr); align-items: start; gap: 2rem; border: 0; }
+.figma-runner .test-card[hidden] { display: none; }
+.figma-runner .test-loading { grid-column: 1/-1; padding: 1.5rem 0; }
+.figma-runner .test-form { grid-column: 1; grid-row: 1; position: relative; padding: 0; }
+.figma-runner .test-toolbar { grid-column: 2; grid-row: 1; padding: 1.2rem; border: 1px solid var(--border); border-radius: 12px; background: white; }
+.figma-question-header { display: flex; justify-content: space-between; gap: .55rem; align-items: center; margin-bottom: .85rem; }
+.figma-question-header h2 { font-size: 1.25rem; letter-spacing: -.025em; }
+.figma-runner .test-progress { font-size: .9rem; color: var(--green-700); }
+.figma-runner .test-nav { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: .45rem; }
+.figma-runner .test-nav-btn { width: 100%; height: auto; aspect-ratio: 1; border-radius: 6px; border-color: var(--border); color: var(--ink); font-size: .9rem; }
+.figma-runner :is(.test-nav-btn,.test-dot).is-answered { background: var(--mint); border-color: var(--mint); }
+.figma-runner :is(.test-nav-btn,.test-dot).is-current { background: var(--forest-900); color: white; border-color: var(--forest-900); }
+.figma-runner :is(.test-nav-btn,.test-dot).is-review { border-color: var(--red-700); box-shadow: inset 0 0 0 1px var(--red-700); }
+.figma-runner .test-legend { gap: .4rem .8rem; font-size: .85rem; color: var(--muted); }
+.figma-mark-review { float: right; position: relative; z-index: 1; margin-left: .65rem; }
+.figma-runner .test-review { min-height: 42px; margin: 0; padding: .5rem .75rem; border: 1px solid var(--border); border-radius: 6px; background: white; color: var(--ink); font-size: .875rem; letter-spacing: 0; }
+.figma-runner .test-review[aria-pressed="true"] { border-color: var(--red-700); color: var(--red-700); }
+.figma-runner .test-question-legend { margin-bottom: 1.15rem; color: var(--ink); font-size: clamp(1.35rem, 3vw, 2rem); font-weight: 600; letter-spacing: -.035em; }
+.figma-runner .test-question { width: 100%; }
+.figma-runner .test-document { padding: 1.4rem 1.65rem; margin: 0 0 1.25rem; border: 0; border-radius: 12px; background: var(--tint); color: var(--ink); }
+.figma-runner .test-prompt { margin-top: 1.15rem; text-align: left; color: var(--ink); font-size: 1.15rem; font-weight: 600; }
+.figma-runner .test-options { max-width: none; gap: .75rem; }
+.figma-runner .test-option { position: relative; min-height: 56px; border-color: var(--border); border-radius: 12px; color: var(--ink); font-size: 1rem; }
+.figma-runner .test-option input { position: absolute; opacity: 0; }
+.figma-runner .test-option:has(input:focus-visible) { outline: 3px solid var(--green-700); outline-offset: 2px; }
+.figma-runner .test-option-key { width: 30px; height: 30px; border-radius: 6px; background: var(--tint); color: var(--ink); }
+.figma-runner .test-player { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: .75rem 1rem; min-height: 112px; margin: 0 0 1rem; padding: 1.3rem; border-radius: 12px; background: var(--forest-900); }
+.figma-runner .test-play { font-size: 1.1rem; letter-spacing: 0; text-transform: none; white-space: normal; text-align: left; }
+.figma-runner .test-play-icon { width: 2.7rem; height: 2.7rem; flex: none; border: 0; border-radius: 50%; background: var(--mint); clip-path: none; display: grid; place-items: center; }
+.figma-runner .test-play-icon::after { content: ""; width: .88rem; height: .88rem; background: var(--forest-900); clip-path: polygon(8% 0,100% 50%,8% 100%); }
+.figma-runner .test-play.is-playing .test-play-icon::after { clip-path: none; }
+.figma-runner .test-wave { grid-row: 2; grid-column: 1/-1; width: 65%; height: 20px; background: repeating-linear-gradient(90deg,#2a5e58 0 3px,transparent 3px 7px); }
+.figma-runner .test-player-note { max-width: 14rem; color: #b4cfc8; font-size: .875rem; }
+.figma-runner .test-player.is-fallback .test-player-note { grid-column: 1/-1; max-width: none; }
+.figma-runner .test-recording { width: 100%; margin-block: .25rem .75rem; }
+.figma-runner .test-footer { justify-content: space-between; padding-top: 0; border: 0; }
+.figma-runner :is(.test-step,.test-finish) { min-height: 52px; padding: .7rem 1.35rem; border-radius: 6px; font-size: 1rem; font-weight: 600; }
+.figma-runner .test-step { border-color: var(--ink); color: var(--ink); }
+.figma-runner :is(.test-finish,[data-next]:not(:disabled)) { background: var(--green-700); color: white; border-color: var(--green-700); }
+.figma-runner .test-finish-secondary { width: 100%; margin-top: 1rem; border: 1px solid var(--ink); background: white; color: var(--ink); }
+.figma-runner .test-finish-secondary:hover { background: var(--tint); }
+.figma-test-note { margin-top: .9rem; font-size: .9rem; }
+.figma-runner .test-status { min-height: 1.55em; }
+.figma-test-intro { max-width: 800px; margin: 2rem auto 4.5rem; }
+.figma-test-intro .eyebrow { background: var(--forest-900); border-radius: 5px; color: white; }
+.figma-test-intro > p { margin-top: .7rem; }
+.figma-test-intro .member-metrics { margin-block: 2rem; }
+.figma-test-intro .member-mini { padding: 1rem; background: var(--tint); border: none; }
+.figma-test-intro .member-mini strong { font-size: clamp(1.7rem, 4vw, 3rem); line-height: 1; }
+.figma-test-intro article { margin-block: 1.45rem; padding: 1.4rem; border: 1px solid var(--border); border-radius: 12px; }
+.figma-test-intro ul { margin-top: .8rem; padding-left: 1.3rem; list-style: disc; }
+
+@media (max-width: 950px) {
+    .figma-member .member-test-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+    .figma-member-bar { gap: 1.1rem; }
+    .figma-member-plan-label { display: none; }
+    .figma-account .auth-grid { min-height: 0; }
+    .account-illustration { padding-inline-start: 1.5rem; }
+    .figma-price-policies { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 760px) {
+    .figma-compact-header .container, .figma-member-bar { min-height: 72px; }
+    .figma-compact-header img { width: 142px; }
+    .site-ui.figma-account .auth-section { background: white; }
+    .figma-account .auth-grid { display: block; }
+    .figma-account .auth-card { margin: 0 auto; width: min(100%,480px); padding: 2rem 0 3rem; }
+    .account-illustration { display: none; }
+    .payment-status-grid, .figma-checkout .co-layout, .figma-member .co-layout { grid-template-columns: minmax(0, 1fr); }
+    :is(.figma-checkout,.figma-member) :is(.co-summary,.co-pay) { grid-column: 1; grid-row: auto; }
+    .figma-member .member-main { padding-bottom: 6rem; }
+    .figma-member-nav { position: fixed; z-index: 8; inset: auto 0 0; display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 0; padding: .3rem .4rem max(.3rem, env(safe-area-inset-bottom)); border-top: 1px solid var(--border); background: white; }
+    .figma-member-nav > a { flex-direction: column; justify-content: center; min-height: 48px; gap: .2rem; }
+    .figma-member-nav :is(.icon,.figma-nav-short) { display: block; }
+    .figma-member-nav .figma-nav-short { font-size: .77rem; }
+    .figma-member-nav .figma-nav-long, .figma-member-nav a[aria-current]::after { display: none; }
+    .figma-member .member-test-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: .75rem; }
+    .dashboard-priority { grid-template-columns: minmax(0,1fr); gap: .8rem; }
+    .figma-member .dashboard-priority :is(.dashboard-resume,.member-plan-summary) { min-height: auto; padding: 1.25rem; }
+    .figma-runner .test-card { grid-template-columns: minmax(0,1fr); gap: 1.55rem; }
+    .figma-runner .test-form { grid-column: 1; grid-row: 1; }
+    .figma-runner .test-toolbar { grid-column: 1; grid-row: 2; }
+    .figma-test-heading { gap: .7rem; }
+    .figma-test-heading .test-timer { flex-basis: auto; }
+    .figma-test-heading .text-link { font-size: .83rem; }
+    .figma-runner .test-player { grid-template-columns: minmax(0,1fr); }
+    .figma-runner .test-player-note { max-width: none; text-align: left; }
+    .figma-runner .test-wave { grid-row: 3; }
+    .figma-runner .test-footer > button { flex-basis: 0; }
+}
+@media (max-width: 430px) {
+    .figma-price-jumps, .figma-price-policies { grid-template-columns: minmax(0,1fr); gap: .65rem; }
+    .figma-test-heading .test-timer { padding-inline: .35rem; }
+    .figma-runner .test-wrap { width: calc(100% - 32px); }
+}
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    ::view-transition-group(*) { animation-duration: .01ms; }
+    :where(.site-ui,.member-body,.admin-body) button { transition: none; }
+}
+
+
+.figma-runner [hidden] { display: none !important; }
+.figma-finish-dialog { inset: 0; width: min(560px, calc(100% - 36px)); margin: auto; padding: 2rem; border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--figma-card-shadow); }
+.figma-finish-dialog::backdrop { background: rgb(4 63 58 / 48%); }
+.figma-finish-dialog h2 { margin-bottom: 1rem; }
+.figma-first-unanswered { display: block; margin-top: .7rem; font-size: .9rem; text-align: left; }
+.design-hero-circle { border: 0;  }
+.design-hero .design-candidate-front { z-index: 1; }
+.design-hero .design-float { z-index: 2; }
+.design-programs button { display: flex; align-items: center; justify-content: space-between; gap: .5rem; width: 100%; color: inherit; text-align: left; }
+.design-programs button > span:first-child { min-width: 0; }
+.design-programs button small { display: block; }
+.design-chart li.is-highlighted i { background: white; }
+
+/* Page headings use the Figma H2 token even where the heading is the document h1. */
+:is(.figma-account,.figma-checkout,.figma-payment,.figma-member) h1 { font-size: clamp(2rem, 4vw, 2.75rem); font-weight: 600; line-height: 1.1; letter-spacing: -.045em; }
+:is(.figma-checkout,.figma-member) .co-account { grid-template-columns: minmax(0,1fr); }
+:is(.figma-checkout,.figma-member) .co-account p { font-size: 1.0625rem; }
+:is(.figma-checkout,.figma-member) .co-account-actions .co-btn { flex: 0 1 auto; }
+.figma-runner .test-finish-secondary { background: white; color: var(--ink); border-color: var(--ink); }
+.figma-runner .test-finish-secondary:hover { background: var(--tint); }
+.design-hero-right > .design-float { position: relative; }
+.design-hero .design-writing img { flex: 0 0 32px; width: 32px; height: 32px; padding: .25rem; background: var(--tint); border-radius: 50%; }
+.design-hero .design-play img { width: 100%; padding: .65rem; }
+.design-hero .design-play { padding: 0; }
+@media (max-width: 760px) {
+    :is(.figma-checkout,.figma-member) .co-account-actions .co-btn { flex: 1 1 100%; }
+}
+
+.design-programs .design-program-level { color: var(--mint); white-space: nowrap; }
+.design-programs .is-highlighted .design-program-level { color: var(--ink); }
+.design-chart li[data-nclc-level] { color: #b4cfc8; }
+.design-chart li[data-nclc-level] i { background: #2a5e58; transition: background-color .25s ease; }
+.design-chart li[data-nclc-level].is-reached { color: white; }
+.design-chart li[data-nclc-level].is-reached i { background: var(--mint); }
+.design-chart li[data-nclc-level].is-highlighted i { background: white; }
+.figma-member .result-score-card .result-big { line-height: 1; }
+@media (prefers-reduced-motion: no-preference) {
+    .account-demo .design-wave i { animation: figma-wave-rise .26s cubic-bezier(.45,1.45,.8,1) calc(.8s + var(--motion-index) * .08s) backwards; }
+}
+.design-hero { overflow: hidden; }
+.design-hero-right { z-index: 3; }
+.design-hero-right > .design-float { isolation: isolate; }
+.figma-runner:has(.figma-test-heading:not([hidden])) .figma-compact-header { display: none; }
+.figma-test-heading { position: relative; border-bottom-color: transparent; }
+.figma-test-heading::after { content: ""; position: absolute; inset: auto 0 -3px; height: 3px; background: linear-gradient(to right,var(--green-700) var(--test-progress,0%),var(--border) var(--test-progress,0%)); }
+.figma-runner .figma-mark-review { float: none; position: absolute; top: 0; right: 0; }
+.figma-runner .test-question-legend { padding-right: 9.75rem; min-height: 42px; }
+.figma-member .result-hero { align-items: stretch; grid-template-columns: repeat(2,minmax(0,1fr)); }
+.figma-member .result-hero .result-bands { margin: 0; background: white; }
+.figma-member .result-extra-metrics { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,200px),1fr)); gap: 1rem; margin-block: 1.5rem; }
+@media (max-width: 760px) { .figma-member .result-hero { grid-template-columns: minmax(0,1fr); } }

@@ -1,34 +1,52 @@
-@php($plans = $plans ?? [])
+@php
+    $plans = $plans ?? [];
+    $isFormation = $isFormation ?? true;
+@endphp
 
-<div class="fp-grid">
+<div class="fp-grid {{ count($plans) === 4 ? 'fp-grid-four' : '' }}">
     @forelse ($plans as $plan)
-        @php([$whole, $cents] = array_pad(explode(',', $plan['price']), 2, '00'))
+        @php($features = $plan['features'] ?? [])
         <article class="fp-card {{ $plan['popular'] ? 'is-popular' : '' }}">
-            @if ($plan['popular'])
-                <span class="fp-badge">LE PLUS POPULAIRE</span>
-            @endif
-            <p class="fp-kicker">Formation individuelle avec un professeur</p>
-            <h3 class="fp-name">{{ $plan['name'] }}</h3>
-            <p class="fp-price" aria-label="{{ $plan['price'] }} dollars canadiens">
-                <span aria-hidden="true">$</span><strong aria-hidden="true">{{ $whole }}</strong><span aria-hidden="true">,{{ $cents }}</span>
-                <small>CAD</small>
-            </p>
-            @if (! empty($plan['description']))
+            <header>
+                <h3 class="fp-name">{{ $plan['name'] }}</h3>
+                @if ($plan['popular'])<span class="fp-badge">Le plus populaire</span>@endif
+            </header>
+            <p class="fp-kicker">{{ $isFormation ? 'Cours particuliers avec un professeur' : $plan['access_duration'] }}</p>
+            <p class="fp-price" aria-label="{{ $plan['price'] }} dollars canadiens">{{ $plan['price'] }} $</p>
+            @if ($plan['description'])
                 <p class="fp-description">{{ $plan['description'] }}</p>
             @endif
-            <ul class="fp-meta" aria-label="Détails du forfait">
-                <li><span class="icon icon-calendar-check" aria-hidden="true"></span><strong>{{ $plan['lessons_count'] ?? 0 }} cours particuliers</strong></li>
-                <li><span class="icon icon-clock" aria-hidden="true"></span>{{ $plan['lesson_minutes'] ?? 60 }} minutes par cours</li>
-                <li><span class="icon icon-calendar-days" aria-hidden="true"></span>Valable {{ $plan['duration_days'] ?? 30 }} jours</li>
-            </ul>
-            <ul class="fp-features" role="list">
-                @foreach ($plan['features'] ?? [] as $feature)
-                    <li><span class="icon icon-check" aria-hidden="true"></span>{{ $feature }}</li>
-                @endforeach
-            </ul>
-            <a class="fp-cta" href="{{ route('forfait', $plan['slug']) }}">Choisir ce forfait <span class="icon icon-arrow-right" aria-hidden="true"></span></a>
+            @if ($isFormation)
+                <ul class="fp-meta" aria-label="Détails du forfait">
+                    @if ($plan['lessons_count'])
+                        <li aria-label="{{ $plan['lessons_count'] }} cours particuliers"><strong>{{ $plan['lessons_count'] }}</strong><span>cours</span></li>
+                    @endif
+                    @if ($plan['lesson_minutes'])
+                        <li aria-label="{{ $plan['lesson_minutes'] }} minutes par cours"><strong>{{ $plan['lesson_minutes'] }}</strong><span>min par cours</span></li>
+                    @endif
+                    <li><strong>{{ $plan['duration_days'] ?: '∞' }}</strong><span>{{ $plan['duration_days'] ? 'jours d’accès' : 'accès illimité' }}</span></li>
+                </ul>
+            @endif
+            <a class="fp-cta" href="{{ route('forfait', $plan['slug']) }}">Choisir ce forfait</a>
+            @if ($features)
+                <ul class="fp-features" role="list">
+                    @foreach (array_slice($features, 0, 5) as $feature)
+                        <li><span class="icon icon-check" aria-hidden="true"></span>{{ $feature }}</li>
+                    @endforeach
+                </ul>
+                @if (count($features) > 5)
+                    <details class="fp-more">
+                        <summary>Voir les {{ count($features) }} points inclus</summary>
+                        <ul class="fp-features" role="list">
+                            @foreach (array_slice($features, 5) as $feature)
+                                <li><span class="icon icon-check" aria-hidden="true"></span>{{ $feature }}</li>
+                            @endforeach
+                        </ul>
+                    </details>
+                @endif
+            @endif
         </article>
     @empty
-        <p class="fp-empty">Les forfaits de formation seront bientôt disponibles.</p>
+        <p class="fp-empty">Les forfaits seront bientôt disponibles.</p>
     @endforelse
 </div>

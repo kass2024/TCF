@@ -9,6 +9,9 @@
 @import "./member.css";
 @import "./results.css";
 @import "./formation.css";
+@import "./design.css";
+@import "./figma.css";
+@import "./figma-motion.css";
 
 @font-face {
     font-family: Montserrat;
@@ -28,21 +31,21 @@
 
 :root {
     color-scheme: light;
-    --forest-950: #043b2e;
-    --forest-900: #064e3b;
-    --forest-800: #065f46;
-    --forest-700: #047857;
-    --green-700: #047857;
-    --green-600: #059669;
-    --green-500: #10b981;
-    --green-400: #34d399;
-    --mint: #d1fae5;
-    --sky: #ecfdf5;
-    --tint: #f8fafc;
-    --ink: #0f172a;
-    --ink-2: #1e293b;
-    --muted: #475569;
-    --border: #e2e8f0;
+    --forest-950: #032e2b;
+    --forest-900: #033f3a;
+    --forest-800: #07564e;
+    --forest-700: #006452;
+    --green-700: #00735f;
+    --green-600: #087f69;
+    --green-500: #138c72;
+    --green-400: #8edfbf;
+    --mint: #8edfbf;
+    --sky: #e2f4ec;
+    --tint: #eff4f2;
+    --ink: #0c2a28;
+    --ink-2: #284642;
+    --muted: #536c68;
+    --border: #d9e3df;
     --white: #fff;
     --red: #dc2626;
     --red-700: #b91c1c;
@@ -53,8 +56,8 @@
     --shadow-lg: 0 30px 60px -28px rgb(15 23 42 / 28%);
     --radius: 16px;
     --radius-lg: 24px;
-    --font-display: Montserrat, system-ui, sans-serif;
-    --font-body: Roboto, system-ui, sans-serif;
+    --font-display: Inter, system-ui, sans-serif;
+    --font-body: Inter, system-ui, sans-serif;
     font-family: var(--font-body);
 }
 
@@ -115,27 +118,6 @@ section[id] { scroll-margin-top: 100px; }
 
 .faq-item summary { display: flex; align-items: center; cursor: pointer; list-style: none; }
 .faq-item summary::-webkit-details-marker { display: none; }
-
-/* ---------- Page transitions ----------
-   Cross-document view transitions: the header stays put while the page
-   content fades and lifts into place after a menu click. Browsers without
-   support simply navigate normally. */
-@view-transition { navigation: auto; }
-
-.site-header { view-transition-name: site-header; }
-.utility-bar { view-transition-name: site-topbar; }
-
-::view-transition-old(root) { animation: page-leave .18s ease both; }
-::view-transition-new(root) { animation: page-enter .32s cubic-bezier(.22, .8, .3, 1) both; }
-::view-transition-old(site-header), ::view-transition-new(site-header),
-::view-transition-old(site-topbar), ::view-transition-new(site-topbar) { animation: none; }
-
-@keyframes page-leave { to { opacity: 0; transform: translateY(-6px); } }
-@keyframes page-enter { from { opacity: 0; transform: translateY(10px); } }
-
-@media (prefers-reduced-motion: reduce) {
-    ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
-}
 
 /* ---------- Buttons ---------- */
 .button, .text-link { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; }

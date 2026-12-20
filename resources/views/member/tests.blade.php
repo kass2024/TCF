@@ -3,10 +3,18 @@
 @section('content')
     <header class="member-heading">
         <div>
-            <h1>Banque de tests</h1>
+            <h1>Tests d’entraînement</h1>
             <p>{{ number_format($testCount, 0, ',', ' ') }} {{ $testCount === 1 ? 'série' : 'séries' }} · {{ number_format($questionCount, 0, ',', ' ') }} {{ $questionCount === 1 ? 'question' : 'questions' }} {{ $questionCount === 1 ? 'disponible' : 'disponibles' }}</p>
         </div>
     </header>
+    <nav class="bank-skill-tabs" aria-label="Choisir une épreuve">
+        <a href="{{ route('member.tests', array_filter(['q' => $search])) }}" @if (! isset($skillLabels[$skill])) aria-current="page" @endif>Toutes les épreuves</a>
+        @foreach (['listening', 'reading'] as $key)
+            @if (isset($skillLabels[$key]))
+                <a href="{{ route('member.tests', array_filter(['skill' => $key, 'q' => $search])) }}" @if ($skill === $key) aria-current="page" @endif>{{ $skillLabels[$key] }}</a>
+            @endif
+        @endforeach
+    </nav>
     @unless ($enrollment)
         <p class="member-pending">Un forfait actif est nécessaire pour commencer. <a class="text-link" href="{{ route('member.plans') }}">Voir les forfaits</a></p>
     @endunless

@@ -20,7 +20,7 @@
             <aside class="adm-sidebar" id="adm-sidebar" aria-label="Menu d’administration">
                 <div class="adm-sidebar-head">
                     <a class="adm-logo" href="{{ route('admin.dashboard') }}" aria-label="Tableau de bord">
-                        <img src="{{ asset('media/logo-reussir-white.png') }}" alt="Réussir TCF-TEF Canada" width="900" height="300">
+                        <img src="{{ asset('media/design/figma-logo.webp') }}" alt="Réussir TCF-TEF Canada" width="520" height="164">
                     </a>
                     <button class="adm-icon-btn adm-sidebar-close" type="button" aria-label="Fermer le menu" data-adm-close>
                         <span class="icon icon-x" aria-hidden="true"></span>

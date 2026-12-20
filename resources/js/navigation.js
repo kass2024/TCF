@@ -105,7 +105,7 @@ if (drawer && openButton) {
         else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
     });
 
-    window.matchMedia('(min-width: 1180px)').addEventListener('change', (mq) => {
+    window.matchMedia('(min-width: 960px)').addEventListener('change', (mq) => {
         if (mq.matches && drawer.classList.contains('is-open')) closeDrawer(false);
     });
 }

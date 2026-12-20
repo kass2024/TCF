@@ -8,6 +8,7 @@
         $fmtDuration = fn (int $seconds) => sprintf('%02d:%02d', intdiv($seconds, 60), $seconds % 60);
         $date = $attempt->completedAt()?->translatedFormat('j F Y, H:i') ?? '';
         $questions = collect($r['questions']);
+        $firstError = $questions->firstWhere('is_correct', false);
     @endphp
 
     <div class="result-page">
@@ -23,7 +24,12 @@
                     @endif
                 </div>
             </div>
-            <a class="button button-outline" href="{{ route('member.results') }}">Retour aux résultats</a>
+            <div class="button-row">
+                @if ($firstError)
+                    <a class="button" href="#question-{{ $firstError['position'] }}">Revoir mes erreurs</a>
+                @endif
+                <a class="button button-outline" href="{{ route('member.results') }}">Retour aux résultats</a>
+            </div>
         </header>
 
         @if ($r['is_pending'])
@@ -49,18 +55,31 @@
         @else
             <section class="result-hero" aria-label="Score">
                 <div class="result-score-card">
-                    <p class="result-kicker">Score {{ $r['section'] }}</p>
-                    <p class="result-big">{{ $r['score'] }} <small>/ {{ $r['total'] }}</small></p>
-                    <p>{{ $r['section_label'] }} — {{ $r['test']['title'] ?? '' }}</p>
+                    <p class="result-big">{{ is_numeric($r['nclc']) ? 'NCLC '.$r['nclc'] : $r['nclc'] }}</p>
+                    <p>{{ $r['score'] }} / {{ $r['total'] }} points @if (! $r['is_expression']) · {{ $r['correct_count'] ?? 0 }} bonnes réponses sur {{ $questions->count() }}@endif</p>
                     <div class="result-badges">
                         <span class="result-badge"><strong>CECR {{ $r['cefr'] }}</strong></span>
-                        <span class="result-badge"><strong>NCLC {{ $r['nclc'] }}</strong></span>
                         <span class="result-badge {{ $r['target_nclc_met'] ? 'is-good' : 'is-bad' }}">
                             Objectif NCLC {{ $r['target_nclc'] }} : {{ $r['target_nclc_met'] ? '✅' : '❌' }}
                         </span>
                     </div>
                 </div>
-                <div class="result-side">
+                @if (! $r['is_expression'] && ! empty($r['bands']))
+                <section class="result-bands">
+                    <h2>Par niveau de difficulté</h2>
+                    @foreach ($r['bands'] as $band)
+                        <div class="band-row">
+                            <span class="band-label">{{ $band['level'] }} · {{ $band['correct'] }}/{{ $band['total'] }}</span>
+                            <span class="band-track" aria-hidden="true">
+                                <span class="band-fill" style="width: {{ $band['total'] ? round($band['correct'] / $band['total'] * 100) : 0 }}%"></span>
+                            </span>
+                            <span class="band-points">{{ $band['points'] }}/{{ $band['max_points'] }} pts</span>
+                        </div>
+                    @endforeach
+                </section>
+                @endif
+            </section>
+            <div class="result-side result-extra-metrics">
                     @if (! $r['is_expression'])
                         <div class="result-mini">
                             <span><span class="icon icon-circle-check" aria-hidden="true"></span>Bonnes réponses</span>
@@ -89,8 +108,7 @@
                             @endif
                         </div>
                     @endif
-                </div>
-            </section>
+            </div>
 
             @if ($r['is_expression'])
                 <section class="result-bands">
@@ -105,19 +123,6 @@
                         <p>Note finale : {{ $r['score'] }} / {{ $r['total'] }}.</p>
                     @endif
                     <p class="result-disclaimer">Source de correction : {{ $r['grading_source'] === 'ai_rubric' ? 'rubrique IA' : 'correcteur humain' }}.</p>
-                </section>
-            @elseif (! empty($r['bands']))
-                <section class="result-bands">
-                    <h2>Répartition par niveau</h2>
-                    @foreach ($r['bands'] as $band)
-                        <div class="band-row">
-                            <span class="band-label">{{ $band['level'] }} · {{ $band['correct'] }}/{{ $band['total'] }}</span>
-                            <span class="band-track" aria-hidden="true">
-                                <span class="band-fill" style="width: {{ $band['total'] ? round($band['correct'] / $band['total'] * 100) : 0 }}%"></span>
-                            </span>
-                            <span class="band-points">{{ $band['points'] }}/{{ $band['max_points'] }} pts</span>
-                        </div>
-                    @endforeach
                 </section>
             @endif
 

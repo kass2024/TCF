@@ -38,6 +38,12 @@ if (runner) {
     const next = form.querySelector('[data-next]');
     const review = runner.querySelector('[data-review]');
     const restart = runner.querySelector('[data-restart]');
+    const intro = runner.querySelector('[data-test-intro]');
+    const heading = runner.querySelector('[data-test-heading]');
+    const startButton = runner.querySelector('[data-test-start]');
+    const flag = runner.querySelector('[data-test-flag]');
+    const finishDialog = runner.querySelector('[data-finish-dialog]');
+    const marked = new Set();
     const csrf = document.querySelector('meta[name="csrf-token"]')?.content ?? '';
 
     let attempt = null;
@@ -86,11 +92,18 @@ if (runner) {
 
     const refresh = () => {
         const progress = runner.querySelector('[data-progress]');
+        const count = answeredCount();
+        heading?.style.setProperty('--test-progress', questions.length ? (count / questions.length * 100) + '%' : '0%');
         if (progress) {
-            progress.textContent = `${answeredCount()} / ${questions.length} répondues`;
+            progress.textContent = `${count} / ${questions.length} répondues`;
         }
 
+        const position = runner.querySelector('[data-test-position]');
+        if (position) position.textContent = `Question ${current + 1} sur ${questions.length}`;
+        flag?.setAttribute('aria-pressed', String(marked.has(current)));
+
         navButtons.forEach((button, index) => {
+            button.classList.toggle('is-review', marked.has(index));
             button.classList.toggle('is-answered', Boolean(questions[index].querySelector('input:checked')));
             button.classList.toggle('is-current', index === current);
             button.setAttribute('aria-current', index === current ? 'true' : 'false');
@@ -348,6 +361,8 @@ if (runner) {
         finished = true;
         stopClock();
         card.hidden = true;
+        if (heading) heading.hidden = true;
+        if (finishDialog?.open) finishDialog.close();
         results.hidden = false;
 
         renderSummary(payload);
@@ -482,14 +497,29 @@ if (runner) {
         show(missing);
     });
 
+    flag?.addEventListener('click', () => {
+        if (marked.has(current)) marked.delete(current);
+        else marked.add(current);
+        refresh();
+    });
+
+    runner.querySelector('[data-test-confirm]')?.addEventListener('click', () => {
+        runner.querySelector('[data-finish-summary]').textContent =
+            `${answeredCount()} réponses sur ${questions.length}. Les questions sans réponse sont comptées comme incorrectes.`;
+        finishDialog.showModal();
+    });
+
     form.addEventListener('submit', (event) => {
         event.preventDefault();
+        if (finishDialog?.open) finishDialog.close();
         finish();
     });
 
     restart.addEventListener('click', async () => {
         results.hidden = true;
         card.hidden = false;
+        if (heading) heading.hidden = false;
+        marked.clear();
         form.reset();
         form.querySelectorAll('audio').forEach((audio) => { audio.currentTime = 0; });
         form.querySelectorAll('[data-play]').forEach(resetPlayer);
@@ -559,7 +589,14 @@ if (runner) {
         synthesis.speak(utterance);
     });
 
-    preloadAudio(0, 'auto');
-    preloadAudio(1, 'auto');
-    start();
+    if (startButton) {
+        startButton.addEventListener('click', () => {
+            intro.hidden = true;
+            heading.hidden = false;
+            card.hidden = false;
+            start();
+        }, { once: true });
+    } else {
+        start();
+    }
 }

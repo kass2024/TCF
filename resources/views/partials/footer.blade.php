@@ -1,42 +1,37 @@
-<footer class="site-footer">
+<footer class="site-footer design-footer">
     <div class="container footer-grid">
         <div class="footer-brand">
-            <img class="footer-logo" src="{{ asset('media/logo-reussir-white.png') }}" alt="Réussir TCF-TEF Canada" width="900" height="300" loading="lazy">
-            <p>Plateforme de préparation au TCF Canada avec des tests, des sujets récents et des formations.</p>
-            <a href="{{ route('page', 'contactez-nous') }}#coordonnees">{{ config('tcf.phone') }}</a>
+            <a class="design-footer-logo" href="{{ route('home') }}" aria-label="Réussir TCF Canada, accueil">
+                <img src="{{ asset('media/design/figma-logo.webp') }}" alt="Réussir TCF-TEF Canada" width="520" height="164" loading="lazy">
+            </a>
+            <a href="tel:{{ config('tcf.phone') }}">{{ config('tcf.phone') }}</a>
             <a href="mailto:{{ config('tcf.email') }}">{{ config('tcf.email') }}</a>
             <p class="footer-location">{{ config('tcf.location') }}</p>
-            <div class="footer-social" aria-label="Réseaux sociaux">
-                @include('partials.social-links')
-            </div>
         </div>
         <div>
             <h2>Les pages</h2>
             <ul>
-                @foreach (['page-formation', 'consultation-tcf-canada', 'blog', 'centres-dexamen', 'a-propos-packs-nabil', 'faq', 'contactez-nous'] as $link)
-                    <li><a href="{{ route('page', $link) }}">{{ config('tcf.pages.'.$link.'.title') }}</a></li>
+                @foreach (['page-formation', 'consultation-tcf-canada', 'centres-dexamen', 'blog', 'faq', 'contactez-nous'] as $page)
+                    <li><a href="{{ route('page', $page) }}">{{ config('tcf.pages.'.$page.'.title') }}</a></li>
                 @endforeach
             </ul>
         </div>
         <div>
-            <h2>Les méthodologies</h2>
+            <h2>Méthodologies</h2>
             <ul>
-                @foreach (config('tcf.skills') as $item)
-                    <li><a href="{{ route('page', $item['method'] ?? $item['path']) }}">{{ $item['title'] }}</a></li>
+                @foreach (config('tcf.skills') as $skill)
+                    <li><a href="{{ route('page', $skill['method'] ?? $skill['path']) }}">{{ $skill['title'] }}</a></li>
                 @endforeach
             </ul>
         </div>
         <div>
             <h2>Informations</h2>
             <ul>
-                @foreach (['politique-de-retour', 'politique-de-confidentialite', 'mentions-legales-et-cgu'] as $link)
-                    <li><a href="{{ route('page', $link) }}">{{ config('tcf.pages.'.$link.'.title') }}</a></li>
+                @foreach (['politique-de-retour', 'politique-de-confidentialite', 'mentions-legales-et-cgu'] as $page)
+                    <li><a href="{{ route('page', $page) }}">{{ config('tcf.pages.'.$page.'.title') }}</a></li>
                 @endforeach
             </ul>
-            <img class="payments" src="{{ asset('media/paiement.png') }}" alt="Modes de paiement acceptés" width="85" height="77" loading="lazy">
         </div>
     </div>
-    <div class="copyright">
-        <div class="container">Réussir TCF Canada LTD. © {{ now()->year }} · Tous droits réservés · <a href="{{ asset('licenses/photos.txt') }}">Crédits photo</a></div>
-    </div>
+    <div class="container design-copyright">Réussir TCF Canada LTD. © {{ now()->year }}. Tous droits réservés.</div>
 </footer>
