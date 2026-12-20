@@ -2,9 +2,9 @@
 
 @section('content')
     @php
-        $groupIcons = ['formations' => 'graduation-cap', 'entrainement' => 'clipboard-check', 'simulateur' => 'sparkles'];
-        $groupHints = ['formations' => 'Séances avec un formateur', 'entrainement' => 'Tests CE / CO en ligne', 'simulateur' => 'Expression écrite et orale'];
-        $grouped = $plans->groupBy('group_key');
+        $groupIcons = ['formations' => 'graduation-cap', 'entrainement' => 'clipboard-check'];
+        $groupHints = ['formations' => 'Séances avec un formateur', 'entrainement' => 'Tests CE / CO et expression écrite et orale'];
+        $grouped = $plans->groupBy(fn ($plan) => $plan->group_key === 'simulateur' ? 'entrainement' : $plan->group_key);
         $activePlans = $plans->where('active', true)->count();
         $totalSales = $plans->sum('sales_count');
         $minPrice = $plans->min('price_cents');

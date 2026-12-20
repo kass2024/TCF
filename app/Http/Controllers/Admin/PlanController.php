@@ -19,7 +19,7 @@ class PlanController
                     ->whereNotNull('payment_provider')->whereIn('payment_status', ['paid', 'partially_refunded']),
                 'enrollments as active_count' => fn ($enrollments) => $enrollments->active(),
             ])->orderBy('sort')->orderBy('id')->get(),
-            'groupLabels' => ['formations' => 'Formation', 'entrainement' => 'Entraînement', 'simulateur' => 'Simulateur'],
+            'groupLabels' => ['formations' => 'Formation', 'entrainement' => 'Entraînement et Simulateur', 'simulateur' => 'Entraînement et Simulateur'],
         ]);
     }
 
@@ -34,7 +34,7 @@ class PlanController
         return view('admin.plans.edit', [
             'title' => 'Modifier le forfait',
             'plan' => $plan,
-            'groupLabels' => ['formations' => 'Formation', 'entrainement' => 'Entraînement', 'simulateur' => 'Simulateur'],
+            'groupLabels' => ['formations' => 'Formation', 'entrainement' => 'Entraînement et Simulateur', 'simulateur' => 'Entraînement et Simulateur'],
         ]);
     }
 

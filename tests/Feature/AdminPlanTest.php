@@ -32,7 +32,8 @@ class AdminPlanTest extends TestCase
 
         $this->actingAs(User::factory()->admin()->create())
             ->get(route('admin.plans.index'))->assertOk()
-            ->assertSee('Forfaits')->assertSee('Essentiel')->assertSee('Silver')->assertSee('Bronze Plus');
+            ->assertSee('Forfaits')->assertSee('Essentiel')->assertSee('Silver')->assertSee('Bronze Plus')
+            ->assertSee('Entraînement et Simulateur')->assertSee('6 forfaits');
 
         $this->get(route('admin.plans.edit', $training))->assertOk()->assertSee('99,99')
             ->assertSee('name="duration_days"', false)->assertSee('value="15"', false);
