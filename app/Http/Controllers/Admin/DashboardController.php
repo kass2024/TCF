@@ -7,11 +7,12 @@ use App\Models\Enrollment;
 use App\Models\PaymentSetting;
 use App\Models\Test;
 use App\Models\User;
+use App\Services\Analytics\VisitorAnalyticsService;
 use Illuminate\View\View;
 
 class DashboardController
 {
-    public function __invoke(): View
+    public function __invoke(VisitorAnalyticsService $analytics): View
     {
         $confirmedStatuses = ['paid', 'partially_refunded'];
         $recordedPayments = Enrollment::whereNotNull('payment_provider');
@@ -59,6 +60,7 @@ class DashboardController
             'payments' => $recordedPayments->with(['user', 'plan'])->withCount('attempts')->latest()->limit(6)->get(),
             'attempts' => Attempt::with(['user', 'test', 'enrollment.plan'])->latest('started_at')->limit(6)->get(),
             'mopayReceiverSet' => PaymentSetting::mopayReceiver() !== null,
+            'visitorSummary' => $analytics->quickSummary(),
         ]);
     }
 }

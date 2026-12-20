@@ -25,6 +25,10 @@ return Application::configure(basePath: dirname(__DIR__))
             $request->user()?->isAdmin() ? 'admin.dashboard' : 'dashboard',
         ));
 
+        $middleware->web(append: [
+            \App\Http\Middleware\TrackVisitor::class,
+        ]);
+
         // Stripe signs its webhooks with HMAC, not with a CSRF token.
         $middleware->validateCsrfTokens(except: ['stripe/webhook']);
     })

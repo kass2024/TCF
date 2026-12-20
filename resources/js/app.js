@@ -89,5 +89,45 @@ for (const toggle of document.querySelectorAll('[data-password-toggle]')) {
     });
 }
 
+const pageviewMeta = document.querySelector('meta[name="visitor-pageview-id"]');
+const durationMeta = document.querySelector('meta[name="analytics-duration-url"]');
+const csrfMeta = document.querySelector('meta[name="csrf-token"]');
+
+if (pageviewMeta && durationMeta && csrfMeta) {
+    const startedAt = Date.now();
+    let maxScroll = 0;
+    let sent = false;
+
+    const updateScroll = () => {
+        const height = document.documentElement.scrollHeight - window.innerHeight;
+        const depth = height > 0 ? Math.round((window.scrollY / height) * 100) : 100;
+        maxScroll = Math.max(maxScroll, Math.max(0, Math.min(100, depth)));
+    };
+
+    const sendDuration = () => {
+        if (sent) return;
+        const duration = Math.min(86400, Math.max(1, Math.round((Date.now() - startedAt) / 1000)));
+        const form = new FormData();
+        form.append('_token', csrfMeta.content);
+        form.append('pageview_id', pageviewMeta.content);
+        form.append('duration', String(duration));
+        form.append('scroll', String(maxScroll));
+        if (navigator.sendBeacon) {
+            sent = navigator.sendBeacon(durationMeta.content, form);
+        }
+        if (!sent) {
+            fetch(durationMeta.content, { method: 'POST', body: form, credentials: 'same-origin', keepalive: true }).catch(() => {});
+            sent = true;
+        }
+    };
+
+    window.addEventListener('scroll', updateScroll, { passive: true });
+    document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'hidden') sendDuration();
+    });
+    window.addEventListener('pagehide', sendDuration);
+    updateScroll();
+}
+
 window.Alpine = Alpine;
 Alpine.start();

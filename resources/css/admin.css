@@ -797,3 +797,33 @@
     .adm-plan-groups { padding: .9rem; }
     .adm-plan-grid { grid-template-columns: 1fr; }
 }
+
+/* ---------- Visitor analytics ---------- */
+.adm-analytics-snapshot { margin-bottom: 1.2rem; }
+.adm-analytics-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, .85fr); gap: 1rem; margin-bottom: 1rem; }
+.adm-analytics-lists { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+.adm-analytics-lists .adm-card:first-child { grid-column: span 1; }
+.adm-analytics-bars { min-height: 170px; }
+.adm-funnel { display: grid; gap: .9rem; }
+.adm-funnel-row { display: grid; grid-template-columns: 10rem 3rem minmax(0, 1fr); align-items: center; gap: .55rem; font-size: .82rem; }
+.adm-funnel-row strong { text-align: right; color: var(--forest-900); }
+.adm-funnel-track { height: 10px; border-radius: 999px; background: #edf3f0; overflow: hidden; }
+.adm-funnel-track span { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #0f7a4f, #34d399); }
+.adm-bar-row { display: grid; grid-template-columns: minmax(5rem, 9rem) minmax(0, 1fr) 2.5rem; align-items: center; gap: .55rem; margin-top: .45rem; font-size: .8rem; }
+.adm-bar-row > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #365246; }
+.adm-bar-row strong { text-align: right; font-variant-numeric: tabular-nums; color: var(--forest-900); }
+.adm-bar-track { height: 9px; border-radius: 999px; background: #edf3f0; overflow: hidden; }
+.adm-bar-track span { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #0891b2, #22a56b); }
+.adm-tech-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.adm-tech-grid h3 { margin: 0 0 .5rem; font-family: var(--font-display); font-size: .9rem; }
+.adm-detail-list { display: grid; gap: .45rem; margin: 0; }
+.adm-detail-list div { display: flex; justify-content: space-between; gap: 1rem; padding: .45rem 0; border-bottom: 1px solid var(--border); font-size: .84rem; }
+.adm-detail-list dt { color: var(--muted); font-weight: 600; }
+.adm-detail-list dd { margin: 0; text-align: right; overflow-wrap: anywhere; color: var(--ink-2); }
+@media (max-width: 1050px) {
+    .adm-analytics-grid, .adm-analytics-lists { grid-template-columns: 1fr; }
+}
+@media (max-width: 620px) {
+    .adm-tech-grid { grid-template-columns: 1fr; }
+    .adm-funnel-row { grid-template-columns: 7rem 2rem minmax(0, 1fr); }
+}

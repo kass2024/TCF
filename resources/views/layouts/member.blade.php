@@ -5,6 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    @if (! empty($visitorPageviewId))
+        <meta name="visitor-pageview-id" content="{{ $visitorPageviewId }}">
+        <meta name="analytics-duration-url" content="{{ route('analytics.duration') }}">
+    @endif
     <title>{{ $title }} | Mon espace TCF Canada</title>
     <link rel="icon" href="{{ asset('media/favicon.png') }}" type="image/png">
     @vite(['resources/css/app.css', 'resources/js/app.js'])

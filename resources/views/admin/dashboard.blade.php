@@ -52,6 +52,22 @@
         </a>
     </div>
 
+    <section class="adm-card adm-analytics-snapshot" aria-labelledby="visitor-snapshot-title" data-reveal>
+        <header class="adm-card-head">
+            <div>
+                <h2 id="visitor-snapshot-title">Visiteurs du site</h2>
+                <p>{{ $visitorSummary['live'] }} en ligne maintenant · source principale : {{ $visitorSummary['top_source'] }} · pays principal : {{ $visitorSummary['top_country'] }}</p>
+            </div>
+            <a class="adm-link" href="{{ route('admin.analytics.index') }}">Ouvrir l’analytique complète <span class="icon icon-arrow-right" aria-hidden="true"></span></a>
+        </header>
+        <div class="adm-kpis adm-kpis-compact">
+            <div class="adm-kpi"><span class="adm-kpi-icon tone-emerald"><span class="icon icon-users-round" aria-hidden="true"></span></span><span class="adm-kpi-label">Visiteurs aujourd’hui</span><strong>{{ $visitorSummary['today'] }}</strong><span class="adm-kpi-foot">{{ $visitorSummary['pageviews_today'] }} pages vues</span></div>
+            <div class="adm-kpi"><span class="adm-kpi-icon tone-forest"><span class="icon icon-activity" aria-hidden="true"></span></span><span class="adm-kpi-label">Visiteurs 7 jours</span><strong>{{ $visitorSummary['week'] }}</strong><span class="adm-kpi-foot">Tous visiteurs, inscrits ou non</span></div>
+            <div class="adm-kpi"><span class="adm-kpi-icon tone-navy"><span class="icon icon-monitor-smartphone" aria-hidden="true"></span></span><span class="adm-kpi-label">En ligne</span><strong>{{ $visitorSummary['live'] }}</strong><span class="adm-kpi-foot">Actifs sur les 5 dernières minutes</span></div>
+            <div class="adm-kpi"><span class="adm-kpi-icon tone-mint"><span class="icon icon-map-pin" aria-hidden="true"></span></span><span class="adm-kpi-label">Pays principal</span><strong style="font-size:1.15rem">{{ $visitorSummary['top_country'] }}</strong><span class="adm-kpi-foot">{{ $visitorSummary['top_source'] }}</span></div>
+        </div>
+    </section>
+
     <div class="adm-grid-main">
         <section class="adm-card" aria-labelledby="activity-title" data-reveal>
             <header class="adm-card-head">

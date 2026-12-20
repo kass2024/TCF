@@ -105,6 +105,9 @@ Route::middleware(['auth', 'single.device'])->prefix('admin/lecons')->name('admi
     Route::post('/{lesson}/reporter', [AdminLessonController::class, 'reschedule'])->name('reschedule');
 });
 
+Route::post('/analytique/duree', [\App\Http\Controllers\AnalyticsBeaconController::class, 'duration'])
+    ->middleware('throttle:120,1')->name('analytics.duration');
+
 Route::post('/stripe/webhook', StripeWebhookController::class)->name('stripe.webhook');
 
 /*
@@ -143,6 +146,8 @@ Route::prefix('api/v1')->name('api.')->middleware(['auth', 'single.device', 'thr
 */
 Route::middleware(['auth', 'single.device', 'admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/', AdminDashboardController::class)->name('dashboard');
+    Route::get('/analytique', [\App\Http\Controllers\Admin\AnalyticsController::class, 'index'])->name('analytics.index');
+    Route::get('/analytique/visiteur/{visitor}', [\App\Http\Controllers\Admin\AnalyticsController::class, 'visitor'])->name('analytics.visitor');
     Route::get('/recherche', AdminSearchController::class)->middleware('throttle:90,1')->name('search');
     Route::get('/reglages', [AdminPaymentController::class, 'settings'])->name('settings');
     Route::post('/deconnexion', [LoginController::class, 'destroy'])->name('logout');

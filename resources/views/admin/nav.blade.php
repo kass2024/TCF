@@ -5,6 +5,7 @@
     $groups = [
         'Pilotage' => [
             ['admin.dashboard', [], 'layout-dashboard', 'Tableau de bord', request()->routeIs('admin.dashboard'), null],
+            ['admin.analytics.index', [], 'activity', 'Analytique', request()->routeIs('admin.analytics.*'), null],
         ],
         'Clients et ventes' => [
             ['admin.customers', [], 'users-round', 'Clients', request()->routeIs('admin.customers'), null],

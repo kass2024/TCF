@@ -32,6 +32,10 @@
     <meta name="twitter:title" content="{{ $fullTitle }}">
     <meta name="twitter:description" content="{{ $metaDescription }}">
     <meta name="twitter:image" content="{{ $metaImage }}">
+    @if (! empty($visitorPageviewId))
+        <meta name="visitor-pageview-id" content="{{ $visitorPageviewId }}">
+        <meta name="analytics-duration-url" content="{{ route('analytics.duration') }}">
+    @endif
     <link rel="icon" href="{{ asset('media/favicon.png') }}" type="image/png">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
