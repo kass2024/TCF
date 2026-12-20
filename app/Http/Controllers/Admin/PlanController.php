@@ -44,6 +44,8 @@ class PlanController
             'name' => ['required', 'string', 'max:255'],
             'duration_days' => ['sometimes', 'required', 'integer', 'between:0,'.Plan::MAX_DURATION_DAYS],
             'price' => ['bail', 'required', 'string', 'regex:/\A[0-9]{1,6}(?:[.,][0-9]{1,2})?\z/'],
+            'description' => ['nullable', 'string', 'max:2000'],
+            'features' => ['nullable'],
         ], [
             'name.required' => 'Saisissez le nom du forfait.',
             'name.string' => 'Saisissez le nom du forfait.',
@@ -70,7 +72,20 @@ class PlanController
             $plan->changeAccessDuration((int) $data['duration_days']);
         }
 
-        $plan->update(['name' => $data['name'], 'price_cents' => $priceCents]);
+        $updates = [
+            'name' => $data['name'],
+            'price_cents' => $priceCents,
+            'description' => $data['description'] ?? $plan->description,
+        ];
+
+        if ($request->has('features')) {
+            $raw = $request->input('features', '');
+            $updates['features'] = is_array($raw)
+                ? array_values(array_filter(array_map('trim', $raw)))
+                : array_values(array_filter(array_map('trim', preg_split('/\R/', (string) $raw) ?: [])));
+        }
+
+        $plan->update($updates);
 
         return redirect()->route('admin.plans.index')->with('status', 'Le forfait a été enregistré.');
     }

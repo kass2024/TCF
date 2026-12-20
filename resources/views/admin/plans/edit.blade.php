@@ -8,6 +8,8 @@
         $durationValue = old('duration_days', $plan->duration_days);
         $currency = strtoupper($plan->currency);
         $category = $groupLabels[$plan->group_key] ?? $plan->group_key;
+        $descriptionValue = old('description', $plan->description);
+        $featuresValue = old('features', implode("\n", $plan->features ?? []));
     @endphp
 
     <div class="adm-page-head">
@@ -60,6 +62,17 @@
                     </div>
                     <p class="adm-help" id="plan-duration-help">0 = accès sans limite de durée. Les accès déjà activés gardent leur échéance.</p>
                 </div>
+
+                <div class="adm-field adm-field-full">
+                    <label for="plan-description">Description</label>
+                    <textarea id="plan-description" name="description" rows="3" maxlength="2000" data-preview="description">{{ is_string($descriptionValue) ? $descriptionValue : '' }}</textarea>
+                </div>
+
+                <div class="adm-field adm-field-full">
+                    <label for="plan-features">Description détaillée / services inclus (une ligne par point)</label>
+                    <textarea id="plan-features" name="features" rows="7" data-preview="features">{{ is_string($featuresValue) ? $featuresValue : '' }}</textarea>
+                    <p class="adm-help">Chaque ligne s’affiche comme un point sur le site, la page de paiement et l’espace client.</p>
+                </div>
             </div>
 
             <div class="adm-form-actions">
@@ -78,13 +91,12 @@
                 @if ($plan->usage_limit)
                     <p class="adm-preview-duration"><span class="icon icon-ticket-check" aria-hidden="true"></span>{{ $plan->usage_limit }} utilisations</p>
                 @endif
-                @if (! empty($plan->features))
-                    <ul>
-                        @foreach (array_slice($plan->features, 0, 4) as $feature)
-                            <li><span class="icon icon-check" aria-hidden="true"></span>{{ $feature }}</li>
-                        @endforeach
-                    </ul>
-                @endif
+                <p class="adm-help" data-preview-out="description">{{ $plan->description }}</p>
+                <ul data-preview-out="features">
+                    @foreach ($plan->features ?? [] as $feature)
+                        <li><span class="icon icon-check" aria-hidden="true"></span>{{ $feature }}</li>
+                    @endforeach
+                </ul>
                 <span class="adm-preview-btn">S’abonner</span>
             </div>
             <p class="adm-help adm-preview-note" data-preview-change hidden><span class="icon icon-info" aria-hidden="true"></span>Modifications non enregistrées</p>

@@ -188,9 +188,17 @@ class AdminPlanTest extends TestCase
             ->assertSee('Forfaits')->assertSee('Essentiel')->assertSee('Silver')->assertSee('Bronze Plus')
             ->assertSee('Entraînement et Simulateur');
 
-        $this->get(route('admin.plans.edit', $practice))->assertOk()->assertSee('29,99');
-        $this->patch(route('admin.plans.update', $practice), ['name' => 'Entraînement Express', 'price' => '35.25', 'duration_days' => '1'])
-            ->assertRedirect(route('admin.plans.index'));
+        $this->get(route('admin.plans.edit', $practice))->assertOk()->assertSee('29,99')
+            ->assertSee('name="description"', false)->assertSee('name="features"', false);
+        $this->patch(route('admin.plans.update', $practice), [
+            'name' => 'Entraînement Express',
+            'price' => '35.25',
+            'duration_days' => '1',
+            'description' => 'Description personnalisée du forfait.',
+            'features' => "Premier service inclus\nDeuxième service inclus",
+        ])->assertRedirect(route('admin.plans.index'));
+        $this->assertSame('Description personnalisée du forfait.', $practice->fresh()->description);
+        $this->assertSame(['Premier service inclus', 'Deuxième service inclus'], $practice->fresh()->features);
         $this->patch(route('admin.plans.update', $simulator), ['name' => 'Simulation Découverte', 'price' => '27,40', 'duration_days' => '20'])
             ->assertRedirect(route('admin.plans.index'));
 

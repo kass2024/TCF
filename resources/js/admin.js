@@ -467,6 +467,25 @@ function initPlanPreview() {
         out('name').textContent = name.value.trim() || '—';
         out('price').textContent = formatPrice(price.value);
         out('duration').textContent = durationLabel(duration.value);
+        const description = form.querySelector('[data-preview="description"]');
+        const features = form.querySelector('[data-preview="features"]');
+        const descriptionOut = out('description');
+        const featuresOut = out('features');
+        if (descriptionOut) {
+            descriptionOut.textContent = description?.value.trim() || '';
+            descriptionOut.hidden = !description?.value.trim();
+        }
+        if (featuresOut && features) {
+            featuresOut.innerHTML = '';
+            features.value.split(/\r?\n/).map((line) => line.trim()).filter(Boolean).forEach((feature) => {
+                const li = document.createElement('li');
+                const icon = document.createElement('span');
+                icon.className = 'icon icon-check';
+                icon.setAttribute('aria-hidden', 'true');
+                li.append(icon, document.createTextNode(feature));
+                featuresOut.append(li);
+            });
+        }
         const dirty = [...new FormData(form)].some(([k, v]) => initial.get(k) !== v);
         if (changed) changed.hidden = !dirty;
         form.querySelectorAll('[data-set-duration]').forEach((b) => b.classList.toggle('is-active', b.dataset.setDuration === duration.value));
