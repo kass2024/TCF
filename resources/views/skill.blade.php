@@ -10,7 +10,7 @@
 @section('content')
     @if (in_array($page['skill'], ['lecture', 'ecoute'], true))
         @include('partials.comprehension-preparation', ['mode' => $page['skill']])
-        @include('partials.plans', ['groupId' => 'simulateur'])
+        @include('partials.plans', ['groupId' => 'entrainement'])
         @include('partials.plans', ['groupId' => 'formations'])
     @elseif ($methodology)
         @include('partials.banner', ['intro' => $methodology['intro']])

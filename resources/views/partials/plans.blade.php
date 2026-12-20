@@ -1,4 +1,8 @@
-@php($group ??= \App\Support\PlanCatalog::groups()[$groupId] ?? null)
+@php
+    $requestedGroupId = $groupId ?? null;
+    $groupId = $requestedGroupId === 'simulateur' ? 'entrainement' : $requestedGroupId;
+    $group ??= \App\Support\PlanCatalog::groups()[$groupId] ?? null;
+@endphp
 @if ($group)
 <section id="{{ $groupId }}" class="pricing" aria-labelledby="{{ $groupId }}-title">
     <div class="container pricing-container">
@@ -10,16 +14,13 @@
                         Nos forfaits <em>pour formation</em> chez nous
                         @break
                     @case('entrainement')
-                        Nos tests sont basés sur le format officiel du <em>TCF</em>
-                        @break
-                    @case('simulateur')
-                        Nos tests, basés sur le format officiel du <em>TCF</em>, intègrent un <em>simulateur EE/EO</em> pour une préparation optimale
+                        Nos tests et notre <em>simulateur EE/EO</em> sont basés sur le format officiel du <em>TCF</em>
                         @break
                 @endswitch
             </h2>
             <p>Faites vos choix, enregistrez-vous, et commencez aujourd’hui</p>
         </div>
-        <div class="plan-grid {{ $groupId === 'formations' ? 'plan-grid-four' : '' }}">
+        <div class="plan-grid {{ $groupId === 'formations' ? 'plan-grid-four' : (count($group['plans']) === 6 ? 'plan-grid-six' : '') }}">
             @foreach ($group['plans'] as $plan)
                 @php([$dollars, $cents] = explode(',', $plan['price']))
                 <article class="plan-card">
@@ -28,7 +29,7 @@
                         @if ($plan['popular'] ?? false)
                             <p class="plan-ribbon">Le plus populaire</p>
                         @elseif ($groupId !== 'formations')
-                            <p class="plan-ribbon plan-ribbon-{{ $loop->iteration }}">{{ $groupId === 'simulateur' ? 'Simulateur EE/EO' : 'Version 2027' }}</p>
+                            <p class="plan-ribbon plan-ribbon-{{ $loop->iteration }}">{{ ($plan['simulator'] ?? false) ? 'Simulateur EE/EO' : 'Version 2027' }}</p>
                         @endif
                     </div>
                     <div class="plan-body">
@@ -70,7 +71,7 @@
                 </article>
             @endforeach
         </div>
-        @if ($groupId === 'simulateur')
+        @if ($groupId === 'entrainement')
             <div class="centered section-action"><a class="button" href="{{ route('simulator') }}">Accéder à mon espace Simulateur TCF Canada</a></div>
         @endif
     </div>

@@ -417,6 +417,7 @@
 .h-plans { display: grid; gap: 1.1rem; align-items: stretch; }
 .h-plans-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 1000px; margin-inline: auto; }
 .h-plans-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.h-plans-6 { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 1000px; margin-inline: auto; }
 .h-plan {
     position: relative;
     display: flex;
@@ -514,7 +515,7 @@
     .h-hero { padding-top: 2.6rem; }
     .h-steps { grid-template-columns: 1fr; gap: 2rem; }
     .h-steps::before { display: none; }
-    .h-plans-3, .h-plans-4 { grid-template-columns: 1fr; max-width: 440px; }
+    .h-plans-3, .h-plans-4, .h-plans-6 { grid-template-columns: 1fr; max-width: 440px; }
     .h-plan.is-featured { margin-top: .6rem; }
     .h-contact { grid-template-columns: 1fr; }
     .h-cta-box { flex-direction: column; align-items: stretch; text-align: center; }
@@ -553,6 +554,7 @@
 .pricing-heading p { margin-top: .6rem; font-size: .95rem; }
 .plan-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem; align-items: stretch; }
 .plan-grid-four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.plan-grid-six { max-width: 1000px; margin-inline: auto; }
 .plan-card {
     position: relative;
     overflow: hidden;

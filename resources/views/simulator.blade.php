@@ -36,5 +36,5 @@
             </div>
         </div>
     </section>
-    @include('partials.plans', ['groupId' => 'simulateur'])
+    @include('partials.plans', ['groupId' => 'entrainement'])
 @endsection

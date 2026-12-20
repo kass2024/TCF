@@ -37,11 +37,11 @@
         <div class="listening-adapted">
             <img src="{{ asset($data['image']) }}" alt="{{ $data['image_alt'] }}" width="1024" height="684" loading="lazy">
             <div>
-                <p>Vous vous sentez prêt ? <a class="listening-subscribe" href="#simulateur">Abonnez-vous</a> à notre <a class="listening-subscribe" href="#simulateur">plate-forme</a> et faites des tests dans les conditions réelles du TCF.</p>
+                <p>Vous vous sentez prêt ? <a class="listening-subscribe" href="#entrainement">Abonnez-vous</a> à notre <a class="listening-subscribe" href="#entrainement">plate-forme</a> et faites des tests dans les conditions réelles du TCF.</p>
                 <p>Évoluez vos résultats, faites les tests autant de fois que vous voulez.</p>
                 <hr>
                 <p>Afin de vous préparer au mieux au TCF, nous mettons à votre disposition des tests qui réunissent les mêmes conditions que lors d’une session officielle. C’est l’entraînement idéal pour réussir votre examen.</p>
-                <a class="listening-pill listening-ready" href="#simulateur">Je suis prêt !</a>
+                <a class="listening-pill listening-ready" href="#entrainement">Je suis prêt !</a>
             </div>
         </div>
     </section>

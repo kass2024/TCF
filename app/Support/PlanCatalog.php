@@ -32,6 +32,15 @@ class PlanCatalog
             }
         }
 
+        if (isset($groups['entrainement'], $groups['simulateur'])) {
+            $groups['entrainement']['plans'] = [
+                ...$groups['entrainement']['plans'],
+                ...$groups['simulateur']['plans'],
+            ];
+            $groups['entrainement']['description'] = 'Entraînez-vous en compréhension écrite et orale et profitez du simulateur d’expression écrite et orale.';
+            unset($groups['simulateur']);
+        }
+
         return $groups;
     }
 }

@@ -13,8 +13,7 @@
     $planGroups = \App\Support\PlanCatalog::groups();
     $groupLabels = [
         'formations' => ['Formations', 'Séances avec un formateur', 'graduation-cap'],
-        'entrainement' => ['Entraînement', 'Tests CE / CO en ligne', 'clipboard-check'],
-        'simulateur' => ['Simulateur', 'Expression écrite et orale', 'sparkles'],
+        'entrainement' => ['Entraînement et Simulateur', 'Tests CE / CO et simulateur EE/EO', 'clipboard-check'],
     ];
     $reviews = [
         ['Gloria Stephan', 'NCLC 9', 'Elle a préparé son examen en un mois et a obtenu un NCLC 9. Les séances avec un formateur l’ont aidée à cibler ses difficultés à l’oral et à l’écrit.'],
@@ -409,7 +408,7 @@
                             </article>
                         @endforeach
                     </div>
-                    @if ($groupId === 'simulateur')
+                    @if ($groupId === 'entrainement')
                         <div class="centered h-after-plans"><a class="text-link" href="{{ route('simulator') }}">Accéder à mon espace Simulateur TCF Canada <span class="icon icon-arrow-right" aria-hidden="true"></span></a></div>
                     @endif
                 </div>

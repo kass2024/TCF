@@ -4,6 +4,8 @@ namespace Tests\Feature;
 
 use App\Models\Enrollment;
 use App\Models\User;
+use App\Support\PlanCatalog;
+use Database\Seeders\PlanSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -62,5 +64,27 @@ class BillingAndPreviewTest extends TestCase
             ->assertSee('media/og-reussir-tcf-tef-canada.png', false)
             ->assertSee('og:image:width', false)
             ->assertSee('summary_large_image', false);
+    }
+
+    public function test_main_website_combines_training_and_simulator_plans(): void
+    {
+        $this->seed(PlanSeeder::class);
+
+        $groups = PlanCatalog::groups();
+
+        $this->assertSame(['formations', 'entrainement'], array_keys($groups));
+        $this->assertCount(6, $groups['entrainement']['plans']);
+
+        $this->get(route('home'))
+            ->assertOk()
+            ->assertSee('Entraînement et Simulateur')
+            ->assertSee('Bronze Plus')
+            ->assertSee('Gold Plus')
+            ->assertDontSee('id="tab-simulateur"', false);
+
+        $this->get(route('simulator'))
+            ->assertOk()
+            ->assertSee('Bronze Plus')
+            ->assertSee('Accéder à mon espace Simulateur TCF Canada');
     }
 }
