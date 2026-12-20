@@ -3,7 +3,7 @@
 return [
     'phone' => '+15877429630',
     'email' => 'infos@reussir-tcf-tef-canada.ca',
-    'location' => 'MontrAcal, Canada',
+    'location' => 'Canada',
     'social' => [
         'instagram',
         'tiktok',

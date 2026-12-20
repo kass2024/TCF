@@ -175,7 +175,7 @@ return [
                 [
                     'title' => "Responsable du traitement",
                     'paragraphs' => [
-                        "Le responsable du traitement est Réussir TCF Canada LTD, Montréal, Canada. Pour toute question relative à vos données, écrivez à infos@reussir-tcf-tef-canada.ca.",
+                        "Le responsable du traitement est Réussir TCF Canada LTD, Canada. Pour toute question relative à vos données, écrivez à infos@reussir-tcf-tef-canada.ca.",
                     ],
                 ],
                 [
@@ -217,7 +217,7 @@ return [
                 [
                     'title' => "Contact",
                     'paragraphs' => [
-                        "Par e-mail : infos@reussir-tcf-tef-canada.ca — par téléphone : +15877429630 — par courrier : Réussir TCF Canada LTD, Montréal, Canada.",
+                        "Par e-mail : infos@reussir-tcf-tef-canada.ca — par téléphone : +15877429630 — par courrier : Réussir TCF Canada LTD, Canada.",
                     ],
                 ],
             ],
@@ -263,7 +263,7 @@ return [
                         "Dénomination sociale : REUSSIR TCF CANADA LTD.",
                         "Forme juridique : Private Limited Company (LTD).",
                         "Capital social : 100 actions ordinaires de 1 USD chacune.",
-                        "Siège social : Montréal, Canada.",
+                        "Siège social : Canada.",
                         "Numéro d’immatriculation : 14542810 (Registrar of Companies, Royaume-Uni).",
                     ],
                 ],
