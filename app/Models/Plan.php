@@ -12,7 +12,8 @@ class Plan extends Model
 
     protected $fillable = [
         'slug', 'name', 'group_key', 'price_cents', 'currency',
-        'duration_days', 'duration_label', 'usage_limit', 'features', 'active', 'sort',
+        'duration_days', 'duration_label', 'usage_limit', 'lessons_count',
+        'lesson_minutes', 'description', 'features', 'popular', 'active', 'sort',
     ];
 
     protected function casts(): array
@@ -20,8 +21,11 @@ class Plan extends Model
         return [
             'features' => 'array',
             'active' => 'boolean',
+            'popular' => 'boolean',
             'price_cents' => 'integer',
             'duration_days' => 'integer',
+            'lessons_count' => 'integer',
+            'lesson_minutes' => 'integer',
         ];
     }
 
@@ -37,11 +41,23 @@ class Plan extends Model
 
     public function canBePurchased(?Enrollment $current = null): bool
     {
-        return $this->active && ($current === null || (
-            $this->id !== $current->plan_id
+        if (! $this->active) {
+            return false;
+        }
+
+        if ($current === null) {
+            return true;
+        }
+
+        $currentGroup = $current->plan?->group_key === 'simulateur' ? 'entrainement' : $current->plan?->group_key;
+        $thisGroup = $this->group_key === 'simulateur' ? 'entrainement' : $this->group_key;
+        if ($currentGroup !== $thisGroup) {
+            return true;
+        }
+
+        return $this->id !== $current->plan_id
             && strcasecmp($this->currency, $current->plan->currency) === 0
-            && $this->price_cents > $current->plan->price_cents
-        ));
+            && $this->price_cents > $current->plan->price_cents;
     }
 
     public function accessDurationLabel(): string
@@ -77,5 +93,10 @@ class Plan extends Model
     public function getFormattedPriceAttribute(): string
     {
         return number_format($this->price_cents / 100, 2, ',', ' ').' $';
+    }
+
+    public function isFormation(): bool
+    {
+        return $this->group_key === 'formations';
     }
 }

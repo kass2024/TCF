@@ -30,6 +30,16 @@ class User extends Authenticatable
         return $this->role === 'admin';
     }
 
+    public function isTeacher(): bool
+    {
+        return $this->role === 'teacher';
+    }
+
+    public function isStaff(): bool
+    {
+        return $this->isAdmin() || $this->isTeacher();
+    }
+
     public function enrollments(): HasMany
     {
         return $this->hasMany(Enrollment::class);

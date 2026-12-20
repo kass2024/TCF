@@ -11,6 +11,34 @@
 
     @include('member.current-plan')
 
+    @if ($formationEnrollment)
+        @php
+            $courseTotal = $formationLessons->totalFor($formationEnrollment);
+            $courseRemaining = $formationLessons->remainingFor($formationEnrollment);
+        @endphp
+        <section class="member-card member-section" aria-labelledby="formation-course-title">
+            <div class="member-section-heading">
+                <div>
+                    <h2 id="formation-course-title">Mes cours de formation — {{ $formationEnrollment->plan?->name }}</h2>
+                    <p>Forfait acheté le {{ ($formationEnrollment->paid_at ?? $formationEnrollment->created_at)?->translatedFormat('j F Y') }}</p>
+                </div>
+                <a class="text-link" href="{{ route('member.lessons') }}">Voir l’historique des cours <span class="icon icon-arrow-right" aria-hidden="true"></span></a>
+            </div>
+            <div class="member-metrics">
+                <div class="member-mini"><span>Cours achetés</span><strong>{{ $courseTotal }}</strong></div>
+                <div class="member-mini"><span>Cours restants</span><strong>{{ $courseRemaining }}</strong></div>
+                <div class="member-mini"><span>Valable jusqu’au</span><strong>{{ $formationEnrollment->expires_at?->translatedFormat('j M Y') ?? '—' }}</strong></div>
+            </div>
+            @if ($formationEnrollment->lessonSessions->isNotEmpty())
+                <ul class="member-lesson-list">
+                    @foreach ($formationEnrollment->lessonSessions->take(3) as $lesson)
+                        <li><span>{{ $lesson->scheduled_at?->translatedFormat('j M Y, H:i') ?? 'Date à définir' }}</span><span class="badge {{ $lesson->status === 'completed' ? 'badge-success' : 'badge-warning' }}">{{ $lesson->statusLabel() }}</span></li>
+                    @endforeach
+                </ul>
+            @endif
+        </section>
+    @endif
+
     <section class="member-metrics" aria-label="Progression">
         <div class="member-card member-metric"><span><span class="icon icon-clipboard-list" aria-hidden="true"></span>Tests terminés</span><strong>{{ $stats['attempts'] }}</strong></div>
         <div class="member-card member-metric"><span><span class="icon icon-activity" aria-hidden="true"></span>Moyenne</span><strong>{{ $stats['average'] !== null ? $stats['average'].' %' : '—' }}</strong></div>

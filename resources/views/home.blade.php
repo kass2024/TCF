@@ -374,40 +374,44 @@
                 <div class="h-tabpanel" id="{{ $groupId }}" data-anchor="{{ $groupId }}" role="tabpanel" aria-labelledby="tab-{{ $groupId }}">
                     <h3 class="h-tabpanel-title">{{ $groupLabels[$groupId][0] }}</h3>
                     <p class="h-tabpanel-lead">{{ $group['description'] }}</p>
-                    <div class="h-plans h-plans-{{ count($group['plans']) }}">
-                        @foreach ($group['plans'] as $plan)
-                            @php([$dollars, $cents] = explode(',', $plan['price']))
-                            @php($featured = $plan['popular'] ?? false)
-                            <article class="h-plan @if($featured) is-featured @endif">
-                                @if ($featured)<span class="h-plan-flag">Le plus populaire</span>@endif
-                                <h4>{{ $plan['name'] }}</h4>
-                                <p class="h-plan-duration">{{ isset($plan['sessions']) ? $plan['sessions'].' séances · '.$plan['access_duration'] : 'Accès : '.$plan['access_duration'] }}</p>
-                                <div class="h-plan-price" aria-label="{{ $plan['price'] }} dollars">
-                                    <span aria-hidden="true">$</span><strong aria-hidden="true">{{ $dollars }}</strong><span aria-hidden="true">,{{ $cents }}</span>
-                                </div>
-                                <ul class="h-plan-list">
-                                    @isset($plan['sessions'])
-                                        <li><strong>{{ $plan['sessions'] }} séances</strong> d’expression orale et écrite</li>
-                                        <li>Durée : {{ $plan['access_duration'] }} · du lundi au samedi</li>
-                                        <li>Sujets d’examen niveau avancé (C1/C2)</li>
-                                        <li>Cours, exercices et correction approfondie</li>
-                                    @endisset
-                                    @if ($plan['practice'] ?? false)
-                                        <li><strong>44 tests</strong> de compréhension écrite (+1000 textes)</li>
-                                        <li><strong>44 tests</strong> de compréhension orale</li>
-                                        <li>Corrections EO : tâches 2 et 3 des actualités</li>
-                                    @endif
-                                    @if ($plan['simulator'] ?? false)
-                                        <li><strong>{{ $plan['duration'] }}</strong> au choix : écrit ou oral</li>
-                                        <li>Format officiel et sujets récents</li>
-                                        <li>Corrections : cohérence, structure, fluidité</li>
-                                        <li>Deux passages inclus par test</li>
-                                    @endif
-                                </ul>
-                                <a class="btn {{ $featured ? 'btn-primary' : 'btn-soft' }} h-plan-cta" href="{{ route('forfait', $plan['slug']) }}" aria-label="S’abonner au forfait {{ $plan['name'] }}">S’abonner</a>
-                            </article>
-                        @endforeach
-                    </div>
+                    @if ($groupId === 'formations')
+                        @include('partials.formation-plans', ['plans' => $group['plans']])
+                    @else
+                        <div class="h-plans h-plans-{{ count($group['plans']) }}">
+                            @foreach ($group['plans'] as $plan)
+                                @php([$dollars, $cents] = explode(',', $plan['price']))
+                                @php($featured = $plan['popular'] ?? false)
+                                <article class="h-plan @if($featured) is-featured @endif">
+                                    @if ($featured)<span class="h-plan-flag">Le plus populaire</span>@endif
+                                    <h4>{{ $plan['name'] }}</h4>
+                                    <p class="h-plan-duration">{{ isset($plan['sessions']) ? $plan['sessions'].' séances · '.$plan['access_duration'] : 'Accès : '.$plan['access_duration'] }}</p>
+                                    <div class="h-plan-price" aria-label="{{ $plan['price'] }} dollars">
+                                        <span aria-hidden="true">$</span><strong aria-hidden="true">{{ $dollars }}</strong><span aria-hidden="true">,{{ $cents }}</span>
+                                    </div>
+                                    <ul class="h-plan-list">
+                                        @isset($plan['sessions'])
+                                            <li><strong>{{ $plan['sessions'] }} séances</strong> d’expression orale et écrite</li>
+                                            <li>Durée : {{ $plan['access_duration'] }} · du lundi au samedi</li>
+                                            <li>Sujets d’examen niveau avancé (C1/C2)</li>
+                                            <li>Cours, exercices et correction approfondie</li>
+                                        @endisset
+                                        @if ($plan['practice'] ?? false)
+                                            <li><strong>44 tests</strong> de compréhension écrite (+1000 textes)</li>
+                                            <li><strong>44 tests</strong> de compréhension orale</li>
+                                            <li>Corrections EO : tâches 2 et 3 des actualités</li>
+                                        @endif
+                                        @if ($plan['simulator'] ?? false)
+                                            <li><strong>{{ $plan['duration'] }}</strong> au choix : écrit ou oral</li>
+                                            <li>Format officiel et sujets récents</li>
+                                            <li>Corrections : cohérence, structure, fluidité</li>
+                                            <li>Deux passages inclus par test</li>
+                                        @endif
+                                    </ul>
+                                    <a class="btn {{ $featured ? 'btn-primary' : 'btn-soft' }} h-plan-cta" href="{{ route('forfait', $plan['slug']) }}" aria-label="S’abonner au forfait {{ $plan['name'] }}">S’abonner</a>
+                                </article>
+                            @endforeach
+                        </div>
+                    @endif
                     @if ($groupId === 'entrainement')
                         <div class="centered h-after-plans"><a class="text-link" href="{{ route('simulator') }}">Accéder à mon espace Simulateur TCF Canada <span class="icon icon-arrow-right" aria-hidden="true"></span></a></div>
                     @endif

@@ -6,6 +6,8 @@ use App\Http\Controllers\Admin\EnrollmentController as AdminEnrollmentController
 use App\Http\Controllers\Admin\PaymentController as AdminPaymentController;
 use App\Http\Controllers\Admin\PlanController as AdminPlanController;
 use App\Http\Controllers\Admin\AttemptGradeController;
+use App\Http\Controllers\Admin\FormationPlanController as AdminFormationPlanController;
+use App\Http\Controllers\Admin\LessonController as AdminLessonController;
 use App\Http\Controllers\Admin\TestActivityController;
 use App\Http\Controllers\Admin\QuestionBankController;
 use App\Http\Controllers\Admin\SearchController as AdminSearchController;
@@ -73,6 +75,7 @@ Route::middleware(['auth', 'single.device'])->group(function () {
         Route::get('/resultats/{attempt}', [DashboardController::class, 'result'])->middleware('enrolled')->name('member.result');
         Route::get('/resultats/{attempt}/attestation', [DashboardController::class, 'certificate'])->middleware('enrolled')->name('member.certificate');
         Route::get('/forfaits', [DashboardController::class, 'plans'])->name('member.plans');
+        Route::get('/cours', [DashboardController::class, 'lessons'])->name('member.lessons');
         Route::get('/facturation', [DashboardController::class, 'billing'])->name('member.billing');
         Route::post('/facturation/{enrollment}/verifier', [DashboardController::class, 'refreshPayment'])
             ->middleware('throttle:10,1')->name('member.payments.refresh');
@@ -92,6 +95,14 @@ Route::middleware(['auth', 'single.device'])->group(function () {
         ->name('tests.show');
     Route::get('/tests/{test:slug}/media/{question}/{kind}', QuestionMediaController::class)
         ->whereIn('kind', ['image', 'audio'])->middleware('enrolled')->name('tests.media');
+});
+
+Route::middleware(['auth', 'single.device'])->prefix('admin/lecons')->name('admin.lessons.')->group(function () {
+    Route::get('/', [AdminLessonController::class, 'index'])->name('index');
+    Route::post('/inscriptions/{enrollment}', [AdminLessonController::class, 'store'])->name('store');
+    Route::post('/{lesson}/terminer', [AdminLessonController::class, 'complete'])->name('complete');
+    Route::post('/{lesson}/annuler', [AdminLessonController::class, 'cancel'])->name('cancel');
+    Route::post('/{lesson}/reporter', [AdminLessonController::class, 'reschedule'])->name('reschedule');
 });
 
 Route::post('/stripe/webhook', StripeWebhookController::class)->name('stripe.webhook');
@@ -138,6 +149,14 @@ Route::middleware(['auth', 'single.device', 'admin'])->prefix('admin')->name('ad
     Route::get('/clients', [AdminCustomerController::class, 'index'])->name('customers');
     Route::get('/paiements', [AdminPaymentController::class, 'index'])->name('payments');
     Route::get('/forfaits', [AdminPlanController::class, 'index'])->name('plans.index');
+    Route::get('/forfaits/formation', [AdminFormationPlanController::class, 'index'])->name('formation-plans.index');
+    Route::get('/forfaits/formation/creer', [AdminFormationPlanController::class, 'create'])->name('formation-plans.create');
+    Route::post('/forfaits/formation', [AdminFormationPlanController::class, 'store'])->name('formation-plans.store');
+    Route::get('/forfaits/formation/{plan}/modifier', [AdminFormationPlanController::class, 'edit'])->name('formation-plans.edit');
+    Route::patch('/forfaits/formation/{plan}', [AdminFormationPlanController::class, 'update'])->name('formation-plans.update');
+    Route::post('/forfaits/formation/{plan}/dupliquer', [AdminFormationPlanController::class, 'duplicate'])->name('formation-plans.duplicate');
+    Route::post('/forfaits/formation/{plan}/basculer', [AdminFormationPlanController::class, 'toggle'])->name('formation-plans.toggle');
+    Route::delete('/forfaits/formation/{plan}', [AdminFormationPlanController::class, 'destroy'])->name('formation-plans.destroy');
     Route::get('/forfaits/{plan}/modifier', [AdminPlanController::class, 'edit'])->name('plans.edit');
     Route::patch('/forfaits/{plan}', [AdminPlanController::class, 'update'])->name('plans.update');
     Route::patch('/paiements/mopay', [AdminPaymentController::class, 'updateMopayReceiver'])->name('payments.mopay.update');

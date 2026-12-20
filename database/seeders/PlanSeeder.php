@@ -20,11 +20,18 @@ class PlanSeeder extends Seeder
                     'duration_label' => $plan['duration'],
                 ]);
 
+                $isFormation = $groupKey === 'formations';
                 $package->fill([
                     'group_key' => $groupKey,
                     'currency' => 'cad',
                     'usage_limit' => $this->usageLimit($plan['duration']),
-                    'features' => $this->features($plan, $package->duration_label ?? $package->accessDurationLabel()),
+                    'lessons_count' => $isFormation ? ($plan['lessons'] ?? 4) : null,
+                    'lesson_minutes' => $isFormation ? ($plan['lesson_minutes'] ?? 60) : null,
+                    'description' => $isFormation ? ($plan['description'] ?? null) : null,
+                    'popular' => $isFormation && (bool) ($plan['popular'] ?? false),
+                    'features' => $isFormation && isset($plan['features'])
+                        ? $plan['features']
+                        : $this->features($plan, $package->duration_label ?? $package->accessDurationLabel()),
                     'active' => true,
                     'sort' => $sort++,
                 ])->save();

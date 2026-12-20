@@ -7,6 +7,10 @@
                 {{ $enrollment->plan->formatted_price }} {{ strtoupper($enrollment->plan->currency) }} · {{ $enrollment->plan->accessDurationLabel() }} ·
                 {{ $enrollment->expires_at ? 'valable jusqu’au '.$enrollment->expires_at->translatedFormat('j F Y') : 'accès sans échéance' }}
             </p>
+            @if ($enrollment->plan->isFormation())
+                @php($lessonService = app(\App\Services\FormationLessonService::class))
+                <p><strong>{{ $lessonService->remainingFor($enrollment) }} cours restants</strong> sur {{ $lessonService->totalFor($enrollment) }} achetés</p>
+            @endif
         @else
             <p>Choisissez un forfait pour accéder à vos séries d’entraînement.</p>
         @endif

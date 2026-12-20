@@ -25,6 +25,7 @@ class Enrollment extends Model
         'stripe_payment_intent_id', 'stripe_customer_id', 'metadata',
         'payment_provider', 'payment_status', 'payment_mode', 'payment_currency',
         'payment_amount_minor', 'refunded_amount_minor', 'provider_reference', 'paid_at',
+        'lessons_total', 'lessons_remaining', 'lesson_minutes',
     ];
 
     protected function casts(): array
@@ -37,6 +38,9 @@ class Enrollment extends Model
             'payment_amount_minor' => 'integer',
             'refunded_amount_minor' => 'integer',
             'paid_at' => 'datetime',
+            'lessons_total' => 'integer',
+            'lessons_remaining' => 'integer',
+            'lesson_minutes' => 'integer',
         ];
     }
 
@@ -69,6 +73,22 @@ class Enrollment extends Model
     public function previousEnrollment(): BelongsTo
     {
         return $this->belongsTo(self::class, 'upgrade_from_id');
+    }
+
+    public function lessonSessions(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(\App\Models\LessonSession::class)->orderByDesc('scheduled_at')->orderByDesc('id');
+    }
+
+    public function isFormation(): bool
+    {
+        return $this->plan?->isFormation() ?? false;
+    }
+
+    public function isExpiredPackage(): bool
+    {
+        return $this->status === self::STATUS_EXPIRED
+            || ($this->expires_at !== null && $this->expires_at->isPast());
     }
 
     public function scopeOpenPayment(Builder $query): Builder

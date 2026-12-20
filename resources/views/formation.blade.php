@@ -53,7 +53,15 @@
         </div>
     </section>
     <section class="section section-tinted"><div class="container">@include('partials.skills')</div></section>
-    @foreach (\App\Support\PlanCatalog::groups() as $groupId => $group)
-        @include('partials.plans', ['groupId' => $groupId, 'group' => $group])
-    @endforeach
+    @php($formationGroup = \App\Support\PlanCatalog::groups()['formations'] ?? ['plans' => []])
+    <section class="fp-section" id="formations" aria-labelledby="formations-title">
+        <div class="container">
+            <div class="fp-head">
+                <span class="eyebrow">Formation TCF Canada</span>
+                <h2 id="formations-title">Nos forfaits de <em>formation individuelle</em></h2>
+                <p>Des cours particuliers avec un professeur pour préparer l’expression orale et écrite du TCF Canada à votre rythme.</p>
+            </div>
+            @include('partials.formation-plans', ['plans' => $formationGroup['plans'] ?? []])
+        </div>
+    </section>
 @endsection

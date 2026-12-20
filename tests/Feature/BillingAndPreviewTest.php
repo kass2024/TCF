@@ -73,18 +73,21 @@ class BillingAndPreviewTest extends TestCase
         $groups = PlanCatalog::groups();
 
         $this->assertSame(['formations', 'entrainement'], array_keys($groups));
-        $this->assertCount(6, $groups['entrainement']['plans']);
+        $this->assertCount(3, $groups['entrainement']['plans']);
+        $this->assertSame(['Bronze', 'Silver', 'Gold'], array_column($groups['entrainement']['plans'], 'name'));
 
         $this->get(route('home'))
             ->assertOk()
             ->assertSee('Entraînement et Simulateur')
-            ->assertSee('Bronze Plus')
-            ->assertSee('Gold Plus')
+            ->assertSee('Bronze')
+            ->assertSee('Gold')
+            ->assertDontSee('Bronze Plus')
             ->assertDontSee('id="tab-simulateur"', false);
 
         $this->get(route('simulator'))
             ->assertOk()
-            ->assertSee('Bronze Plus')
+            ->assertSee('Bronze')
+            ->assertDontSee('Bronze Plus')
             ->assertSee('Accéder à mon espace Simulateur TCF Canada');
     }
 }

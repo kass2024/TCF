@@ -7,6 +7,7 @@ use App\Models\Enrollment;
 use App\Models\Plan;
 use App\Models\Test;
 use App\Models\User;
+use App\Services\FormationLessonService;
 use App\Services\Payments\PaymentReconciler;
 use App\Services\TcfProfileService;
 use App\Services\TcfResultService;
@@ -19,7 +20,7 @@ use Illuminate\View\View;
 
 class DashboardController
 {
-    public function __invoke(Request $request, PaymentReconciler $payments): View
+    public function __invoke(Request $request, PaymentReconciler $payments, FormationLessonService $formationLessons): View
     {
         $user = $request->user();
         $pending = $user->enrollments()->openPayment()->latest('id')->first();
@@ -32,6 +33,10 @@ class DashboardController
         $catalog = $this->catalog($user, $enrollment);
         $recent = $user->attempts()->with('test')->latest('started_at')->latest('id')->limit(5)->get();
         $submitted = $user->attempts()->where('status', Attempt::STATUS_SUBMITTED)->get(['score', 'total']);
+        $formationEnrollment = $user->enrollments()
+            ->whereHas('plan', fn (Builder $plan) => $plan->where('group_key', 'formations'))
+            ->whereIn('payment_status', ['paid', 'partially_refunded'])
+            ->with(['plan', 'lessonSessions.teacher'])->latest('id')->first();
 
         return view('dashboard', [
             'title' => 'Vue d’ensemble',
@@ -39,6 +44,8 @@ class DashboardController
             'enrollment' => $enrollment,
             'pending' => $pending?->payment_status === 'pending' ? $pending->load('plan') : null,
             'recent' => $recent,
+            'formationEnrollment' => $formationEnrollment,
+            'formationLessons' => $formationLessons,
             'tests' => (clone $catalog)->withCount('questions')->limit(4)->get(),
             'testCount' => (clone $catalog)->reorder()->count(),
             'stats' => [
@@ -143,6 +150,23 @@ class DashboardController
             'enrollment' => $enrollment,
             'plans' => $plans,
             'pending' => $pending?->payment_status === 'pending' ? $pending->load('plan') : null,
+        ]);
+    }
+
+    public function lessons(Request $request, FormationLessonService $lessons): View
+    {
+        $user = $request->user();
+        $enrollments = $user->enrollments()
+            ->whereHas('plan', fn (Builder $query) => $query->where('group_key', 'formations'))
+            ->whereIn('payment_status', ['paid', 'partially_refunded', 'refunded'])
+            ->with(['plan', 'lessonSessions.teacher'])
+            ->latest('id')->get();
+
+        return view('member.lessons', [
+            'title' => 'Mes cours de formation',
+            'enrollment' => $user->activeEnrollment()?->load('plan'),
+            'formationEnrollments' => $enrollments,
+            'lessons' => $lessons,
         ]);
     }
 

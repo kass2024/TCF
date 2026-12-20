@@ -9,6 +9,10 @@ use Illuminate\Support\Facades\DB;
 
 class EnrollmentService
 {
+    public function __construct(private readonly FormationLessonService $lessons)
+    {
+    }
+
     public function reserveCheckout(User $user, Plan $plan, string $provider, array $payment): ?Enrollment
     {
         return DB::transaction(function () use ($user, $plan, $provider, $payment): ?Enrollment {
@@ -45,6 +49,7 @@ class EnrollmentService
             'payment_status' => 'pending',
             'payment_currency' => $plan->currency,
             'payment_amount_minor' => $plan->price_cents,
+            ...$this->lessons->snapshotFor($plan),
             ...$payment,
             'metadata' => [
                 'group' => $plan->group_key,
@@ -58,10 +63,12 @@ class EnrollmentService
     {
         $startsAt = now();
         $duration = $enrollment->metadata['duration_days'] ?? $enrollment->plan->duration_days;
+        $snapshot = $enrollment->lessons_total === null ? $this->lessons->snapshotFor($enrollment->plan) : [];
         $enrollment->forceFill([
             'status' => Enrollment::STATUS_ACTIVE,
             'starts_at' => $startsAt,
             'expires_at' => $duration > 0 ? $startsAt->copy()->addDays($duration) : null,
+            ...$snapshot,
         ])->save();
 
         return $enrollment;

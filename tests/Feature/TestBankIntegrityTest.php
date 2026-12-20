@@ -71,12 +71,26 @@ class TestBankIntegrityTest extends TestCase
     {
         $this->seed(PlanSeeder::class);
 
-        $this->assertSame(10, Plan::count());
+        $this->assertSame(9, Plan::count());
+        $this->assertSame(3, Plan::where('group_key', 'formations')->count());
 
         $essential = Plan::where('slug', 'essentiel')->firstOrFail();
         $this->assertSame(9999, $essential->price_cents);
-        $this->assertSame(15, $essential->duration_days);
-        $this->assertSame('15 jours', $essential->duration_label);
+        $this->assertSame(30, $essential->duration_days);
+        $this->assertSame('30 jours', $essential->duration_label);
+        $this->assertSame(4, $essential->lessons_count);
+        $this->assertSame(60, $essential->lesson_minutes);
+
+        $progression = Plan::where('slug', 'progression')->firstOrFail();
+        $this->assertSame(17999, $progression->price_cents);
+        $this->assertSame(60, $progression->duration_days);
+        $this->assertSame(8, $progression->lessons_count);
+        $this->assertTrue($progression->popular);
+
+        $intensive = Plan::where('slug', 'intensif')->firstOrFail();
+        $this->assertSame(24999, $intensive->price_cents);
+        $this->assertSame(90, $intensive->duration_days);
+        $this->assertSame(12, $intensive->lessons_count);
 
         $goldPlus = Plan::where('slug', 'gold-plus')->firstOrFail();
         $this->assertSame(4999, $goldPlus->price_cents);

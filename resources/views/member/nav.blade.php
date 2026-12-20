@@ -4,6 +4,7 @@
         ['member.tests', 'book-open', 'Banque de tests'],
         ['member.results', 'clipboard-list', 'Résultats'],
         ['member.profile', 'target', 'Profil TCF'],
+        ['member.lessons', 'calendar-check', 'Mes cours'],
         ['member.plans', 'layers', 'Mon forfait'],
         ['member.billing', 'receipt-text', 'Facturation et paiements'],
     ] as [$route, $icon, $label])

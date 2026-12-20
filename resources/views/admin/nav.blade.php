@@ -10,6 +10,8 @@
             ['admin.customers', [], 'users-round', 'Clients', request()->routeIs('admin.customers'), null],
             ['admin.payments', [], 'receipt-text', 'Paiements', request()->routeIs('admin.payments'), $pendingPayments ?: null],
             ['admin.plans.index', [], 'tag', 'Forfaits', request()->routeIs('admin.plans.*'), null],
+            ['admin.formation-plans.index', [], 'graduation-cap', 'Forfaits Formation', request()->routeIs('admin.formation-plans.*'), null],
+            ['admin.lessons.index', [], 'calendar-check', 'Cours de formation', request()->routeIs('admin.lessons.*'), null],
             ['admin.enrollments', [], 'clipboard-list', 'Inscriptions et accès', request()->routeIs('admin.enrollments'), null],
         ],
         'Contenu pédagogique' => [

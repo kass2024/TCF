@@ -110,7 +110,7 @@
                                     </span>
                                 </div>
                                 <div class="adm-plan-actions">
-                                    <a class="adm-btn adm-btn-primary adm-btn-sm" href="{{ route('admin.plans.edit', $plan) }}" aria-label="Modifier {{ $plan->name }}">
+                                    <a class="adm-btn adm-btn-primary adm-btn-sm" href="{{ $plan->group_key === 'formations' ? route('admin.formation-plans.edit', $plan) : route('admin.plans.edit', $plan) }}" aria-label="Modifier {{ $plan->name }}">
                                         <span class="icon icon-pen-line" aria-hidden="true"></span>Modifier
                                     </a>
                                     @if ($plan->active)
