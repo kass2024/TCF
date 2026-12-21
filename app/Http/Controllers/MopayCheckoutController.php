@@ -18,7 +18,7 @@ use Illuminate\View\View;
 
 class MopayCheckoutController
 {
-    public function store(Request $request, Plan $plan, MopayClient $mopay, RwandanFrancQuote $quote, EnrollmentService $enrollments): RedirectResponse
+    public function store(Request $request, Plan $plan, MopayClient $mopay, RwandanFrancQuote $quote, EnrollmentService $enrollments, PaymentReconciler $payments): RedirectResponse
     {
         abort_unless($plan->active, 404);
         $user = $request->user();
@@ -61,14 +61,64 @@ class MopayCheckoutController
                 return redirect()->route('member.billing')->with('status', 'Un paiement est déjà en attente. Vérifiez son statut avant de payer à nouveau.');
             }
 
-            return redirect()->route('mopay.payment', $payment);
+            $payment = $payments->refresh($payment);
+            if ($payment->payment_status !== 'pending' || $this->requestedRecently($payment)) {
+                return redirect()->route('mopay.payment', $payment);
+            }
         }
+
+        $this->sendApprovalRequest($payment, $phone, $mopay, $enrollments);
+
+        return redirect()->route('mopay.payment', $payment);
+    }
+
+    /**
+     * Send the Mobile Money approval request to the customer's phone.
+     *
+     * A repeated checkout for a payment that is still pending sends the request
+     * again. If the gateway says the transaction reference was already used,
+     * the request is sent once more with a new reference.
+     */
+    private function sendApprovalRequest(Enrollment $payment, string $phone, MopayClient $mopay, EnrollmentService $enrollments): void
+    {
+        $metadata = $payment->metadata ?? [];
+        $metadata['mopay_requested_at'] = now()->toIso8601String();
+        $payment->forceFill(['metadata' => $metadata])->save();
+
         $status = $mopay->start($payment, $phone);
+
+        if ($mopay->lastRequestWasDuplicate()) {
+            $metadata = $payment->metadata ?? [];
+            $previous = $metadata['mopay_previous_references'] ?? [];
+            $previous = is_array($previous) ? $previous : [];
+            $previous[] = $payment->provider_reference;
+            $metadata['mopay_previous_references'] = array_values(array_unique($previous));
+
+            $payment->forceFill([
+                'provider_reference' => 'TCF_'.Str::upper((string) Str::ulid()),
+                'metadata' => $metadata,
+            ])->save();
+
+            $status = $mopay->start($payment, $phone);
+        }
+
         if ($status === 'failed') {
             $enrollments->cancel($payment, 'failed');
         }
+    }
 
-        return redirect()->route('mopay.payment', $payment);
+    private function requestedRecently(Enrollment $payment): bool
+    {
+        $requestedAt = $payment->metadata['mopay_requested_at'] ?? $payment->created_at;
+        if ($requestedAt === null) {
+            return false;
+        }
+
+        try {
+            return \Illuminate\Support\Carbon::parse($requestedAt)->gt(now()->subSeconds(20));
+        } catch (\Throwable) {
+            return false;
+        }
     }
 
     public function show(Request $request, Enrollment $enrollment): View

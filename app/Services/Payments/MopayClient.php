@@ -39,10 +39,19 @@ class MopayClient
         return '250'.$parts[1];
     }
 
+    private bool $lastRequestDuplicate = false;
+
+    private bool $lastRequestRejected = false;
+
     public function start(Enrollment $payment, string $phone): string
     {
+        $this->lastRequestDuplicate = false;
+        $this->lastRequestRejected = false;
+
         $receiver = self::normalizeMsisdn((string) ($payment->metadata['mopay_receiver'] ?? ''));
         if ($receiver === null) {
+            $this->lastRequestRejected = true;
+
             return 'failed';
         }
 
@@ -67,9 +76,52 @@ class MopayClient
         ]);
     }
 
+    public function lastRequestWasDuplicate(): bool
+    {
+        return $this->lastRequestDuplicate;
+    }
+
+    /**
+     * The gateway refused to create the payment request, so no approval
+     * prompt was sent to the customer's phone.
+     */
+    public function lastRequestWasRejected(): bool
+    {
+        return $this->lastRequestRejected;
+    }
+
     public function status(Enrollment $payment): string
     {
-        return $this->requestStatus($payment, 'GET', '/api/v1/momo/transactionstatus/'.rawurlencode($payment->provider_reference));
+        $current = $this->statusForReference($payment, (string) $payment->provider_reference);
+        if ($current === 'paid') {
+            return 'paid';
+        }
+
+        $previous = $payment->metadata['mopay_previous_references'] ?? [];
+        $previousPending = false;
+        foreach (is_array($previous) ? array_reverse($previous) : [] as $reference) {
+            if (! is_string($reference) || $reference === '' || $reference === $payment->provider_reference) {
+                continue;
+            }
+
+            $status = $this->statusForReference($payment, $reference);
+            if ($status === 'paid') {
+                return 'paid';
+            }
+            if ($status === 'pending') {
+                $previousPending = true;
+            }
+        }
+
+        return $current === 'failed' && $previousPending ? 'pending' : $current;
+    }
+
+    private function statusForReference(Enrollment $payment, string $reference): string
+    {
+        $lookup = $payment->replicate();
+        $lookup->provider_reference = $reference;
+
+        return $this->requestStatus($lookup, 'GET', '/api/v1/momo/transactionstatus/'.rawurlencode($reference));
     }
 
     private function requestStatus(Enrollment $payment, string $method, string $path, array $payload = []): string
@@ -85,12 +137,33 @@ class MopayClient
             return 'pending';
         }
         $body = $response->json();
-        if ($method === 'POST' && $response->clientError() && is_array($body)) {
-            foreach (['statusDesc', 'code', 'message', 'error'] as $field) {
-                if (is_string($body[$field] ?? null) && stripos($body[$field], 'TARGET_AUTHORIZATION') !== false) {
-                    return 'failed';
-                }
+        if ($method === 'POST' && ! $response->successful()) {
+            $errorText = strtolower($response->body());
+            $this->lastRequestDuplicate = str_contains($errorText, 'already exists')
+                || str_contains($errorText, 'trx id already')
+                || str_contains($errorText, 'transaction id already')
+                || str_contains($errorText, 'duplicate');
+
+            if ($this->lastRequestDuplicate) {
+                return 'pending';
             }
+
+            // A rejected request never reaches the customer's phone. Timeouts and
+            // rate limits are left pending because the request may still have arrived.
+            if ($response->clientError() && ! in_array($response->status(), [408, 429], true)) {
+                $this->lastRequestRejected = true;
+                \Illuminate\Support\Facades\Log::warning('MoPay payment request was rejected.', [
+                    'reference' => $payment->provider_reference,
+                    'http_status' => $response->status(),
+                ]);
+
+                return 'failed';
+            }
+
+            \Illuminate\Support\Facades\Log::warning('MoPay payment request did not return a successful response.', [
+                'reference' => $payment->provider_reference,
+                'http_status' => $response->status(),
+            ]);
         }
 
         if (! $response->successful() || ! is_array($body)) {

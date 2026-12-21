@@ -310,6 +310,7 @@ class PaymentMonitoringTest extends TestCase
             ->assertOk()
             ->assertSee('Le paiement a été refusé')
             ->assertSee('L’attente est terminée')
+            ->assertSee('recevoir une nouvelle demande sur votre téléphone')
             ->assertDontSee('data-payment-wait', false)
             ->assertDontSee('Votre paiement est en cours')
             ->assertSee(route('forfait', $plan->slug), false);
@@ -344,5 +345,151 @@ class PaymentMonitoringTest extends TestCase
         $this->get(route('payment.success', ['payment_id' => 'TCF_MOPAY_PAID']))
             ->assertOk()
             ->assertSee('Votre accès est ouvert');
+    }
+
+    public function test_repeating_a_pending_mopay_checkout_sends_the_approval_request_again(): void
+    {
+        config(['services.mopay.base_url' => 'https://mopay.example.test', 'services.mopay.auth_key' => 'fake-test-key']);
+        PaymentSetting::create(['id' => PaymentSetting::CURRENT, 'mopay_receiver' => '250788000111']);
+        Http::preventStrayRequests();
+        Http::fake([
+            'https://open.er-api.com/v6/latest/CAD' => Http::response([
+                'result' => 'success', 'base_code' => 'CAD', 'time_last_update_unix' => now()->timestamp,
+                'rates' => ['RWF' => 1000],
+            ]),
+            'https://mopay.example.test/token' => Http::response(['access_token' => 'test-token', 'expires_in' => 3600]),
+            'https://mopay.example.test/api/v1/payment' => Http::response(['status' => 'pending']),
+            'https://mopay.example.test/api/v1/momo/transactionstatus/*' => Http::response([
+                'data' => ['transactionStatus' => 'pending', 'amount' => 29990, 'currency' => 'RWF'],
+            ]),
+        ]);
+
+        $student = User::factory()->create();
+        $plan = $this->makePlan();
+        $form = ['phone' => '0781234567', 'quote_rwf' => 29990];
+
+        $this->actingAs($student)->post(route('mopay.start', $plan->slug), $form)->assertRedirect();
+        $payment = Enrollment::sole();
+        $reference = $payment->provider_reference;
+
+        $paymentRequests = fn () => Http::recorded(fn (Request $request) => $request->method() === 'POST'
+            && str_ends_with($request->url(), '/api/v1/payment'));
+
+        $this->post(route('mopay.start', $plan->slug), $form)->assertRedirect(route('mopay.payment', $payment));
+        $this->assertCount(1, $paymentRequests(), 'An immediate repeat must not send a second prompt.');
+
+        $this->travel(2)->minutes();
+        $this->post(route('mopay.start', $plan->slug), ['phone' => '0787654321', 'quote_rwf' => 29990])
+            ->assertRedirect(route('mopay.payment', $payment));
+
+        $this->assertCount(2, $paymentRequests());
+        Http::assertSent(fn (Request $request) => str_ends_with($request->url(), '/api/v1/payment')
+            && $request['transactionId'] === $reference
+            && $request['account_no'] === '250787654321');
+        $this->assertSame(1, Enrollment::count());
+        $this->assertSame('pending', $payment->fresh()->payment_status);
+    }
+
+    public function test_duplicate_mopay_reference_is_replaced_and_the_approval_request_is_sent(): void
+    {
+        config(['services.mopay.base_url' => 'https://mopay.example.test', 'services.mopay.auth_key' => 'fake-test-key']);
+        PaymentSetting::create(['id' => PaymentSetting::CURRENT, 'mopay_receiver' => '250788000111']);
+        Http::preventStrayRequests();
+
+        $attempts = 0;
+        Http::fake([
+            'https://open.er-api.com/v6/latest/CAD' => Http::response([
+                'result' => 'success', 'base_code' => 'CAD', 'time_last_update_unix' => now()->timestamp,
+                'rates' => ['RWF' => 1000],
+            ]),
+            'https://mopay.example.test/token' => Http::response(['access_token' => 'test-token', 'expires_in' => 3600]),
+            'https://mopay.example.test/api/v1/payment' => function () use (&$attempts) {
+                $attempts++;
+
+                return $attempts === 2
+                    ? Http::response(['message' => 'Transaction id already exists'], 400)
+                    : Http::response(['status' => 'pending']);
+            },
+            'https://mopay.example.test/api/v1/momo/transactionstatus/*' => Http::response([
+                'data' => ['transactionStatus' => 'pending', 'amount' => 29990, 'currency' => 'RWF'],
+            ]),
+        ]);
+
+        $student = User::factory()->create();
+        $plan = $this->makePlan();
+        $this->actingAs($student)->post(route('mopay.start', $plan->slug), ['phone' => '0781234567', 'quote_rwf' => 29990]);
+        $payment = Enrollment::sole();
+        $original = $payment->provider_reference;
+
+        $this->travel(2)->minutes();
+        $this->post(route('mopay.start', $plan->slug), ['phone' => '0781234567', 'quote_rwf' => 29990])
+            ->assertRedirect(route('mopay.payment', $payment));
+
+        $payment->refresh();
+        $this->assertSame(3, $attempts);
+        $this->assertNotSame($original, $payment->provider_reference);
+        $this->assertSame([$original], $payment->metadata['mopay_previous_references']);
+        $this->assertSame('pending', $payment->payment_status);
+        Http::assertSent(fn (Request $request) => str_ends_with($request->url(), '/api/v1/payment')
+            && $request['transactionId'] === $payment->provider_reference
+            && $request['transfers'][0]['transactionId'] === $payment->provider_reference.'_T1');
+    }
+
+    public function test_rejected_mopay_request_does_not_stay_waiting_for_a_phone_approval(): void
+    {
+        config(['services.mopay.base_url' => 'https://mopay.example.test', 'services.mopay.auth_key' => 'fake-test-key']);
+        PaymentSetting::create(['id' => PaymentSetting::CURRENT, 'mopay_receiver' => '250788000111']);
+        Http::preventStrayRequests();
+        Http::fake([
+            'https://open.er-api.com/v6/latest/CAD' => Http::response([
+                'result' => 'success', 'base_code' => 'CAD', 'time_last_update_unix' => now()->timestamp,
+                'rates' => ['RWF' => 1000],
+            ]),
+            'https://mopay.example.test/token' => Http::response(['access_token' => 'test-token', 'expires_in' => 3600]),
+            'https://mopay.example.test/api/v1/payment' => Http::response(['message' => 'Unauthorized'], 401),
+        ]);
+
+        $student = User::factory()->create();
+        $plan = $this->makePlan();
+        $this->actingAs($student)->post(route('mopay.start', $plan->slug), ['phone' => '0781234567', 'quote_rwf' => 29990])
+            ->assertRedirect();
+
+        $payment = Enrollment::sole();
+        $this->assertSame('failed', $payment->payment_status);
+        $this->get(route('mopay.payment', $payment))
+            ->assertOk()
+            ->assertDontSee('Votre paiement est en cours')
+            ->assertDontSee('data-payment-wait', false);
+    }
+
+    public function test_payment_approved_on_an_earlier_mopay_reference_still_opens_access(): void
+    {
+        config(['services.mopay.base_url' => 'https://mopay.example.test', 'services.mopay.auth_key' => 'fake-test-key']);
+        Http::preventStrayRequests();
+        Http::fake([
+            'https://mopay.example.test/api/v1/momo/transactionstatus/TCF_NEW' => Http::response([
+                'data' => ['transactionStatus' => 'pending', 'amount' => 29990, 'currency' => 'RWF'],
+            ]),
+            'https://mopay.example.test/api/v1/momo/transactionstatus/TCF_OLD' => Http::response([
+                'data' => ['transactionStatus' => 'successful', 'amount' => 29990, 'currency' => 'RWF'],
+            ]),
+        ]);
+
+        $student = User::factory()->create();
+        $payment = $this->enroll($student, $this->makePlan(), [
+            'status' => Enrollment::STATUS_PENDING,
+            'payment_provider' => 'mopay',
+            'payment_status' => 'pending',
+            'payment_currency' => 'rwf',
+            'payment_amount_minor' => 29990,
+            'provider_reference' => 'TCF_NEW',
+            'metadata' => ['mopay_previous_references' => ['TCF_OLD']],
+            'paid_at' => null,
+        ]);
+
+        $this->actingAs($student)->postJson(route('mopay.status', $payment))
+            ->assertOk()
+            ->assertExactJson(['status' => 'paid']);
+        $this->assertTrue($payment->fresh()->isCurrentlyActive());
     }
 }

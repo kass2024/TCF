@@ -16,7 +16,7 @@
             <div @if ($pending) data-payment-wait
                 data-status-url="{{ route('mopay.status', $payment) }}"
                 data-page-url="{{ route('mopay.payment', $payment) }}"
-                data-success-url="{{ route('payment.success', ['payment_id' => $payment->provider_reference]) }}"
+                data-success-url="{{ route('mopay.payment', $payment) }}"
             @endif>
                 <span class="payment-status-mark {{ $paid ? '' : ($pending ? 'is-pending' : 'is-failed') }}">
                     <span class="icon icon-{{ $paid ? 'check' : ($pending ? 'clock' : 'circle-alert') }}" aria-hidden="true"></span>
@@ -59,7 +59,7 @@
                     <h1>{{ $payment->payment_status === 'cancelled' ? 'Le paiement a été annulé' : 'Le paiement a été refusé' }}</h1>
                     <p>{{ $payment->payment_status === 'cancelled'
                         ? 'Ce paiement Mobile Money a été annulé. Votre accès n’a pas été ouvert.'
-                        : 'Mobile Money a refusé ce paiement. L’attente est terminée et votre accès n’a pas été ouvert.' }}</p>
+                        : 'Ce paiement Mobile Money n’a pas abouti. L’attente est terminée et votre accès n’a pas été ouvert. Vous pouvez réessayer pour recevoir une nouvelle demande sur votre téléphone.' }}</p>
                     <div class="button-row section-action">
                         <a class="button" href="{{ route('forfait', $payment->plan->slug) }}">Réessayer le paiement</a>
                         <a class="button button-outline" href="{{ route('page', 'contactez-nous') }}">Nous contacter</a>
