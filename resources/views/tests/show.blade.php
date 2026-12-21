@@ -26,23 +26,42 @@
             <p class="eyebrow">TCF Canada · {{ ($trial ?? false) ? 'Essai gratuit' : $test->skillLabel() }}</p>
             <h1>{{ $test->title }}</h1>
             <p>{{ $test->skillLabel() }}. Installez-vous au calme avant de commencer.</p>
-            <div class="member-metrics" aria-label="Format du test">
+            <div class="member-metrics test-intro-stats" aria-label="Format du test">
                 <div class="member-mini"><strong>{{ $test->questions->count() }}</strong><span>questions</span></div>
                 <div class="member-mini"><strong>{{ $test->duration_minutes }}</strong><span>minutes</span></div>
                 <div class="member-mini"><strong>{{ $test->questions->first()?->options->count() ?? 0 }}</strong><span>choix</span></div>
             </div>
-            <article>
+            <article class="figma-intro-panel figma-intro-questions">
+                <h2>Les {{ $test->questions->count() }} questions de ce test</h2>
+                <p>Vous pouvez vous déplacer librement entre les questions et marquer celles à revoir.</p>
+                <div class="test-intro-numbers" aria-label="Numéros des questions">
+                    @foreach ($test->questions as $question)
+                        <span>{{ $question->position }}</span>
+                    @endforeach
+                </div>
+            </article>
+            <article class="figma-intro-panel figma-intro-rules">
                 <h2>Avant de commencer</h2>
-                <ul>
+                <ul class="figma-intro-checks">
                     @if ($test->skill === 'listening')
                         <li>Réglez le volume avant d’écouter les extraits.</li>
                         <li>Vous pouvez réécouter les documents sonores pendant cet entraînement.</li>
                     @endif
                     <li>Consultez le minuteur pendant l’épreuve.</li>
                     <li>Utilisez la navigation pour retrouver ou marquer une question.</li>
+                    <li>Une seule réponse est correcte parmi les propositions.</li>
                 </ul>
             </article>
-            <div class="button-row">
+            @if ($test->skill === 'listening')
+                <div class="figma-sound-check">
+                    <div>
+                        <strong>Vérifiez votre son</strong>
+                        <p>Réglez le volume avant l’écoute des extraits.</p>
+                    </div>
+                    <button type="button" class="button button-outline" data-test-sound>Vérifier le son</button>
+                </div>
+            @endif
+            <div class="button-row figma-intro-actions">
                 <button type="button" class="button" data-test-start>Commencer le test</button>
                 <a class="button button-outline" href="{{ $returnUrl ?? route('member.tests') }}">Retour aux tests</a>
             </div>

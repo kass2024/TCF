@@ -589,6 +589,28 @@ if (runner) {
         synthesis.speak(utterance);
     });
 
+    const soundButton = runner.querySelector('[data-test-sound]');
+    if (soundButton) {
+        soundButton.addEventListener('click', () => {
+            const AudioContext = window.AudioContext || window.webkitAudioContext;
+            if (!AudioContext) return;
+            const context = new AudioContext();
+            const oscillator = context.createOscillator();
+            const gain = context.createGain();
+            oscillator.type = 'sine';
+            oscillator.frequency.value = 660;
+            gain.gain.setValueAtTime(0.08, context.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, context.currentTime + 0.35);
+            oscillator.connect(gain);
+            gain.connect(context.destination);
+            oscillator.start();
+            oscillator.stop(context.currentTime + 0.35);
+            const label = soundButton.textContent;
+            soundButton.textContent = 'Son OK';
+            window.setTimeout(() => { soundButton.textContent = label; context.close(); }, 900);
+        });
+    }
+
     if (startButton) {
         startButton.addEventListener('click', () => {
             intro.hidden = true;

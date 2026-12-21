@@ -16,17 +16,11 @@
     <div class="result-page">
         <header class="result-head">
             <div>
-                <span class="eyebrow">{{ $r['section'] }} — {{ $r['section_label'] }}</span>
+                <p class="result-kicker">{{ $r['section'] }} — {{ $r['section_label'] }}</p>
                 <h1>{{ $r['test']['title'] ?? 'Test' }}</h1>
-                <div class="result-meta">
-                    <span><span class="icon icon-calendar-days" aria-hidden="true"></span>{{ $date }}</span>
-                    <span><span class="icon icon-clock" aria-hidden="true"></span>Temps utilisé : {{ $fmtDuration($durationUsed) }} / {{ $fmtDuration($durationAllowed) }}</span>
-                    @if (! $r['is_expression'])
-                        <span><span class="icon icon-list-checks" aria-hidden="true"></span>{{ $r['correct_count'] ?? 0 }} / {{ $questions->count() }} bonnes réponses</span>
-                    @endif
-                </div>
+                <p class="result-date">Terminé le {{ $date }}@if ($durationUsed > 0) · Temps utilisé : {{ $fmtDuration($durationUsed) }} / {{ $fmtDuration($durationAllowed) }}@endif</p>
             </div>
-            <div class="button-row">
+            <div class="button-row result-head-actions">
                 @if ($firstError)
                     <a class="button" href="#question-{{ $firstError['position'] }}">Revoir mes erreurs</a>
                 @endif
@@ -57,13 +51,14 @@
         @else
             <section class="result-hero" aria-label="Score">
                 <div class="result-score-card">
+                    <p class="result-kicker">Niveau atteint</p>
                     <p class="result-big">{{ is_numeric($r['nclc']) ? 'NCLC '.$r['nclc'] : $r['nclc'] }}</p>
-                    <p>{{ $r['score'] }} / {{ $r['total'] }} points @if (! $r['is_expression']) · {{ $r['correct_count'] ?? 0 }} bonnes réponses sur {{ $questions->count() }}@endif</p>
+                    <div class="result-score-copy">
+                        <p>{{ $r['score'] }} / {{ $r['total'] }} points @if (! $r['is_expression']) · {{ $r['correct_count'] ?? 0 }} bonnes réponses sur {{ $questions->count() }}@endif</p>
+                        <p>Votre objectif, NCLC {{ $r['target_nclc'] }}, {{ $r['target_nclc_met'] ? 'est atteint.' : 'n’est pas encore atteint.' }}</p>
+                    </div>
                     <div class="result-badges">
                         <span class="result-badge"><strong>CECR {{ $r['cefr'] }}</strong></span>
-                        <span class="result-badge {{ $r['target_nclc_met'] ? 'is-good' : 'is-bad' }}">
-                            Objectif NCLC {{ $r['target_nclc'] }} : {{ $r['target_nclc_met'] ? '✅' : '❌' }}
-                        </span>
                     </div>
                 </div>
                 @if (! $r['is_expression'] && ! empty($r['bands']))
@@ -71,46 +66,16 @@
                     <h2>Par niveau de difficulté</h2>
                     @foreach ($r['bands'] as $band)
                         <div class="band-row">
-                            <span class="band-label">{{ $band['level'] }} · {{ $band['correct'] }}/{{ $band['total'] }}</span>
+                            <span class="band-label">{{ $band['level'] }}</span>
                             <span class="band-track" aria-hidden="true">
                                 <span class="band-fill" style="width: {{ $band['total'] ? round($band['correct'] / $band['total'] * 100) : 0 }}%"></span>
                             </span>
-                            <span class="band-points">{{ $band['points'] }}/{{ $band['max_points'] }} pts</span>
+                            <span class="band-count">{{ $band['correct'] }} sur {{ $band['total'] }}</span>
                         </div>
                     @endforeach
                 </section>
                 @endif
             </section>
-            <div class="result-side result-extra-metrics">
-                    @if (! $r['is_expression'])
-                        <div class="result-mini">
-                            <span><span class="icon icon-circle-check" aria-hidden="true"></span>Bonnes réponses</span>
-                            <strong>{{ $r['correct_count'] ?? 0 }} / {{ $questions->count() }}</strong>
-                        </div>
-                    @endif
-                    @if ($r['gaps'])
-                        <div class="result-mini">
-                            <span><span class="icon icon-target" aria-hidden="true"></span>Prochain palier NCLC</span>
-                            @if ($r['gaps']['nclc_points'] !== null)
-                                <strong>+{{ $r['gaps']['nclc_points'] }} points</strong>
-                                <small>pour atteindre NCLC {{ $r['gaps']['next_nclc'] }}</small>
-                            @else
-                                <strong>NCLC {{ $r['nclc'] }} atteint</strong>
-                                <small>Palier maximal NCLC.</small>
-                            @endif
-                        </div>
-                        <div class="result-mini">
-                            <span><span class="icon icon-trending-up" aria-hidden="true"></span>Prochain palier CECR</span>
-                            @if ($r['gaps']['cefr_points'] !== null)
-                                <strong>+{{ $r['gaps']['cefr_points'] }} points</strong>
-                                <small>pour atteindre {{ $r['gaps']['next_cefr'] }}</small>
-                            @else
-                                <strong>{{ $r['cefr'] }}</strong>
-                                <small>Niveau maximal atteint.</small>
-                            @endif
-                        </div>
-                    @endif
-            </div>
 
             @if ($r['is_expression'])
                 <section class="result-bands">
@@ -140,8 +105,11 @@
             </div>
 
             @if ($questions->isNotEmpty())
-                <section class="result-section" aria-labelledby="review-heading">
-                    <h2 id="review-heading">Correction détaillée</h2>
+                <section class="result-review" aria-labelledby="review-heading">
+                    <div class="result-review-head">
+                        <h2 id="review-heading">Vos réponses</h2>
+                        <p class="result-legend"><i aria-hidden="true"></i>Bordure rouge : réponse incorrecte</p>
+                    </div>
                     <nav class="question-grid" aria-label="Accès aux questions">
                         @foreach ($questions as $question)
                             <a href="#question-{{ $question['position'] }}"
@@ -153,7 +121,7 @@
                     @foreach ($questions as $question)
                         <article class="result-question" id="question-{{ $question['position'] }}">
                             <div class="result-question-head">
-                                <h3>Question {{ $question['position'] }}</h3>
+                                <h3>Question {{ $question['position'] }}@if ($attempt->test?->level), niveau {{ $attempt->test->level }}@endif</h3>
                                 <span class="result-state {{ $question['is_correct'] ? 'is-correct' : 'is-wrong' }}">
                                     {{ $question['is_correct'] ? '✅ Correcte' : '❌ Incorrecte' }}
                                 </span>

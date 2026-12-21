@@ -20,7 +20,7 @@ use Illuminate\View\View;
 
 class DashboardController
 {
-    public function __invoke(Request $request, PaymentReconciler $payments, FormationLessonService $formationLessons): View
+    public function __invoke(Request $request, PaymentReconciler $payments, FormationLessonService $formationLessons, TcfProfileService $profiles): View
     {
         $user = $request->user();
         $pending = $user->enrollments()->openPayment()->latest('id')->first();
@@ -32,11 +32,29 @@ class DashboardController
         $enrollment = $user->activePaidEnrollment()?->load('plan');
         $catalog = $this->catalog($user);
         $recent = $user->attempts()->with('test')->latest('started_at')->latest('id')->limit(5)->get();
+        $inProgress = $user->attempts()->with('test')
+            ->where('status', Attempt::STATUS_IN_PROGRESS)
+            ->latest('started_at')->latest('id')->first();
         $submitted = $user->attempts()->where('status', Attempt::STATUS_SUBMITTED)->get(['score', 'total']);
+        $recentSubmitted = $user->attempts()->with('test')
+            ->where('status', Attempt::STATUS_SUBMITTED)
+            ->whereNotNull('score')
+            ->latest('completed_at')->latest('submitted_at')->latest('id')->limit(5)->get();
         $formationEnrollment = $user->enrollments()
             ->whereHas('plan', fn (Builder $plan) => $plan->where('group_key', 'formations'))
             ->whereIn('payment_status', ['paid', 'partially_refunded'])
             ->with(['plan', 'lessonSessions.teacher'])->latest('id')->first();
+        $profile = $profiles->profile($user);
+        $dashboardTests = (clone $catalog)->withCount('questions')->limit(4)->get();
+        $nextLesson = $formationEnrollment?->lessonSessions
+            ->filter(fn ($lesson) => in_array($lesson->status, ['scheduled', 'rescheduled'], true)
+                && $lesson->scheduled_at !== null && $lesson->scheduled_at->isFuture())
+            ->sortBy('scheduled_at')->first();
+        $resumeQuestions = $inProgress?->test?->questions()->count() ?? 0;
+        $resumeAnswered = $inProgress?->answers()->count() ?? 0;
+        $resumeRemaining = $inProgress?->started_at
+            ? max(0, (int) ceil(now()->diffInSeconds($inProgress->started_at->copy()->addMinutes($inProgress->test?->duration_minutes ?? 0), false) / 60))
+            : 0;
 
         return view('dashboard', [
             'title' => 'Vue d’ensemble',
@@ -44,9 +62,17 @@ class DashboardController
             'enrollment' => $enrollment,
             'pending' => $pending?->payment_status === 'pending' ? $pending->load('plan') : null,
             'recent' => $recent,
+            'inProgress' => $inProgress,
+            'resumeQuestions' => $resumeQuestions,
+            'resumeAnswered' => $resumeAnswered,
+            'resumeRemaining' => $resumeRemaining,
+            'recentSubmitted' => $recentSubmitted,
+            'profile' => $profile,
+            'focusItems' => $this->focusItems($profile, $dashboardTests),
             'formationEnrollment' => $formationEnrollment,
             'formationLessons' => $formationLessons,
-            'tests' => (clone $catalog)->withCount('questions')->limit(4)->get(),
+            'nextLesson' => $nextLesson,
+            'tests' => $dashboardTests,
             'testCount' => (clone $catalog)->reorder()->count(),
             'stats' => [
                 'attempts' => $submitted->count(),
@@ -54,6 +80,74 @@ class DashboardController
                 'best' => $submitted->max(fn (Attempt $attempt) => $attempt->scorePercent()),
             ],
         ]);
+    }
+
+    private function focusItems(array $profile, $tests): array
+    {
+        $target = (int) ($profile['target_nclc'] ?? config('tcf_results.target_nclc', 7));
+        $items = [];
+
+        if ($tests->isNotEmpty()) {
+            $items[] = [
+                'title' => $profile['rows'] === [] ? 'Passer un premier test' : 'Continuer avec une série',
+                'detail' => $tests->pluck('title')->implode(' · '),
+                'meta' => $tests->count().' '.(count($tests) === 1 ? 'série disponible' : 'séries disponibles'),
+                'url' => route('member.tests'),
+                'icon' => 'clipboard-list',
+                'tone' => 'info',
+            ];
+        }
+
+        foreach (['CO', 'CE', 'EE', 'EO'] as $section) {
+            $row = $profile['rows'][$section] ?? null;
+            $meta = config('tcf_results.sections.'.$section, []);
+            $label = (string) ($meta['label'] ?? $section);
+            $skill = (string) ($meta['skill'] ?? '');
+
+            if ($row === null) {
+                $items[] = [
+                    'title' => 'Commencer en '.$label,
+                    'detail' => 'Aucun résultat enregistré pour cette épreuve.',
+                    'meta' => 'Objectif NCLC '.$target,
+                    'url' => route('member.tests', ['skill' => $skill]),
+                    'icon' => $skill === 'listening' ? 'headphones' : ($skill === 'reading' ? 'book-open' : 'pen-line'),
+                    'tone' => 'warning',
+                ];
+                continue;
+            }
+
+            if (! $row['target_nclc_met']) {
+                $items[] = [
+                    'title' => 'Renforcer '.$label,
+                    'detail' => ($row['test_title'] ?? 'Dernier test').' · '.$row['date'],
+                    'meta' => 'NCLC '.$row['nclc'].' · objectif NCLC '.$target,
+                    'url' => route('member.result', $row['attempt_id'] ?? 0) ?: route('member.tests', ['skill' => $skill]),
+                    'icon' => $skill === 'listening' ? 'headphones' : ($skill === 'reading' ? 'book-open' : 'pen-line'),
+                    'tone' => 'warning',
+                ];
+            }
+        }
+
+        if (count($items) < 3) {
+            $items[] = [
+                'title' => 'Passer un test blanc',
+                'detail' => 'Entraînez-vous dans les conditions de l’examen.',
+                'meta' => 'Compréhension orale ou écrite',
+                'url' => route('member.tests'),
+                'icon' => 'clipboard-list',
+                'tone' => 'info',
+            ];
+            $items[] = [
+                'title' => 'Mettre à jour mon profil TCF',
+                'detail' => 'Comparez vos niveaux et fixez votre objectif NCLC.',
+                'meta' => 'Objectif NCLC '.$target,
+                'url' => route('member.profile'),
+                'icon' => 'target',
+                'tone' => 'info',
+            ];
+        }
+
+        return array_slice($items, 0, 3);
     }
 
     public function tests(Request $request): View
@@ -66,6 +160,26 @@ class DashboardController
             ->when($search !== '', fn (Builder $query) => $query->where('title', 'like', '%'.$search.'%'))
             ->when(isset(Test::SKILL_LABELS[$skill]), fn (Builder $query) => $query->where('skill', $skill))
             ->withCount('questions')->get();
+        $attempts = $user->attempts()
+            ->whereIn('status', [Attempt::STATUS_IN_PROGRESS, Attempt::STATUS_SUBMITTED])
+            ->orderByDesc('started_at')->orderByDesc('id')->get()->groupBy('test_id');
+        $testStatuses = [];
+        $attemptIds = [];
+        foreach ($tests as $test) {
+            $testAttempt = $attempts->get($test->id)?->first();
+            $testStatuses[$test->id] = $testAttempt === null
+                ? 'todo'
+                : ($testAttempt->status === Attempt::STATUS_IN_PROGRESS ? 'in_progress' : 'done');
+            if ($testAttempt !== null) {
+                $attemptIds[$test->id] = $testAttempt->id;
+            }
+        }
+        $statusCounts = [
+            'all' => $tests->count(),
+            'todo' => count(array_filter($testStatuses, fn ($status) => $status === 'todo')),
+            'in_progress' => count(array_filter($testStatuses, fn ($status) => $status === 'in_progress')),
+            'done' => count(array_filter($testStatuses, fn ($status) => $status === 'done')),
+        ];
 
         return view('member.tests', [
             'title' => 'Banque de tests',
@@ -76,6 +190,9 @@ class DashboardController
             'skillLabels' => Test::SKILL_LABELS,
             'search' => $search,
             'skill' => $skill,
+            'testStatuses' => $testStatuses,
+            'attemptIds' => $attemptIds,
+            'statusCounts' => $statusCounts,
         ]);
     }
 
