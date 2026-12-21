@@ -9,6 +9,8 @@
         $date = $attempt->completedAt()?->translatedFormat('j F Y, H:i') ?? '';
         $questions = collect($r['questions']);
         $firstError = $questions->firstWhere('is_correct', false);
+        $readingPassages = new \App\Support\ReadingPassages();
+        $readingQuestions = $r['skill'] === 'reading' ? $attempt->test->questions->keyBy('id') : collect();
     @endphp
 
     <div class="result-page">
@@ -156,9 +158,19 @@
                                     {{ $question['is_correct'] ? '✅ Correcte' : '❌ Incorrecte' }}
                                 </span>
                             </div>
-                            <p class="result-prompt">{{ $question['prompt'] }}</p>
+                            @php
+                                $readingQuestion = $readingQuestions->get($question['id']);
+                                $transcription = $readingPassages->transcription($readingQuestion);
+                                $displayPrompt = $r['skill'] === 'reading' && $readingQuestion
+                                    ? $readingPassages->prompt($readingQuestion)
+                                    : $question['prompt'];
+                            @endphp
 
-                            @if (! empty($question['image']))
+                            @if ($r['skill'] !== 'reading')
+                                <p class="result-prompt">{{ $displayPrompt }}</p>
+                            @endif
+
+                            @if (! empty($question['image']) && $transcription === null)
                                 <img class="test-image" src="{{ $question['image'] }}" alt="Illustration de la question {{ $question['position'] }}" loading="lazy">
                             @endif
 
@@ -170,8 +182,14 @@
                                     <summary>Transcription du document</summary>
                                     <p>{{ $question['audio_script'] }}</p>
                                 </details>
+                            @elseif ($r['skill'] === 'reading' && filled($passage = ($transcription ?? $question['document'])))
+                                @include('tests.reading-passage', ['passage' => $passage])
                             @elseif (! empty($question['document']))
                                 <div class="result-document">{{ $question['document'] }}</div>
+                            @endif
+
+                            @if ($r['skill'] === 'reading')
+                                <p class="result-prompt">{{ $displayPrompt }}</p>
                             @endif
 
                             <div class="result-answer-grid">

@@ -15,7 +15,7 @@ class VisitorGeoService
         if ($ip === null || $ip === '' || $this->isPrivate($ip)) {
             $local = $this->isLoopback($ip);
             return $local
-                ? ['country_code' => 'LOCAL', 'country' => 'Local', 'region' => null, 'city' => null, 'isp' => null]
+                ? ['country_code' => null, 'country' => 'Local', 'region' => null, 'city' => null, 'isp' => null]
                 : $empty;
         }
 

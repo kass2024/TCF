@@ -38,7 +38,7 @@
                 </div>
                 <p class="prep-example-prompt">Pourquoi cet homme appelle-t-il ?</p>
             @else
-                <p>La bibliothèque vous invite à passer un moment parent-enfant mercredi prochain. Venez avec votre enfant écrire une histoire avec des dessins. Vous pourrez repartir avec un petit livre !</p>
+                @include('tests.reading-passage', ['passage' => "La bibliothèque de Chatou vous invite à passer un moment parent-enfant mercredi prochain.\n\nVenez avec votre enfant écrire une histoire avec des dessins. À la fin de la journée, nous imprimerons ces histoires et vous pourrez repartir avec un petit livre !"])
                 <p class="prep-example-prompt">Qu’est-ce que la bibliothèque organise ?</p>
             @endif
             <ol class="prep-example-answers" aria-label="Exemple de réponses">

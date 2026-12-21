@@ -5,6 +5,9 @@
 @section('compact-link', ($trial ?? false) ? ($returnUrl ?? route('practice')) : route('member.tests'))
 
 @section('content')
+    @php
+        $readingPassages = new \App\Support\ReadingPassages();
+    @endphp
     <div class="test-wrap"
         data-test-runner
         @if ($trial ?? false)
@@ -79,8 +82,9 @@
 
                         @php
                             $imageBesideAnswers = $test->skill === 'listening' && $question->image;
+                            $transcription = $test->skill === 'reading' ? $readingPassages->transcription($question) : null;
                         @endphp
-                        @if ($question->image && ! $imageBesideAnswers)
+                        @if ($question->image && ! $imageBesideAnswers && $transcription === null)
                             <div class="test-document test-document-image">
                                 @include('tests.question-image')
                             </div>
@@ -97,11 +101,13 @@
                                 @include('tests.waveform')
                                 <span class="test-player-note" data-player-note>Réécoute possible</span>
                             </div>
+                        @elseif ($test->skill === 'reading' && filled($passage = ($transcription ?? $question->document)))
+                            @include('tests.reading-passage', ['passage' => $passage])
                         @elseif ($question->document)
                             <div class="test-document">{{ $question->document }}</div>
                         @endif
 
-                        <p class="test-prompt">{{ $question->prompt }}</p>
+                        <p class="test-prompt">{{ $test->skill === 'reading' ? $readingPassages->prompt($question) : $question->prompt }}</p>
 
                         <div @class(['test-answer-layout', 'test-answer-layout-illustrated' => $imageBesideAnswers])>
                             @if ($imageBesideAnswers)

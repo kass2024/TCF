@@ -54,7 +54,8 @@
                 <form class="quiz" data-reading-test novalidate>
                     @foreach ($questions as $index => $question)
                         <fieldset class="quiz-question" data-answer="{{ $question['answer'] }}">
-                            <legend><span>{{ $index + 1 }}</span> {{ $question['document'] }}</legend>
+                            <legend>Question {{ $index + 1 }}</legend>
+                            @include('tests.reading-passage', ['passage' => $question['document']])
                             <p class="quiz-prompt">{{ $question['question'] }}</p>
                             @foreach ($question['options'] as $key => $option)
                                 <label class="quiz-option">

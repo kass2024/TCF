@@ -1,6 +1,9 @@
 @extends('layouts.admin')
 
 @section('content')
+    @php
+        $readingPassages = new \App\Support\ReadingPassages();
+    @endphp
     @if (! $test)
         {{-- ============ Create a new series ============ --}}
         <div class="adm-page-head">

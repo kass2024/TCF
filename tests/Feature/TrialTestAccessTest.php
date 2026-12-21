@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Support\ReadingPassages;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
@@ -35,6 +36,28 @@ class TrialTestAccessTest extends TestCase
                 ->assertSee($written->title)
                 ->assertSee('data-public="1"', false);
         }
+    }
+
+    public function test_reading_trial_displays_transcribed_text_and_retains_an_untranscribed_illustration(): void
+    {
+        Storage::fake('local');
+        $trial = $this->makeTest(['slug' => 'comprehension-ecrite-1']);
+        $question = $trial->questions()->firstOrFail();
+        $question->update(['image' => 'pcloud-bank/mirror/101', 'document' => null]);
+        $illustrated = $trial->questions()->create([
+            'position' => 2,
+            'image' => 'pcloud-bank/mirror/102',
+            'prompt' => 'Que montre cette illustration ?',
+        ]);
+        Storage::disk('local')->put(ReadingPassages::STORAGE_CATALOG, json_encode([
+            101 => "Annonce de la bibliothèque\n\nLa bibliothèque ouvre à midi.",
+        ], JSON_UNESCAPED_UNICODE));
+
+        $this->get(route('reading.test', ['series' => '1']))
+            ->assertOk()
+            ->assertSeeInOrder(['Document à lire', 'Annonce de la bibliothèque', 'La bibliothèque ouvre à midi.'])
+            ->assertDontSee($question->imageSource())
+            ->assertSee($illustrated->imageSource());
     }
 
     public function test_guests_can_load_trial_media_but_not_paid_media(): void

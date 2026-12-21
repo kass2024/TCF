@@ -41,6 +41,7 @@ class VisitorAnalyticsTest extends TestCase
         $this->assertSame('Chrome', $visitor->browser);
         $this->assertSame('Windows', $visitor->os);
         $this->assertSame('Local', $visitor->country);
+        $this->assertNull($visitor->country_code);
         $this->assertSame(1, $visitor->pageviews_count);
 
         $pageview = VisitorPageview::firstOrFail();

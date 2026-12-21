@@ -17,6 +17,24 @@
 .figma-runner .test-image { width: 100%; height: auto; margin: 0; border: 0; border-radius: 12px; }
 .figma-runner .test-document-image .test-image { width: min(100%, 500px); max-height: min(360px, 48svh); object-fit: contain; margin-inline: auto; border-radius: 6px; }
 .figma-runner .test-document { white-space: pre-line; }
+.reading-passage {
+    display: grid;
+    gap: 12px;
+    padding: 32px 36px;
+    margin-block-end: 1.25rem;
+    border-radius: 12px;
+    background: var(--tint);
+    color: var(--ink);
+    font: 400 1.25rem / 1.5 var(--font-body);
+    overflow-wrap: anywhere;
+}
+.reading-passage > p { margin: 0; white-space: pre-line; }
+.reading-passage > .reading-passage-lead { font-weight: 600; line-height: 1.3; letter-spacing: -.005em; }
+.prep-example .reading-passage { margin-block-end: 0; }
+@media (max-width: 640px) {
+    .reading-passage { padding: 24px 20px; font-size: 1.0625rem; line-height: 1.55; }
+    .reading-passage > .reading-passage-lead { font-size: 1.25rem; line-height: 1.3; }
+}
 .figma-runner .test-player,
 .prep-example .test-player,
 .adm-series-preview .test-player { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 18px 16px; padding: 24px; min-height: 152px; border-radius: 12px; background: var(--forest-900); }
