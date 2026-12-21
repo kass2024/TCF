@@ -27,6 +27,7 @@ return Application::configure(basePath: dirname(__DIR__))
 
         $middleware->web(append: [
             \App\Http\Middleware\TrackVisitor::class,
+            \App\Http\Middleware\SecurityHeaders::class,
         ]);
 
         // Payment providers sign their webhooks with HMAC, not with a CSRF token.

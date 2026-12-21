@@ -6,37 +6,58 @@
     <meta name="theme-color" content="#033f3a">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     @php
-        $metaTitle = trim($title ?? 'Réussir TCF-TEF Canada');
-        $metaDescription = trim($__env->yieldContent('description'))
-            ?: 'Préparez le TCF Canada et le TEF Canada avec des sujets récents, des tests et des formations.';
-        $metaImage = asset('media/og-reussir-tcf-tef-canada.png');
-        $metaUrl = url()->current();
-        $fullTitle = $metaTitle.' | Réussir TCF-TEF Canada';
+        $seo = \App\Support\Seo::forRequest(request(), $title ?? null);
+        $metaDescription = trim($__env->yieldContent('description')) ?: $seo['description'];
+        $metaImage = $seo['image'];
+        $metaUrl = $seo['canonical'];
+        $fullTitle = $seo['title'];
     @endphp
-    <meta name="description" content="{{ $metaDescription }}">
     <title>{{ $fullTitle }}</title>
+    <meta name="description" content="{{ $metaDescription }}">
+    <meta name="robots" content="{{ $seo['robots'] }}">
+    <meta name="author" content="Réussir TCF-TEF Canada">
     <link rel="canonical" href="{{ $metaUrl }}">
-    <meta property="og:locale" content="fr_FR">
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="Réussir TCF-TEF Canada">
+    <link rel="alternate" hreflang="fr-CA" href="{{ $metaUrl }}">
+    <link rel="alternate" hreflang="x-default" href="{{ $metaUrl }}">
+    <link rel="sitemap" type="application/xml" title="Plan du site" href="{{ url('/sitemap.xml') }}">
+    @if (! empty(config('seo.verification.google')))
+        <meta name="google-site-verification" content="{{ config('seo.verification.google') }}">
+    @endif
+    @if (! empty(config('seo.verification.bing')))
+        <meta name="msvalidate.01" content="{{ config('seo.verification.bing') }}">
+    @endif
+    @if (! empty(config('seo.verification.yandex')))
+        <meta name="yandex-verification" content="{{ config('seo.verification.yandex') }}">
+    @endif
+    <meta property="og:locale" content="{{ config('seo.locale', 'fr_CA') }}">
+    <meta property="og:type" content="{{ $seo['type'] }}">
+    <meta property="og:site_name" content="{{ config('seo.site_name') }}">
     <meta property="og:title" content="{{ $fullTitle }}">
     <meta property="og:description" content="{{ $metaDescription }}">
     <meta property="og:url" content="{{ $metaUrl }}">
     <meta property="og:image" content="{{ $metaImage }}">
     <meta property="og:image:secure_url" content="{{ $metaImage }}">
-    <meta property="og:image:type" content="image/png">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Réussir TCF-TEF Canada — préparation au TCF Canada et au TEF Canada">
+    <meta property="og:image:type" content="{{ str_ends_with(strtolower($metaImage), '.webp') ? 'image/webp' : 'image/png' }}">
+    <meta property="og:image:width" content="{{ $seo['image_width'] }}">
+    <meta property="og:image:height" content="{{ $seo['image_height'] }}">
+    <meta property="og:image:alt" content="{{ $seo['image_alt'] }}">
+    @if (! empty($seo['published_time']))
+        <meta property="article:published_time" content="{{ $seo['published_time'] }}">
+        <meta property="article:modified_time" content="{{ $seo['published_time'] }}">
+    @endif
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="{{ $fullTitle }}">
     <meta name="twitter:description" content="{{ $metaDescription }}">
     <meta name="twitter:image" content="{{ $metaImage }}">
+    @if (! empty(config('seo.twitter_handle')))
+        <meta name="twitter:site" content="{{ config('seo.twitter_handle') }}">
+    @endif
     @if (! empty($visitorPageviewId))
         <meta name="visitor-pageview-id" content="{{ $visitorPageviewId }}">
         <meta name="analytics-duration-url" content="{{ route('analytics.duration') }}">
     @endif
     <link rel="icon" href="{{ asset('media/favicon.png') }}" type="image/png">
+    <script type="application/ld+json">{!! json_encode($seo['schema'], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) !!}</script>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="site-ui @yield('body-class')">

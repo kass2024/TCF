@@ -21,6 +21,7 @@ use App\Http\Controllers\DodoWebhookController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\MopayCheckoutController;
+use App\Http\Controllers\SeoController;
 use App\Http\Controllers\StripeWebhookController;
 use App\Http\Controllers\QuestionMediaController;
 use App\Http\Controllers\TestRunnerController;
@@ -31,8 +32,12 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'home', ['title' => 'Réussir son TCF & TEF Canada'])->name('home');
-Route::view('/entrainement', 'practice', ['title' => 'Tests dâ€™entraÃ®nement'])->name('practice');
+Route::view('/entrainement', 'practice', ['title' => 'Tests d’entraînement'])->name('practice');
 Route::view('/simulateur', 'simulator', ['title' => 'Simulateur TCF Canada'])->name('simulator');
+
+Route::get('/robots.txt', [SeoController::class, 'robots'])->name('seo.robots');
+Route::get('/sitemap.xml', [SeoController::class, 'sitemap'])->name('seo.sitemap');
+Route::get('/.well-known/security.txt', [SeoController::class, 'securityTxt'])->name('seo.security');
 
 Route::get('/comprehension-orale-test-{series}', [TrialTestController::class, 'listening'])
     ->whereIn('series', ['1', '2', '3'])->name('listening.test');
@@ -51,7 +56,7 @@ Route::middleware('guest')->group(function () {
     Route::post('/connexion', [LoginController::class, 'store'])->name('login.store');
     Route::post('/admin/connexion', [LoginController::class, 'storeAdmin'])->name('admin.login.store');
     Route::get('/inscription', [RegisterController::class, 'create'])->name('registration');
-    Route::post('/inscription', [RegisterController::class, 'store'])->name('registration.store');
+    Route::post('/inscription', [RegisterController::class, 'store'])->middleware('throttle:6,1')->name('registration.store');
 });
 
 Route::get('/admin/connexion', [LoginController::class, 'createAdmin'])
@@ -216,7 +221,7 @@ Route::post('/{slug}', function (Request $request, string $slug) {
     ]);
 
     return redirect()->route('page', $slug)->with('contact_preview', true);
-})->whereIn('slug', ['contactez-nous', 'consultation-tcf-canada'])->name('contact.preview');
+})->whereIn('slug', ['contactez-nous', 'consultation-tcf-canada'])->middleware('throttle:10,1')->name('contact.preview');
 
 Route::redirect('/nos-formations', '/page-formation', 301);
 Route::redirect('/index.php/nos-formations', '/page-formation', 301);
@@ -240,7 +245,7 @@ Route::get('/{topic}', function (string $topic) {
     abort_if($month === null, 404);
 
     return view('topic', [
-        'title' => config('tcf.skills.'.$month['skill'].'.title').' â€“ '.$month['label'],
+        'title' => config('tcf.skills.'.$month['skill'].'.title').' – '.$month['label'],
         'month' => $month,
         'guide' => config('library.practice.'.$month['skill']),
     ]);
