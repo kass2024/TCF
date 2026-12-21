@@ -66,6 +66,8 @@ class DodoClient
 
     public function createCheckoutSession(Plan $plan, User $user, Enrollment $enrollment): array
     {
+        $returnUrl = route('payment.success', ['enrollment' => $enrollment->id]);
+
         $productId = $this->productIdFor($plan);
 
         if ($productId === null) {
@@ -82,7 +84,7 @@ class DodoClient
                 'name' => $user->name,
             ],
             'billing_currency' => strtoupper($enrollment->payment_currency ?? $enrollment->currency),
-            'return_url' => route('payment.success'),
+            'return_url' => $returnUrl,
             'cancel_url' => route('payment.cancel'),
             'metadata' => [
                 'user_id' => (string) $user->id,

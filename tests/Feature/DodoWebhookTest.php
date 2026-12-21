@@ -261,6 +261,116 @@ class DodoWebhookTest extends TestCase
         $this->assertSame('pay_test_return', $enrollment->fresh()->provider_reference);
     }
 
+    public function test_dodo_checkout_returns_to_the_success_page_with_the_enrollment(): void
+    {
+        $user = User::factory()->create();
+        $plan = $this->makePlan();
+        $enrollment = $this->enroll($user, $plan, [
+            'status' => Enrollment::STATUS_PENDING,
+            'payment_provider' => 'dodo',
+            'payment_status' => 'pending',
+        ]);
+
+        $source = file_get_contents(app_path('Services/Payments/DodoClient.php'));
+        $this->assertStringContainsString("route('payment.success', ['enrollment' => \$enrollment->id])", $source);
+
+        $returnUrl = route('payment.success', ['enrollment' => $enrollment->id]);
+        $this->assertStringContainsString('enrollment='.$enrollment->id, $returnUrl);
+    }
+
+    public function test_return_page_shows_success_for_the_enrollment_after_dodo_confirms_payment(): void
+    {
+        $user = User::factory()->create();
+        $plan = $this->makePlan(['name' => 'Progression', 'duration_days' => 30]);
+        $enrollment = $this->enroll($user, $plan, [
+            'status' => Enrollment::STATUS_ACTIVE,
+            'payment_provider' => 'dodo',
+            'payment_status' => 'paid',
+            'provider_reference' => 'pay_confirmed',
+            'dodo_checkout_session_id' => 'cks_confirmed',
+            'paid_at' => now(),
+        ]);
+
+        $this->actingAs($user)
+            ->get('/paiement/succes?payment_id=pay_unknown_to_local_record&status=succeeded&enrollment='.$enrollment->id)
+            ->assertOk()
+            ->assertSee('Votre accès est ouvert')
+            ->assertSee('Le paiement est confirmé')
+            ->assertSee('Progression')
+            ->assertDontSee('Paiement introuvable');
+
+        $this->actingAs(User::factory()->create())
+            ->get('/paiement/succes?enrollment='.$enrollment->id)
+            ->assertOk()
+            ->assertSee('Paiement introuvable')
+            ->assertDontSee('Votre accès est ouvert');
+    }
+
+    public function test_return_page_finds_dodo_payment_from_checkout_metadata_when_payment_id_is_not_stored(): void
+    {
+        $user = User::factory()->create();
+        $plan = $this->makePlan(['duration_days' => 30]);
+        $enrollment = $this->enroll($user, $plan, [
+            'status' => Enrollment::STATUS_PENDING,
+            'starts_at' => null,
+            'expires_at' => null,
+            'payment_provider' => 'dodo',
+            'payment_status' => 'pending',
+            'payment_amount_minor' => $plan->price_cents,
+            'payment_currency' => 'cad',
+            'dodo_checkout_session_id' => 'cks_metadata_return',
+        ]);
+
+        $this->app->instance(DodoClient::class, new class($user->id, $plan->id, $enrollment->id, $plan->price_cents) extends DodoClient
+        {
+            public function __construct(
+                private int $userId,
+                private int $planId,
+                private int $enrollmentId,
+                private int $amount,
+            ) {
+            }
+
+            public function isConfigured(): bool
+            {
+                return true;
+            }
+
+            public function retrievePayment(string $id): array
+            {
+                return [
+                    'payment_id' => $id,
+                    'status' => 'succeeded',
+                    'total_amount' => $this->amount,
+                    'currency' => 'CAD',
+                    'checkout_session_id' => 'cks_metadata_return',
+                    'metadata' => [
+                        'user_id' => (string) $this->userId,
+                        'plan_id' => (string) $this->planId,
+                        'enrollment_id' => (string) $this->enrollmentId,
+                    ],
+                ];
+            }
+
+            public function retrieveCheckoutSession(string $id): array
+            {
+                return [
+                    'payment_status' => 'succeeded',
+                    'payment_id' => 'pay_metadata_return',
+                ];
+            }
+        });
+
+        $this->actingAs($user)
+            ->get('/paiement/succes?payment_id=pay_metadata_return&status=succeeded')
+            ->assertOk()
+            ->assertSee('Votre accès est ouvert')
+            ->assertSee('Le paiement est confirmé')
+            ->assertDontSee('Paiement introuvable');
+
+        $this->assertSame('paid', $enrollment->fresh()->payment_status);
+    }
+
     private function sendEvent(string $webhookId, string $type, array $data)
     {
         $payload = json_encode([
