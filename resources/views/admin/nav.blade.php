@@ -1,6 +1,7 @@
 @php
     $pendingPayments = \App\Models\Enrollment::whereNotNull('payment_provider')->where('payment_status', 'pending')->count();
     $draftSeries = \App\Models\Test::where('published', false)->count();
+    $chatCount = \App\Models\AssistantConversation::count();
     $testsView = request('view') === 'catalogue' || request()->routeIs('admin.tests.*', 'admin.questions.*') ? 'catalogue' : 'attempts';
     $groups = [
         'Pilotage' => [
@@ -9,6 +10,7 @@
         ],
         'Clients et ventes' => [
             ['admin.customers', [], 'users-round', 'Clients', request()->routeIs('admin.customers'), null],
+            ['admin.chats.index', [], 'message-circle', 'Discussions IA', request()->routeIs('admin.chats.*'), $chatCount ?: null],
             ['admin.payments', [], 'receipt-text', 'Paiements', request()->routeIs('admin.payments'), $pendingPayments ?: null],
             ['admin.plans.index', [], 'tag', 'Forfaits', request()->routeIs('admin.plans.*'), null],
             ['admin.formation-plans.index', [], 'graduation-cap', 'Forfaits Formation', request()->routeIs('admin.formation-plans.*'), null],
@@ -33,7 +35,7 @@
                     <a href="{{ route($route, $params) }}" @if ($active) aria-current="page" @endif>
                         <span class="icon icon-{{ $icon }}" aria-hidden="true"></span>
                         <span class="adm-nav-text">{{ $text }}</span>
-                        @if ($count)<span class="adm-nav-count {{ $route === 'admin.payments' ? 'is-alert' : '' }}" title="{{ $route === 'admin.payments' ? 'Paiements en attente' : 'Brouillons' }}">{{ $count }}</span>@endif
+                        @if ($count)<span class="adm-nav-count {{ $route === 'admin.payments' ? 'is-alert' : '' }}" title="{{ $route === 'admin.payments' ? 'Paiements en attente' : ($route === 'admin.chats.index' ? 'Discussions enregistrées' : 'Brouillons') }}">{{ $count }}</span>@endif
                     </a>
                 </li>
             @endforeach

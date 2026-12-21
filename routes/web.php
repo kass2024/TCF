@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\EnrollmentController as AdminEnrollmentController;
 use App\Http\Controllers\Admin\PaymentController as AdminPaymentController;
 use App\Http\Controllers\Admin\PlanController as AdminPlanController;
+use App\Http\Controllers\Admin\AssistantChatController as AdminAssistantChatController;
 use App\Http\Controllers\Admin\AttemptGradeController;
 use App\Http\Controllers\Admin\FormationPlanController as AdminFormationPlanController;
 use App\Http\Controllers\Admin\LessonController as AdminLessonController;
@@ -166,6 +167,10 @@ Route::middleware(['auth', 'single.device', 'admin'])->prefix('admin')->name('ad
     Route::get('/reglages', [AdminPaymentController::class, 'settings'])->name('settings');
     Route::post('/deconnexion', [LoginController::class, 'destroy'])->name('logout');
     Route::get('/clients', [AdminCustomerController::class, 'index'])->name('customers');
+    Route::get('/discussions', [AdminAssistantChatController::class, 'index'])->name('chats.index');
+    Route::get('/discussions/{conversation}', [AdminAssistantChatController::class, 'show'])->name('chats.show');
+    Route::delete('/discussions/{conversation}', [AdminAssistantChatController::class, 'destroy'])->name('chats.destroy');
+    Route::delete('/discussions/{conversation}/messages/{message}', [AdminAssistantChatController::class, 'destroyMessage'])->name('chats.messages.destroy');
     Route::get('/paiements', [AdminPaymentController::class, 'index'])->name('payments');
     Route::get('/forfaits', [AdminPlanController::class, 'index'])->name('plans.index');
     Route::get('/forfaits/formation', [AdminFormationPlanController::class, 'index'])->name('formation-plans.index');

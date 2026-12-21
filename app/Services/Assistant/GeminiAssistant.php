@@ -3,6 +3,7 @@
 namespace App\Services\Assistant;
 
 use App\Models\Plan;
+use App\Support\SubjectArchive;
 use Illuminate\Support\Facades\Http;
 use Throwable;
 
@@ -189,13 +190,14 @@ TXT
     {
         $base = rtrim(url('/'), '/');
         $lines = [
-            'Nom : Réussir TCF-TEF Canada (Réussir TCF Canada LTD), plateforme de préparation au TCF Canada et au TEF Canada.',
+            'Nom : Réussir TCF-TEF Canada (Réussir TCF Canada LTD), plateforme indépendante de préparation au TCF Canada et au TEF Canada.',
             'Site : '.$base.'/',
-            'Contact : '.config('tcf.email').' · '.config('tcf.phone').' · WhatsApp disponible depuis le site.',
-            'Langue du site : français.',
+            'Contact : '.config('tcf.email').' · '.config('tcf.phone').' · WhatsApp : https://wa.me/'.preg_replace('/\D/', '', (string) config('tcf.phone')),
+            'Localisation : '.config('tcf.location').' · Langue du site : français.',
             '',
-            'Pages importantes :',
+            '### Pages publiques importantes',
             '- Accueil : '.$base.'/',
+            '- Tarifs : '.route('home', ['vue' => 'tarifs']),
             '- Formation TCF Canada : '.route('page', 'page-formation'),
             '- Tests d’entraînement : '.route('practice'),
             '- Simulateur d’expression : '.route('simulator'),
@@ -203,50 +205,208 @@ TXT
             '- FAQ : '.route('page', 'faq'),
             '- Contact : '.route('page', 'contactez-nous'),
             '- Consultation : '.route('page', 'consultation-tcf-canada'),
+            '- Centres d’examen : '.route('page', 'centres-dexamen'),
+            '- Packs Nabil : '.route('page', 'a-propos-packs-nabil'),
             '- Mon forfait : '.route('member.plans').' (connexion requise)',
             '- Mon espace : '.route('dashboard').' (connexion requise)',
-            '',
-            'Épreuves du TCF Canada :',
-            '- Compréhension orale : 39 questions à choix multiples, 35 minutes.',
-            '- Compréhension écrite : 39 questions à choix multiples, 60 minutes.',
-            '- Expression écrite : 3 tâches, 60 minutes.',
-            '- Expression orale : 3 tâches, 12 minutes.',
-            'Le site propose aussi des informations sur le TEF Canada, des sujets récents d’expression classés par mois, des tests blancs et un simulateur.',
-            '',
-            'Essais gratuits :',
-            '- 3 séries de compréhension orale et 3 séries de compréhension écrite sont accessibles en essai gratuit.',
-            '- Un compte sans paiement confirmé ne voit que les séries d’essai gratuites ; la banque complète de tests nécessite un forfait actif payé.',
-            '',
-            'Forfaits actifs :',
+            '- Facturation : '.route('member.billing').' (connexion requise)',
+            '- Profil TCF : '.route('member.profile').' (connexion requise)',
         ];
 
+        foreach ((array) config('tcf.pages', []) as $slug => $page) {
+            $description = config('seo.page_descriptions.'.$slug);
+            $lines[] = '- '.$page['title'].' : '.route('page', $slug).($description ? ' — '.$description : '');
+        }
+        foreach ((array) config('tcf.skills', []) as $key => $skill) {
+            $lines[] = '- '.$skill['title'].' : '.$skill['description'].' · '.route('page', $skill['path']);
+        }
+
+        $lines[] = '';
+        $lines[] = '### Épreuves et formats';
+        $lines[] = 'TCF Canada : compréhension orale 39 questions / 35 minutes ; compréhension écrite 39 questions / 60 minutes ; expression écrite 3 tâches / 60 minutes ; expression orale 3 tâches / 12 minutes.';
+        $lines[] = 'TEF Canada : compréhension orale 40 questions / 40 minutes ; compréhension écrite 40 questions / 60 minutes ; expression écrite 2 sections / 60 minutes ; expression orale 2 sections / 15 minutes.';
+        $lines[] = 'TCF Canada conçu par France Éducation international. TEF Canada par la CCI Paris Île-de-France. Les scores du site sont des scores d’entraînement indicatifs, pas des résultats officiels.';
+        $lines[] = 'Essais gratuits : 3 séries de compréhension orale et 3 séries de compréhension écrite. Un compte sans paiement confirmé ne voit que les essais gratuits ; la banque complète nécessite un forfait actif payé.';
+        $lines[] = 'Tests blancs et banque : compréhension orale, compréhension écrite, structures de la langue, sujets récents d’expression écrite et orale, simulateur d’expression.';
+        foreach (range(1, 3) as $series) {
+            $lines[] = '- Essai compréhension orale '.$series.' : '.route('listening.test', ['series' => (string) $series]).' · Essai compréhension écrite '.$series.' : '.route('reading.test', ['series' => (string) $series]);
+        }
+
+        $lines[] = '';
+        $lines[] = '### Forfaits et tarifs actifs';
         try {
             $plans = Plan::active()->orderBy('sort')->orderBy('id')->get();
         } catch (Throwable) {
             $plans = collect();
         }
-
         foreach ($plans as $plan) {
-            $features = implode(', ', (array) ($plan->features ?? []));
+            $features = implode(' ; ', (array) ($plan->features ?? []));
             $lines[] = '- Forfait '.$plan->name.' ('.$plan->group_key.') : '.$plan->formatted_price.' '.strtoupper((string) $plan->currency)
                 .' pour '.$plan->accessDurationLabel()
                 .($plan->lessons_count ? ' · '.$plan->lessons_count.' cours de '.$plan->lesson_minutes.' minutes' : '')
+                .($plan->usage_limit ? ' · '.$plan->usage_limit.' utilisations' : '')
                 .($plan->description ? ' · '.$plan->description : '')
                 .($features !== '' ? ' · Inclus : '.$features : '')
                 .' · Lien : '.route('forfait', $plan->slug);
         }
 
         $lines[] = '';
-        $lines[] = 'Paiement :';
-        $lines[] = '- Carte bancaire via Dodo Payments : paiement sécurisé sur la page du forfait, puis redirection vers le paiement.';
-        $lines[] = '- Mobile Money via MoPay pour le Rwanda : paiement en RWF après validation sur le téléphone ; l’accès s’ouvre après confirmation.';
-        $lines[] = '- Les forfaits sont accessibles depuis la page '.route('member.plans').' après connexion.';
-        $lines[] = '- Politique de retour : '.route('page', 'politique-de-retour');
-        $lines[] = '- Confidentialité : '.route('page', 'politique-de-confidentialite');
+        $lines[] = '### Paiement, compte et accès';
+        $lines[] = '- Paiement par carte bancaire via Dodo Payments : paiement sécurisé sur la page du forfait, puis redirection vers le paiement.';
+        $lines[] = '- Paiement Mobile Money via MoPay pour le Rwanda : montant en RWF validé par le client, confirmation sur son téléphone, accès ouvert après confirmation.';
+        $lines[] = '- Les forfaits et l’historique sont accessibles depuis '.route('member.plans').' et '.route('member.billing').' après connexion.';
+        $lines[] = '- Une seule connexion/appareil est autorisée par compte. En cas de conflit, se déconnecter puis se reconnecter.';
+        $lines[] = '- Ne jamais demander mot de passe, code PIN Mobile Money ou carte bancaire. Pour un problème de compte, de paiement en attente, de remboursement ou d’accès, orienter vers '.config('tcf.email').' ou la page de contact.';
+        $lines[] = '- Politique de retour : '.route('page', 'politique-de-retour').' · Confidentialité : '.route('page', 'politique-de-confidentialite').' · Mentions légales et CGU : '.route('page', 'mentions-legales-et-cgu');
+
+        $formation = (array) config('content.formation', []);
+        if ($formation !== []) {
+            $lines[] = '';
+            $lines[] = '### Formation TCF Canada (programme complet)';
+            foreach (['intro', 'objectif', 'programme', 'deroulement', 'profils', 'prerequis'] as $key) {
+                foreach ((array) ($formation[$key] ?? []) as $item) {
+                    $lines[] = '- ['.$key.'] '.$item;
+                }
+            }
+        }
+
+        $methodology = (array) config('content.methodology', []);
+        if ($methodology !== []) {
+            $lines[] = '';
+            $lines[] = '### Méthodologie par épreuve';
+            foreach ($methodology as $key => $method) {
+                $lines[] = '#### '.config('tcf.skills.'.$key.'.title', $key);
+                if (! empty($method['intro'])) {
+                    $lines[] = (string) $method['intro'];
+                }
+                foreach ((array) ($method['sections'] ?? []) as $section) {
+                    if (! empty($section['title'])) {
+                        $lines[] = '##### '.$section['title'];
+                    }
+                    foreach ((array) ($section['paragraphs'] ?? []) as $paragraph) {
+                        $lines[] = $paragraph;
+                    }
+                    foreach ((array) ($section['list'] ?? []) as $item) {
+                        $lines[] = '- '.$item;
+                    }
+                }
+            }
+        }
+
+        $practice = (array) config('library.practice', []);
+        if ($practice !== []) {
+            $lines[] = '';
+            $lines[] = '### Conseils d’entraînement par épreuve';
+            foreach ($practice as $key => $guide) {
+                $lines[] = '#### '.config('tcf.skills.'.$key.'.title', $key);
+                if (! empty($guide['format'])) {
+                    $lines[] = (string) $guide['format'];
+                }
+                foreach ((array) ($guide['tips'] ?? []) as [$heading, $text]) {
+                    $lines[] = '- '.$heading.' : '.$text;
+                }
+            }
+        }
+
         $lines[] = '';
-        $lines[] = 'Questions fréquentes :';
+        $lines[] = '### Questions fréquentes';
         foreach ((array) config('library.faq', []) as [$question, $answer]) {
             $lines[] = '- Q : '.$question.' — R : '.$answer;
+        }
+
+        $lines[] = '';
+        $lines[] = '### Sujets récents d’expression (pages disponibles)';
+        foreach (['ecriture' => 'Expression écrite', 'oral' => 'Expression orale'] as $skill => $label) {
+            $seen = [];
+            $count = 0;
+            foreach (SubjectArchive::forSkill($skill) as $months) {
+                foreach ($months as $month) {
+                    if ($count >= 8) {
+                        break 2;
+                    }
+                    if (isset($seen[$month['path']])) {
+                        continue;
+                    }
+                    $seen[$month['path']] = true;
+                    $lines[] = '- '.$label.' — '.$month['label'].' : '.route('topic', $month['path']);
+                    $count++;
+                }
+            }
+        }
+        foreach ((array) config('topics', []) as $path => $topic) {
+            $skillTitle = config('tcf.skills.'.($topic['skill'] ?? '').'.title', 'Expression');
+            $lines[] = '#### '.$skillTitle.' — '.$path;
+            $lines[] = 'Lien : '.route('topic', $path);
+            if (! empty($topic['note'])) {
+                $lines[] = 'Note : '.$topic['note'];
+            }
+            foreach ((array) ($topic['combinations'] ?? []) as $combination) {
+                $lines[] = '- '.($combination['label'] ?? 'Combinaison');
+                foreach ((array) ($combination['tasks'] ?? []) as $task) {
+                    $lines[] = '  - '.($task['title'] ?? 'Tâche').' ('.($task['limit'] ?? '').') : '.($task['prompt'] ?? '');
+                    if (! empty($task['topic'])) {
+                        $lines[] = '    Sujet : '.$task['topic'];
+                    }
+                    foreach ((array) ($task['documents'] ?? []) as $document) {
+                        $lines[] = '    Document '.($document['label'] ?? '').' — '.($document['author'] ?? '').' : '.($document['text'] ?? '');
+                    }
+                }
+            }
+            foreach ((array) ($topic['parts'] ?? []) as $part) {
+                $lines[] = '- '.($part['label'] ?? 'Partie').' : '.implode(' ; ', (array) ($part['subjects'] ?? []));
+            }
+        }
+
+        $lines[] = '';
+        $lines[] = '### Blog et guides complets';
+        foreach ((array) config('library.blog', []) as [$date, $heading, $summary, $slug]) {
+            $url = route('post', array_merge(explode('-', (string) $date), [$slug]));
+            $lines[] = '#### '.$heading.' ('.$date.')';
+            $lines[] = 'Lien : '.$url;
+            $lines[] = $summary;
+            $post = config('posts.'.$slug);
+            if (is_array($post)) {
+                if (! empty($post['lead'])) {
+                    $lines[] = (string) $post['lead'];
+                }
+                foreach ((array) ($post['sections'] ?? []) as $section) {
+                    if (! empty($section['title'])) {
+                        $lines[] = '##### '.$section['title'];
+                    }
+                    foreach ((array) ($section['paragraphs'] ?? []) as $paragraph) {
+                        $lines[] = $paragraph;
+                    }
+                    foreach ((array) ($section['list'] ?? []) as $item) {
+                        $lines[] = '- '.$item;
+                    }
+                }
+            }
+        }
+
+        $legal = (array) config('content.legal', []);
+        if ($legal !== []) {
+            $lines[] = '';
+            $lines[] = '### Politiques et informations légales';
+            foreach ($legal as $slug => $document) {
+                $lines[] = '#### '.config('tcf.pages.'.$slug.'.title', $slug).' · '.route('page', $slug);
+                if (! empty($document['updated'])) {
+                    $lines[] = 'Dernière mise à jour : '.$document['updated'];
+                }
+                if (! empty($document['intro'])) {
+                    $lines[] = (string) $document['intro'];
+                }
+                foreach ((array) ($document['sections'] ?? []) as $section) {
+                    if (! empty($section['title'])) {
+                        $lines[] = '##### '.$section['title'];
+                    }
+                    foreach ((array) ($section['paragraphs'] ?? []) as $paragraph) {
+                        $lines[] = $paragraph;
+                    }
+                    foreach ((array) ($section['list'] ?? []) as $item) {
+                        $lines[] = '- '.$item;
+                    }
+                }
+            }
         }
 
         return implode("\n", $lines);

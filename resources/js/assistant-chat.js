@@ -12,6 +12,9 @@ if (assistantRoot) {
     const suggestions = assistantRoot.querySelector('[data-assistant-suggestions]');
     const honeypot = assistantRoot.querySelector('[data-assistant-honeypot]');
     const csrf = document.querySelector('meta[name="csrf-token"]')?.content ?? '';
+    const storageKey = 'tcf-assistant-conversation';
+    let conversationId = null;
+    try { conversationId = window.sessionStorage.getItem(storageKey); } catch (error) { conversationId = null; }
     const history = [];
     let busy = false;
 
@@ -84,7 +87,8 @@ if (assistantRoot) {
                 },
                 body: JSON.stringify({
                     message,
-                    history: priorHistory,
+                    conversation_id: conversationId,
+                    history: priorHistory.map((item) => ({ role: item.role, text: String(item.text).slice(0, 700) })),
                     page: window.location.pathname + window.location.search,
                     website: honeypot?.value ?? '',
                 }),
@@ -97,6 +101,10 @@ if (assistantRoot) {
             if (!response.ok) throw new Error('Service indisponible.');
 
             const data = await response.json();
+            if (typeof data.conversation_id === 'string' && data.conversation_id !== '') {
+                conversationId = data.conversation_id;
+                try { window.sessionStorage.setItem(storageKey, conversationId); } catch (error) { /* storage unavailable */ }
+            }
             const reply = typeof data.reply === 'string' && data.reply.trim() !== ''
                 ? data.reply.trim()
                 : 'Je n’ai pas de réponse pour le moment. Consultez la FAQ ou contactez-nous.';
@@ -105,7 +113,10 @@ if (assistantRoot) {
             history.push({ role: 'assistant', text: reply });
         } catch (error) {
             typing.remove();
-            const fallback = 'Le chat est momentanément indisponible. Consultez la [FAQ](/faq) ou la [page de contact](/contactez-nous).';
+            const message = error instanceof Error ? error.message : '';
+            const fallback = message && message !== 'Failed to fetch' && message !== 'Service indisponible.'
+                ? message
+                : 'Le chat est momentanément indisponible. Consultez la [FAQ](/faq) ou la [page de contact](/contactez-nous).';
             appendMessage('assistant', fallback);
             history.push({ role: 'assistant', text: fallback });
         } finally {

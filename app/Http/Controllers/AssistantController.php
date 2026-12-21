@@ -2,9 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\AssistantConversation;
 use App\Services\Assistant\GeminiAssistant;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 
 class AssistantController
 {
@@ -16,10 +18,11 @@ class AssistantController
 
         $data = $request->validate([
             'message' => ['required', 'string', 'max:1000'],
+            'conversation_id' => ['nullable', 'uuid'],
             'history' => ['nullable', 'array', 'max:10'],
             'history.*' => ['array'],
             'history.*.role' => ['required_with:history.*', 'in:user,assistant'],
-            'history.*.text' => ['required_with:history.*', 'string', 'max:700'],
+            'history.*.text' => ['required_with:history.*', 'string', 'max:4000'],
             'page' => ['nullable', 'string', 'max:200'],
         ]);
 
@@ -36,8 +39,43 @@ class AssistantController
             ];
         }
 
+        $conversation = null;
+        if (! empty($data['conversation_id'])) {
+            $conversation = AssistantConversation::where('public_id', $data['conversation_id'])->first();
+        }
+
+        if ($conversation === null) {
+            $conversation = AssistantConversation::create([
+                'public_id' => (string) Str::uuid(),
+                'user_id' => $request->user()?->id,
+                'title' => Str::limit($message, 120),
+                'page' => Str::limit((string) ($data['page'] ?? ''), 255, '') ?: null,
+                'last_message_at' => now(),
+            ]);
+        } else {
+            $conversation->forceFill([
+                'user_id' => $conversation->user_id ?? $request->user()?->id,
+                'page' => Str::limit((string) ($data['page'] ?? $conversation->page ?? ''), 255, '') ?: $conversation->page,
+                'last_message_at' => now(),
+            ])->save();
+        }
+
+        $conversation->messages()->create([
+            'role' => 'user',
+            'content' => $message,
+        ]);
+
         $result = $assistant->reply($message, $history, $data['page'] ?? null);
 
-        return response()->json(['reply' => $result['reply']]);
+        $conversation->messages()->create([
+            'role' => 'assistant',
+            'content' => $result['reply'],
+        ]);
+        $conversation->forceFill(['last_message_at' => now()])->save();
+
+        return response()->json([
+            'reply' => $result['reply'],
+            'conversation_id' => $conversation->public_id,
+        ]);
     }
 }

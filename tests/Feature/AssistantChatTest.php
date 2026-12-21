@@ -42,6 +42,8 @@ class AssistantChatTest extends TestCase
             return str_starts_with($request->url(), 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent')
                 && $request['systemInstruction']['parts'][0]['text'] !== ''
                 && str_contains($request['systemInstruction']['parts'][0]['text'], 'Réussir TCF-TEF Canada')
+                && str_contains($request['systemInstruction']['parts'][0]['text'], 'Méthodologie par épreuve')
+                && str_contains($request['systemInstruction']['parts'][0]['text'], 'Politique de retour')
                 && count($request['contents']) === 3
                 && $request['contents'][0]['role'] === 'user'
                 && $request['contents'][1]['role'] === 'model'
@@ -70,6 +72,21 @@ class AssistantChatTest extends TestCase
         ]);
 
         $this->postJson(route('assistant.chat'), ['message' => 'Comment payer ?'])
+            ->assertOk()
+            ->assertJsonPath('reply', fn ($reply) => str_contains($reply, config('tcf.email')));
+    }
+
+    public function test_chat_accepts_long_history_messages(): void
+    {
+        config(['services.gemini.api_key' => '']);
+
+        $this->postJson(route('assistant.chat'), [
+            'message' => 'Bonjour',
+            'history' => [
+                ['role' => 'user', 'text' => 'Quel forfait choisir ?'],
+                ['role' => 'assistant', 'text' => str_repeat('Réponse détaillée. ', 150)],
+            ],
+        ])
             ->assertOk()
             ->assertJsonPath('reply', fn ($reply) => str_contains($reply, config('tcf.email')));
     }
