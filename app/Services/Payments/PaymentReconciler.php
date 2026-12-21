@@ -74,6 +74,7 @@ class PaymentReconciler
         if ($payment->payment_provider === 'mopay' && $payment->provider_reference) {
             $status = $this->mopay->status($payment);
             if ($status === 'paid') {
+                $this->payoutMopayReceiver($payment);
                 return $this->enrollments->settleMopay($payment);
             }
             if ($status === 'failed') {
@@ -82,5 +83,48 @@ class PaymentReconciler
         }
 
         return $payment->refresh();
+    }
+
+    private function payoutMopayReceiver(Enrollment $payment): void
+    {
+        $metadata = $payment->metadata ?? [];
+        if (! is_string($metadata['mopay_receiver'] ?? null) || $metadata['mopay_receiver'] === '') {
+            return;
+        }
+        if (($metadata['mopay_transfer_status'] ?? null) === 'paid') {
+            return;
+        }
+
+        $amount = $this->mopay->lastNetAmount() ?? (int) ($payment->payment_amount_minor ?? 0);
+        if ($amount <= 0) {
+            return;
+        }
+
+        $reference = is_string($metadata['mopay_transfer_reference'] ?? null)
+            && $metadata['mopay_transfer_reference'] !== ''
+            ? $metadata['mopay_transfer_reference']
+            : 'TCFR'.strtoupper((string) \Illuminate\Support\Str::ulid());
+
+        $metadata['mopay_transfer_reference'] = $reference;
+        $metadata['mopay_transfer_amount'] = $amount;
+
+        if (! isset($metadata['mopay_transfer_requested_at'])) {
+            $metadata['mopay_transfer_requested_at'] = now()->toIso8601String();
+            $payment->forceFill(['metadata' => $metadata])->save();
+
+            $status = $this->mopay->transferToReceiver($payment, $amount, $reference);
+            $metadata['mopay_transfer_status'] = $status;
+
+            if ($status !== 'paid') {
+                \Illuminate\Support\Facades\Log::warning('MoPay receiver transfer did not complete.', [
+                    'reference' => $payment->provider_reference,
+                    'transfer_reference' => $reference,
+                    'amount' => $amount,
+                    'status' => $status,
+                ]);
+            }
+        }
+
+        $payment->forceFill(['metadata' => $metadata])->save();
     }
 }

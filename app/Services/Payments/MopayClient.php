@@ -43,6 +43,13 @@ class MopayClient
 
     private bool $lastRequestRejected = false;
 
+    private ?int $lastNetAmount = null;
+
+    public function lastNetAmount(): ?int
+    {
+        return $this->lastNetAmount;
+    }
+
     public function start(Enrollment $payment, string $phone): string
     {
         $this->lastRequestDuplicate = false;
@@ -55,7 +62,7 @@ class MopayClient
             return 'failed';
         }
 
-        // School uses a single collection with earmarked transfers. Keep the destination from checkout.
+        // Collect the payment first; the receiver payout is sent after MoPay reports the net amount.
         return $this->requestStatus($payment, 'POST', '/api/v1/payment', [
             'transactionId' => $payment->provider_reference,
             'account_no' => $phone,
@@ -65,14 +72,28 @@ class MopayClient
             'payment_type' => 'momo',
             'currency' => 'RWF',
             'amount' => $payment->payment_amount_minor,
-            'transfers' => [[
-                'transactionId' => $payment->provider_reference.'_T1',
-                'account_no' => $receiver,
-                'amount' => $payment->payment_amount_minor,
-                'payment_type' => 'momo',
-                'currency' => 'RWF',
-                'message' => 'TCF Canada — encaissement',
-            ]],
+            'transfers' => [],
+        ]);
+    }
+
+    public function transferToReceiver(Enrollment $payment, int $amount, string $reference): string
+    {
+        $receiver = self::normalizeMsisdn((string) ($payment->metadata['mopay_receiver'] ?? ''));
+        if ($receiver === null || $amount <= 0) {
+            return 'failed';
+        }
+
+        $lookup = $payment->replicate();
+        $lookup->provider_reference = $reference;
+        $lookup->payment_amount_minor = $amount;
+
+        return $this->requestStatus($lookup, 'POST', '/api/v1/momo/transfer', [
+            'account_no' => $receiver,
+            'payment_type' => 'momo',
+            'transactionId' => $reference,
+            'amount' => $amount,
+            'currency' => 'RWF',
+            'message' => 'TCF Canada',
         ]);
     }
 
@@ -171,13 +192,20 @@ class MopayClient
         }
 
         $transaction = is_array($body['data'] ?? null) ? $body['data'] : $body;
-        $reference = $transaction['transactionId'] ?? $transaction['transaction_id'] ?? null;
-        $amount = $transaction['amount'] ?? null;
-        $currency = $transaction['currency'] ?? null;
+        $reference = $transaction['transactionId'] ?? $transaction['transaction_id'] ?? $transaction['TrxId'] ?? null;
+        $amount = $transaction['amount'] ?? $transaction['Amount'] ?? null;
+        $charges = $transaction['charges'] ?? $transaction['Charges'] ?? 0;
+        $currency = $transaction['currency'] ?? $transaction['Currency'] ?? null;
+        $total = is_numeric($amount)
+            ? (float) $amount + (is_numeric($charges) ? (float) $charges : 0)
+            : null;
         if (($reference !== null && (string) $reference !== $payment->provider_reference)
-            || ($amount !== null && (! is_numeric($amount) || (float) $amount !== (float) $payment->payment_amount_minor))
+            || ($total !== null && $total !== (float) $payment->payment_amount_minor)
             || ($currency !== null && strtoupper((string) $currency) !== 'RWF')) {
             return 'pending';
+        }
+        if (is_numeric($amount)) {
+            $this->lastNetAmount = (int) $amount;
         }
 
         $statuses = collect([$body, $transaction])->flatMap(fn (array $data) => array_values(array_intersect_key(
@@ -191,12 +219,14 @@ class MopayClient
         if ($statuses->contains(fn (string $value) => preg_match('/^(failed|failure|declined|rejected|cancelled|canceled|expired|timeout)(\b|_)/', $value))) {
             return 'failed';
         }
+        if ($statuses->contains(fn (string $value) => in_array($value, ['success', 'successful', 'succeeded', 'completed', 'paid', 'approved'], true))) {
+            return 'paid';
+        }
         if ($method !== 'GET') {
             return 'pending';
         }
 
-        return $statuses->contains(fn (string $value) => in_array($value, ['success', 'successful', 'succeeded', 'completed', 'paid', 'approved'], true))
-            ? 'paid' : 'pending';
+        return 'pending';
     }
 
     private function client(): PendingRequest
