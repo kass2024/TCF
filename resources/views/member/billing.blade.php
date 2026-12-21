@@ -20,7 +20,7 @@
                                 <small>{{ ($payment->paid_at ?? $payment->created_at)?->translatedFormat('j M Y') }}</small>
                                 @if ($payment->previousEnrollment)<small>Mise à niveau depuis {{ $payment->previousEnrollment->plan->name }}</small>@endif
                             </td>
-                            <td>{{ $payment->payment_provider === 'mopay' ? 'MoPay' : 'Stripe' }} @if ($payment->payment_mode === 'test')<small>Mode test</small>@endif</td>
+                            <td>{{ $payment->paymentProviderLabel() }} @if ($payment->payment_mode === 'test')<small>Mode test</small>@endif</td>
                             <td>
                                 {{ \App\Models\Enrollment::formatMoney($payment->payment_amount_minor ?? $payment->amount_cents, $payment->payment_currency ?? $payment->currency) }}
                                 @if ($payment->refunded_amount_minor > 0)
@@ -37,7 +37,7 @@
                                             <button class="text-link" type="submit">Vérifier le paiement</button>
                                         </form>
                                     @endif
-                                    @if ($payment->payment_provider === 'stripe' && $payment->stripe_checkout_session_id && $payment->plan->canBePurchased($enrollment))
+                                    @if (in_array($payment->payment_provider, ['dodo', 'stripe'], true) && $payment->paymentReference() && $payment->plan->canBePurchased($enrollment))
                                         <form method="POST" action="{{ route('member.payments.resume', $payment) }}">
                                             @csrf
                                             <button class="text-link" type="submit">Reprendre le paiement</button>
@@ -45,6 +45,8 @@
                                     @elseif ($payment->payment_provider === 'mopay')
                                         <a class="text-link" href="{{ route('mopay.payment', $payment) }}">Suivre MoPay</a>
                                     @endif
+                                @elseif ($payment->payment_provider === 'dodo' && $payment->provider_reference)
+                                    <a class="text-link" href="{{ route('payment.success', ['payment_id' => $payment->provider_reference]) }}">Détails</a>
                                 @elseif ($payment->payment_provider === 'stripe' && $payment->stripe_checkout_session_id)
                                     <a class="text-link" href="{{ route('payment.success', ['session_id' => $payment->stripe_checkout_session_id]) }}">Détails</a>
                                 @elseif ($payment->payment_provider === 'mopay')

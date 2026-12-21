@@ -6,7 +6,7 @@
         @if ($order->expires_at)
             <div><dt>Accès jusqu’au</dt><dd>{{ $order->expires_at->translatedFormat('j F Y') }}</dd></div>
         @endif
-        <div><dt>Moyen de paiement</dt><dd>{{ $order->payment_provider === 'mopay' ? 'Mobile Money' : 'Carte bancaire' }}</dd></div>
+        <div><dt>Moyen de paiement</dt><dd>{{ $order->payment_provider === 'mopay' ? 'Mobile Money' : ($order->payment_provider === 'dodo' ? 'Dodo Payments' : 'Carte bancaire') }}</dd></div>
         <div><dt>Statut</dt><dd>{{ \App\Models\Enrollment::PAYMENT_STATUSES[$order->payment_status] ?? 'À vérifier' }}</dd></div>
         @if ($order->paid_at)
             <div><dt>Date</dt><dd>{{ $order->paid_at->translatedFormat('j F Y') }}</dd></div>

@@ -21,7 +21,7 @@ class Enrollment extends Model
 
     protected $fillable = [
         'user_id', 'plan_id', 'upgrade_from_id', 'status', 'amount_cents', 'currency',
-        'starts_at', 'expires_at', 'stripe_checkout_session_id',
+        'starts_at', 'expires_at', 'stripe_checkout_session_id', 'dodo_checkout_session_id',
         'stripe_payment_intent_id', 'stripe_customer_id', 'metadata',
         'payment_provider', 'payment_status', 'payment_mode', 'payment_currency',
         'payment_amount_minor', 'refunded_amount_minor', 'provider_reference', 'paid_at',
@@ -52,7 +52,17 @@ class Enrollment extends Model
 
     public function paymentReference(): ?string
     {
-        return $this->provider_reference ?? $this->stripe_payment_intent_id ?? $this->stripe_checkout_session_id;
+        return $this->provider_reference ?? $this->stripe_payment_intent_id ?? $this->dodo_checkout_session_id ?? $this->stripe_checkout_session_id;
+    }
+
+    public function paymentProviderLabel(): string
+    {
+        return match ($this->payment_provider) {
+            'dodo' => 'Dodo Payments',
+            'mopay' => 'MoPay',
+            'stripe' => 'Carte bancaire',
+            default => 'Paiement',
+        };
     }
 
     public function attempts(): \Illuminate\Database\Eloquent\Relations\HasMany
@@ -95,6 +105,7 @@ class Enrollment extends Model
     {
         return $query->where('payment_status', 'pending')->where(fn (Builder $open) => $open
             ->whereNotNull('stripe_checkout_session_id')
+            ->orWhereNotNull('dodo_checkout_session_id')
             ->orWhereNotNull('provider_reference')
             ->orWhere('created_at', '>=', now()->subMinutes(2)));
     }
@@ -108,7 +119,7 @@ class Enrollment extends Model
     {
         return $query->where('payment_status', 'pending')->where(function (Builder $query): void {
             $query->where(function (Builder $identified): void {
-                $identified->where(fn (Builder $reference) => $reference->whereNotNull('stripe_checkout_session_id')->orWhereNotNull('provider_reference'))
+                $identified->where(fn (Builder $reference) => $reference->whereNotNull('stripe_checkout_session_id')->orWhereNotNull('dodo_checkout_session_id')->orWhereNotNull('provider_reference'))
                     ->where('created_at', '>=', now()->subDay());
             })->orWhere('created_at', '>=', now()->subMinutes(2));
         });

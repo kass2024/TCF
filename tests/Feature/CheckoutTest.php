@@ -3,8 +3,10 @@
 namespace Tests\Feature;
 
 use App\Models\Enrollment;
+use App\Models\Plan;
 use App\Models\User;
-use App\Services\Stripe\StripeClient;
+use App\Services\EnrollmentService;
+use App\Services\Payments\DodoClient;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -12,44 +14,52 @@ class CheckoutTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_checkout_creates_a_pending_enrollment_and_redirects_to_stripe(): void
+    public function test_checkout_creates_a_pending_enrollment_and_redirects_to_dodo(): void
     {
         $user = User::factory()->create();
         $plan = $this->makePlan();
 
-        $this->app->instance(StripeClient::class, new class extends StripeClient
+        $this->app->instance(DodoClient::class, new class extends DodoClient
         {
             public function isConfigured(): bool
             {
                 return true;
             }
 
-            public function createCheckoutSession(array $payload): array
+            public function paymentMode(): ?string
+            {
+                return 'test';
+            }
+
+            public function createCheckoutSession(Plan $plan, User $user, Enrollment $enrollment): array
             {
                 return [
-                    'id' => 'cs_test_abc',
-                    'url' => 'https://checkout.stripe.com/c/cs_test_abc',
+                    'session_id' => 'cks_test_abc',
+                    'checkout_url' => 'https://test.checkout.dodopayments.com/session/cks_test_abc',
                 ];
             }
         });
 
         $this->actingAs($user)
             ->post(route('checkout', $plan->slug))
-            ->assertRedirect('https://checkout.stripe.com/c/cs_test_abc');
+            ->assertRedirect('https://test.checkout.dodopayments.com/session/cks_test_abc');
 
         $this->assertDatabaseHas('enrollments', [
             'user_id' => $user->id,
             'plan_id' => $plan->id,
             'status' => Enrollment::STATUS_PENDING,
-            'stripe_checkout_session_id' => 'cs_test_abc',
+            'payment_provider' => 'dodo',
+            'payment_status' => 'pending',
+            'payment_mode' => 'test',
+            'dodo_checkout_session_id' => 'cks_test_abc',
         ]);
     }
 
     public function test_client_panel_shows_current_plan_and_offers_upgrade_payment(): void
     {
         $user = User::factory()->create();
-        $current = $this->enroll($user, $this->makePlan(['name' => 'Essentiel', 'price_cents' => 9999]), [
-            'payment_provider' => 'stripe',
+        $this->enroll($user, $this->makePlan(['name' => 'Essentiel', 'price_cents' => 9999]), [
+            'payment_provider' => 'dodo',
             'payment_status' => 'paid',
         ]);
         $upgrade = $this->makePlan(['name' => 'Premium', 'price_cents' => 14999, 'duration_days' => 30]);
@@ -66,6 +76,7 @@ class CheckoutTest extends TestCase
             ->assertOk()
             ->assertSee('member-shell', false)
             ->assertSee('Forfait actuel · Essentiel')
+            ->assertSee('Dodo Payments')
             ->assertSee('Payer 149,99 $ par carte', false);
     }
 
@@ -84,42 +95,74 @@ class CheckoutTest extends TestCase
     {
         $user = User::factory()->create();
         $current = $this->enroll($user, $this->makePlan(['name' => 'Essentiel']), [
-            'payment_provider' => 'stripe',
+            'payment_provider' => 'dodo',
             'payment_status' => 'paid',
         ]);
         $originalExpiry = $current->expires_at->toDateTimeString();
         $upgrade = $this->makePlan(['name' => 'Premium', 'price_cents' => 14999, 'duration_days' => 45]);
         $anotherPlan = $this->makePlan(['name' => 'Platinum', 'price_cents' => 19999]);
         $test = $this->makeTest();
-        $stripe = new class extends StripeClient
+        $dodo = new class extends DodoClient
         {
             public bool $paid = false;
+
+            public array $metadata = [];
+
+            public string $sessionId = 'cks_test_upgrade';
 
             public function isConfigured(): bool
             {
                 return true;
             }
 
-            public function createCheckoutSession(array $payload): array
+            public function paymentMode(): ?string
             {
-                if ($payload['line_items'][0]['price_data']['unit_amount'] !== 14999) {
+                return 'test';
+            }
+
+            public function createCheckoutSession(Plan $plan, User $user, Enrollment $enrollment): array
+            {
+                if ($enrollment->amount_cents !== 14999) {
                     throw new \LogicException('Checkout must use the listed upgrade price.');
                 }
 
-                return ['id' => 'cs_test_upgrade', 'url' => 'https://checkout.stripe.com/c/cs_test_upgrade'];
+                $this->metadata = [
+                    'user_id' => (string) $user->id,
+                    'plan_id' => (string) $plan->id,
+                    'enrollment_id' => (string) $enrollment->id,
+                ];
+                $this->sessionId = $enrollment->dodo_checkout_session_id === 'cks_test_upgrade'
+                    ? 'cks_test_upgrade_2'
+                    : 'cks_test_upgrade';
+
+                return [
+                    'session_id' => $this->sessionId,
+                    'checkout_url' => 'https://test.checkout.dodopayments.com/session/'.$this->sessionId,
+                ];
             }
 
             public function retrieveCheckoutSession(string $id): array
             {
                 return [
-                    'id' => $id, 'status' => $this->paid ? 'complete' : 'open',
-                    'payment_status' => $this->paid ? 'paid' : 'unpaid',
-                    'amount_total' => 14999, 'currency' => 'cad', 'livemode' => false,
-                    'url' => 'https://checkout.stripe.com/c/cs_test_upgrade',
+                    'id' => $id,
+                    'payment_status' => $this->paid ? 'succeeded' : null,
+                    'payment_id' => $this->paid ? 'pay_test_upgrade' : null,
+                ];
+            }
+
+            public function retrievePayment(string $id): array
+            {
+                return [
+                    'payment_id' => $id,
+                    'status' => 'succeeded',
+                    'total_amount' => 14999,
+                    'currency' => 'CAD',
+                    'checkout_session_id' => $this->sessionId,
+                    'metadata' => $this->metadata,
                 ];
             }
         };
-        $this->app->instance(StripeClient::class, $stripe);
+        $this->app->instance(DodoClient::class, $dodo);
 
         $this->actingAs($user)->get(route('dashboard'))->assertOk()
             ->assertSee('Vue d’ensemble')->assertSee('Essentiel')->assertSee(route('member.billing'), false);
@@ -128,67 +171,74 @@ class CheckoutTest extends TestCase
         $this->get(route('member.plans'))->assertOk()->assertSee('Essentiel')
             ->assertSee(route('forfait', $upgrade->slug), false);
         $this->get(route('forfait', $upgrade->slug))->assertOk()->assertSee('Essentiel');
-        $this->post(route('checkout', $upgrade->slug))->assertRedirect('https://checkout.stripe.com/c/cs_test_upgrade');
+        $this->post(route('checkout', $upgrade->slug))
+            ->assertRedirect('https://test.checkout.dodopayments.com/session/cks_test_upgrade');
 
         $pending = $user->enrollments()->where('plan_id', $upgrade->id)->sole();
         $this->assertSame($current->id, $pending->upgrade_from_id);
         $this->assertSame($current->id, $user->activeEnrollment()->id);
+        $this->assertSame('cks_test_upgrade', $pending->dodo_checkout_session_id);
         $this->post(route('checkout', $anotherPlan->slug))->assertRedirect(route('member.billing'));
         $this->assertDatabaseCount('enrollments', 2);
-        $this->post(route('member.payments.resume', $pending))->assertRedirect('https://checkout.stripe.com/c/cs_test_upgrade');
+        $this->post(route('member.payments.resume', $pending))
+            ->assertRedirect('https://test.checkout.dodopayments.com/session/cks_test_upgrade_2');
+        $this->assertSame('cks_test_upgrade_2', $pending->fresh()->dodo_checkout_session_id);
 
-        $stripe->paid = true;
+        $dodo->paid = true;
         $this->post(route('member.payments.refresh', $pending))->assertRedirect(route('member.billing'));
         $this->assertSame($pending->id, $user->activeEnrollment()->id);
         $this->assertSame($originalExpiry, $current->fresh()->expires_at->toDateTimeString());
         $this->assertTrue($pending->fresh()->expires_at->equalTo($pending->fresh()->starts_at->addDays(45)));
         $this->get(route('member.billing'))->assertOk()->assertSee('Premium')
-            ->assertSee('Mise à niveau depuis Essentiel')->assertSee('cs_test_upgrade');
+            ->assertSee('Mise à niveau depuis Essentiel')
+            ->assertSee('Dodo Payments')
+            ->assertSee('pay_test_upgrade');
 
         $this->actingAs(User::factory()->create())->post(route('member.payments.refresh', $pending))->assertNotFound();
         $this->post(route('member.payments.resume', $pending))->assertNotFound();
     }
 
-    public function test_repeated_checkout_resumes_the_original_stripe_session(): void
+    public function test_repeated_checkout_creates_a_fresh_dodo_session_for_the_same_enrollment(): void
     {
         $user = User::factory()->create();
         $plan = $this->makePlan();
-        $payment = app(\App\Services\EnrollmentService::class)->startPending($user, $plan);
-        $payment->update(['stripe_checkout_session_id' => 'cs_test_existing']);
+        $payment = app(EnrollmentService::class)->startPending($user, $plan, 'dodo', ['payment_mode' => 'test']);
+        $payment->update(['dodo_checkout_session_id' => 'cks_test_existing']);
 
-        $this->app->instance(StripeClient::class, new class extends StripeClient
+        $this->app->instance(DodoClient::class, new class extends DodoClient
         {
             public function isConfigured(): bool { return true; }
 
-            public function retrieveCheckoutSession(string $id): array
-            {
-                return ['status' => 'open', 'url' => 'https://checkout.stripe.com/c/cs_test_existing'];
-            }
+            public function paymentMode(): ?string { return 'test'; }
 
-            public function createCheckoutSession(array $payload): array
+            public function createCheckoutSession(Plan $plan, User $user, Enrollment $enrollment): array
             {
-                throw new \LogicException('A duplicate session must not be created.');
+                return [
+                    'session_id' => 'cks_test_new',
+                    'checkout_url' => 'https://test.checkout.dodopayments.com/session/cks_test_new',
+                ];
             }
         });
 
         $this->actingAs($user)->post(route('checkout', $plan->slug))
-            ->assertRedirect('https://checkout.stripe.com/c/cs_test_existing');
+            ->assertRedirect('https://test.checkout.dodopayments.com/session/cks_test_new');
 
         $this->assertSame(1, Enrollment::count());
+        $this->assertSame('cks_test_new', $payment->fresh()->dodo_checkout_session_id);
     }
 
-    public function test_checkout_explains_when_stripe_is_not_configured(): void
+    public function test_checkout_explains_when_dodo_is_not_configured(): void
     {
         $user = User::factory()->create();
         $plan = $this->makePlan();
 
-        $this->app->instance(StripeClient::class, new StripeClient(null, null));
+        $this->app->instance(DodoClient::class, new DodoClient(null, null));
 
         $this->actingAs($user)
             ->from(route('forfait', $plan->slug))
             ->post(route('checkout', $plan->slug))
             ->assertRedirect(route('forfait', $plan->slug))
-            ->assertSessionHasErrors('stripe');
+            ->assertSessionHasErrors('dodo');
 
         $this->assertSame(0, Enrollment::count());
     }

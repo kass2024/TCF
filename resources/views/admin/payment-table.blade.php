@@ -16,7 +16,7 @@
                         </div>
                     </td>
                     <td>
-                        <span class="adm-provider is-{{ $payment->payment_provider === 'mopay' ? 'mopay' : 'stripe' }}">{{ $payment->payment_provider === 'mopay' ? 'MoPay' : 'Stripe' }}</span>
+                        <span class="adm-provider is-{{ in_array($payment->payment_provider, ['dodo', 'mopay'], true) ? $payment->payment_provider : 'stripe' }}">{{ $payment->paymentProviderLabel() }}</span>
                         <small class="adm-sub">{{ ['live' => 'Réel', 'test' => 'Test'][$payment->payment_mode] ?? 'Historique' }}
                             @if ($payment->payment_provider === 'mopay' && isset($payment->metadata['mopay_receiver'])) · ••••{{ substr($payment->metadata['mopay_receiver'], -4) }} @endif
                         </small>

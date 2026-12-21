@@ -1,7 +1,7 @@
 @extends(($memberLayout ?? false) ? 'layouts.member' : 'layouts.site')
 
 @php
-    // Official provider logos: drop the files you received from Stripe / MTN MoMo here and they appear automatically.
+    // Official provider logos: drop the files you received from Dodo Payments / MTN MoMo here and they appear automatically.
     $brandLogo = function (array $names): ?string {
         foreach ($names as $name) {
             if (is_file(public_path('media/payments/'.$name))) {
@@ -11,7 +11,7 @@
 
         return null;
     };
-    $stripeLogo = $brandLogo(['stripe.svg', 'stripe.png']);
+    $dodoLogo = $brandLogo(['dodo.svg', 'dodo.png']);
     $momoLogo = $brandLogo(['momo.svg', 'momo.png', 'mtn-momo.svg', 'mtn-momo.png']);
     $mopayReady = $mopayAvailable && (! auth()->check() || $mopayQuote !== null);
     [$priceMain, $priceCents] = array_pad(explode(',', preg_replace('/[^\d,]/', '', $plan->formatted_price)), 2, '00');
@@ -94,19 +94,19 @@
                 @endif
 
                 <div class="co-methods">
-                    {{-- Card payment (Stripe) --}}
-                    <article class="co-method is-stripe" aria-labelledby="stripe-method">
+                    {{-- Card payment (Dodo Payments) --}}
+                    <article class="co-method is-dodo" aria-labelledby="dodo-method">
                         <div class="co-method-top">
-                            <span class="co-logo {{ $stripeLogo ? 'has-image' : '' }}">
-                                @if ($stripeLogo)
-                                    <img src="{{ $stripeLogo }}" alt="Stripe" loading="lazy">
+                            <span class="co-logo {{ $dodoLogo ? 'has-image' : '' }}">
+                                @if ($dodoLogo)
+                                    <img src="{{ $dodoLogo }}" alt="Dodo Payments" loading="lazy">
                                 @else
                                     <span class="icon icon-credit-card" aria-hidden="true"></span>
                                 @endif
                             </span>
                             <div class="co-method-text">
-                                <h3 id="stripe-method">Carte bancaire</h3>
-                                <p>Paiement sécurisé par Stripe</p>
+                                <h3 id="dodo-method">Carte bancaire</h3>
+                                <p>Paiement sécurisé par Dodo Payments</p>
                             </div>
                             <span class="co-method-amount">{{ $plan->formatted_price }}</span>
                         </div>
@@ -116,9 +116,12 @@
                         @auth
                             <form method="POST" action="{{ route('checkout', $plan->slug) }}" class="co-form">
                                 @csrf
-                                <button class="co-btn co-btn-stripe" type="submit">
+                                <button class="co-btn co-btn-dodo" type="submit" @disabled(! ($dodoAvailable ?? false))>
                                     <span class="icon icon-lock-keyhole" aria-hidden="true"></span>Payer {{ $plan->formatted_price }} par carte
                                 </button>
+                                @if (! ($dodoAvailable ?? false))
+                                    <p class="co-fine co-fine-left">Le paiement par carte est temporairement indisponible.</p>
+                                @endif
                             </form>
                         @endauth
                     </article>

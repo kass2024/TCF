@@ -37,6 +37,7 @@ class SearchController
 
         $payments = Enrollment::whereNotNull('payment_provider')->with(['user:id,name,email', 'plan:id,name'])
             ->where(fn ($matches) => $matches->where('provider_reference', 'like', $like)
+                ->orWhere('dodo_checkout_session_id', 'like', $like)
                 ->orWhere('stripe_checkout_session_id', 'like', $like)
                 ->orWhere('stripe_payment_intent_id', 'like', $like)
                 ->orWhereHas('user', fn ($user) => $user->where('email', 'like', $like)->orWhere('name', 'like', $like)))

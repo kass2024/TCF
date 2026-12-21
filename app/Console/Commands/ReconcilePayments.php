@@ -15,7 +15,7 @@ class ReconcilePayments extends Command
     public function handle(PaymentReconciler $payments): int
     {
         Enrollment::where('payment_status', 'pending')->where('created_at', '>=', now()->subDays(2))
-            ->where(fn ($query) => $query->whereNotNull('stripe_checkout_session_id')->orWhereNotNull('provider_reference'))
+            ->where(fn ($query) => $query->whereNotNull('stripe_checkout_session_id')->orWhereNotNull('dodo_checkout_session_id')->orWhereNotNull('provider_reference'))
             ->chunkById(25, fn ($batch) => $batch->each(fn (Enrollment $payment) => $payments->refresh($payment)));
 
         return self::SUCCESS;

@@ -17,6 +17,7 @@ use App\Http\Controllers\Api\V1\TestController as ApiTestController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\CheckoutController;
+use App\Http\Controllers\DodoWebhookController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\MopayCheckoutController;
@@ -108,6 +109,7 @@ Route::middleware(['auth', 'single.device'])->prefix('admin/lecons')->name('admi
 Route::post('/analytique/duree', [\App\Http\Controllers\AnalyticsBeaconController::class, 'duration'])
     ->middleware('throttle:120,1')->name('analytics.duration');
 
+Route::post('/dodo/webhook', DodoWebhookController::class)->name('dodo.webhook');
 Route::post('/stripe/webhook', StripeWebhookController::class)->name('stripe.webhook');
 
 /*

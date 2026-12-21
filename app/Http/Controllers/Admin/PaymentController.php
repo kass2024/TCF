@@ -4,9 +4,9 @@ namespace App\Http\Controllers\Admin;
 
 use App\Models\Enrollment;
 use App\Models\PaymentSetting;
+use App\Services\Payments\DodoClient;
 use App\Services\Payments\MopayClient;
 use App\Services\Payments\PaymentReconciler;
-use App\Services\Stripe\StripeClient;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
@@ -22,12 +22,13 @@ class PaymentController
         $search = $request->string('q')->trim()->limit(100, '')->toString();
         $payments = Enrollment::whereNotNull('payment_provider')
             ->with(['user', 'plan'])->withCount('attempts')->latest()
-            ->when(in_array($provider, ['stripe', 'mopay'], true), fn ($query) => $query->where('payment_provider', $provider))
+            ->when(in_array($provider, ['dodo', 'stripe', 'mopay'], true), fn ($query) => $query->where('payment_provider', $provider))
             ->when(array_key_exists($status, Enrollment::PAYMENT_STATUSES), fn ($query) => $query->where('payment_status', $status))
             ->when(in_array($mode, ['test', 'live'], true), fn ($query) => $query->where('payment_mode', $mode))
             ->when($search !== '', fn ($query) => $query->where(function ($matches) use ($search): void {
                 $search = '%'.$search.'%';
                 $matches->where('provider_reference', 'like', $search)
+                    ->orWhere('dodo_checkout_session_id', 'like', $search)
                     ->orWhere('stripe_checkout_session_id', 'like', $search)
                     ->orWhere('stripe_payment_intent_id', 'like', $search)
                     ->orWhereHas('user', fn ($user) => $user->where('email', 'like', $search)->orWhere('name', 'like', $search));
@@ -43,12 +44,13 @@ class PaymentController
         ]);
     }
 
-    public function settings(StripeClient $stripe, MopayClient $mopay): View
+    public function settings(DodoClient $dodo, MopayClient $mopay): View
     {
         return view('admin.settings', [
             'title' => 'Réglages',
-            'stripeMode' => $stripe->paymentMode(),
-            'stripeWebhook' => filled(config('services.stripe.webhook_secret')),
+            'dodoMode' => $dodo->paymentMode(),
+            'dodoWebhook' => $dodo->webhookConfigured(),
+            'dodoReady' => $dodo->isConfigured(),
             'mopayReady' => $mopay->configured(),
             'mopaySettings' => PaymentSetting::find(PaymentSetting::CURRENT),
             'mopayHasCredential' => $mopay->hasCredential(),

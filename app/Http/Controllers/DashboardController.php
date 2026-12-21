@@ -24,7 +24,7 @@ class DashboardController
     {
         $user = $request->user();
         $pending = $user->enrollments()->openPayment()->latest('id')->first();
-        if ($pending && ($pending->stripe_checkout_session_id || $pending->provider_reference)
+        if ($pending && ($pending->stripe_checkout_session_id || $pending->dodo_checkout_session_id || $pending->provider_reference)
             && Cache::add('member-payment-refresh:'.$pending->id, true, now()->addSeconds(30))) {
             $pending = $payments->refresh($pending);
         }

@@ -383,7 +383,8 @@
 .adm-muted { color: var(--adm-muted); }
 .adm-small { font-size: .82rem; }
 .adm-provider { display: inline-flex; align-items: center; gap: .4rem; font-weight: 600; color: var(--adm-text); }
-.adm-provider::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: #635bff; }
+.adm-provider::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: #0f172a; }
+.adm-provider.is-dodo::before { background: #0ea5e9; }
 .adm-provider.is-mopay::before { background: #f59e0b; }
 .adm-ref { min-width: 11rem; }
 .adm-copy { display: inline-flex; align-items: center; gap: .4rem; max-width: 100%; padding: .2rem .45rem; border: 1px solid var(--adm-line); border-radius: 7px; background: var(--adm-bg); color: var(--adm-text-2); cursor: pointer; transition: border-color .18s ease, background .18s ease; }

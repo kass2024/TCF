@@ -19,7 +19,8 @@
             <div class="adm-select">
                 <select name="provider" aria-label="Prestataire">
                     <option value="">Tous les prestataires</option>
-                    <option value="stripe" @selected($provider === 'stripe')>Stripe</option>
+                    <option value="dodo" @selected($provider === 'dodo')>Dodo Payments</option>
+                    <option value="stripe" @selected($provider === 'stripe')>Carte bancaire (ancien)</option>
                     <option value="mopay" @selected($provider === 'mopay')>MoPay</option>
                 </select>
             </div>

@@ -24,5 +24,7 @@
         <env name="STRIPE_KEY" value="pk_test_base44" force="true"/>
         <env name="STRIPE_SECRET" value="sk_test_base44" force="true"/>
         <env name="STRIPE_WEBHOOK_SECRET" value="whsec_base44_test" force="true"/>
+        <env name="DODO_PAYMENTS_API_KEY" value="" force="true"/>
+        <env name="DODO_PAYMENTS_WEBHOOK_KEY" value="" force="true"/>
     </php>
 </phpunit>

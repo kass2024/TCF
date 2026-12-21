@@ -38,13 +38,17 @@
                         <article><strong>3. Votre accès s’ouvre</strong><p>Vous pourrez vérifier votre accès dans votre compte.</p></article>
                     </div>
                     <div class="button-row section-action">
-                        <a class="button" href="{{ route('payment.success', ['session_id' => $enrollment->stripe_checkout_session_id]) }}">Vérifier le paiement</a>
+                        @if ($enrollment->payment_provider === 'dodo' && $enrollment->provider_reference)
+                            <a class="button" href="{{ route('payment.success', ['payment_id' => $enrollment->provider_reference]) }}">Vérifier le paiement</a>
+                        @elseif ($enrollment->payment_provider === 'stripe' && $enrollment->stripe_checkout_session_id)
+                            <a class="button" href="{{ route('payment.success', ['session_id' => $enrollment->stripe_checkout_session_id]) }}">Vérifier le paiement</a>
+                        @endif
                         <a class="button button-outline" href="{{ route('page', 'contactez-nous') }}">Nous contacter</a>
                     </div>
                 @else
                     <h1>{{ $enrollment ? 'Le paiement n’a pas abouti' : 'Paiement introuvable' }}</h1>
                     @if ($enrollment)
-                        <p>Statut du paiement : {{ AppModelsEnrollment::PAYMENT_STATUSES[$enrollment->payment_status] ?? 'À vérifier' }}.</p>
+                        <p>Statut du paiement : {{ \App\Models\Enrollment::PAYMENT_STATUSES[$enrollment->payment_status] ?? 'À vérifier' }}.</p>
                     @else
                         <p>Consultez l’historique de votre compte pour retrouver votre inscription.</p>
                     @endif

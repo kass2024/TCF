@@ -1,0 +1,214 @@
+<?php
+
+namespace App\Services\Payments;
+
+use App\Models\Enrollment;
+use App\Models\Plan;
+use App\Models\User;
+
+/**
+ * Minimal Dodo Payments client covering Checkout Sessions, payment lookup
+ * and Standard Webhooks signature verification.
+ */
+class DodoClient
+{
+    public function __construct(
+        private readonly ?string $apiKey = null,
+        private readonly ?string $webhookKey = null,
+        private readonly ?string $baseUrl = null,
+    ) {
+    }
+
+    public static function fromConfig(): self
+    {
+        return new self(
+            config('services.dodo.api_key'),
+            config('services.dodo.webhook_key'),
+            config('services.dodo.base_url'),
+        );
+    }
+
+    public function isConfigured(): bool
+    {
+        $key = trim((string) $this->apiKey);
+
+        return str_starts_with($key, 'dodo_test_') || str_starts_with($key, 'dodo_live_');
+    }
+
+    public function paymentMode(): ?string
+    {
+        return match (true) {
+            str_starts_with(trim((string) $this->apiKey), 'dodo_test_') => 'test',
+            str_starts_with(trim((string) $this->apiKey), 'dodo_live_') => 'live',
+            default => null,
+        };
+    }
+
+    public function webhookConfigured(): bool
+    {
+        return trim((string) $this->webhookKey) !== '';
+    }
+
+    public function productIdFor(Plan $plan): ?string
+    {
+        $products = config('services.dodo.products', []);
+
+        foreach ([$plan->slug, $plan->group_key.':'.$plan->slug] as $key) {
+            $product = $products[$key] ?? null;
+
+            if (is_string($product) && trim($product) !== '') {
+                return trim($product);
+            }
+        }
+
+        return null;
+    }
+
+    public function createCheckoutSession(Plan $plan, User $user, Enrollment $enrollment): array
+    {
+        $productId = $this->productIdFor($plan);
+
+        if ($productId === null) {
+            throw new DodoException('Ce forfait n’est pas associé à un produit Dodo Payments.');
+        }
+
+        return $this->request('POST', '/checkouts', [
+            'product_cart' => [[
+                'product_id' => $productId,
+                'quantity' => 1,
+            ]],
+            'customer' => [
+                'email' => $user->email,
+                'name' => $user->name,
+            ],
+            'billing_currency' => strtoupper($enrollment->payment_currency ?? $enrollment->currency),
+            'return_url' => route('payment.success'),
+            'cancel_url' => route('payment.cancel'),
+            'metadata' => [
+                'user_id' => (string) $user->id,
+                'plan_id' => (string) $plan->id,
+                'enrollment_id' => (string) $enrollment->id,
+            ],
+            'customization' => [
+                'theme' => 'light',
+                'force_language' => 'fr',
+            ],
+            'feature_flags' => [
+                'redirect_immediately' => true,
+            ],
+        ]);
+    }
+
+    public function retrieveCheckoutSession(string $id): array
+    {
+        return $this->request('GET', '/checkouts/'.rawurlencode($id));
+    }
+
+    public function retrievePayment(string $id): array
+    {
+        return $this->request('GET', '/payments/'.rawurlencode($id));
+    }
+
+    public function verifyWebhookSignature(
+        string $payload,
+        ?string $webhookId,
+        ?string $timestamp,
+        ?string $signatures,
+        int $tolerance = 300,
+    ): bool {
+        if (! $this->webhookConfigured() || ! is_string($webhookId) || $webhookId === ''
+            || ! is_string($timestamp) || ! ctype_digit($timestamp)
+            || ! is_string($signatures) || trim($signatures) === '') {
+            return false;
+        }
+
+        if (abs(time() - (int) $timestamp) > $tolerance) {
+            return false;
+        }
+
+        $secret = trim((string) $this->webhookKey);
+        if (str_starts_with($secret, 'whsec_')) {
+            $decoded = base64_decode(substr($secret, 6), true);
+            if ($decoded === false || $decoded === '') {
+                return false;
+            }
+            $secret = $decoded;
+        }
+
+        $expected = base64_encode(hash_hmac('sha256', $webhookId.'.'.$timestamp.'.'.$payload, $secret, true));
+
+        foreach (preg_split('/\s+/', trim($signatures)) ?: [] as $candidate) {
+            [$version, $signature] = array_pad(explode(',', trim($candidate), 2), 2, null);
+
+            if ($version === 'v1' && is_string($signature) && $signature !== '' && hash_equals($expected, $signature)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private function request(string $method, string $path, array $payload = []): array
+    {
+        if (! $this->isConfigured()) {
+            throw new DodoException('Le paiement Dodo Payments n’est pas configuré.');
+        }
+
+        $handle = curl_init($this->apiBaseUrl().$path);
+
+        if ($handle === false) {
+            throw new DodoException('Impossible d’initialiser la connexion Dodo Payments.');
+        }
+
+        $headers = [
+            'Authorization: Bearer '.$this->apiKey,
+            'Accept: application/json',
+        ];
+
+        curl_setopt_array($handle, [
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_TIMEOUT => 20,
+            CURLOPT_CONNECTTIMEOUT => 10,
+            CURLOPT_HTTPHEADER => $headers,
+        ]);
+
+        if ($method === 'POST') {
+            curl_setopt($handle, CURLOPT_POST, true);
+            curl_setopt($handle, CURLOPT_POSTFIELDS, json_encode($payload, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
+            curl_setopt($handle, CURLOPT_HTTPHEADER, [...$headers, 'Content-Type: application/json']);
+        }
+
+        $body = curl_exec($handle);
+        $status = (int) curl_getinfo($handle, CURLINFO_RESPONSE_CODE);
+        $error = curl_error($handle);
+        curl_close($handle);
+
+        if ($body === false) {
+            throw new DodoException('Impossible de joindre Dodo Payments : '.$error);
+        }
+
+        $decoded = json_decode($body, true);
+
+        if ($status >= 400) {
+            $message = is_array($decoded) ? ($decoded['message'] ?? $decoded['error'] ?? null) : null;
+            throw new DodoException(is_string($message) ? $message : 'Erreur Dodo Payments ('.$status.').');
+        }
+
+        if (! is_array($decoded)) {
+            throw new DodoException('Réponse Dodo Payments invalide.');
+        }
+
+        return $decoded;
+    }
+
+    private function apiBaseUrl(): string
+    {
+        if (is_string($this->baseUrl) && trim($this->baseUrl) !== '') {
+            return rtrim(trim($this->baseUrl), '/');
+        }
+
+        return $this->paymentMode() === 'test'
+            ? 'https://test.dodopayments.com'
+            : 'https://live.dodopayments.com';
+    }
+}

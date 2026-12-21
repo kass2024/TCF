@@ -29,8 +29,8 @@ return Application::configure(basePath: dirname(__DIR__))
             \App\Http\Middleware\TrackVisitor::class,
         ]);
 
-        // Stripe signs its webhooks with HMAC, not with a CSRF token.
-        $middleware->validateCsrfTokens(except: ['stripe/webhook']);
+        // Payment providers sign their webhooks with HMAC, not with a CSRF token.
+        $middleware->validateCsrfTokens(except: ['stripe/webhook', 'dodo/webhook']);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //

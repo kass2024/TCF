@@ -11,7 +11,7 @@
             <ul>
                 <li><span class="icon icon-shield-check" aria-hidden="true"></span>Accès réservé aux administrateurs</li>
                 <li><span class="icon icon-library" aria-hidden="true"></span>Banque de questions avec images et audios</li>
-                <li><span class="icon icon-receipt-text" aria-hidden="true"></span>Suivi Stripe et MoPay</li>
+                <li><span class="icon icon-receipt-text" aria-hidden="true"></span>Suivi Dodo Payments et MoPay</li>
             </ul>
         </aside>
 

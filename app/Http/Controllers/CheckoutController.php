@@ -6,6 +6,8 @@ use App\Models\Enrollment;
 use App\Models\PaymentSetting;
 use App\Models\Plan;
 use App\Services\EnrollmentService;
+use App\Services\Payments\DodoClient;
+use App\Services\Payments\DodoException;
 use App\Services\Payments\MopayClient;
 use App\Services\Payments\RwandanFrancQuote;
 use App\Services\Stripe\StripeClient;
@@ -22,6 +24,7 @@ class CheckoutController
         Plan $plan,
         MopayClient $mopay,
         RwandanFrancQuote $quote,
+        DodoClient $dodo,
     ): View|RedirectResponse {
         abort_unless($plan->active, 404);
 
@@ -32,6 +35,7 @@ class CheckoutController
         }
 
         $mopayAvailable = $mopay->configured() && PaymentSetting::mopayReceiver() !== null;
+        $dodoAvailable = $dodo->isConfigured() && $dodo->productIdFor($plan) !== null;
 
         return view('checkout', [
             'title' => 'Forfait '.$plan->name,
@@ -41,13 +45,14 @@ class CheckoutController
             'memberLayout' => $member !== null && ! $member->isAdmin(),
             'mopayAvailable' => $mopayAvailable,
             'mopayQuote' => $mopayAvailable && $member !== null ? $quote->amountFor($plan) : null,
+            'dodoAvailable' => $dodoAvailable,
         ]);
     }
 
     public function store(
         Request $request,
         Plan $plan,
-        StripeClient $stripe,
+        DodoClient $dodo,
         EnrollmentService $enrollments,
     ): RedirectResponse {
         abort_unless($plan->active, 404);
@@ -57,76 +62,77 @@ class CheckoutController
             return redirect()->route('dashboard');
         }
 
-        if (! $stripe->isConfigured()) {
+        if (! $dodo->isConfigured()) {
             return back()->withErrors([
-                'stripe' => 'Le paiement en ligne n’est pas encore activé. Ajoutez vos clés Stripe (voir docs/PRODUCTION-SETUP.md).',
+                'dodo' => 'Le paiement en ligne n’est pas encore activé. Ajoutez vos clés Dodo Payments.',
             ]);
         }
 
-        $enrollment = $enrollments->reserveCheckout($user, $plan, 'stripe', ['payment_mode' => $stripe->paymentMode()]);
+        $enrollment = $enrollments->reserveCheckout($user, $plan, 'dodo', ['payment_mode' => $dodo->paymentMode()]);
         if ($enrollment === null) {
             return redirect()->route('dashboard');
         }
-        if (! $enrollment->wasRecentlyCreated) {
-            return $this->resume($enrollment, $plan, $stripe, $enrollments);
+
+        if (! $enrollment->wasRecentlyCreated
+            && ($enrollment->payment_provider !== 'dodo' || $enrollment->plan_id !== $plan->id)) {
+            return redirect()->route('member.billing')->with('status', 'Un paiement est déjà en attente. Vérifiez son statut avant de payer à nouveau.');
         }
 
         try {
-            $session = $stripe->createCheckoutSession([
-                'mode' => 'payment',
-                'customer_email' => $user->email,
-                'client_reference_id' => (string) $user->id,
-                'success_url' => route('payment.success').'?session_id={CHECKOUT_SESSION_ID}',
-                'cancel_url' => route('payment.cancel'),
-                'line_items' => [[
-                    'quantity' => 1,
-                    'price_data' => [
-                        'currency' => $enrollment->currency,
-                        'unit_amount' => $enrollment->amount_cents,
-                        'product_data' => [
-                            'name' => $plan->name,
-                            'description' => 'Réussir TCF Canada — '.$plan->group_key,
-                        ],
-                    ],
-                ]],
-                'metadata' => [
-                    'user_id' => (string) $user->id,
-                    'plan_id' => (string) $plan->id,
-                    'enrollment_id' => (string) $enrollment->id,
-                ],
-                'payment_intent_data' => [
-                    'metadata' => [
-                        'user_id' => (string) $user->id,
-                        'enrollment_id' => (string) $enrollment->id,
-                    ],
-                ],
-            ]);
-            if (empty($session['id']) || empty($session['url'])) {
-                throw new StripeException('Réponse de création de session incomplète.');
+            $session = $dodo->createCheckoutSession($plan, $user, $enrollment);
+            if (empty($session['session_id']) || empty($session['checkout_url'])) {
+                throw new DodoException('Réponse de création de session incomplète.');
             }
-        } catch (StripeException) {
-            $enrollments->cancel($enrollment, 'failed');
-            Log::warning('Stripe checkout failed', ['user_id' => $user->id, 'plan' => $plan->slug]);
+        } catch (DodoException) {
+            if ($enrollment->wasRecentlyCreated) {
+                $enrollments->cancel($enrollment, 'failed');
+            }
+            Log::warning('Dodo checkout failed', ['user_id' => $user->id, 'plan' => $plan->slug]);
 
-            return back()->withErrors(['stripe' => 'Impossible de démarrer le paiement Stripe. Veuillez réessayer.']);
+            return back()->withErrors(['dodo' => 'Impossible de démarrer le paiement. Veuillez réessayer.']);
         }
 
-        $enrollment->forceFill(['stripe_checkout_session_id' => $session['id'] ?? null])->save();
+        $enrollment->forceFill(['dodo_checkout_session_id' => $session['session_id']])->save();
 
-        return redirect()->away($session['url']);
+        return redirect()->away($session['checkout_url']);
     }
 
     public function resumePayment(
         Request $request,
         Enrollment $enrollment,
+        DodoClient $dodo,
         StripeClient $stripe,
         EnrollmentService $enrollments,
     ): RedirectResponse {
         $user = $request->user();
-        abort_unless($enrollment->user_id === $user->id && $enrollment->payment_provider === 'stripe', 404);
+        abort_unless($enrollment->user_id === $user->id
+            && in_array($enrollment->payment_provider, ['stripe', 'dodo'], true), 404);
 
-        if ($enrollment->payment_status !== 'pending' || ! $enrollment->stripe_checkout_session_id
-            || ! $enrollment->plan->canBePurchased($user->activeEnrollment()) || ! $stripe->isConfigured()) {
+        if ($enrollment->payment_status !== 'pending'
+            || ! $enrollment->plan->canBePurchased($user->activeEnrollment())) {
+            return redirect()->route('member.billing');
+        }
+
+        if ($enrollment->payment_provider === 'dodo') {
+            if (! $dodo->isConfigured()) {
+                return redirect()->route('member.billing');
+            }
+
+            try {
+                $session = $dodo->createCheckoutSession($enrollment->plan, $user, $enrollment);
+                if (empty($session['session_id']) || empty($session['checkout_url'])) {
+                    throw new DodoException('Réponse de création de session incomplète.');
+                }
+            } catch (DodoException) {
+                return back()->withErrors(['dodo' => 'Impossible de reprendre le paiement. Veuillez réessayer.']);
+            }
+
+            $enrollment->forceFill(['dodo_checkout_session_id' => $session['session_id']])->save();
+
+            return redirect()->away($session['checkout_url']);
+        }
+
+        if (! $enrollment->stripe_checkout_session_id || ! $stripe->isConfigured()) {
             return redirect()->route('member.billing');
         }
 

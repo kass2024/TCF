@@ -36,18 +36,19 @@
             </form>
         </section>
 
-        <section class="adm-card" aria-labelledby="stripe-title">
+        <section class="adm-card" aria-labelledby="dodo-title">
             <header class="adm-card-head">
                 <div class="adm-card-title-icon">
                     <span class="adm-kpi-icon tone-navy"><span class="icon icon-credit-card" aria-hidden="true"></span></span>
-                    <div><h2 id="stripe-title">Stripe</h2><p>Paiements par carte</p></div>
+                    <div><h2 id="dodo-title">Dodo Payments</h2><p>Paiements par carte</p></div>
                 </div>
+                <span class="adm-pill {{ $dodoReady ? 'pill-success' : 'pill-danger' }}"><span class="adm-dot {{ $dodoReady ? 'is-on' : 'is-off' }}"></span>{{ $dodoReady ? 'Clé configurée' : 'Clé à configurer' }}</span>
             </header>
             <dl class="adm-dl">
-                <div><dt>Mode de paiement</dt><dd><span class="adm-pill {{ $stripeMode === 'live' ? 'pill-success' : ($stripeMode === 'test' ? 'pill-info' : 'pill-danger') }}">{{ ['live' => 'Réel', 'test' => 'Test'][$stripeMode] ?? 'Clé à configurer' }}</span></dd></div>
-                <div><dt>Webhook</dt><dd><span class="adm-pill {{ $stripeWebhook ? 'pill-success' : 'pill-danger' }}">{{ $stripeWebhook ? 'Configuré' : 'À configurer' }}</span></dd></div>
+                <div><dt>Mode de paiement</dt><dd><span class="adm-pill {{ $dodoMode === 'live' ? 'pill-success' : ($dodoMode === 'test' ? 'pill-info' : 'pill-danger') }}">{{ ['live' => 'Réel', 'test' => 'Test'][$dodoMode] ?? 'Clé à configurer' }}</span></dd></div>
+                <div><dt>Webhook</dt><dd><span class="adm-pill {{ $dodoWebhook ? 'pill-success' : 'pill-danger' }}">{{ $dodoWebhook ? 'Configuré' : 'À configurer' }}</span></dd></div>
             </dl>
-            <a class="adm-link" href="{{ route('admin.payments', ['provider' => 'stripe']) }}">Voir les paiements Stripe <span class="icon icon-arrow-right" aria-hidden="true"></span></a>
+            <a class="adm-link" href="{{ route('admin.payments', ['provider' => 'dodo']) }}">Voir les paiements Dodo Payments <span class="icon icon-arrow-right" aria-hidden="true"></span></a>
         </section>
 
         <section class="adm-card" aria-labelledby="account-title">

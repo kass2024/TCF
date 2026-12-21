@@ -112,6 +112,110 @@ class EnrollmentService
         }, 3);
     }
 
+    public function activateFromDodoPayment(array $payment): ?Enrollment
+    {
+        $paymentId = $payment['payment_id'] ?? null;
+        $status = strtolower((string) ($payment['status'] ?? ''));
+
+        if ($status !== 'succeeded' || ! is_string($paymentId) || $paymentId === '') {
+            return null;
+        }
+
+        $metadata = is_array($payment['metadata'] ?? null) ? $payment['metadata'] : [];
+
+        return DB::transaction(function () use ($payment, $paymentId, $metadata): ?Enrollment {
+            $enrollment = $this->findDodoEnrollment($payment, $metadata, true);
+
+            if ($enrollment === null || ($enrollment->payment_provider !== null && $enrollment->payment_provider !== 'dodo')) {
+                return null;
+            }
+
+            $amount = $payment['total_amount'] ?? null;
+            $currency = strtoupper((string) ($payment['currency'] ?? ''));
+            $expectedAmount = $enrollment->payment_amount_minor ?? $enrollment->amount_cents;
+            $expectedCurrency = strtoupper((string) ($enrollment->payment_currency ?? $enrollment->currency));
+
+            if (! is_numeric($amount) || (int) $amount !== (int) $expectedAmount || $currency !== $expectedCurrency
+                || (isset($metadata['user_id']) && (string) $metadata['user_id'] !== (string) $enrollment->user_id)
+                || (isset($metadata['plan_id']) && (string) $metadata['plan_id'] !== (string) $enrollment->plan_id)
+                || (isset($metadata['enrollment_id']) && (string) $metadata['enrollment_id'] !== (string) $enrollment->id)) {
+                return null;
+            }
+
+            $sessionId = $payment['checkout_session_id'] ?? null;
+
+            return $this->settle($enrollment, [
+                'payment_provider' => 'dodo',
+                'payment_mode' => $this->dodoMode(),
+                'provider_reference' => $paymentId,
+                'dodo_checkout_session_id' => is_string($sessionId) && $sessionId !== ''
+                    ? $sessionId
+                    : $enrollment->dodo_checkout_session_id,
+            ]);
+        }, 3);
+    }
+
+    public function cancelDodoPayment(array $payment, string $reason = 'cancelled'): void
+    {
+        $metadata = is_array($payment['metadata'] ?? null) ? $payment['metadata'] : [];
+        $enrollment = $this->findDodoEnrollment($payment, $metadata);
+
+        if ($enrollment === null || $enrollment->payment_provider !== 'dodo') {
+            return;
+        }
+
+        $sessionId = $payment['checkout_session_id'] ?? null;
+        if (is_string($sessionId) && $sessionId !== '' && $enrollment->dodo_checkout_session_id
+            && $enrollment->dodo_checkout_session_id !== $sessionId) {
+            return;
+        }
+
+        if ($enrollment->payment_status === 'pending') {
+            $this->cancel($enrollment, $reason);
+        }
+    }
+
+    public function refundByDodoPayment(?string $paymentId, ?int $amountMinor, ?string $currency, bool $isPartial = true): void
+    {
+        if (! is_string($paymentId) || $paymentId === '' || ! is_string($currency) || $currency === '') {
+            return;
+        }
+
+        if ($isPartial && ($amountMinor === null || $amountMinor <= 0)) {
+            return;
+        }
+
+        DB::transaction(function () use ($paymentId, $amountMinor, $currency, $isPartial): void {
+            $payment = Enrollment::where('provider_reference', $paymentId)
+                ->where('payment_provider', 'dodo')
+                ->lockForUpdate()->first();
+
+            if ($payment === null || strtoupper($currency) !== strtoupper((string) ($payment->payment_currency ?? $payment->currency))) {
+                return;
+            }
+
+            $total = (int) ($payment->payment_amount_minor ?? $payment->amount_cents);
+            if ($total <= 0) {
+                return;
+            }
+
+            $refunded = $isPartial
+                ? min($total, (int) $payment->refunded_amount_minor + (int) $amountMinor)
+                : $total;
+            $full = ! $isPartial || $refunded >= $total;
+
+            $payment->forceFill([
+                'payment_provider' => 'dodo',
+                'payment_currency' => strtoupper($currency),
+                'payment_amount_minor' => $total,
+                'paid_at' => $payment->paid_at ?? $payment->starts_at,
+                'payment_status' => $full ? 'refunded' : 'partially_refunded',
+                'refunded_amount_minor' => $refunded,
+                'status' => $full ? Enrollment::STATUS_REFUNDED : $payment->status,
+            ])->save();
+        }, 3);
+    }
+
     public function settleMopay(Enrollment $enrollment): Enrollment
     {
         return DB::transaction(function () use ($enrollment): Enrollment {
@@ -119,6 +223,51 @@ class EnrollmentService
 
             return $this->settle($payment, []);
         }, 3);
+    }
+
+    private function findDodoEnrollment(array $payment, array $metadata, bool $forUpdate = false): ?Enrollment
+    {
+        $query = Enrollment::query();
+        if ($forUpdate) {
+            $query->lockForUpdate();
+        }
+
+        $sessionId = $payment['checkout_session_id'] ?? null;
+        if (is_string($sessionId) && $sessionId !== '') {
+            $enrollment = (clone $query)->where('dodo_checkout_session_id', $sessionId)->first();
+            if ($enrollment !== null) {
+                return $enrollment;
+            }
+        }
+
+        $paymentId = $payment['payment_id'] ?? null;
+        if (is_string($paymentId) && $paymentId !== '') {
+            $enrollment = (clone $query)->where('provider_reference', $paymentId)->first();
+            if ($enrollment !== null) {
+                return $enrollment;
+            }
+        }
+
+        if (isset($metadata['enrollment_id'], $metadata['user_id'], $metadata['plan_id'])) {
+            return (clone $query)->whereKey($metadata['enrollment_id'])
+                ->where('user_id', $metadata['user_id'])
+                ->where('plan_id', $metadata['plan_id'])
+                ->where('payment_provider', 'dodo')
+                ->first();
+        }
+
+        return null;
+    }
+
+    private function dodoMode(): ?string
+    {
+        $key = trim((string) config('services.dodo.api_key'));
+
+        return match (true) {
+            str_starts_with($key, 'dodo_test_') => 'test',
+            str_starts_with($key, 'dodo_live_') => 'live',
+            default => null,
+        };
     }
 
     private function settle(Enrollment $payment, array $details): Enrollment
