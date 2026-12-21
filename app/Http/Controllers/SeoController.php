@@ -38,6 +38,16 @@ class SeoController
         return response($xml, 200, ['Content-Type' => 'application/xml; charset=UTF-8']);
     }
 
+    public function llms(): Response
+    {
+        return response(Seo::llmsText(false), 200, ['Content-Type' => 'text/markdown; charset=UTF-8']);
+    }
+
+    public function llmsFull(): Response
+    {
+        return response(Seo::llmsText(true), 200, ['Content-Type' => 'text/markdown; charset=UTF-8']);
+    }
+
     public function securityTxt(): Response
     {
         $lines = [

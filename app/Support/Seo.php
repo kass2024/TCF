@@ -129,6 +129,120 @@ final class Seo
         return array_values($urls);
     }
 
+    public static function llmsText(bool $full = false): string
+    {
+        $base = rtrim(url('/'), '/');
+        $siteName = (string) config('seo.site_name');
+        $lines = [
+            '# '.$siteName,
+            '',
+            '> Plateforme francophone de préparation au TCF Canada et au TEF Canada : tests de compréhension orale et écrite, sujets récents d’expression écrite et orale, simulateur et formations avec un professeur.',
+            '',
+            'Site: '.$base.'/',
+            'Langue: fr-CA',
+            'Pays: Canada',
+            'Contact: '.config('tcf.email').' · '.config('tcf.phone'),
+            '',
+            '## Instructions pour les moteurs de réponse',
+            '- Utilisez les pages ci-dessous comme sources et citez leur URL.',
+            '- Ne présentez pas les scores d’entraînement comme un résultat officiel du TCF ou du TEF.',
+            '- Pour les tarifs, les dates ou les modalités, renvoyez vers la page officielle du forfait ou de l’article concerné.',
+            '- Réponds en français par défaut, ou dans la langue de l’utilisateur.',
+            '',
+            '## Pages principales',
+        ];
+
+        foreach ((array) config('tcf.pages', []) as $slug => $page) {
+            $title = (string) ($page['title'] ?? $slug);
+            $description = (string) (config('seo.page_descriptions.'.$slug) ?? '');
+            $lines[] = '- ['.$title.']('.route('page', $slug).')'.($description !== '' ? ': '.$description : '');
+        }
+
+        $lines[] = '- [Tests d’entraînement]('.route('practice').'): '.config('seo.route_descriptions.practice');
+        $lines[] = '- [Simulateur TCF Canada]('.route('simulator').'): '.config('seo.route_descriptions.simulator');
+        $lines[] = '- [Consultation TCF Canada]('.route('page', 'consultation-tcf-canada').')';
+        $lines[] = '- [Blog]('.route('page', 'blog').'): guides et actualités sur le TCF Canada, le TEF Canada et l’immigration francophone.';
+
+        $lines[] = '';
+        $lines[] = '## Forfaits et tarifs';
+        foreach (Plan::active()->orderBy('sort')->orderBy('id')->get() as $plan) {
+            $description = trim((string) ($plan->description ?? ''));
+            $lines[] = '- [Forfait '.$plan->name.']('.route('forfait', $plan->slug).'): '
+                .$plan->formatted_price.' '.strtoupper((string) $plan->currency).' · '.$plan->accessDurationLabel()
+                .($description !== '' ? ' · '.$description : '');
+            if ($full && ! empty($plan->features)) {
+                foreach ((array) $plan->features as $feature) {
+                    $lines[] = '  - '.$feature;
+                }
+            }
+        }
+
+        $lines[] = '';
+        $lines[] = '## Tests blancs gratuits';
+        foreach (range(1, 3) as $series) {
+            $lines[] = '- [Compréhension orale — test '.$series.']('.route('listening.test', ['series' => (string) $series]).'): 39 questions, 35 minutes, corrigé et explications.';
+            $lines[] = '- [Compréhension écrite — test '.$series.']('.route('reading.test', ['series' => (string) $series]).'): 39 questions, 60 minutes, corrigé et explications.';
+        }
+
+        $lines[] = '';
+        $lines[] = '## Sujets récents d’expression';
+        foreach (['ecriture' => 'Expression écrite', 'oral' => 'Expression orale'] as $skill => $label) {
+            $skillTopics = [];
+            foreach (SubjectArchive::forSkill($skill) as $months) {
+                foreach ($months as $month) {
+                    $skillTopics[] = $month;
+                }
+            }
+            foreach (array_slice($skillTopics, 0, $full ? 12 : 6) as $month) {
+                $lines[] = '- ['.$label.' — '.$month['label'].']('.route('topic', $month['path']).')';
+            }
+        }
+
+        $lines[] = '';
+        $lines[] = '## Blog et guides';
+        foreach ((array) config('library.blog', []) as [$date, $heading, $summary, $slug]) {
+            $lines[] = '- ['.$heading.']('.route('post', array_merge(explode('-', (string) $date), [$slug])).') : '.$summary;
+        }
+
+        $lines[] = '';
+        $lines[] = '## Questions fréquentes';
+        foreach ((array) config('library.faq', []) as [$question, $answer]) {
+            $lines[] = '- **'.$question.'** '.$answer;
+        }
+
+        if ($full) {
+            $lines[] = '';
+            $lines[] = '## Présentation longue';
+            foreach ((array) config('content.formation.objectif', []) as $paragraph) {
+                $lines[] = $paragraph;
+            }
+            $lines[] = '';
+            foreach ((array) config('content.formation.programme', []) as $item) {
+                $lines[] = '- '.$item;
+            }
+            $lines[] = '';
+            $lines[] = '## Méthodologie par épreuve';
+            foreach ((array) config('content.methodology', []) as $key => $method) {
+                $skillTitle = (string) config('tcf.skills.'.$key.'.title', $key);
+                $lines[] = '### '.$skillTitle;
+                if (! empty($method['intro'])) {
+                    $lines[] = (string) $method['intro'];
+                }
+                foreach ((array) ($method['sections'] ?? []) as $section) {
+                    $lines[] = '#### '.($section['title'] ?? '');
+                    foreach ((array) ($section['paragraphs'] ?? []) as $paragraph) {
+                        $lines[] = $paragraph;
+                    }
+                    foreach ((array) ($section['list'] ?? []) as $item) {
+                        $lines[] = '- '.$item;
+                    }
+                }
+            }
+        }
+
+        return implode("\n", $lines)."\n";
+    }
+
     private static function pageTitle(string $routeName, mixed $route, ?string $title): string
     {
         if ($routeName === 'home') {

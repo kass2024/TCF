@@ -31,4 +31,8 @@ return [
         'secret' => env('STRIPE_SECRET'),
         'webhook_secret' => env('STRIPE_WEBHOOK_SECRET'),
     ],
+    'gemini' => [
+        'api_key' => env('GEMINI_API_KEY') ?: env('GOOGLE_AI_API_KEY'),
+        'model' => env('GEMINI_MODEL') ?: env('GOOGLE_AI_MODEL') ?: 'gemini-2.5-flash',
+    ],
 ];

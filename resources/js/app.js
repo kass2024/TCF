@@ -5,6 +5,7 @@ import './navigation.js';
 import './motion.js';
 import './admin.js';
 import './payment-wait.js';
+import './assistant-chat.js';
 
 
 

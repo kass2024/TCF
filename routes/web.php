@@ -14,6 +14,7 @@ use App\Http\Controllers\Admin\SearchController as AdminSearchController;
 use App\Http\Controllers\Api\V1\AttemptController as ApiAttemptController;
 use App\Http\Controllers\Api\V1\MeController as ApiMeController;
 use App\Http\Controllers\Api\V1\TestController as ApiTestController;
+use App\Http\Controllers\AssistantController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\CheckoutController;
@@ -37,6 +38,8 @@ Route::view('/simulateur', 'simulator', ['title' => 'Simulateur TCF Canada'])->n
 
 Route::get('/robots.txt', [SeoController::class, 'robots'])->name('seo.robots');
 Route::get('/sitemap.xml', [SeoController::class, 'sitemap'])->name('seo.sitemap');
+Route::get('/llms.txt', [SeoController::class, 'llms'])->name('seo.llms');
+Route::get('/llms-full.txt', [SeoController::class, 'llmsFull'])->name('seo.llms.full');
 Route::get('/.well-known/security.txt', [SeoController::class, 'securityTxt'])->name('seo.security');
 
 Route::get('/comprehension-orale-test-{series}', [TrialTestController::class, 'listening'])
@@ -114,6 +117,9 @@ Route::middleware(['auth', 'single.device'])->prefix('admin/lecons')->name('admi
 
 Route::post('/analytique/duree', [\App\Http\Controllers\AnalyticsBeaconController::class, 'duration'])
     ->middleware('throttle:120,1')->name('analytics.duration');
+
+Route::post('/assistant/chat', [AssistantController::class, 'chat'])
+    ->middleware('throttle:20,1')->name('assistant.chat');
 
 Route::post('/dodo/webhook', DodoWebhookController::class)->name('dodo.webhook');
 Route::post('/stripe/webhook', StripeWebhookController::class)->name('stripe.webhook');

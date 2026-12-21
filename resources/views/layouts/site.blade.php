@@ -20,6 +20,7 @@
     <link rel="alternate" hreflang="fr-CA" href="{{ $metaUrl }}">
     <link rel="alternate" hreflang="x-default" href="{{ $metaUrl }}">
     <link rel="sitemap" type="application/xml" title="Plan du site" href="{{ url('/sitemap.xml') }}">
+    <link rel="alternate" type="text/markdown" title="Résumé pour moteurs IA" href="{{ url('/llms.txt') }}">
     @if (! empty(config('seo.verification.google')))
         <meta name="google-site-verification" content="{{ config('seo.verification.google') }}">
     @endif
@@ -85,5 +86,6 @@
     @else
         @include('partials.footer')
     @endif
+    @include('partials.assistant-chat')
 </body>
 </html>

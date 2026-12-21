@@ -121,4 +121,27 @@ class SeoAndSecurityTest extends TestCase
             ->assertSee('Contact: mailto:'.config('tcf.email'))
             ->assertSee('Canonical: '.url('/.well-known/security.txt'));
     }
+
+    public function test_llms_endpoints_expose_site_knowledge_for_answer_engines(): void
+    {
+        $plan = $this->makePlan(['name' => 'Essentiel', 'slug' => 'essentiel-llms']);
+        [$date, $heading, $summary, $slug] = config('library.blog')[0];
+
+        $this->get('/llms.txt')
+            ->assertOk()
+            ->assertHeader('Content-Type', 'text/markdown; charset=UTF-8')
+            ->assertSee('# Réussir TCF-TEF Canada')
+            ->assertSee('## Instructions pour les moteurs de réponse')
+            ->assertSee(route('page', 'page-formation'), false)
+            ->assertSee(route('forfait', $plan->slug), false)
+            ->assertSee(route('post', [...explode('-', $date), $slug]), false)
+            ->assertSee(route('page', 'faq'), false)
+            ->assertSee('Forfait Essentiel');
+
+        $this->get('/llms-full.txt')
+            ->assertOk()
+            ->assertSee('## Méthodologie par épreuve')
+            ->assertSee('## Présentation longue')
+            ->assertSee('Forfait Essentiel');
+    }
 }

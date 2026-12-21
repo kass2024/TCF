@@ -26,5 +26,7 @@
         <env name="STRIPE_WEBHOOK_SECRET" value="whsec_base44_test" force="true"/>
         <env name="DODO_PAYMENTS_API_KEY" value="" force="true"/>
         <env name="DODO_PAYMENTS_WEBHOOK_KEY" value="" force="true"/>
+        <env name="GEMINI_API_KEY" value="" force="true"/>
+        <env name="GOOGLE_AI_API_KEY" value="" force="true"/>
     </php>
 </phpunit>
