@@ -32,9 +32,10 @@ class SeoController
 
     public function sitemap(): Response
     {
-        return response()
-            ->view('seo.sitemap', ['urls' => Seo::sitemapUrls()])
-            ->header('Content-Type', 'application/xml; charset=UTF-8');
+        $xml = '<?xml version="1.0" encoding="UTF-8"?>'."\n"
+            .view('seo.sitemap', ['urls' => Seo::sitemapUrls()])->render();
+
+        return response($xml, 200, ['Content-Type' => 'application/xml; charset=UTF-8']);
     }
 
     public function securityTxt(): Response
