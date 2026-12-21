@@ -132,10 +132,12 @@ class EnrollmentService
 
             $amount = $payment['total_amount'] ?? null;
             $currency = strtoupper((string) ($payment['currency'] ?? ''));
-            $expectedAmount = $enrollment->payment_amount_minor ?? $enrollment->amount_cents;
+            $expectedAmount = (int) ($enrollment->payment_amount_minor ?? $enrollment->amount_cents);
             $expectedCurrency = strtoupper((string) ($enrollment->payment_currency ?? $enrollment->currency));
 
-            if (! is_numeric($amount) || (int) $amount !== (int) $expectedAmount || $currency !== $expectedCurrency
+            // Dodo Payments is the Merchant of Record and may add sales tax/VAT
+            // on top of the listed base price, so the collected total can be higher.
+            if (! is_numeric($amount) || (int) $amount < $expectedAmount || $currency !== $expectedCurrency
                 || (isset($metadata['user_id']) && (string) $metadata['user_id'] !== (string) $enrollment->user_id)
                 || (isset($metadata['plan_id']) && (string) $metadata['plan_id'] !== (string) $enrollment->plan_id)
                 || (isset($metadata['enrollment_id']) && (string) $metadata['enrollment_id'] !== (string) $enrollment->id)) {
@@ -147,6 +149,8 @@ class EnrollmentService
             return $this->settle($enrollment, [
                 'payment_provider' => 'dodo',
                 'payment_mode' => $this->dodoMode(),
+                'payment_amount_minor' => (int) $amount,
+                'payment_currency' => $currency,
                 'provider_reference' => $paymentId,
                 'dodo_checkout_session_id' => is_string($sessionId) && $sessionId !== ''
                     ? $sessionId

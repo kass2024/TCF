@@ -45,20 +45,29 @@ class DodoWebhookController
         $data = $event['data'];
 
         try {
-            match ($event['type']) {
-                'payment.succeeded' => $enrollments->activateFromDodoPayment($data),
-                'payment.failed' => $enrollments->cancelDodoPayment($data, 'failed'),
-                'payment.cancelled' => $enrollments->cancelDodoPayment($data, 'cancelled'),
-                'refund.succeeded' => ($data['status'] ?? 'succeeded') === 'succeeded'
-                    ? $enrollments->refundByDodoPayment(
-                        is_string($data['payment_id'] ?? null) ? $data['payment_id'] : null,
-                        isset($data['amount']) && is_numeric($data['amount']) ? (int) $data['amount'] : null,
-                        is_string($data['currency'] ?? null) ? $data['currency'] : null,
-                        (bool) ($data['is_partial'] ?? true),
-                    )
-                    : null,
-                default => null,
-            };
+            if ($event['type'] === 'payment.succeeded') {
+                $activated = $enrollments->activateFromDodoPayment($data);
+                if ($activated === null) {
+                    Log::warning('Dodo payment succeeded without a matching pending enrollment', [
+                        'payment_id' => $data['payment_id'] ?? null,
+                        'checkout_session_id' => $data['checkout_session_id'] ?? null,
+                    ]);
+                }
+            } else {
+                match ($event['type']) {
+                    'payment.failed' => $enrollments->cancelDodoPayment($data, 'failed'),
+                    'payment.cancelled' => $enrollments->cancelDodoPayment($data, 'cancelled'),
+                    'refund.succeeded' => ($data['status'] ?? 'succeeded') === 'succeeded'
+                        ? $enrollments->refundByDodoPayment(
+                            is_string($data['payment_id'] ?? null) ? $data['payment_id'] : null,
+                            isset($data['amount']) && is_numeric($data['amount']) ? (int) $data['amount'] : null,
+                            is_string($data['currency'] ?? null) ? $data['currency'] : null,
+                            (bool) ($data['is_partial'] ?? true),
+                        )
+                        : null,
+                    default => null,
+                };
+            }
 
             $stored->forceFill(['processed_at' => now()])->save();
         } catch (\Throwable $exception) {

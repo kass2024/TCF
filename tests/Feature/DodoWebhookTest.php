@@ -137,6 +137,39 @@ class DodoWebhookTest extends TestCase
         $this->assertSame('failed', $enrollment->fresh()->payment_status);
     }
 
+    public function test_tax_added_to_the_dodo_total_still_activates_access(): void
+    {
+        $user = User::factory()->create();
+        $plan = $this->makePlan(['price_cents' => 999, 'duration_days' => 7]);
+        $enrollment = $this->enroll($user, $plan, [
+            'status' => Enrollment::STATUS_PENDING,
+            'starts_at' => null,
+            'expires_at' => null,
+            'payment_provider' => 'dodo',
+            'payment_status' => 'pending',
+            'dodo_checkout_session_id' => 'cks_test_tax',
+        ]);
+
+        $this->sendEvent('msg_tax', 'payment.succeeded', [
+            'payment_id' => 'pay_test_tax',
+            'status' => 'succeeded',
+            'total_amount' => 1129,
+            'currency' => 'CAD',
+            'checkout_session_id' => 'cks_test_tax',
+            'metadata' => [
+                'user_id' => (string) $user->id,
+                'plan_id' => (string) $plan->id,
+                'enrollment_id' => (string) $enrollment->id,
+            ],
+        ])->assertOk();
+
+        $enrollment->refresh();
+        $this->assertSame(Enrollment::STATUS_ACTIVE, $enrollment->status);
+        $this->assertSame('paid', $enrollment->payment_status);
+        $this->assertSame(1129, $enrollment->payment_amount_minor);
+        $this->assertSame('pay_test_tax', $enrollment->provider_reference);
+    }
+
     public function test_a_payment_with_the_wrong_amount_does_not_activate_access(): void
     {
         $user = User::factory()->create();
