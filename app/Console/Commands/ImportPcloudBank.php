@@ -97,9 +97,13 @@ class ImportPcloudBank extends Command
             }
 
             $available = $source['available'] === true;
+            $options = [];
+            foreach ((array) $source['options'] as $label => $text) {
+                $options[$label] = $this->cleanText((string) $text);
+            }
             $data = [
                 'position' => $number,
-                'prompt' => $source['prompt'] ?: ($skill === 'reading'
+                'prompt' => $this->cleanText($source['prompt'] ?: null) ?: ($skill === 'reading'
                     ? 'Lisez le document et choisissez la bonne réponse.'
                     : 'Écoutez le document et choisissez la bonne réponse.'),
                 'available' => $available,
@@ -107,7 +111,7 @@ class ImportPcloudBank extends Command
                     'image' => $source['image'], 'audio' => $source['audio'], 'available' => $available,
                     'quiz_id' => $test['quizId'], 'media_sizes' => [], 'missing' => [],
                 ],
-                'options' => $source['options'],
+                'options' => $options,
                 'answer' => $source['answer'],
             ];
 
@@ -142,10 +146,19 @@ class ImportPcloudBank extends Command
 
         return [
             'pcloud_id' => $test['quizId'],
-            'title' => $test['title'],
+            'title' => $this->cleanText((string) $test['title']),
             'skill' => $skill,
             'questions' => $questions,
         ];
+    }
+
+    private function cleanText(?string $value): string
+    {
+        if ($value === null) {
+            return '';
+        }
+
+        return trim(str_replace(["\u{FFFC}", "\u{FFFD}", "\u{FEFF}"], '', $value));
     }
 
     private function storeTest(array $data): int

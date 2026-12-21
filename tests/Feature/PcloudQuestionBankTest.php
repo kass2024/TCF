@@ -108,8 +108,8 @@ class PcloudQuestionBankTest extends TestCase
             'files' => [['path' => 'images/q.png', 'fileid' => 301, 'size' => strlen($image)]],
         ]));
         $available = [
-            'number' => 1, 'prompt' => null, 'image' => 'images/q.png', 'audio' => null, 'available' => true,
-            'options' => ['A' => 'Oui', 'B' => 'Non'], 'answer' => 'A',
+            'number' => 1, 'prompt' => "Question\u{FFFC}", 'image' => 'images/q.png', 'audio' => null, 'available' => true,
+            'options' => ['A' => "Oui\u{FFFC}", 'B' => 'Non'], 'answer' => 'A',
         ];
         $unavailable = [
             'number' => 2, 'prompt' => null, 'image' => null, 'audio' => null, 'available' => false,
@@ -119,7 +119,7 @@ class PcloudQuestionBankTest extends TestCase
             'meta' => ['totalTests' => 1, 'totalQuestions' => 2],
             'categories' => [
                 'comprehension_ecrite' => ['tests' => [[
-                    'quizId' => 1001, 'title' => 'Lecture', 'questionCount' => 2, 'questions' => [$available, $unavailable],
+                    'quizId' => 1001, 'title' => "Lecture\u{FFFC}", 'questionCount' => 2, 'questions' => [$available, $unavailable],
                 ]]],
                 'comprehension_orale' => ['tests' => []],
             ],
@@ -128,8 +128,12 @@ class PcloudQuestionBankTest extends TestCase
         $this->artisan('tcf:import-pcloud --verify-local')->assertSuccessful();
         $this->artisan('tcf:import-pcloud --verify-local')->assertSuccessful();
         $test = Test::sole();
+        $this->assertSame('Lecture', $test->title);
         $this->assertSame(2, $test->bankQuestions()->count());
         $this->assertSame(1, $test->questions()->count());
+        $question = $test->questions()->with('options')->firstOrFail();
+        $this->assertSame('Question', $question->prompt);
+        $this->assertSame('Oui', $question->options->firstWhere('label', 'A')?->text);
         $this->assertDatabaseHas('questions', ['test_id' => $test->id, 'position' => 2, 'available' => false]);
     }
 
