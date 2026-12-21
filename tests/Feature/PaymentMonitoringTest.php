@@ -239,4 +239,110 @@ class PaymentMonitoringTest extends TestCase
         $this->get(route('member.billing'))->assertOk()->assertSee('49 990 RWF')
             ->assertSee('Mise à niveau depuis Essentiel');
     }
+
+    public function test_mopay_waiting_page_shows_progress_and_checks_status_automatically(): void
+    {
+        config(['services.mopay.base_url' => 'https://mopay.example.test', 'services.mopay.auth_key' => 'fake-test-key']);
+        Http::preventStrayRequests();
+        Http::fake([
+            'https://mopay.example.test/api/v1/momo/transactionstatus/*' => Http::response([
+                'data' => ['transactionStatus' => 'pending', 'amount' => 29990, 'currency' => 'RWF'],
+            ]),
+        ]);
+
+        $student = User::factory()->create();
+        $payment = $this->enroll($student, $this->makePlan(), [
+            'status' => Enrollment::STATUS_PENDING,
+            'payment_provider' => 'mopay',
+            'payment_status' => 'pending',
+            'payment_currency' => 'rwf',
+            'payment_amount_minor' => 29990,
+            'provider_reference' => 'TCF_MOPAY_WAIT',
+            'paid_at' => null,
+        ]);
+
+        $this->actingAs($student)->get(route('mopay.payment', $payment))
+            ->assertOk()
+            ->assertSee('Votre paiement est en cours')
+            ->assertSee('data-payment-wait', false)
+            ->assertSee('role="progressbar"', false)
+            ->assertSee('Nous attendons la confirmation de votre paiement')
+            ->assertSee(route('mopay.status', $payment), false);
+
+        $this->postJson(route('mopay.status', $payment))
+            ->assertOk()
+            ->assertExactJson(['status' => 'pending']);
+        $this->assertSame('pending', $payment->fresh()->payment_status);
+
+        $this->actingAs(User::factory()->create())
+            ->postJson(route('mopay.status', $payment))
+            ->assertNotFound();
+    }
+
+    public function test_mopay_status_check_reports_refusal_and_page_closes_the_waiting_state(): void
+    {
+        config(['services.mopay.base_url' => 'https://mopay.example.test', 'services.mopay.auth_key' => 'fake-test-key']);
+        Http::preventStrayRequests();
+        Http::fake([
+            'https://mopay.example.test/api/v1/momo/transactionstatus/*' => Http::response([
+                'data' => ['transactionStatus' => 'failed', 'amount' => 29990, 'currency' => 'RWF'],
+            ]),
+        ]);
+
+        $student = User::factory()->create();
+        $plan = $this->makePlan();
+        $payment = $this->enroll($student, $plan, [
+            'status' => Enrollment::STATUS_PENDING,
+            'payment_provider' => 'mopay',
+            'payment_status' => 'pending',
+            'payment_currency' => 'rwf',
+            'payment_amount_minor' => 29990,
+            'provider_reference' => 'TCF_MOPAY_REFUSED',
+            'paid_at' => null,
+        ]);
+
+        $this->actingAs($student)->postJson(route('mopay.status', $payment))
+            ->assertOk()
+            ->assertExactJson(['status' => 'failed']);
+
+        $this->assertSame('failed', $payment->fresh()->payment_status);
+        $this->get(route('mopay.payment', $payment))
+            ->assertOk()
+            ->assertSee('Le paiement a été refusé')
+            ->assertSee('L’attente est terminée')
+            ->assertDontSee('data-payment-wait', false)
+            ->assertDontSee('Votre paiement est en cours')
+            ->assertSee(route('forfait', $plan->slug), false);
+    }
+
+    public function test_mopay_status_check_reports_a_confirmed_payment(): void
+    {
+        config(['services.mopay.base_url' => 'https://mopay.example.test', 'services.mopay.auth_key' => 'fake-test-key']);
+        Http::preventStrayRequests();
+        Http::fake([
+            'https://mopay.example.test/api/v1/momo/transactionstatus/*' => Http::response([
+                'data' => ['transactionStatus' => 'successful', 'amount' => 29990, 'currency' => 'RWF'],
+            ]),
+        ]);
+
+        $student = User::factory()->create();
+        $payment = $this->enroll($student, $this->makePlan(), [
+            'status' => Enrollment::STATUS_PENDING,
+            'payment_provider' => 'mopay',
+            'payment_status' => 'pending',
+            'payment_currency' => 'rwf',
+            'payment_amount_minor' => 29990,
+            'provider_reference' => 'TCF_MOPAY_PAID',
+            'paid_at' => null,
+        ]);
+
+        $this->actingAs($student)->postJson(route('mopay.status', $payment))
+            ->assertOk()
+            ->assertExactJson(['status' => 'paid']);
+
+        $this->assertSame('paid', $payment->fresh()->payment_status);
+        $this->get(route('payment.success', ['payment_id' => 'TCF_MOPAY_PAID']))
+            ->assertOk()
+            ->assertSee('Votre accès est ouvert');
+    }
 }

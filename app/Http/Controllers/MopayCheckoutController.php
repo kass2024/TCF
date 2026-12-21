@@ -9,6 +9,7 @@ use App\Services\EnrollmentService;
 use App\Services\Payments\MopayClient;
 use App\Services\Payments\PaymentReconciler;
 use App\Services\Payments\RwandanFrancQuote;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
@@ -83,6 +84,16 @@ class MopayCheckoutController
         $payments->refresh($enrollment);
 
         return redirect()->route('mopay.payment', $enrollment);
+    }
+
+    public function status(Request $request, Enrollment $enrollment, PaymentReconciler $payments): JsonResponse
+    {
+        $this->authorizePayment($request, $enrollment);
+        $payment = $payments->refresh($enrollment);
+
+        return response()->json([
+            'status' => $payment->payment_status,
+        ])->header('Cache-Control', 'no-store');
     }
 
     private function authorizePayment(Request $request, Enrollment $payment): void

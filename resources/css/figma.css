@@ -112,6 +112,42 @@ h3 { font-weight: 600; }
 .payment-status-links a:hover { border-color: var(--green-700); background: var(--tint); }
 .payment-status-links p { margin-top: .25rem; }
 
+.payment-wait { margin-top: 1.75rem; padding: 1.25rem 1.4rem; border: 1px solid var(--border); border-radius: 12px; background: var(--tint); }
+.payment-wait-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+.payment-wait-heading strong { color: var(--forest-900); font-size: 1.05rem; font-weight: 600; }
+.payment-wait-time { color: var(--muted); font-variant-numeric: tabular-nums; font-size: .95rem; }
+.payment-wait-track { position: relative; height: 10px; margin-top: 1rem; overflow: hidden; border-radius: 999px; background: #d7e6e0; }
+.payment-wait-bar { position: relative; display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--green-700), #19a37f); transition: width 1s linear; overflow: hidden; }
+.payment-wait-bar::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgb(255 255 255 / 55%), transparent); animation: payment-wait-shimmer 1.6s ease-in-out infinite; }
+.payment-wait-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; margin: 1rem 0 0; padding: 0; list-style: none; }
+.payment-wait-steps li { display: flex; align-items: center; gap: .45rem; color: var(--muted); font-size: .9rem; line-height: 1.3; }
+.payment-wait-steps li span { flex: none; width: 10px; height: 10px; border-radius: 50%; border: 2px solid #b7c9c3; background: white; }
+.payment-wait-steps li.is-done { color: var(--forest-900); }
+.payment-wait-steps li.is-done span { border-color: var(--green-700); background: var(--green-700); }
+.payment-wait-steps li.is-current { color: var(--forest-900); font-weight: 600; }
+.payment-wait-steps li.is-current span { border-color: var(--green-700); background: var(--mint); animation: payment-wait-pulse 1.4s ease-in-out infinite; }
+.payment-wait-note { margin-top: .9rem; color: var(--muted); font-size: .92rem; }
+[data-payment-wait].is-complete .payment-wait-bar { background: var(--green-700); }
+[data-payment-wait].is-closed .payment-wait { opacity: .55; }
+[data-payment-wait].is-closed .payment-wait-bar::after,
+[data-payment-wait].is-closed .payment-wait-steps li.is-current span { animation: none; }
+@keyframes payment-wait-shimmer {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(100%); }
+}
+@keyframes payment-wait-pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgb(0 115 92 / 35%); }
+    50% { box-shadow: 0 0 0 6px rgb(0 115 92 / 0%); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .payment-wait-bar { transition: none; }
+    .payment-wait-bar::after,
+    .payment-wait-steps li.is-current span { animation: none; }
+}
+@media (max-width: 560px) {
+    .payment-wait-steps { grid-template-columns: minmax(0, 1fr); }
+}
+
 
 .member-shell.figma-member { display: block; min-height: 100dvh; }
 .figma-member .member-workspace { margin: 0; }

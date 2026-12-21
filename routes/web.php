@@ -88,6 +88,7 @@ Route::middleware(['auth', 'single.device'])->group(function () {
     Route::post('/paiement/{plan:slug}/mopay', [MopayCheckoutController::class, 'store'])->middleware('throttle:8,1')->name('mopay.start');
     Route::get('/paiement/mopay/{enrollment}', [MopayCheckoutController::class, 'show'])->name('mopay.payment');
     Route::post('/paiement/mopay/{enrollment}/verifier', [MopayCheckoutController::class, 'refresh'])->middleware('throttle:12,1')->name('mopay.refresh');
+    Route::post('/paiement/mopay/{enrollment}/statut', [MopayCheckoutController::class, 'status'])->middleware('throttle:30,1')->name('mopay.status');
     Route::get('/paiement/succes', [PaymentController::class, 'success'])->name('payment.success');
     Route::get('/paiement/annule', [PaymentController::class, 'cancel'])->name('payment.cancel');
 

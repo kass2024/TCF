@@ -4,6 +4,7 @@ import './test-recording.js';
 import './navigation.js';
 import './motion.js';
 import './admin.js';
+import './payment-wait.js';
 
 
 
