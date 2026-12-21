@@ -134,7 +134,8 @@ for (const tabs of document.querySelectorAll('[data-tabs]')) {
 
     tabs.classList.add('tabs-ready');
     const fromHash = panels.findIndex((p) => p && `#${p.dataset.anchor}` === window.location.hash);
-    select(fromHash > -1 ? fromHash : 0);
+    const defaultTab = buttons.findIndex((button) => button.getAttribute('aria-selected') === 'true');
+    select(fromHash > -1 ? fromHash : Math.max(defaultTab, 0));
 
     window.addEventListener('hashchange', () => {
         const i = panels.findIndex((p) => p && `#${p.dataset.anchor}` === window.location.hash);

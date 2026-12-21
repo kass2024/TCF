@@ -95,11 +95,11 @@ if (runner) {
         const count = answeredCount();
         heading?.style.setProperty('--test-progress', questions.length ? (count / questions.length * 100) + '%' : '0%');
         if (progress) {
-            progress.textContent = `${count} / ${questions.length} répondues`;
+            progress.textContent = `${count} réponse${count > 1 ? 's' : ''} sur ${questions.length}`;
         }
 
         const position = runner.querySelector('[data-test-position]');
-        if (position) position.textContent = `Question ${current + 1} sur ${questions.length}`;
+        if (position) position.textContent = `Question ${questions[current]?.dataset.position ?? current + 1} sur ${questions.length}`;
         flag?.setAttribute('aria-pressed', String(marked.has(current)));
 
         navButtons.forEach((button, index) => {

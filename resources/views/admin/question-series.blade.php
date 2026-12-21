@@ -102,6 +102,7 @@
             <div class="{{ $incomplete ? 'is-alert' : '' }}"><span class="icon icon-circle-alert" aria-hidden="true"></span><strong>{{ $incomplete }}</strong><small>à compléter</small></div>
         </div>
 
+        <div class="adm-series-workspace" data-series-workspace>
         <section class="adm-card adm-card-flush" data-filter-scope>
             <div class="adm-toolbar">
                 <label class="adm-search">
@@ -114,14 +115,14 @@
                     <label><input type="radio" name="qfilter" value="noimage"><span>Sans image</span></label>
                     <label><input type="radio" name="qfilter" value="incomplete"><span>À compléter</span></label>
                 </div>
-                <div class="adm-view-toggle" role="group" aria-label="Affichage" data-view-toggle="questions">
+                <div class="adm-view-toggle" role="group" aria-label="Affichage" data-view-toggle="questions" data-default-view="{{ $editable ? 'grid' : 'list' }}">
                     <button type="button" data-view="grid" aria-pressed="true" title="Galerie"><span class="icon icon-layout-grid" aria-hidden="true"></span></button>
                     <button type="button" data-view="list" aria-pressed="false" title="Liste"><span class="icon icon-list" aria-hidden="true"></span></button>
                 </div>
             </div>
             <p class="adm-filter-count" data-filter-count aria-live="polite"></p>
 
-            <div class="adm-qgrid" data-view-target="questions">
+            <div @class(['adm-qgrid', 'is-list' => ! $editable]) data-view-target="questions">
                 @forelse ($questions as $question)
                     @php
                         $src = $question->image ? asset($question->imageSource()) : null;
@@ -148,7 +149,10 @@
                             @endif
                         </div>
                         <div class="adm-qbody">
-                            <p class="adm-qprompt">{{ \Illuminate\Support\Str::limit($question->prompt, 140) }}</p>
+                            <button type="button" class="adm-qprompt" data-series-select aria-controls="series-preview" aria-pressed="{{ $loop->first ? 'true' : 'false' }}">{{ \Illuminate\Support\Str::limit($question->prompt, 140) }}</button>
+                            <template data-series-template>
+                                @include('admin.partials.series-question-preview', ['item' => $question])
+                            </template>
                             <div class="adm-qmeta">
                                 @if ($question->available)
                                     <span class="adm-pill pill-success">Disponible</span>
@@ -185,5 +189,13 @@
             <div class="adm-empty adm-filter-empty" data-filter-empty hidden><span class="icon icon-search" aria-hidden="true"></span><p>Aucune question ne correspond au filtre.</p></div>
             {{ $questions->links('admin.partials.pagination') }}
         </section>
+        <aside id="series-preview" class="adm-card adm-series-preview" data-series-preview aria-label="Aperçu de la question">
+            @if ($questions->isNotEmpty())
+                @include('admin.partials.series-question-preview', ['item' => $questions->first()])
+            @else
+                <p>Aucune question à prévisualiser.</p>
+            @endif
+        </aside>
+        </div>
     @endif
 @endsection

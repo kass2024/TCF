@@ -4,14 +4,12 @@
 @php($methodology = config('content.methodology.'.$page['skill']))
 
 @if (in_array($page['skill'], ['lecture', 'ecoute'], true))
-    @section('body-class', 'listening-page comprehension-page')
+    @section('body-class', 'figma-public-page figma-prep')
 @endif
 
 @section('content')
     @if (in_array($page['skill'], ['lecture', 'ecoute'], true))
         @include('partials.comprehension-preparation', ['mode' => $page['skill']])
-        @include('partials.plans', ['groupId' => 'entrainement'])
-        @include('partials.plans', ['groupId' => 'formations'])
     @elseif ($methodology)
         @include('partials.banner', ['intro' => $methodology['intro']])
         <section class="section">

@@ -68,8 +68,9 @@
             <div><span class="icon icon-info" aria-hidden="true"></span><small>Tout paiement confirmé ouvre les séries publiées. L’accès par forfait concerne les inscriptions sans paiement.</small></div>
         </div>
 
-        <section class="adm-card adm-card-flush" id="catalogue">
-            <form method="GET" action="{{ route('admin.tests') }}" class="adm-toolbar" data-live-search="catalogue-results">
+        <section class="adm-catalogue-layout" id="catalogue">
+            <form method="GET" action="{{ route('admin.tests') }}" class="adm-card adm-toolbar adm-catalogue-filters" data-live-search="catalogue-results">
+                <div class="adm-catalogue-filter-head"><h2>Filtres</h2><a class="adm-link" href="{{ route('admin.tests', ['view' => 'catalogue']) }}">Effacer</a></div>
                 <input type="hidden" name="view" value="catalogue">
                 <label class="adm-search">
                     <span class="icon icon-search" aria-hidden="true"></span>
@@ -77,7 +78,7 @@
                     <span class="adm-spinner" aria-hidden="true"></span>
                 </label>
                 <div class="adm-segment" role="group" aria-label="Épreuve">
-                    @foreach (['' => 'Toutes', 'reading' => 'Écrite', 'listening' => 'Orale'] as $value => $label)
+                    @foreach (['' => 'Toutes les épreuves', 'reading' => 'Compréhension écrite', 'listening' => 'Compréhension orale'] as $value => $label)
                         <label><input type="radio" name="bank_skill" value="{{ $value }}" @checked($catalogSkill === $value)><span>{{ $label }}</span></label>
                     @endforeach
                 </div>
@@ -91,7 +92,7 @@
                 <button class="adm-btn adm-btn-primary adm-nojs" type="submit">Chercher</button>
             </form>
 
-            <div id="catalogue-results" data-live-results aria-live="polite">
+            <div id="catalogue-results" class="adm-card adm-card-flush" data-live-results aria-live="polite">
                 <div class="adm-table-wrap">
                     <table class="adm-table">
                         <thead><tr><th>Série</th><th>Source</th><th>Questions</th><th class="is-num">Tentatives</th><th>Statut</th><th>Accès</th><th class="is-actions"><span class="sr-only">Actions</span></th></tr></thead>

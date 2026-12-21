@@ -9,7 +9,7 @@
     <link rel="icon" href="{{ asset('media/favicon.png') }}" type="image/png">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="admin-body">
+<body class="admin-body figma-admin">
     <a class="skip-link" href="#admin-content">Aller au contenu</a>
     @hasSection('sign-in')
         <main class="adm-auth" id="admin-content" tabindex="-1">
@@ -30,16 +30,11 @@
                 @include('admin.nav')
 
                 <div class="adm-sidebar-foot">
-                    <div class="adm-user">
-                        <span class="adm-avatar" aria-hidden="true">{{ mb_strtoupper(mb_substr(auth()->user()->name, 0, 1)) }}</span>
-                        <span class="adm-user-text">
-                            <strong>{{ auth()->user()->name }}</strong>
-                            <small>{{ auth()->user()->email }}</small>
-                        </span>
-                    </div>
+                    <strong>{{ auth()->user()->name }}</strong>
+                    <a href="{{ route('home') }}" target="_blank" rel="noopener">Voir le site</a>
                     <form method="POST" action="{{ route('admin.logout') }}">
                         @csrf
-                        <button class="adm-logout" type="submit"><span class="icon icon-log-out" aria-hidden="true"></span>Déconnexion</button>
+                        <button class="adm-logout" type="submit">Se déconnecter</button>
                     </form>
                 </div>
             </aside>
@@ -51,27 +46,16 @@
                         <span class="icon icon-menu" aria-hidden="true"></span>
                     </button>
 
-                    <nav class="adm-crumbs" aria-label="Fil d’Ariane">
-                        <a href="{{ route('admin.dashboard') }}">Administration</a>
-                        <span class="icon icon-chevron-right" aria-hidden="true"></span>
-                        <span aria-current="page">{{ $title }}</span>
-                    </nav>
-
                     <div class="adm-global-search" data-global-search data-endpoint="{{ route('admin.search') }}">
                         <span class="icon icon-search" aria-hidden="true"></span>
-                        <input type="search" placeholder="Rechercher un client, un paiement, une série…" aria-label="Recherche globale" autocomplete="off" data-global-input>
-                        <kbd>Ctrl K</kbd>
+                        <input type="search" placeholder="Rechercher un client, un paiement ou un test" aria-label="Recherche globale" autocomplete="off" data-global-input>
+                        <kbd aria-hidden="true">Ctrl K</kbd>
                         <div class="adm-search-panel" role="listbox" hidden data-global-results></div>
                     </div>
 
                     <div class="adm-top-actions">
-                        <a class="adm-icon-btn" href="{{ route('home') }}" target="_blank" rel="noopener" title="Voir le site" aria-label="Voir le site">
-                            <span class="icon icon-external-link" aria-hidden="true"></span>
-                        </a>
-                        <a class="adm-top-user" href="{{ route('admin.settings') }}">
-                            <span class="adm-avatar adm-avatar-sm" aria-hidden="true">{{ mb_strtoupper(mb_substr(auth()->user()->name, 0, 1)) }}</span>
-                            <span>{{ auth()->user()->name }}</span>
-                        </a>
+                        <a class="adm-site-link" href="{{ route('home') }}" target="_blank" rel="noopener">Voir le site</a>
+                        <a class="adm-top-user" href="{{ route('admin.settings') }}" aria-label="Réglages de l’administration">Admin</a>
                     </div>
                 </header>
 

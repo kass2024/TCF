@@ -12,6 +12,7 @@
 @import "./design.css";
 @import "./figma.css";
 @import "./figma-motion.css";
+@import "./figma-refresh.css";
 
 @font-face {
     font-family: Montserrat;

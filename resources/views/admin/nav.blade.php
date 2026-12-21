@@ -15,7 +15,7 @@
             ['admin.lessons.index', [], 'calendar-check', 'Cours de formation', request()->routeIs('admin.lessons.*'), null],
             ['admin.enrollments', [], 'clipboard-list', 'Inscriptions et accès', request()->routeIs('admin.enrollments'), null],
         ],
-        'Contenu pédagogique' => [
+        'Contenu' => [
             ['admin.tests', ['view' => 'catalogue'], 'library', 'Banque de tests', request()->routeIs('admin.tests', 'admin.tests.*', 'admin.questions.*') && $testsView === 'catalogue', $draftSeries ?: null],
             ['admin.tests', [], 'activity', 'Tentatives', request()->routeIs('admin.tests') && $testsView === 'attempts', null],
         ],
@@ -39,8 +39,4 @@
             @endforeach
         </ul>
     @endforeach
-    <p class="adm-nav-label">Site public</p>
-    <ul>
-        <li><a href="{{ route('home') }}" target="_blank" rel="noopener"><span class="icon icon-arrow-up-right" aria-hidden="true"></span><span class="adm-nav-text">Voir le site</span></a></li>
-    </ul>
 </nav>

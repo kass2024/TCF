@@ -1,3 +1,5 @@
+import { initTestRecordings } from './test-recording.js';
+
 // Administration interactions. Every block checks for its own markup,
 // so the file is safe to load on any page.
 
@@ -5,11 +7,13 @@ const body = document.body;
 if (body?.classList.contains('admin-body')) {
     document.documentElement.classList.add('js');
     initSidebar();
+    prepareMobileTables();
     initToasts();
     initLiveSearch();
     initGlobalSearch();
     initLightbox();
     initQuestionFilter();
+    initSeriesPreview();
     initViewToggle();
     initQuickUpload();
     initMediaField();
@@ -28,22 +32,67 @@ function initSidebar() {
     const backdrop = document.querySelector('.adm-backdrop');
     if (!sidebar || !openBtn) return;
 
+    const wide = window.matchMedia('(min-width: 1200px)');
+    const dismiss = sidebar.querySelector('.adm-sidebar-close');
+    sidebar.inert = !wide.matches;
+
     const open = () => {
+        sidebar.inert = false;
         sidebar.classList.add('is-open');
         backdrop.hidden = false;
         openBtn.setAttribute('aria-expanded', 'true');
         document.documentElement.style.overflow = 'hidden';
+        dismiss?.focus();
     };
     const close = () => {
+        const wasOpen = sidebar.classList.contains('is-open');
         sidebar.classList.remove('is-open');
         backdrop.hidden = true;
         openBtn.setAttribute('aria-expanded', 'false');
         document.documentElement.style.overflow = '';
+        sidebar.inert = !wide.matches;
+        if (wasOpen && !wide.matches) openBtn.focus();
     };
     openBtn.addEventListener('click', open);
     document.querySelectorAll('[data-adm-close]').forEach((el) => el.addEventListener('click', close));
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && sidebar.classList.contains('is-open')) close(); });
-    window.matchMedia('(min-width: 1024px)').addEventListener('change', (mq) => { if (mq.matches) close(); });
+    document.addEventListener('keydown', (event) => {
+        if (!sidebar.classList.contains('is-open')) return;
+        if (event.key === 'Escape') close();
+        if (event.key !== 'Tab') return;
+        const focusable = Array.from(sidebar.querySelectorAll('a[href], button:not([disabled])'));
+        const first = focusable[0];
+        const last = focusable.at(-1);
+        if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault();
+            last?.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault();
+            first?.focus();
+        }
+    });
+    wide.addEventListener('change', close);
+}
+
+function prepareMobileTables(root = document) {
+    for (const table of root.querySelectorAll('.adm-table')) {
+        const headers = Array.from(table.tHead?.rows[0]?.cells ?? []);
+        if (!headers.length) continue;
+        table.setAttribute('role', 'table');
+        table.tHead.setAttribute('role', 'rowgroup');
+        table.tHead.rows[0].setAttribute('role', 'row');
+        headers.forEach((cell) => cell.setAttribute('role', 'columnheader'));
+        for (const section of table.tBodies) {
+            section.setAttribute('role', 'rowgroup');
+            for (const row of section.rows) {
+                row.setAttribute('role', 'row');
+                for (const [index, cell] of Array.from(row.cells).entries()) {
+                    cell.setAttribute('role', 'cell');
+                    if (headers[index]) cell.dataset.column = headers[index].textContent.trim();
+                }
+            }
+        }
+        table.classList.add('is-mobile-ready');
+    }
 }
 
 /* ---------- Toasts ---------- */
@@ -85,6 +134,7 @@ function initLiveSearch() {
                 const fresh = doc.getElementById(target.id);
                 if (fresh) {
                     target.innerHTML = fresh.innerHTML;
+                    prepareMobileTables(target);
                     initCopy(target);
                     initConfirm(target);
                     initMenus(target);
@@ -294,6 +344,26 @@ function initQuestionFilter() {
     chips.addEventListener('change', apply);
 }
 
+function initSeriesPreview() {
+    const workspace = document.querySelector('[data-series-workspace]');
+    if (!workspace) return;
+    const preview = workspace.querySelector('[data-series-preview]');
+
+    workspace.addEventListener('click', (event) => {
+        const button = event.target.closest('[data-series-select]');
+        if (!button) return;
+        const template = button.parentElement.querySelector('[data-series-template]');
+        for (const selected of workspace.querySelectorAll('[data-series-select][aria-pressed="true"]')) {
+            selected.setAttribute('aria-pressed', 'false');
+        }
+        button.setAttribute('aria-pressed', 'true');
+        preview.querySelector('audio')?.pause();
+        preview.replaceChildren(template.content.cloneNode(true));
+        initTestRecordings(preview);
+        if (window.matchMedia('(max-width: 760px)').matches) preview.scrollIntoView({ block: 'start' });
+    });
+}
+
 /* ---------- Grid / list toggle (remembered per browser) ---------- */
 function initViewToggle() {
     document.querySelectorAll('[data-view-toggle]').forEach((toggle) => {
@@ -305,8 +375,9 @@ function initViewToggle() {
             toggle.querySelectorAll('[data-view]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === view)));
             try { localStorage.setItem(key, view); } catch { /* storage unavailable */ }
         };
-        let saved = 'grid';
-        try { saved = localStorage.getItem(key) || 'grid'; } catch { /* ignore */ }
+        const defaultView = toggle.dataset.defaultView || 'grid';
+        let saved = defaultView;
+        try { saved = localStorage.getItem(key) || defaultView; } catch { /* ignore */ }
         set(saved);
         toggle.addEventListener('click', (e) => {
             const btn = e.target.closest('[data-view]');

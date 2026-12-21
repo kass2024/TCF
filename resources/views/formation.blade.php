@@ -1,67 +1,57 @@
 @extends('layouts.site')
 
-@php($formation = config('content.formation'))
+@section('body-class', 'figma-public-page')
+
+@php
+    $formation = config('content.formation');
+    $steps = ['Découvrir l’examen', 'Faire le point', 'Connaître les épreuves', 'Maîtriser l’expression', 'S’entraîner', 'Se mettre en situation', 'Gérer son temps', 'Passer un examen blanc'];
+@endphp
 
 @section('content')
-    @include('partials.banner', ['intro' => $formation['intro']])
-    <section class="section">
-        <div class="container split-section">
+    <section class="figma-public-intro">
+        <div class="container figma-split-intro">
             <div>
-                <h2>Objectif de la formation</h2>
-                @foreach ($formation['objectif'] as $paragraph)
-                    <p>{{ $paragraph }}</p>
-                @endforeach
-                <a class="button" href="#formations">Voir les forfaits</a>
+                @include('partials.figma-page-trail', ['label' => 'Formation TCF Canada'])
+                <h1>Formation TCF Canada</h1>
+                <p>{{ $formation['intro'] }}</p>
+                <div class="design-actions">
+                    <a class="design-button" href="#forfaits-comparaison">Voir les forfaits</a>
+                    <a class="design-button is-outline" href="{{ route('page', 'consultation-tcf-canada') }}">Réserver une consultation</a>
+                </div>
             </div>
-            <img class="editorial-image" src="{{ asset('media/formation-tcf-2026.jpg') }}" alt="Formation TCF Canada" width="1200" height="896">
+            <img src="{{ asset('media/design/figma-course.webp') }}" alt="Cours de français en groupe" width="1024" height="936" fetchpriority="high">
         </div>
     </section>
-    <section class="section section-tinted">
-        <div class="container split-section">
-            <div class="article-body">
-                <h2>Le programme</h2>
-                <ul>
-                    @foreach ($formation['programme'] as $item)
-                        <li>{{ $item }}</li>
-                    @endforeach
-                </ul>
-            </div>
-            <div class="article-body">
-                <h2>Pendant la formation</h2>
-                @foreach ($formation['deroulement'] as $paragraph)
-                    <p>{{ $paragraph }}</p>
-                @endforeach
-            </div>
-        </div>
+    <section class="design-section design-tinted">
+        <div class="container figma-objective"><h2>Objectif de la formation</h2><div>
+            @foreach ($formation['objectif'] as $paragraph)<p>{{ $paragraph }}</p>@endforeach
+        </div></div>
     </section>
-    <section class="section">
-        <div class="container split-section">
-            <div class="article-body">
-                <h2>Profils concernés</h2>
-                @foreach ($formation['profils'] as $paragraph)
-                    <p>{{ $paragraph }}</p>
-                @endforeach
-            </div>
-            <div class="article-body">
-                <h2>Prérequis</h2>
-                <ul>
-                    @foreach ($formation['prerequis'] as $item)
-                        <li>{{ $item }}</li>
-                    @endforeach
-                </ul>
-            </div>
-        </div>
-    </section>
-    <section class="section section-tinted"><div class="container">@include('partials.skills')</div></section>
-    @php($formationGroup = \App\Support\PlanCatalog::groups()['formations'] ?? ['plans' => []])
-    <section class="fp-section" id="formations" aria-labelledby="formations-title">
+    <section class="design-section">
         <div class="container">
-            <div class="fp-head">
-                <span class="eyebrow">Formation TCF Canada</span>
-                <h2 id="formations-title">Nos forfaits de <em>formation individuelle</em></h2>
-                <p>Des cours particuliers avec un professeur pour préparer l’expression orale et écrite du TCF Canada à votre rythme.</p>
-            </div>
-            @include('partials.formation-plans', ['plans' => $formationGroup['plans'] ?? []])
+            <h2>Le programme</h2>
+            <p class="design-lead">Huit étapes, adaptées à votre niveau de départ.</p>
+            <ol class="figma-step-grid figma-training-steps">
+                @foreach ($formation['programme'] as $item)
+                    <li><span aria-hidden="true">{{ $loop->iteration }}</span><h3>{{ $steps[$loop->index] }}</h3><p>{{ $item }}</p></li>
+                @endforeach
+            </ol>
         </div>
     </section>
+    <section class="design-section design-tinted">
+        <div class="container figma-training-details">
+            @foreach (['deroulement' => 'Pendant la formation', 'profils' => 'Profils concernés', 'prerequis' => 'Prérequis'] as $key => $heading)
+                <article><h3>{{ $heading }}</h3>@foreach ($formation[$key] as $paragraph)<p>{{ $paragraph }}</p>@endforeach</article>
+            @endforeach
+        </div>
+    </section>
+    <section class="design-section">
+        <div class="container">
+            <h2>Les quatre épreuves</h2>
+            <p class="design-lead">Choisissez une épreuve pour voir son format et commencer à vous entraîner.</p>
+            @include('partials.figma-exam-types')
+        </div>
+    </section>
+    @include('partials.figma-plan-tabs', ['defaultGroup' => 'formations', 'tinted' => true])
+    @include('partials.figma-public-cta')
 @endsection
