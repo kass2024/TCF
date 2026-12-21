@@ -23,6 +23,11 @@ cd "$ROOT"
 umask 022
 compose() { docker compose --project-name "$PROJECT" "$@"; }
 
+# 0. Make the mounted persistent storage writable by the container user.
+mkdir -p storage/logs storage/framework/cache/data storage/framework/sessions storage/framework/views storage/app/private
+chown -R 33:33 storage
+chmod -R u+rwX,g+rX storage
+
 # 1. Pull the source from Git.
 if [ ! -d source/.git ]; then
     git init -q source
