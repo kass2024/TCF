@@ -63,8 +63,21 @@ class User extends Authenticatable
         return $enrollments->first();
     }
 
+    public function activePaidEnrollment(?Test $test = null): ?Enrollment
+    {
+        $enrollments = $this->enrollments()->active()->confirmedPayment()->latest('starts_at')->latest('id');
+
+        if ($test?->restricted_to_plans) {
+            $enrollments->where(fn (Builder $eligible) => $eligible
+                ->whereIn('plan_id', $test->plans()->select('plans.id'))
+                ->orWhere(fn (Builder $paid) => $paid->confirmedPayment()));
+        }
+
+        return $enrollments->first();
+    }
+
     public function hasPlatformAccess(): bool
     {
-        return $this->isAdmin() || $this->activeEnrollment() !== null;
+        return $this->isAdmin() || $this->activePaidEnrollment() !== null;
     }
 }

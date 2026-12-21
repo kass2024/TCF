@@ -48,39 +48,58 @@ class EnrollmentAccessTest extends TestCase
         $this->actingAs($user)->getJson('/api/v1/tests')->assertOk();
     }
 
-    public function test_a_package_controls_dashboard_and_direct_test_access(): void
+    public function test_a_paid_enrollment_opens_the_full_bank_and_an_expired_one_closes_it(): void
     {
         $candidate = User::factory()->create();
         $includedPlan = $this->makePlan();
-        $expired = $this->enroll($candidate, $includedPlan, ['expires_at' => now()->subDay()]);
-        $this->enroll($candidate, $this->makePlan(), ['starts_at' => now()]);
+        $enrollment = $this->enroll($candidate, $includedPlan, ['expires_at' => now()->addDay()]);
         $restricted = $this->makeTest(['title' => 'Série du forfait sélectionné', 'restricted_to_plans' => true, 'sort' => 1]);
         $restricted->plans()->attach($includedPlan);
         $shared = $this->makeTest(['title' => 'Série commune', 'sort' => 0]);
 
         $this->actingAs($candidate)->get(route('dashboard'))->assertOk()
-            ->assertSee($shared->title)->assertDontSee($restricted->title);
+            ->assertSee($shared->title)->assertSee($restricted->title);
         $this->get(route('member.tests'))->assertOk()
-            ->assertSee($shared->title)->assertDontSee($restricted->title);
+            ->assertSee($shared->title)->assertSee($restricted->title);
         $this->getJson(route('api.tests.index'))->assertOk()
-            ->assertJsonCount(1, 'data')->assertJsonPath('data.0.slug', $shared->slug);
-        $this->get(route('tests.show', $restricted->slug))->assertRedirect(route('dashboard'))
-            ->assertSessionHasErrors('access');
-        $this->getJson(route('api.tests.show', $restricted->slug))
-            ->assertForbidden()->assertJsonPath('code', 'test_not_in_plan');
-        $this->postJson(route('api.attempts.store', $restricted->slug))->assertForbidden();
-
-        $expired->update(['expires_at' => now()->addDay()]);
+            ->assertJsonCount(2, 'data');
         $this->get(route('tests.show', $restricted->slug))->assertOk();
-        $this->getJson(route('api.tests.index'))->assertOk()->assertJsonCount(2, 'data');
         $attemptId = $this->postJson(route('api.attempts.store', $restricted->slug))
             ->assertCreated()->json('data.id');
-        $this->assertDatabaseHas('attempts', ['id' => $attemptId, 'enrollment_id' => $expired->id]);
+        $this->assertDatabaseHas('attempts', ['id' => $attemptId, 'enrollment_id' => $enrollment->id]);
 
-        $restricted->plans()->detach();
-        $this->getJson(route('api.attempts.show', $attemptId))
-            ->assertForbidden()->assertJsonPath('code', 'test_not_in_plan');
-        $this->postJson(route('api.attempts.submit', $attemptId))->assertForbidden();
+        $enrollment->update(['expires_at' => now()->subMinute()]);
+        $this->get(route('tests.show', $restricted->slug))->assertRedirect(route('dashboard'))
+            ->assertSessionHasErrors('access');
+        $this->getJson(route('api.tests.index'))->assertForbidden()
+            ->assertJsonPath('code', 'enrollment_required');
+    }
+
+    public function test_an_unpaid_account_only_sees_and_accesses_trial_series(): void
+    {
+        $candidate = User::factory()->create();
+        $this->enroll($candidate, null, [
+            'payment_provider' => 'dodo',
+            'payment_status' => 'pending',
+        ]);
+        $trial = $this->makeTest([
+            'slug' => 'comprehension-orale-1',
+            'title' => 'Essai oral gratuit',
+            'skill' => 'listening',
+            'sort' => 0,
+        ]);
+        $paid = $this->makeTest(['title' => 'Série payante complète', 'sort' => 1]);
+
+        $this->actingAs($candidate)->get(route('dashboard'))->assertOk()
+            ->assertSee($trial->title)->assertDontSee($paid->title);
+        $this->get(route('member.tests'))->assertOk()
+            ->assertSee($trial->title)->assertDontSee($paid->title)
+            ->assertSee(route('listening.test', ['series' => '1']), false);
+        $this->get(route('tests.show', $paid->slug))->assertRedirect(route('dashboard'))
+            ->assertSessionHasErrors('access');
+        $this->getJson(route('api.tests.index'))->assertForbidden()
+            ->assertJsonPath('code', 'enrollment_required');
+        $this->get(route('listening.test', ['series' => '1']))->assertOk()->assertSee($trial->title);
     }
 
     public function test_an_expired_enrollment_does_not_open_the_tests(): void

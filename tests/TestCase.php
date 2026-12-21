@@ -60,14 +60,20 @@ abstract class TestCase extends BaseTestCase
     protected function enroll(User $user, ?Plan $plan = null, array $attributes = []): Enrollment
     {
         $plan ??= $this->makePlan();
+        $status = $attributes['status'] ?? Enrollment::STATUS_ACTIVE;
 
         return $user->enrollments()->create([
             'plan_id' => $plan->id,
-            'status' => Enrollment::STATUS_ACTIVE,
+            'status' => $status,
             'amount_cents' => $plan->price_cents,
             'currency' => 'cad',
             'starts_at' => now()->subDay(),
             'expires_at' => now()->addDays(30),
+            ...($status === Enrollment::STATUS_ACTIVE ? [
+                'payment_provider' => 'stripe',
+                'payment_status' => 'paid',
+                'paid_at' => now(),
+            ] : []),
             ...$attributes,
         ]);
     }

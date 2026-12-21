@@ -29,8 +29,8 @@ class DashboardController
             $pending = $payments->refresh($pending);
         }
 
-        $enrollment = $user->activeEnrollment()?->load('plan');
-        $catalog = $this->catalog($user, $enrollment);
+        $enrollment = $user->activePaidEnrollment()?->load('plan');
+        $catalog = $this->catalog($user);
         $recent = $user->attempts()->with('test')->latest('started_at')->latest('id')->limit(5)->get();
         $submitted = $user->attempts()->where('status', Attempt::STATUS_SUBMITTED)->get(['score', 'total']);
         $formationEnrollment = $user->enrollments()
@@ -59,10 +59,10 @@ class DashboardController
     public function tests(Request $request): View
     {
         $user = $request->user();
-        $enrollment = $user->activeEnrollment()?->load('plan');
+        $enrollment = $user->activePaidEnrollment()?->load('plan');
         $search = $request->string('q')->trim()->limit(100, '')->toString();
         $skill = $request->string('skill')->toString();
-        $tests = $this->catalog($user, $enrollment)
+        $tests = $this->catalog($user)
             ->when($search !== '', fn (Builder $query) => $query->where('title', 'like', '%'.$search.'%'))
             ->when(isset(Test::SKILL_LABELS[$skill]), fn (Builder $query) => $query->where('skill', $skill))
             ->withCount('questions')->get();
@@ -193,9 +193,9 @@ class DashboardController
         return redirect()->route('member.billing')->with('status', 'Statut du paiement · '.$status);
     }
 
-    private function catalog(User $user, ?Enrollment $current): Builder
+    private function catalog(User $user): Builder
     {
-        return Test::published()->when($current !== null, fn (Builder $query) => $query->availableTo($user))
+        return Test::published()->availableTo($user)
             ->orderBy('sort')->orderBy('id');
     }
 }

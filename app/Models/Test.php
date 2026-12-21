@@ -17,6 +17,15 @@ class Test extends Model
         'grammar' => 'Structures de la langue',
     ];
 
+    public const TRIAL_SLUGS = [
+        'comprehension-orale-1',
+        'comprehension-orale-2',
+        'comprehension-orale-3',
+        'comprehension-ecrite-1',
+        'comprehension-ecrite-2',
+        'comprehension-ecrite-3',
+    ];
+
     protected $fillable = [
         'slug', 'title', 'skill', 'description', 'duration_minutes',
         'level', 'pass_score', 'scoring_weights', 'published', 'sort',
@@ -41,15 +50,11 @@ class Test extends Model
 
     public function scopeAvailableTo(Builder $query, User $user): Builder
     {
-        if ($user->isAdmin() || $user->enrollments()->active()->confirmedPayment()->exists()) {
+        if ($user->isAdmin() || $user->activePaidEnrollment() !== null) {
             return $query;
         }
 
-        $eligiblePlans = $user->enrollments()->active()->select('plan_id');
-
-        return $query->where(fn (Builder $tests) => $tests
-            ->where('restricted_to_plans', false)
-            ->orWhereHas('plans', fn (Builder $plans) => $plans->whereIn('plans.id', $eligiblePlans)));
+        return $query->whereIn('slug', self::TRIAL_SLUGS)->whereNull('pcloud_quiz_id');
     }
 
     public function questions(): HasMany
@@ -76,6 +81,23 @@ class Test extends Model
     {
         return $this->pcloud_quiz_id === null
             && preg_match('~\Acomprehension-(?:orale|ecrite)-[1-3]\z~', (string) $this->slug) === 1;
+    }
+
+    public function trialUrl(): ?string
+    {
+        if (! $this->isTrial()) {
+            return null;
+        }
+
+        if (preg_match('~\Acomprehension-orale-([1-3])\z~', (string) $this->slug, $matches) === 1) {
+            return route('listening.test', ['series' => $matches[1]]);
+        }
+
+        if (preg_match('~\Acomprehension-ecrite-([1-3])\z~', (string) $this->slug, $matches) === 1) {
+            return route('reading.test', ['series' => $matches[1]]);
+        }
+
+        return null;
     }
 
     public function skillLabel(): string

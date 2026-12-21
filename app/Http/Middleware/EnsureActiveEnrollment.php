@@ -13,7 +13,7 @@ class EnsureActiveEnrollment
     public function handle(Request $request, Closure $next): Response
     {
         $user = $request->user();
-        $enrollment = $user?->activeEnrollment();
+        $enrollment = $user?->activePaidEnrollment();
         $isAdmin = $user?->isAdmin() ?? false;
 
         if (! $isAdmin && $enrollment === null) {
@@ -27,7 +27,7 @@ class EnsureActiveEnrollment
 
         $test = $request->route('test') ?? $attempt?->test;
         if ($test instanceof Test && $test->restricted_to_plans) {
-            $enrollment = $user->activeEnrollment($test);
+            $enrollment = $user->activePaidEnrollment($test);
             if (! $isAdmin && $enrollment === null) {
                 return $this->deny($request, 'Ce test n’est pas inclus dans vos forfaits actifs.', 'test_not_in_plan');
             }
