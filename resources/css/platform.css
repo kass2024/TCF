@@ -171,6 +171,7 @@
 .co-price strong { font-size: clamp(2.8rem, 6vw, 3.6rem); font-weight: 800; line-height: 1; letter-spacing: -.04em; }
 .co-price-cur, .co-price-cents { margin-top: .35rem; font-size: 1.25rem; font-weight: 700; color: #a7f3d0; }
 .co-price small { flex-basis: 100%; margin-top: .45rem; color: rgb(231 248 240 / 72%); font-family: var(--font-body); font-size: .82rem; }
+.co-billing { margin-top: .55rem; color: #a7f3d0; font-size: .82rem; font-weight: 600; }
 .co-facts { display: grid; gap: .55rem; margin: 1.3rem 0 0; padding-top: 1.1rem; border-top: 1px solid rgb(255 255 255 / 12%); }
 .co-facts div { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 .co-facts dt { display: inline-flex; align-items: center; gap: .5rem; color: rgb(231 248 240 / 75%); font-size: .88rem; }

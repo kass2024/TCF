@@ -100,7 +100,7 @@ class AdminPlanTest extends TestCase
         $plan = Plan::whereSlug('essentiel')->firstOrFail();
         $student = User::factory()->create();
         $payment = app(EnrollmentService::class)->startPending($student, $plan, 'stripe');
-        $this->assertSame(9999, $payment->amount_cents);
+        $this->assertSame(25999, $payment->amount_cents);
         $this->assertSame(4, $payment->lessons_total);
         $this->assertSame(4, $payment->lessons_remaining);
         $this->assertSame(60, $payment->lesson_minutes);
@@ -116,7 +116,7 @@ class AdminPlanTest extends TestCase
         ])->assertRedirect();
 
         $payment->refresh();
-        $this->assertSame(9999, $payment->amount_cents);
+        $this->assertSame(25999, $payment->amount_cents);
         $this->assertSame(4, $payment->lessons_total);
         $this->assertSame(4, $payment->lessons_remaining);
         $this->assertSame('pending', $payment->payment_status);
@@ -206,10 +206,10 @@ class AdminPlanTest extends TestCase
         $admin = User::factory()->admin()->create();
 
         $this->actingAs($admin)->get(route('admin.plans.index'))->assertOk()
-            ->assertSee('Forfaits')->assertSee('Essentiel')->assertSee('Silver')->assertSee('Bronze Plus')
+            ->assertSee('Forfaits')->assertSee('Essentiel')->assertSee('Entraînement Essentiel')->assertSee('Bronze Plus')
             ->assertSee('Entraînement et Simulateur');
 
-        $this->get(route('admin.plans.edit', $practice))->assertOk()->assertSee('29,99')
+        $this->get(route('admin.plans.edit', $practice))->assertOk()->assertSee('27,99')
             ->assertSee('name="description"', false)->assertSee('name="features"', false);
         $this->patch(route('admin.plans.update', $practice), [
             'name' => 'Entraînement Express',

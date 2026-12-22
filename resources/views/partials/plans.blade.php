@@ -33,9 +33,10 @@
                         @endif
                     </div>
                     <div class="plan-body">
-                        <div class="price" aria-label="{{ $plan['price'] }} dollars">
+                        <div class="price" aria-label="{{ $plan['price'] }} dollars canadiens">
                             <sup aria-hidden="true">$</sup><span aria-hidden="true">{{ $dollars }}</span><sup aria-hidden="true">{{ $cents }}</sup>
                         </div>
+                        <p class="plan-billing">CAD · paiement unique · aucun renouvellement automatique</p>
                         @isset($plan['sessions'])
                             <p class="plan-duration">{{ $plan['access_duration'] }}</p>
                         @endisset
@@ -66,7 +67,7 @@
                                 <li><strong>Accès : {{ $plan['access_duration'] }}</strong></li>
                             @endunless
                         </ul>
-                        <a class="button plan-action" href="{{ route('forfait', $plan['slug']) }}" aria-label="S’abonner au forfait {{ $plan['name'] }}">S’abonner</a>
+                        <a class="button plan-action" href="{{ route('forfait', $plan['slug']) }}" aria-label="Choisir le forfait {{ $plan['name'] }}">Choisir ce forfait</a>
                     </div>
                 </article>
             @endforeach

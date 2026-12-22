@@ -3,6 +3,7 @@
     <dl>
         <div><dt>Forfait</dt><dd>{{ $order->plan->name }}</dd></div>
         <div><dt>Durée</dt><dd>{{ $order->plan->accessDurationLabel() }}</dd></div>
+        <div><dt>Facturation</dt><dd>Paiement unique (non récurrent)</dd></div>
         @if ($order->expires_at)
             <div><dt>Accès jusqu’au</dt><dd>{{ $order->expires_at->translatedFormat('j F Y') }}</dd></div>
         @endif

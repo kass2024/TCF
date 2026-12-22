@@ -246,7 +246,7 @@
         @empty
             <p class="design-lead">Les forfaits seront bientôt disponibles.</p>
         @endforelse
-        <p class="design-payment-note">Paiement sécurisé. Vos tests sont disponibles dans votre espace.</p>
+        <p class="design-payment-note">Prix en dollars canadiens (CAD). Paiement unique et non récurrent, sans renouvellement automatique. Après confirmation du paiement, vos tests et cours sont accessibles dans votre espace membre pour la durée indiquée. Consultez nos <a href="{{ route('page', 'mentions-legales-et-cgu') }}">conditions d’utilisation</a>, notre <a href="{{ route('page', 'politique-de-confidentialite') }}">politique de confidentialité</a> et notre <a href="{{ route('page', 'politique-de-retour') }}">politique de remboursement et d’annulation</a>.</p>
     </div>
 </section>
 

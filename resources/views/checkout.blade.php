@@ -37,6 +37,7 @@
                         <span class="co-price-cur" aria-hidden="true">$</span><strong aria-hidden="true">{{ $priceMain }}</strong><span class="co-price-cents" aria-hidden="true">,{{ $priceCents }}</span>
                         <small>{{ strtoupper($plan->currency ?? 'CAD') }} · forfait {{ $plan->accessDurationLabel() }}</small>
                     </p>
+                    <p class="co-billing">Paiement unique · aucun renouvellement automatique</p>
                     <dl class="co-facts">
                         <div><dt><span class="icon icon-calendar-days" aria-hidden="true"></span>Accès</dt><dd>{{ $plan->accessDurationLabel() }}</dd></div>
                         @if ($plan->usage_limit)
@@ -183,7 +184,7 @@
 
                 <p class="co-policy">
                     <span class="icon icon-info" aria-hidden="true"></span>
-                    <span>Les conditions d’annulation sont précisées dans la <a href="{{ route('page', 'politique-de-retour') }}">politique de retour</a>.</span>
+                    <span>Paiement unique en CAD, sans renouvellement automatique. Consultez nos <a href="{{ route('page', 'mentions-legales-et-cgu') }}">conditions d’utilisation</a>, notre <a href="{{ route('page', 'politique-de-confidentialite') }}">politique de confidentialité</a> et notre <a href="{{ route('page', 'politique-de-retour') }}">politique de remboursement et d’annulation</a>.</span>
                 </p>
             </section>
         </div>

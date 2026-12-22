@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\ContactMessageController as AdminContactMessageController;
 use App\Http\Controllers\Admin\CustomerController as AdminCustomerController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\EnrollmentController as AdminEnrollmentController;
@@ -19,6 +20,7 @@ use App\Http\Controllers\AssistantController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\CheckoutController;
+use App\Http\Controllers\ContactController;
 use App\Http\Controllers\DodoWebhookController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\PaymentController;
@@ -167,6 +169,7 @@ Route::middleware(['auth', 'single.device', 'admin'])->prefix('admin')->name('ad
     Route::get('/reglages', [AdminPaymentController::class, 'settings'])->name('settings');
     Route::post('/deconnexion', [LoginController::class, 'destroy'])->name('logout');
     Route::get('/clients', [AdminCustomerController::class, 'index'])->name('customers');
+    Route::get('/messages', [AdminContactMessageController::class, 'index'])->name('messages');
     Route::get('/discussions', [AdminAssistantChatController::class, 'index'])->name('chats.index');
     Route::get('/discussions/{conversation}', [AdminAssistantChatController::class, 'show'])->name('chats.show');
     Route::delete('/discussions/{conversation}', [AdminAssistantChatController::class, 'destroy'])->name('chats.destroy');
@@ -223,16 +226,10 @@ Route::get('/{year}/{month}/{day}/{post}', function (string $year, string $month
     abort(404);
 })->whereNumber(['year', 'month', 'day'])->name('post');
 
-Route::post('/{slug}', function (Request $request, string $slug) {
-    $request->validate([
-        'name' => ['required', 'string', 'max:100'],
-        'email' => ['required', 'email', 'max:254'],
-        'subject' => ['required', 'string', 'max:120'],
-        'message' => ['required', 'string', 'max:1500'],
-    ]);
-
-    return redirect()->route('page', $slug)->with('contact_preview', true);
-})->whereIn('slug', ['contactez-nous', 'consultation-tcf-canada'])->middleware('throttle:10,1')->name('contact.preview');
+Route::post('/{slug}', [ContactController::class, 'store'])
+    ->whereIn('slug', ['contactez-nous', 'consultation-tcf-canada'])
+    ->middleware('throttle:10,1')
+    ->name('contact.preview');
 
 Route::redirect('/nos-formations', '/page-formation', 301);
 Route::redirect('/index.php/nos-formations', '/page-formation', 301);

@@ -20,8 +20,8 @@
         <div class="container contact-grid">
             <div class="figma-contact-form">
                 <h2>{{ $slug === 'consultation-tcf-canada' ? 'Votre demande' : ($planName ? 'Réserver le forfait '.$planName : 'Envoyez-nous un message') }}</h2>
-                @if (session('contact_preview'))
-                    <p class="section-action" role="status">Votre demande est complète. Un conseiller vous répond sous 24 h ouvrées.</p>
+                @if (session('contact_success'))
+                    <p class="section-action" role="status">Votre message a bien été envoyé. Un conseiller vous répond sous 24 h ouvrées.</p>
                 @endif
                 @if ($errors->any())
                     <p class="section-action" role="alert">{{ $errors->first() }}</p>
@@ -38,8 +38,8 @@
             <aside class="info-card" id="coordonnees">
                 <h2>Nos contacts</h2>
                 <dl>
-                    <dt>Téléphone</dt><dd>{{ config('tcf.phone') }}</dd>
-                    <dt>E-mail</dt><dd>{{ config('tcf.email') }}</dd>
+                    <dt>Téléphone</dt><dd><a href="tel:{{ config('tcf.phone') }}">{{ config('tcf.phone') }}</a></dd>
+                    <dt>E-mail</dt><dd><a href="mailto:{{ config('tcf.email') }}">{{ config('tcf.email') }}</a></dd>
                     <dt>Localisation</dt><dd>{{ config('tcf.location') }}</dd>
                     <dt>Horaires</dt><dd>12 h 00 – 22 h 00 (France, GMT+1)</dd>
                 </dl>

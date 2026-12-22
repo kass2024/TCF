@@ -23,6 +23,9 @@
 .fp-badge { color: var(--mint); font-size: .85rem; font-weight: 630; white-space: nowrap; }
 .fp-kicker { margin-top: .35rem; color: var(--muted); font-size: .9rem; }
 .fp-price { margin-top: 1.35rem; color: inherit; font-size: clamp(2.1rem,4.05vw,3.5rem); font-weight: 650; letter-spacing: -.055em; line-height: 1; }
+.fp-price small { font-size: .9rem; font-weight: 600; letter-spacing: 0; color: var(--muted); }
+.fp-billing { margin-top: .4rem; color: var(--muted); font-size: .82rem; }
+.fp-card.is-popular .fp-billing, .fp-card.is-popular .fp-price small { color: #bdd5d1; }
 .fp-description { margin-top: 1.45rem; color: var(--muted); font-size: .9375rem; line-height: 1.55; }
 .fp-meta { display: grid; grid-template-columns: .85fr 1fr 1fr; gap: .5rem; margin: 1.45rem 0 0; padding: 0; list-style: none; }
 .fp-meta strong, .fp-meta span { display: block; }

@@ -145,6 +145,8 @@
 #tarifs .design-lead { max-width: 800px; }
 #tarifs .fp-grid { margin-top: 2.45rem; }
 .design-payment-note { margin-top: 2.85rem; font-size: .9375rem; }
+.design-payment-note a { text-decoration: underline; }
+.plan-billing { margin-top: .45rem; color: var(--muted); font-size: .82rem; }
 .design-simulator-link { margin-top: 1.8rem; }
 
 .design-reviews { display: grid; grid-template-columns: .88fr 1.1fr; gap: 1.5rem; margin-top: 2.45rem; }

@@ -74,19 +74,19 @@ class BillingAndPreviewTest extends TestCase
 
         $this->assertSame(['formations', 'entrainement'], array_keys($groups));
         $this->assertCount(3, $groups['entrainement']['plans']);
-        $this->assertSame(['Bronze', 'Silver', 'Gold'], array_column($groups['entrainement']['plans'], 'name'));
+        $this->assertSame(['Entraînement Express', 'Entraînement Essentiel', 'Entraînement Intensif'], array_column($groups['entrainement']['plans'], 'name'));
 
         $this->get(route('home'))
             ->assertOk()
             ->assertSee('Entraînement et Simulateur')
-            ->assertSee('Bronze')
-            ->assertSee('Gold')
+            ->assertSee('Entraînement Express')
+            ->assertSee('Entraînement Intensif')
             ->assertDontSee('Bronze Plus')
             ->assertDontSee('id="tab-simulateur"', false);
 
         $this->get(route('simulator'))
             ->assertOk()
-            ->assertSee('Bronze')
+            ->assertSee('Entraînement Express')
             ->assertDontSee('Bronze Plus')
             ->assertSee('Accéder à mon espace Simulateur TCF Canada');
     }

@@ -21,6 +21,7 @@
                     @include('partials.formation-plans', ['plans' => $groups[$key]['plans'], 'isFormation' => $key === 'formations'])
                 </div>
             @endforeach
+            <p class="design-payment-note">Prix en dollars canadiens (CAD). Paiement unique et non récurrent : aucun renouvellement automatique. Accès ouvert dans votre espace membre après confirmation du paiement, pour la durée indiquée.</p>
         </div>
     </section>
 @endif

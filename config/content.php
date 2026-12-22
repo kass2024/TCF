@@ -169,8 +169,8 @@ return [
 
     'legal' => [
         'politique-de-confidentialite' => [
-            'updated' => "1 mars 2023",
-            'intro' => "Cette politique décrit la manière dont Réussir TCF Canada LTD collecte, utilise et protège vos informations lorsque vous utilisez le site et ses services. En utilisant le service, vous acceptez les pratiques décrites ci-dessous.",
+            'updated' => "22 décembre 2026",
+            'intro' => "Cette politique décrit la manière dont Réussir TCF Canada LTD exploite le site reussir-tcf-tef-canada.ca, collecte, utilise et protège vos informations lorsque vous utilisez le site et ses services. En utilisant le service, vous acceptez les pratiques décrites ci-dessous.",
             'sections' => [
                 [
                     'title' => "Responsable du traitement",
@@ -203,6 +203,12 @@ return [
                     ],
                 ],
                 [
+                    'title' => "Paiement et prestataires",
+                    'paragraphs' => [
+                        "Les paiements par carte bancaire sont traités par Dodo Payments, notre prestataire de paiement et marchand of record, qui reçoit les données nécessaires à la transaction (nom, adresse e-mail, pays et informations de paiement). Les paiements Mobile Money sont traités par MoPay. Nous ne conservons jamais les numéros complets de carte bancaire.",
+                    ],
+                ],
+                [
                     'title' => "Conservation et partage",
                     'paragraphs' => [
                         "Les données sont conservées pendant la durée nécessaire aux finalités décrites et aux obligations légales. Elles peuvent être traitées par des prestataires techniques (hébergement, paiement, messagerie) agissant pour notre compte, dans le respect de la confidentialité.",
@@ -223,26 +229,47 @@ return [
             ],
         ],
         'politique-de-retour' => [
-            'updated' => "1 mars 2023",
-            'intro' => "Merci d’avoir choisi Réussir TCF Canada. Les conditions ci-dessous s’appliquent à tous les produits et forfaits achetés sur le site.",
+            'updated' => "22 décembre 2026",
+            'intro' => "Cette politique de remboursement et d’annulation s’applique à tous les forfaits et produits numériques achetés sur reussir-tcf-tef-canada.ca auprès de Réussir TCF Canada LTD. Elle explique la nature des produits, leur mode d’accès, les modalités de paiement et les conditions de remboursement.",
             'sections' => [
+                [
+                    'title' => "Produits vendus et accès",
+                    'paragraphs' => [
+                        "Nous vendons des forfaits numériques d’entraînement au TCF Canada (tests de compréhension orale et écrite, sujets d’expression, simulateur) et des formations individuelles en ligne avec un professeur (cours particuliers par visioconférence, Google Meet ou Zoom).",
+                        "Après confirmation du paiement, l’accès est ouvert dans l’espace membre du client pour la durée indiquée sur la page du forfait. Les cours particuliers sont planifiés en ligne avec le formateur pendant la durée d’accès du forfait. Aucun produit physique n’est expédié.",
+                    ],
+                ],
+                [
+                    'title' => "Prix et facturation",
+                    'paragraphs' => [
+                        "Les prix sont affichés en dollars canadiens (CAD) sur la page de chaque forfait. Chaque achat est un paiement unique et non récurrent : aucun renouvellement automatique n’est effectué et aucune somme n’est prélevée à l’expiration du forfait. Les taxes applicables peuvent être ajoutées ou incluses selon le prestataire de paiement.",
+                        "Le paiement par carte bancaire est traité par Dodo Payments. Le paiement Mobile Money est proposé dans les régions compatibles via MoPay, avec un montant indiqué avant validation.",
+                    ],
+                ],
                 [
                     'title' => "Droit d’annulation",
                     'paragraphs' => [
-                        "Vous pouvez annuler votre commande dans un délai de trois jours à compter de la date de souscription, sans avoir à justifier votre décision. Le pack Bronze ne bénéficie pas de cette garantie.",
-                        "Pour exercer ce droit, informez-nous de votre décision par une déclaration claire, exclusivement par e-mail à infos@reussir-tcf-tef-canada.ca.",
+                        "Vous pouvez annuler votre commande dans un délai de trois jours à compter de la date d’achat, sans avoir à justifier votre décision. Le forfait d’entraînement Express (9,99 $) ne bénéficie pas de cette garantie en raison de sa durée d’accès très courte.",
+                        "Pour exercer ce droit, informez-nous de votre décision par une déclaration claire par e-mail à infos@reussir-tcf-tef-canada.ca, en indiquant votre nom, l’adresse e-mail du compte et le forfait concerné, ou via le formulaire de contact du site.",
                     ],
                 ],
                 [
                     'title' => "Remboursement",
                     'paragraphs' => [
-                        "Nous vous remboursons au plus tard 14 jours après réception de votre demande. Le remboursement est effectué avec le même moyen de paiement que celui utilisé lors de la commande.",
+                        "Lorsque la demande est éligible, nous remboursons le montant payé au plus tard 14 jours après réception de votre demande. Le remboursement est effectué avec le même moyen de paiement que celui utilisé lors de la commande (Dodo Payments, carte bancaire ou Mobile Money).",
+                        "Si un forfait n’est pas accessible, incomplet ou ne correspond pas à la description publiée, contactez-nous : nous corrigeons le service ou vous remboursons le montant concerné.",
+                    ],
+                ],
+                [
+                    'title' => "Fin d’accès et absence de renouvellement",
+                    'paragraphs' => [
+                        "L’accès au forfait prend fin automatiquement à l’échéance indiquée. Comme il s’agit d’un paiement unique, aucune démarche d’annulation n’est nécessaire pour éviter un renouvellement : il n’y a pas de prélèvement récurrent.",
                     ],
                 ],
                 [
                     'title' => "Accès aux ressources",
                     'paragraphs' => [
-                        "L’accès à un abonnement est strictement personnel. Le partage des identifiants avec un tiers constitue une violation des conditions d’utilisation et peut entraîner la fermeture du compte sans préavis, sans que la société ne soit responsable des conséquences de cette fermeture.",
+                        "L’accès à un forfait est strictement personnel. Le partage des identifiants avec un tiers constitue une violation des conditions d’utilisation et peut entraîner la fermeture du compte sans préavis, sans que la société ne soit responsable des conséquences de cette fermeture.",
                     ],
                 ],
                 [
@@ -254,13 +281,14 @@ return [
             ],
         ],
         'mentions-legales-et-cgu' => [
-            'updated' => "1 mars 2023",
-            'intro' => "Les présentes mentions légales et conditions générales d’utilisation encadrent l’accès au site et l’utilisation des services de Réussir TCF Canada LTD.",
+            'updated' => "22 décembre 2026",
+            'intro' => "Les présentes conditions d’utilisation (CGU) et mentions légales encadrent l’accès au site reussir-tcf-tef-canada.ca et l’utilisation des services de Réussir TCF Canada LTD, qui exploite la marque Réussir TCF-TEF Canada.",
             'sections' => [
                 [
                     'title' => "Éditeur du site",
                     'list' => [
                         "Dénomination sociale : REUSSIR TCF CANADA LTD.",
+                        "Nom commercial : Réussir TCF-TEF Canada.",
                         "Forme juridique : Private Limited Company (LTD).",
                         "Capital social : 100 actions ordinaires de 1 USD chacune.",
                         "Siège social : Canada.",
@@ -271,6 +299,26 @@ return [
                     'title' => "Contact",
                     'paragraphs' => [
                         "E-mail : infos@reussir-tcf-tef-canada.ca — téléphone : +15877429630. Nous nous engageons à répondre dans les meilleurs délais à toutes les demandes relatives au site et aux services.",
+                    ],
+                ],
+                [
+                    'title' => "Services proposés et livraison",
+                    'paragraphs' => [
+                        "Nous proposons des forfaits numériques de préparation au TCF Canada (tests d’entraînement, sujets d’expression écrite et orale, simulateur) et des formations individuelles en ligne avec un professeur. Les forfaits numériques sont accessibles depuis l’espace membre après confirmation du paiement, pour la durée indiquée sur la page du forfait. Les cours particuliers sont dispensés en visioconférence (Google Meet ou Zoom) selon le calendrier convenu avec le formateur.",
+                        "Aucun produit physique n’est vendu ni expédié. Les ressources sont mises à disposition en ligne immédiatement après activation du paiement.",
+                    ],
+                ],
+                [
+                    'title' => "Prix, paiement et facturation",
+                    'paragraphs' => [
+                        "Les prix sont indiqués en dollars canadiens (CAD) sur les pages des forfaits et au moment du paiement. Chaque forfait est payé une seule fois, sans renouvellement automatique ni abonnement récurrent. Le montant total et la durée d’accès sont affichés avant la validation du paiement.",
+                        "Les paiements par carte bancaire sont traités par Dodo Payments, marchand of record. Les paiements Mobile Money sont traités par MoPay. Un reçu ou une confirmation de paiement est transmis par le prestataire de paiement et reste consultable dans l’espace membre.",
+                    ],
+                ],
+                [
+                    'title' => "Annulation et remboursement",
+                    'paragraphs' => [
+                        "Les conditions d’annulation et de remboursement sont détaillées dans notre politique de remboursement et d’annulation, accessible depuis le pied de page du site. Toute demande peut être adressée à infos@reussir-tcf-tef-canada.ca.",
                     ],
                 ],
                 [

@@ -6,6 +6,7 @@
             </a>
             <a href="tel:{{ config('tcf.phone') }}">{{ config('tcf.phone') }}</a>
             <a href="mailto:{{ config('tcf.email') }}">{{ config('tcf.email') }}</a>
+            <a href="{{ route('page', 'contactez-nous') }}">Formulaire de contact</a>
             <p class="footer-location">{{ config('tcf.location') }}</p>
         </div>
         <div>
@@ -25,9 +26,9 @@
             </ul>
         </div>
         <div>
-            <h2>Informations</h2>
+            <h2>Informations légales</h2>
             <ul>
-                @foreach (['politique-de-retour', 'politique-de-confidentialite', 'mentions-legales-et-cgu'] as $page)
+                @foreach (['mentions-legales-et-cgu', 'politique-de-confidentialite', 'politique-de-retour'] as $page)
                     <li><a href="{{ route('page', $page) }}">{{ config('tcf.pages.'.$page.'.title') }}</a></li>
                 @endforeach
             </ul>

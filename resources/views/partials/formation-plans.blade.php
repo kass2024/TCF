@@ -12,7 +12,8 @@
                 @if ($plan['popular'])<span class="fp-badge">Le plus populaire</span>@endif
             </header>
             <p class="fp-kicker">{{ $isFormation ? 'Cours particuliers avec un professeur' : $plan['access_duration'] }}</p>
-            <p class="fp-price" aria-label="{{ $plan['price'] }} dollars canadiens">{{ $plan['price'] }} $</p>
+            <p class="fp-price" aria-label="{{ $plan['price'] }} dollars canadiens">{{ $plan['price'] }} $ <small>CAD</small></p>
+            <p class="fp-billing">Paiement unique · aucun renouvellement automatique</p>
             @if ($plan['description'])
                 <p class="fp-description">{{ $plan['description'] }}</p>
             @endif

@@ -55,7 +55,7 @@
 
                     <label class="checkbox-field">
                         <input type="checkbox" name="terms" value="1" @checked(old('terms'))>
-                        <span>J’accepte les <a class="text-link" href="{{ route('page', 'mentions-legales-et-cgu') }}">conditions générales</a> et la <a class="text-link" href="{{ route('page', 'politique-de-confidentialite') }}">politique de confidentialité</a>.</span>
+                        <span>J’accepte les <a class="text-link" href="{{ route('page', 'mentions-legales-et-cgu') }}">conditions d’utilisation</a>, la <a class="text-link" href="{{ route('page', 'politique-de-confidentialite') }}">politique de confidentialité</a> et la <a class="text-link" href="{{ route('page', 'politique-de-retour') }}">politique de remboursement et d’annulation</a>.</span>
                     </label>
 
                     <button class="button auth-submit" type="submit">Créer mon compte</button>

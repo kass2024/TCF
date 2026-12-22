@@ -13,9 +13,9 @@
     <section class="design-section {{ $key === 'entrainement' ? 'design-tinted' : '' }}" id="{{ $key }}">
         <div class="container">
             <h2>{{ $label }}</h2>
-            <p class="design-lead">{{ $key === 'formations' ? 'Des cours particuliers en ligne pour préparer l’expression orale et écrite du TCF Canada.' : 'Entraînez-vous en compréhension orale et écrite et préparez vos productions.' }}</p>
+            <p class="design-lead">{{ $key === 'formations' ? 'Des cours particuliers en ligne avec un professeur pour préparer l’expression orale et écrite du TCF Canada. Les séances ont lieu par visioconférence (Google Meet ou Zoom) pendant la durée d’accès du forfait.' : 'Entraînez-vous en compréhension orale et écrite et préparez vos productions dans votre espace membre.' }}</p>
             @include('partials.formation-plans', ['plans' => $planGroups[$key]['plans'] ?? [], 'isFormation' => $key === 'formations'])
-            <p class="design-payment-note">Prix en dollars canadiens (CAD).</p>
+            <p class="design-payment-note">Prix en dollars canadiens (CAD). Paiement unique et non récurrent : aucun renouvellement automatique. L’accès est ouvert dans votre espace membre dès confirmation du paiement, pour la durée indiquée.</p>
         </div>
     </section>
 @endforeach
@@ -24,10 +24,12 @@
         <h2>Paiement et annulation</h2>
         <div class="figma-price-policies">
             @foreach ([
-                ['Paiement sécurisé', 'Sélectionnez l’un des moyens de paiement affichés sur la page du forfait.'],
-                ['Selon votre région', 'Carte bancaire ou Mobile Money selon les moyens proposés.'],
-                ['Accès', 'Votre accès s’ouvre après confirmation du paiement, pour la durée du forfait.'],
-                ['Annulation', 'Consultez notre politique de retour pour les conditions applicables.'],
+                ['Produits numériques et cours', 'Forfaits d’entraînement en ligne et cours particuliers par visioconférence. Aucun produit physique n’est expédié.'],
+                ['Paiement unique', 'Prix en dollars canadiens (CAD), payés une seule fois. Aucun renouvellement automatique.'],
+                ['Paiement sécurisé', 'Carte bancaire via Dodo Payments ou Mobile Money via MoPay selon votre région.'],
+                ['Accès', 'Votre accès s’ouvre dans votre espace membre après confirmation du paiement, pour la durée du forfait.'],
+                ['Annulation', 'Consultez notre politique de remboursement et d’annulation pour les conditions applicables.'],
+                ['Assistance', 'Écrivez-nous à '.config('tcf.email').' ou via le formulaire de contact.'],
             ] as [$label, $description])
                 <article><h3>{{ $label }}</h3><p>{{ $description }}</p></article>
             @endforeach

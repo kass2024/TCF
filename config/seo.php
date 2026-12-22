@@ -37,8 +37,8 @@ return [
         'centres-dexamen' => 'Trouvez un centre d’examen TCF Canada : conseils pour vérifier les dates, les modalités et préparer votre inscription.',
         'a-propos-packs-nabil' => 'Découvrez les Packs Nabil de Réussir TCF Canada : tests, sujets récents, corrections et formations à distance.',
         'faq' => 'Réponses aux questions fréquentes sur le TCF Canada, le TEF Canada, les forfaits, la formation et l’entraînement en ligne.',
-        'politique-de-retour' => 'Politique de retour et conditions de remboursement des forfaits Réussir TCF-TEF Canada.',
+        'politique-de-retour' => 'Politique de remboursement et d’annulation des forfaits Réussir TCF-TEF Canada : paiement unique, annulation et remboursement.',
         'politique-de-confidentialite' => 'Politique de confidentialité de Réussir TCF-TEF Canada : données personnelles, cookies et droits des utilisateurs.',
-        'mentions-legales-et-cgu' => 'Mentions légales et conditions générales d’utilisation des services Réussir TCF-TEF Canada.',
+        'mentions-legales-et-cgu' => 'Conditions d’utilisation (CGU), mentions légales, prix, paiement unique et accès aux services Réussir TCF-TEF Canada.',
     ],
 ];
