@@ -21,7 +21,7 @@
                 <a class="design-button is-outline" href="#pispis">Voir les tests complets</a>
             </div>
             <dl class="prep-metrics">
-                <div><dt>questions</dt><dd>39</dd></div>
+                <div><dt>questions gratuites</dt><dd>{{ \App\Support\FreeTrial::QUESTION_LIMIT }}</dd></div>
                 <div><dt>minutes</dt><dd>{{ $minutes }}</dd></div>
                 <div><dt>{{ $listening ? 'seule écoute à l’examen' : 'choix par question' }}</dt><dd>{{ $listening ? 1 : 4 }}</dd></div>
             </dl>
@@ -57,7 +57,7 @@
             @foreach ($data['series'] as $series)
                 <article>
                     <header><h3>Série d’entraînement n° {{ $loop->iteration }}</h3><small>Gratuit</small></header>
-                    <p>39 questions · {{ $minutes }} min</p>
+                    <p>{{ \App\Support\FreeTrial::QUESTION_LIMIT }} questions · {{ $minutes }} min</p>
                     <a class="design-link" href="{{ route($data['series_route'], ['series' => $series['route']]) }}" aria-label="Commencer la série d’entraînement n° {{ $loop->iteration }}">Commencer <span class="icon icon-arrow-right" aria-hidden="true"></span></a>
                 </article>
             @endforeach

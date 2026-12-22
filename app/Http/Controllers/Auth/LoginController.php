@@ -70,6 +70,12 @@ class LoginController
         $user = $request->user();
         $security->claim($user, $request);
 
+        if (\App\Support\FreeTrial::hasExpired($user)) {
+            return redirect()->route('member.plans')->withErrors([
+                'trial' => \App\Support\FreeTrial::EXPIRED_MESSAGE,
+            ]);
+        }
+
         $adminUrl = route('admin.dashboard');
         $intended = $request->session()->get('url.intended');
         if (is_string($intended)) {

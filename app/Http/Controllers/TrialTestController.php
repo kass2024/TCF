@@ -17,6 +17,16 @@ class TrialTestController
         return $this->show('ecrite', 'reading', $series);
     }
 
+    private function limitToFreeQuestions(Test $test): Test
+    {
+        $test->load(['questions' => fn ($questions) => $questions
+            ->limit(\App\Support\FreeTrial::QUESTION_LIMIT)
+            ->with('options')]);
+        $test->questions_count = $test->questions->count();
+
+        return $test;
+    }
+
     private function show(string $suffix, string $skill, string $series): View
     {
         abort_unless(in_array($series, ['1', '2', '3'], true), 404);
@@ -28,7 +38,7 @@ class TrialTestController
 
         return view('tests.show', [
             'title' => $test->title,
-            'test' => $test->load(['questions.options'])->loadCount('questions'),
+            'test' => $this->limitToFreeQuestions($test),
             'trial' => true,
             'returnUrl' => route('page', $skill === 'listening' ? 'comprehension-orale-gr' : 'comprehension-ecrite-gr'),
             'returnLabel' => 'Retour à la préparation',

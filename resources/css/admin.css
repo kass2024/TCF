@@ -318,6 +318,8 @@
 .pill-danger { background: var(--adm-red-50); color: var(--adm-red); box-shadow: inset 0 0 0 1px #fecaca; }
 .pill-info { background: var(--adm-sky-50); color: var(--adm-sky); box-shadow: inset 0 0 0 1px #bae6fd; }
 .pill-neutral { background: #f1f5f9; color: #475569; }
+.adm-trial-countdown { display: inline-block; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--adm-emerald, #047857); white-space: nowrap; }
+.adm-trial-countdown.is-ended { color: var(--adm-red); }
 .adm-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #94a3b8; }
 .adm-dot.is-on { background: var(--adm-emerald); box-shadow: 0 0 0 3px rgb(5 150 105 / 18%); }
 .adm-dot.is-off { background: var(--adm-red); box-shadow: 0 0 0 3px rgb(220 38 38 / 18%); }

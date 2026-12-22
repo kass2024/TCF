@@ -13,7 +13,7 @@
         <span class="member-test-status">{{ $statusLabel }}</span>
     </div>
     <h3>{{ $test->title }}</h3>
-    <p>{{ $test->questions_count }} questions · {{ $test->duration_minutes }} min @if ($test->level) · {{ $test->level }} @endif</p>
+    <p>{{ ! $enrollment && $test->trialUrl() ? min((int) $test->questions_count, \App\Support\FreeTrial::QUESTION_LIMIT) : $test->questions_count }} questions · {{ $test->duration_minutes }} min @if ($test->level) · {{ $test->level }} @endif</p>
     @if ($enrollment)
         @if ($status === 'done' && $attemptId)
             <a class="text-link" href="{{ route('member.result', $attemptId) }}">Voir le résultat <span class="icon icon-arrow-right" aria-hidden="true"></span></a>

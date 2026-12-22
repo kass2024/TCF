@@ -180,8 +180,8 @@ final class Seo
         $lines[] = '';
         $lines[] = '## Tests blancs gratuits';
         foreach (range(1, 3) as $series) {
-            $lines[] = '- [Compréhension orale — test '.$series.']('.route('listening.test', ['series' => (string) $series]).'): 39 questions, 35 minutes, corrigé et explications.';
-            $lines[] = '- [Compréhension écrite — test '.$series.']('.route('reading.test', ['series' => (string) $series]).'): 39 questions, 60 minutes, corrigé et explications.';
+            $lines[] = '- [Compréhension orale — test '.$series.']('.route('listening.test', ['series' => (string) $series]).'): '.FreeTrial::QUESTION_LIMIT.' questions gratuites, 35 minutes, corrigé et explications.';
+            $lines[] = '- [Compréhension écrite — test '.$series.']('.route('reading.test', ['series' => (string) $series]).'): '.FreeTrial::QUESTION_LIMIT.' questions gratuites, 60 minutes, corrigé et explications.';
         }
 
         $lines[] = '';

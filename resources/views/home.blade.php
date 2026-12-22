@@ -69,7 +69,7 @@
         <img class="design-candidate design-candidate-front" src="{{ asset('media/design/figma-candidate-front.webp') }}" alt="" width="730" height="730" fetchpriority="high">
         <a class="design-float design-demo" href="{{ route('listening.test', ['series' => 1]) }}">
             <strong>Compréhension orale</strong>
-            <small>39 questions · 35 min</small>
+            <small>{{ \App\Support\FreeTrial::QUESTION_LIMIT }} questions · 35 min</small>
             <span class="design-demo-track" aria-hidden="true">
                 <span class="design-play"><img src="{{ asset('media/design/figma-play.svg') }}" alt=""></span>
                 <span class="design-wave">@foreach ([10, 18, 11, 24, 28, 17, 32, 18, 30, 23, 36, 15, 23, 15, 24, 14, 25, 10, 18, 12, 16, 8, 16, 9] as $height)<i style="--bar: {{ $height }}px; --motion-index: {{ $loop->index }}"></i>@endforeach</span>

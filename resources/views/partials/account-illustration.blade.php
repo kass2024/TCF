@@ -7,7 +7,7 @@
         <img class="account-candidate-front" src="{{ asset('media/design/figma-candidate-front.webp') }}" alt="" width="1024" height="1024" fetchpriority="high">
         <div class="design-float account-demo">
             <strong>Compréhension orale</strong>
-            <small>39 questions · 35 min</small>
+            <small>{{ \App\Support\FreeTrial::QUESTION_LIMIT }} questions · 35 min</small>
             <span class="design-demo-track">
                 <span class="design-play">▶</span>
                 <span class="design-wave">@foreach ([9, 16, 11, 22, 26, 13, 29, 17, 28, 18, 32, 16, 23, 16, 24, 14, 25, 10, 18, 12, 16, 8, 16, 9] as $height)<i style="--bar: {{ $height }}px; --motion-index: {{ $loop->index }}"></i>@endforeach</span>

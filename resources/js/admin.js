@@ -23,6 +23,33 @@ if (body?.classList.contains('admin-body')) {
     initAutosize();
     initMenus();
     initPlanPreview();
+    initTrialCountdowns();
+}
+
+function initTrialCountdowns() {
+    const pad = (value) => String(value).padStart(2, '0');
+
+    const update = () => {
+        document.querySelectorAll('[data-trial-countdown]').forEach((element) => {
+            const endsAt = Date.parse(element.dataset.endsAt);
+            if (Number.isNaN(endsAt)) return;
+
+            const remaining = Math.max(0, Math.floor((endsAt - Date.now()) / 1000));
+            if (remaining === 0) {
+                element.textContent = 'Essai terminé';
+                element.classList.add('is-ended');
+                return;
+            }
+
+            const hours = Math.floor(remaining / 3600);
+            const minutes = Math.floor((remaining % 3600) / 60);
+            const seconds = remaining % 60;
+            element.textContent = `${pad(hours)} h ${pad(minutes)} min ${pad(seconds)} s`;
+        });
+    };
+
+    update();
+    window.setInterval(update, 1000);
 }
 
 /* ---------- Sidebar drawer (mobile / tablet) ---------- */

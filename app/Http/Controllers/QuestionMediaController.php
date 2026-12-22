@@ -22,10 +22,19 @@ class QuestionMediaController
         return $this->serve($question, $kind, $cloud);
     }
 
-    public function trial(Test $test, Question $question, string $kind, PcloudBankMedia $cloud): BinaryFileResponse
+    public function trial(Request $request, Test $test, Question $question, string $kind, PcloudBankMedia $cloud): BinaryFileResponse
     {
         abort_unless($test->isTrial() && $test->published, 404);
         abort_unless($question->test_id === $test->id && $question->available, 404);
+
+        $user = $request->user();
+        $hasFullAccess = $user !== null && ($user->isAdmin() || $user->activePaidEnrollment() !== null);
+        if (! $hasFullAccess) {
+            $freeQuestionIds = $test->questions()
+                ->limit(\App\Support\FreeTrial::QUESTION_LIMIT)
+                ->pluck('id');
+            abort_unless($freeQuestionIds->contains($question->id), 404);
+        }
 
         return $this->serve($question, $kind, $cloud);
     }

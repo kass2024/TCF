@@ -27,7 +27,7 @@
         <div id="customers-results" data-live-results aria-live="polite">
             <div class="adm-table-wrap">
                 <table class="adm-table">
-                    <thead><tr><th>Client</th><th>Forfait actif</th><th class="is-num">Paiements</th><th class="is-num">Tests terminés</th><th>Dernière activité</th></tr></thead>
+                    <thead><tr><th>Client</th><th>Forfait actif</th><th>Essai gratuit</th><th class="is-num">Paiements</th><th class="is-num">Tests terminés</th><th>Dernière activité</th></tr></thead>
                     <tbody>
                         @forelse ($customers as $customer)
                             @php($enrollment = $customer->enrollments->first())
@@ -49,6 +49,17 @@
                                         <span class="adm-pill pill-neutral">Sans forfait actif</span>
                                     @endif
                                 </td>
+                                <td>
+                                    @if ($enrollment)
+                                        <span class="adm-muted">—</span>
+                                    @elseif (\App\Support\FreeTrial::hasExpired($customer))
+                                        <span class="adm-pill pill-danger">Essai terminé</span>
+                                        <small class="adm-sub is-red">Accès limité au paiement</small>
+                                    @elseif ($trialEndsAt = \App\Support\FreeTrial::endsAt($customer))
+                                        <span class="adm-trial-countdown" data-trial-countdown data-ends-at="{{ $trialEndsAt->toIso8601String() }}">{{ \App\Support\FreeTrial::remainingLabel($customer) }}</span>
+                                        <small class="adm-sub">Fin le {{ $trialEndsAt->translatedFormat('j M Y à H:i') }}</small>
+                                    @endif
+                                </td>
                                 <td class="is-num"><a class="adm-count-link" href="{{ route('admin.payments', ['q' => $customer->email]) }}" title="Voir les paiements">{{ $customer->confirmed_payments_count }}</a></td>
                                 <td class="is-num"><a class="adm-count-link" href="{{ route('admin.tests', ['q' => $customer->email]) }}" title="Voir les tests">{{ $customer->completed_tests_count }}</a></td>
                                 <td>
@@ -60,7 +71,7 @@
                                 </td>
                             </tr>
                         @empty
-                            <tr><td colspan="5"><div class="adm-empty"><span class="icon icon-search" aria-hidden="true"></span><p>Aucun client ne correspond à la recherche.</p></div></td></tr>
+                            <tr><td colspan="6"><div class="adm-empty"><span class="icon icon-search" aria-hidden="true"></span><p>Aucun client ne correspond à la recherche.</p></div></td></tr>
                         @endforelse
                     </tbody>
                 </table>
