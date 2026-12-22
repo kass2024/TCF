@@ -23,7 +23,29 @@ if (body?.classList.contains('admin-body')) {
     initAutosize();
     initMenus();
     initPlanPreview();
+    initSeriesSelection();
     initTrialCountdowns();
+}
+
+function initSeriesSelection(root = document) {
+    root.querySelectorAll('[data-series-table]').forEach((table) => {
+        const all = table.querySelector('[data-select-all]');
+        const rows = Array.from(table.querySelectorAll('[data-series-select]'));
+        if (!rows.length) return;
+        const sync = () => {
+            const checked = rows.filter((row) => row.checked).length;
+            if (all) {
+                all.checked = checked === rows.length;
+                all.indeterminate = checked > 0 && checked < rows.length;
+            }
+        };
+        all?.addEventListener('change', () => {
+            rows.forEach((row) => { row.checked = all.checked; });
+            sync();
+        });
+        rows.forEach((row) => row.addEventListener('change', sync));
+        sync();
+    });
 }
 
 function initTrialCountdowns() {
@@ -141,7 +163,8 @@ function initLiveSearch() {
     document.querySelectorAll('form[data-live-search]').forEach((form) => {
         const target = document.getElementById(form.dataset.liveSearch);
         if (!target) return;
-        const searchLabel = form.querySelector('.adm-search');
+        const searchLabel = form.querySelector('.adm-search')
+            || (form.id ? document.querySelector(`[form="${form.id}"]`)?.closest('.adm-bank-search') : null);
         let timer;
         let controller;
 
@@ -165,6 +188,7 @@ function initLiveSearch() {
                     initCopy(target);
                     initConfirm(target);
                     initMenus(target);
+                    initSeriesSelection(target);
                 }
                 const chip = doc.querySelector('.adm-page-head .adm-chip');
                 const currentChip = document.querySelector('.adm-page-head .adm-chip');
@@ -178,16 +202,27 @@ function initLiveSearch() {
             }
         };
 
-        form.addEventListener('input', (e) => {
+        const onInput = (e) => {
             if (e.target.matches('input[type="search"]')) {
                 clearTimeout(timer);
                 timer = setTimeout(run, 320);
             }
-        });
-        form.addEventListener('change', (e) => {
+        };
+        const onChange = (e) => {
             if (!e.target.matches('input[type="search"]')) run();
-        });
-        form.addEventListener('submit', (e) => { e.preventDefault(); clearTimeout(timer); run(); });
+        };
+        const onSubmit = (e) => { e.preventDefault(); clearTimeout(timer); run(); };
+        form.addEventListener('input', onInput);
+        form.addEventListener('change', onChange);
+        form.addEventListener('submit', onSubmit);
+        if (form.id) {
+            document.addEventListener('input', (e) => {
+                if (e.target.getAttribute?.('form') === form.id) onInput(e);
+            });
+            document.addEventListener('change', (e) => {
+                if (e.target.getAttribute?.('form') === form.id) onChange(e);
+            });
+        }
     });
 }
 

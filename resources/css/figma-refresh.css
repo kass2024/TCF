@@ -158,14 +158,64 @@
 .figma-admin .adm-pill { border-radius: 5px; padding: .22rem .5rem; }
 .figma-admin .pill-success { background: var(--tint); color: var(--adm-emerald); }
 .figma-admin .pill-warning, .figma-admin .pill-danger { border: 1px solid currentColor; background: white; color: var(--adm-red); }
-.figma-admin .adm-catalogue-layout { display: grid; grid-template-columns: minmax(188px,.3fr) minmax(0,1fr); gap: 24px; align-items: start; }
+.figma-admin .adm-catalogue-layout { display: grid; grid-template-columns: 248px minmax(0,1fr); gap: 24px; align-items: start; }
 .figma-admin .adm-catalogue-layout > * { min-width: 0; }
-.figma-admin .adm-catalogue-filters { display: grid; gap: 14px; align-content: start; background: white; }
-.figma-admin .adm-catalogue-filter-head { display: flex; align-items: center; gap: 8px; justify-content: space-between; }
-.figma-admin .adm-catalogue-filter-head h2 { font-size: 1.16rem; font-weight: 600; }
-.figma-admin .adm-catalogue-filters .adm-segment { display: grid; gap: 5px; background: transparent; }
-.figma-admin .adm-catalogue-filters .adm-segment label > span { padding: 8px; text-align: left; }
-.figma-admin .adm-catalogue-filters .adm-select select { width: 100%; }
+.figma-admin .adm-catalogue-filters { display: flex; flex-direction: column; align-items: stretch; gap: 20px; padding: 20px; border: 1px solid var(--adm-line); border-radius: 12px; background: white; }
+.figma-admin .adm-catalogue-filter-head { display: flex; align-items: flex-start; gap: 8px; justify-content: space-between; }
+.figma-admin .adm-catalogue-filter-head h2 { margin: 0; font-size: 20px; font-weight: 600; line-height: 1.3; letter-spacing: -.005em; }
+.figma-admin .adm-catalogue-clear { color: var(--adm-emerald); font-size: 15px; font-weight: 600; white-space: nowrap; }
+.figma-admin .adm-filter-group { display: grid; gap: 10px; min-width: 0; margin: 0; padding: 16px 0 0; border: 0; border-top: 1px solid var(--adm-line); }
+.figma-admin .adm-filter-group legend { padding: 0; color: var(--adm-text); font-size: 15px; font-weight: 600; line-height: 1.5; }
+.figma-admin .adm-filter-option { position: relative; display: flex; align-items: center; gap: 10px; color: var(--adm-text); font-size: 15px; line-height: 1.5; cursor: pointer; }
+.figma-admin .adm-filter-option input { position: absolute; width: 16px; height: 16px; opacity: 0; pointer-events: none; }
+.figma-admin .adm-filter-box { position: relative; display: grid; flex: none; width: 16px; height: 16px; place-items: center; border: 1px solid #2a5e58; border-radius: 4px; background: white; }
+.figma-admin .adm-filter-option input:checked + .adm-filter-box { border-color: var(--adm-emerald); background: var(--adm-emerald); }
+.figma-admin .adm-filter-option input:checked + .adm-filter-box::after { content: ""; width: 8px; height: 4px; border-bottom: 2px solid white; border-left: 2px solid white; transform: rotate(-45deg) translate(1px, -1px); }
+.figma-admin .adm-filter-option input:focus-visible + .adm-filter-box { outline: 2px solid var(--adm-emerald); outline-offset: 2px; }
+.figma-admin .adm-filter-label { flex: 1; min-width: 0; }
+.figma-admin .adm-filter-count { color: var(--adm-muted); white-space: nowrap; }
+
+.figma-admin .adm-catalogue-results { display: grid; gap: 16px; min-width: 0; }
+.figma-admin .adm-catalogue-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.figma-admin .adm-bank-search { display: flex; flex: 1 1 240px; align-items: center; min-width: 0; padding: 10px 14px; border: 1px solid var(--adm-line); border-radius: 6px; background: white; }
+.figma-admin .adm-bank-search .icon { flex: none; margin-right: 8px; color: var(--adm-muted); font-size: 16px; }
+.figma-admin .adm-bank-search input { width: 100%; min-width: 0; padding: 0; border: 0; outline: 0; background: transparent; color: var(--adm-text); font: inherit; font-size: 15px; line-height: 1.5; }
+.figma-admin .adm-bank-sort { flex: none; width: min(220px, 100%); }
+.figma-admin .adm-bank-sort select { width: 100%; min-height: 45px; padding: 10px 34px 10px 14px; border: 1px solid var(--adm-line); border-radius: 6px; background: white; color: var(--adm-text); font: inherit; font-size: 15px; }
+.figma-admin .adm-active-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-height: 35px; color: var(--adm-text); font-size: 15px; line-height: 1.5; }
+.figma-admin .adm-filter-chip { display: inline-flex; align-items: center; gap: 8px; padding: 5px 8px 5px 10px; border: 1px solid var(--adm-line); border-radius: 6px; background: white; color: var(--adm-text); text-decoration: none; }
+.figma-admin .adm-filter-chip span[aria-hidden] { color: var(--adm-muted); font-weight: 600; }
+.figma-admin .adm-filter-chip:hover { border-color: var(--adm-emerald); }
+.figma-admin .adm-filter-chip-clear { color: var(--adm-emerald); font-weight: 600; }
+.figma-admin .adm-filter-result-count { color: var(--adm-muted); }
+.figma-admin .adm-series-card { overflow: visible; border: 1px solid var(--adm-line); border-radius: 12px; background: white; }
+.figma-admin .adm-saved-views { display: flex; flex-wrap: wrap; gap: 0 20px; padding: 0 16px; border-bottom: 1px solid var(--adm-line); }
+.figma-admin .adm-saved-views a { display: inline-flex; gap: 6px; align-items: center; padding: 14px 0 12px; border-bottom: 2px solid transparent; color: var(--adm-muted); font-size: 15px; line-height: 1.5; text-decoration: none; }
+.figma-admin .adm-saved-views a span { color: var(--adm-muted); font-weight: 400; }
+.figma-admin .adm-saved-views a[aria-current="page"] { border-bottom-color: var(--adm-emerald); color: var(--adm-text); font-weight: 600; }
+.figma-admin .adm-series-table th { padding: 10px 12px; border-bottom: 1px solid var(--adm-line); background: white; color: var(--adm-muted); font-size: 15px; font-weight: 400; text-transform: none; letter-spacing: 0; }
+.figma-admin .adm-series-table th:first-child, .figma-admin .adm-series-table td:first-child { padding-left: 16px; }
+.figma-admin .adm-series-table th:last-child, .figma-admin .adm-series-table td:last-child { padding-right: 16px; }
+.figma-admin .adm-series-table td { padding: 12px; border-bottom: 1px solid var(--adm-line); vertical-align: middle; font-size: 15px; }
+.figma-admin .adm-col-check { width: 44px; }
+.figma-admin .adm-col-check input { width: 16px; height: 16px; accent-color: var(--adm-emerald); }
+.figma-admin .adm-series-compact { min-width: 200px; gap: 0; align-items: flex-start; }
+.figma-admin .adm-series-compact span { display: grid; gap: 2px; min-width: 0; }
+.figma-admin .adm-series-compact strong { color: var(--adm-text); font-size: 15px; font-weight: 600; line-height: 1.5; }
+.figma-admin .adm-series-compact small { color: var(--adm-muted); font-size: 15px; line-height: 1.5; }
+.figma-admin .adm-series-progress { display: grid; gap: 6px; width: 130px; color: var(--adm-text); font-size: 15px; line-height: 1.5; }
+.figma-admin .adm-series-progress-track { display: block; height: 4px; overflow: hidden; border-radius: 2px; background: var(--adm-line); }
+.figma-admin .adm-series-progress-track span { display: block; height: 100%; border-radius: inherit; background: var(--adm-emerald); }
+.figma-admin .adm-series-progress.is-incomplete { color: var(--adm-red); }
+.figma-admin .adm-series-progress.is-incomplete .adm-series-progress-track span { background: var(--adm-red); }
+.figma-admin .adm-level-tag { display: inline-flex; padding: 2px 6px; border-radius: 4px; background: var(--tint); color: var(--adm-text); font-size: 15px; font-weight: 600; line-height: 1.5; white-space: nowrap; }
+.figma-admin .adm-access-summary { display: inline-flex; align-items: center; gap: 6px; color: var(--adm-text); font-size: 15px; white-space: nowrap; }
+.figma-admin .adm-access-summary .icon { color: var(--adm-muted); font-size: 14px; }
+.figma-admin .adm-row-menu { position: relative; }
+.figma-admin .adm-dots-summary { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 28px; color: var(--adm-muted); font-size: 15px; font-weight: 600; list-style: none; cursor: pointer; }
+.figma-admin .adm-row-menu-panel { min-width: 210px; }
+.figma-admin .adm-menu-link { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 8px; color: var(--adm-text-2); font-size: 14px; text-decoration: none; }
+.figma-admin .adm-menu-link:hover { background: var(--adm-bg); color: var(--adm-text); }
 @media (max-width: 1120px) {
     .admin-body.figma-admin { --adm-sidebar: 208px; }
     .figma-admin .adm-overview-kpis { grid-template-columns: repeat(3,minmax(0,1fr)); }
