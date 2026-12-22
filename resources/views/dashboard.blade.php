@@ -17,7 +17,7 @@
             <h1>Bonjour {{ $user->name }}</h1>
             <p>
                 @if ($currentPlan)
-                    Votre accès {{ $currentPlan->name }} est actif{{ $enrollment->expires_at ? ' jusqu’au '.$enrollment->expires_at->translatedFormat('j F Y') : '' }}.
+                    Votre accès {{ $currentPlan->name }} est ouvert{{ $enrollment->expires_at ? ' jusqu’au '.$enrollment->expires_at->translatedFormat('j F Y') : '' }}.
                 @else
                     Choisissez un forfait pour accéder à votre préparation.
                 @endif
@@ -97,7 +97,7 @@
             <h2 id="dashboard-levels-title">{{ $stats['attempts'] ? 'Vos niveaux' : 'Votre objectif' }}</h2>
             <div class="dashboard-objective">
                 <span class="dashboard-objective-line" aria-hidden="true"></span>
-                <span>Objectif : NCLC {{ $targetNclc }}, Entrée express</span>
+                <span>Objectif : NCLC {{ $targetNclc }} au TCF Canada</span>
                 <a class="text-link" href="{{ route('member.profile') }}">Modifier</a>
             </div>
         </div>
@@ -110,25 +110,26 @@
                     $skill = $meta['skill'] ?? '';
                     $reached = $row !== null && ! empty($row['target_nclc_met']);
                 @endphp
-                <article @class(['member-card', 'dashboard-level-card', 'is-reached' => $reached])>
+                @php
+                    $currentLevel = $row ? (int) $row['nclc'] : 0;
+                    $remainingLevels = $row ? max(0, $targetNclc - $currentLevel) : null;
+                @endphp
+                <a @class(['member-card', 'dashboard-level-card', 'is-reached' => $reached]) href="{{ $row ? route('member.result', $row['attempt_id']) : route('member.tests', ['skill' => $skill]) }}" aria-label="{{ $label }} : {{ $row ? 'NCLC '.$row['nclc'] : 'aucun résultat' }} · {{ $row ? ($reached ? 'objectif atteint' : 'encore '.$remainingLevels.' niveau'.($remainingLevels > 1 ? 'x' : '')) : 'commencer' }}">
                     <p class="dashboard-level-label">{{ $label }}</p>
                     <p class="dashboard-level-nclc">{{ $row ? 'NCLC '.$row['nclc'] : '—' }}</p>
-                    <p class="dashboard-level-meta">
+                    <div class="dashboard-level-bars" aria-hidden="true">
+                        @foreach (range(4, 10) as $level)
+                            <span @class(['is-filled' => $currentLevel >= $level, 'is-goal' => $level === $targetNclc])></span>
+                        @endforeach
+                    </div>
+                    <p @class(['dashboard-level-status', 'is-reached' => $reached])>
                         @if ($row)
-                            {{ $reached ? 'Objectif atteint' : 'Objectif : NCLC '.$targetNclc }}
+                            {{ $reached ? 'Objectif atteint' : 'Encore '.$remainingLevels.' niveau'.($remainingLevels > 1 ? 'x' : '') }}
                         @else
                             Aucun résultat
                         @endif
                     </p>
-                    @if ($row)
-                        <p class="dashboard-level-score">CECR {{ $row['cefr'] }} · {{ $row['score'] }}/{{ $row['total'] }}</p>
-                    @else
-                        <p class="dashboard-level-score">Testez votre niveau pour commencer</p>
-                    @endif
-                    <a class="text-link" href="{{ $row ? route('member.result', $row['attempt_id']) : route('member.tests', ['skill' => $skill]) }}">
-                        {{ $row ? 'Voir le détail' : 'Commencer' }} <span class="icon icon-arrow-right" aria-hidden="true"></span>
-                    </a>
-                </article>
+                </a>
             @endforeach
         </div>
     </section>
@@ -138,15 +139,14 @@
             <h2 id="dashboard-todo-title">Trois choses à faire</h2>
             <div class="dashboard-activity-list">
                 @foreach ($focusItems as $item)
-                    <article class="dashboard-activity-row">
-                        <span class="dashboard-activity-icon tone-{{ $item['tone'] ?? 'info' }}"><span class="icon icon-{{ $item['icon'] }}" aria-hidden="true"></span></span>
+                    <a class="dashboard-activity-row" href="{{ $item['url'] }}">
                         <div class="dashboard-activity-copy">
                             <strong>{{ $item['title'] }}</strong>
                             <small>{{ $item['detail'] }}</small>
                         </div>
-                        <span class="dashboard-activity-meta">{{ $item['meta'] }}</span>
-                        <a class="text-link" href="{{ $item['url'] }}">Ouvrir <span class="icon icon-arrow-right" aria-hidden="true"></span></a>
-                    </article>
+                        <span class="dashboard-activity-value">{{ $item['action'] ?? 'Ouvrir' }}</span>
+                        <span class="icon icon-arrow-right dashboard-activity-arrow" aria-hidden="true"></span>
+                    </a>
                 @endforeach
             </div>
         </section>
@@ -156,15 +156,14 @@
                 <h2 id="dashboard-focus-title">À travailler</h2>
                 <div class="dashboard-activity-list">
                     @foreach ($focusItems as $item)
-                        <article class="dashboard-activity-row">
-                            <span class="dashboard-activity-icon tone-{{ $item['tone'] ?? 'info' }}"><span class="icon icon-{{ $item['icon'] }}" aria-hidden="true"></span></span>
+                        <a class="dashboard-activity-row" href="{{ $item['url'] }}">
                             <div class="dashboard-activity-copy">
                                 <strong>{{ $item['title'] }}</strong>
                                 <small>{{ $item['detail'] }}</small>
                             </div>
-                            <span class="dashboard-activity-meta">{{ $item['meta'] }}</span>
-                            <a class="text-link" href="{{ $item['url'] }}">Ouvrir <span class="icon icon-arrow-right" aria-hidden="true"></span></a>
-                        </article>
+                            <span class="dashboard-activity-value">{{ $item['action'] ?? 'Ouvrir' }}</span>
+                            <span class="icon icon-arrow-right dashboard-activity-arrow" aria-hidden="true"></span>
+                        </a>
                     @endforeach
                 </div>
             </section>
@@ -172,24 +171,27 @@
                 <h2 id="dashboard-results-title">Derniers résultats</h2>
                 <div class="dashboard-activity-list">
                     @forelse ($recentSubmitted as $attempt)
-                        <article class="dashboard-activity-row">
-                            <span class="dashboard-activity-icon tone-info"><span class="icon icon-{{ $attempt->test?->skill === 'listening' ? 'headphones' : 'book-open' }}" aria-hidden="true"></span></span>
+                        @php
+                            $attemptDate = ($attempt->completed_at ?? $attempt->submitted_at)?->translatedFormat('j M Y');
+                            $attemptScore = $attempt->score !== null && $attempt->total ? $attempt->score.' sur '.$attempt->total : null;
+                        @endphp
+                        <a class="dashboard-activity-row" href="{{ route('member.result', $attempt) }}">
                             <div class="dashboard-activity-copy">
                                 <strong>{{ $attempt->test?->title ?? 'Série archivée' }}</strong>
-                                <small>{{ ($attempt->completed_at ?? $attempt->submitted_at)?->translatedFormat('j M Y') ?? '—' }}</small>
+                                <small>{{ collect([$attemptDate, $attemptScore])->filter()->implode(', ') ?: '—' }}</small>
                             </div>
-                            <span class="dashboard-activity-meta">{{ $attempt->cefr ? $attempt->cefr.' · ' : '' }}{{ $attempt->nclc ? 'NCLC '.$attempt->nclc : '—' }}</span>
-                            <a class="text-link" href="{{ route('member.result', $attempt) }}">Ouvrir <span class="icon icon-arrow-right" aria-hidden="true"></span></a>
-                        </article>
+                            <span class="dashboard-activity-value">{{ $attempt->nclc ? 'NCLC '.$attempt->nclc : '—' }}</span>
+                            <span class="icon icon-arrow-right dashboard-activity-arrow" aria-hidden="true"></span>
+                        </a>
                     @empty
-                        <article class="dashboard-activity-row">
-                            <span class="dashboard-activity-icon tone-info"><span class="icon icon-clipboard-list" aria-hidden="true"></span></span>
+                        <a class="dashboard-activity-row" href="{{ route('member.tests') }}">
                             <div class="dashboard-activity-copy">
                                 <strong>Aucun résultat pour le moment</strong>
                                 <small>Passez votre premier test pour suivre votre progression.</small>
                             </div>
-                            <a class="text-link" href="{{ route('member.tests') }}">Commencer <span class="icon icon-arrow-right" aria-hidden="true"></span></a>
-                        </article>
+                            <span class="dashboard-activity-value">Commencer</span>
+                            <span class="icon icon-arrow-right dashboard-activity-arrow" aria-hidden="true"></span>
+                        </a>
                     @endforelse
                 </div>
             </section>

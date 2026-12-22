@@ -41,30 +41,35 @@
             <ul class="adm-todo">
                 <li>
                     <a href="{{ route('admin.payments', ['status' => 'pending']) }}">
-                        <span class="adm-todo-icon {{ $stats['pending'] > 0 ? 'tone-red' : 'tone-emerald' }}"><span class="icon icon-clock" aria-hidden="true"></span></span>
-                        <span><strong>Paiements en attente</strong><small>{{ $stats['pending'] > 0 ? $stats['pending'].' à vérifier' : 'Tout est à jour' }}</small></span>
-                        <span class="icon icon-chevron-right" aria-hidden="true"></span>
-                    </a>
-                </li>
-                <li>
-                    <a href="{{ route('admin.settings') }}#mopay-settings">
-                        <span class="adm-todo-icon {{ $mopayReceiverSet ? 'tone-emerald' : 'tone-red' }}"><span class="icon icon-smartphone-nfc" aria-hidden="true"></span></span>
-                        <span><strong>Réception MoPay</strong><small>{{ $mopayReceiverSet ? 'Numéro enregistré' : 'Numéro à enregistrer' }}</small></span>
-                        <span class="icon icon-chevron-right" aria-hidden="true"></span>
-                    </a>
-                </li>
-                <li>
-                    <a href="{{ route('admin.tests', ['view' => 'catalogue']) }}">
-                        <span class="adm-todo-icon tone-forest"><span class="icon icon-library" aria-hidden="true"></span></span>
-                        <span><strong>Banque de tests</strong><small>{{ $stats['tests'] }} séries publiées · {{ $stats['drafts'] }} brouillon{{ $stats['drafts'] > 1 ? 's' : '' }}</small></span>
-                        <span class="icon icon-chevron-right" aria-hidden="true"></span>
+                        <span>
+                            <strong>{{ $stats['pending'] === 0 ? 'Aucun paiement en attente' : $stats['pending'].' paiement'.($stats['pending'] > 1 ? 's' : '').' en attente' }}</strong>
+                            <small>
+                                @if ($pendingLatest)
+                                    {{ \App\Models\Enrollment::formatMoney($pendingLatest->payment_amount_minor ?? $pendingLatest->amount_cents, $pendingLatest->payment_currency ?? $pendingLatest->currency) }}, depuis le {{ $pendingLatest->created_at?->translatedFormat('j F') }}
+                                @else
+                                    Tout est à jour
+                                @endif
+                            </small>
+                        </span>
+                        <span class="adm-todo-link">Vérifier <span class="icon icon-arrow-right" aria-hidden="true"></span></span>
                     </a>
                 </li>
                 <li>
                     <a href="{{ route('admin.tests', ['status' => 'in_progress']) }}">
-                        <span class="adm-todo-icon tone-navy"><span class="icon icon-activity" aria-hidden="true"></span></span>
-                        <span><strong>Tests en cours</strong><small>{{ $stats['in_progress'] }} tentative{{ $stats['in_progress'] > 1 ? 's' : '' }} ouverte{{ $stats['in_progress'] > 1 ? 's' : '' }}</small></span>
-                        <span class="icon icon-chevron-right" aria-hidden="true"></span>
+                        <span>
+                            <strong>{{ $stats['in_progress'] === 0 ? 'Aucun test non terminé' : $stats['in_progress'].' test'.($stats['in_progress'] > 1 ? 's' : '').' non terminé'.($stats['in_progress'] > 1 ? 's' : '') }}</strong>
+                            <small>Commencés mais pas encore rendus</small>
+                        </span>
+                        <span class="adm-todo-link">Voir <span class="icon icon-arrow-right" aria-hidden="true"></span></span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ route('admin.tests', ['view' => 'catalogue']) }}">
+                        <span>
+                            <strong>Banque de tests</strong>
+                            <small>{{ $stats['tests'] }} séries publiées, {{ $stats['drafts'] > 0 ? $stats['drafts'].' brouillon'.($stats['drafts'] > 1 ? 's' : '') : 'aucun brouillon' }}</small>
+                        </span>
+                        <span class="adm-todo-link">Gérer <span class="icon icon-arrow-right" aria-hidden="true"></span></span>
                     </a>
                 </li>
             </ul>
@@ -96,18 +101,86 @@
 
     <section class="adm-card adm-card-flush" aria-labelledby="payments-title" data-reveal>
         <header class="adm-card-head">
-            <div><h2 id="payments-title">Derniers paiements</h2><p>Les 6 transactions les plus récentes</p></div>
+            <div><h2 id="payments-title">Derniers paiements</h2></div>
             <a class="adm-link" href="{{ route('admin.payments') }}">Tout voir <span class="icon icon-arrow-right" aria-hidden="true"></span></a>
         </header>
-        @include('admin.payment-table', ['showRefresh' => false])
+        <div class="adm-table-wrap">
+            <table class="adm-table adm-dashboard-table">
+                <thead>
+                    <tr><th>Client</th><th>Forfait</th><th>Montant</th><th>Mode</th><th>Statut</th><th>Date</th><th>Tests</th></tr>
+                </thead>
+                <tbody>
+                    @php($statusTone = ['paid' => 'pill-success', 'pending' => 'pill-warning', 'failed' => 'pill-danger', 'cancelled' => 'pill-neutral', 'refunded' => 'pill-danger', 'partially_refunded' => 'pill-warning'])
+                    @forelse ($payments as $payment)
+                        <tr>
+                            <td>
+                                <strong>{{ $payment->user?->name ?? 'Compte supprimé' }}</strong>
+                                <small class="adm-sub">{{ $payment->user?->email }}</small>
+                            </td>
+                            <td>{{ $payment->plan?->name ?? '—' }}</td>
+                            <td><strong class="adm-amount">{{ \App\Models\Enrollment::formatMoney($payment->payment_amount_minor ?? $payment->amount_cents, $payment->payment_currency ?? $payment->currency) }}</strong></td>
+                            <td>{{ ['live' => 'Réel', 'test' => 'Test'][$payment->payment_mode] ?? 'Historique' }}</td>
+                            <td><span class="adm-pill {{ $statusTone[$payment->payment_status] ?? 'pill-neutral' }}">{{ \App\Models\Enrollment::PAYMENT_STATUSES[$payment->payment_status] ?? 'À vérifier' }}</span></td>
+                            <td>
+                                <span class="adm-date-cell">{{ $payment->created_at?->translatedFormat('j M Y') }}<small>{{ $payment->created_at?->format('H:i') }}</small></span>
+                            </td>
+                            <td>{{ $payment->attempts_count }}</td>
+                        </tr>
+                    @empty
+                        <tr><td colspan="7"><div class="adm-empty"><span class="icon icon-receipt-text" aria-hidden="true"></span><p>Aucun paiement correspondant.</p></div></td></tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
     </section>
 
     <section class="adm-card adm-card-flush" aria-labelledby="attempts-title" data-reveal>
         <header class="adm-card-head">
-            <div><h2 id="attempts-title">Derniers tests passés</h2><p>Activité récente des candidats</p></div>
+            <div><h2 id="attempts-title">Derniers tests passés</h2></div>
             <a class="adm-link" href="{{ route('admin.tests') }}">Tout voir <span class="icon icon-arrow-right" aria-hidden="true"></span></a>
         </header>
-        @include('admin.attempt-table')
+        <div class="adm-table-wrap">
+            <table class="adm-table adm-dashboard-table">
+                <thead>
+                    <tr><th>Candidat</th><th>Test</th><th>Forfait</th><th>Statut</th><th>Résultat</th><th>Début</th></tr>
+                </thead>
+                <tbody>
+                    @forelse ($attempts as $attempt)
+                        <tr>
+                            <td><strong>{{ $attempt->user?->name ?? 'Compte supprimé' }}</strong></td>
+                            <td>
+                                @if ($attempt->test)
+                                    <strong>{{ $attempt->test->title }}</strong>
+                                    <small class="adm-sub">{{ $attempt->test->skillLabel() }}</small>
+                                @else
+                                    <span class="adm-muted">Série supprimée</span>
+                                @endif
+                            </td>
+                            <td>{{ $attempt->enrollment?->plan?->name ?? '—' }}</td>
+                            <td>
+                                @if ($attempt->isSubmitted())
+                                    <span class="adm-pill pill-success">Terminé</span>
+                                @else
+                                    <span class="adm-pill pill-neutral">En cours</span>
+                                @endif
+                            </td>
+                            <td>
+                                @if ($attempt->isSubmitted() && ! $attempt->isPendingGrading() && $attempt->score !== null && $attempt->total)
+                                    {{ $attempt->score }} sur {{ $attempt->total }}
+                                @else
+                                    —
+                                @endif
+                            </td>
+                            <td>
+                                <span class="adm-date-cell">{{ $attempt->started_at?->translatedFormat('j M Y') }}<small>{{ $attempt->started_at?->format('H:i') }}</small></span>
+                            </td>
+                        </tr>
+                    @empty
+                        <tr><td colspan="6"><div class="adm-empty"><span class="icon icon-clipboard-list" aria-hidden="true"></span><p>Aucune tentative correspondante.</p></div></td></tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
     </section>
     <details class="adm-card adm-revenue-detail" id="encaissements">
         <summary>Encaissements nets par devise et par mode</summary>

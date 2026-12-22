@@ -57,6 +57,7 @@ class DashboardController
             'totals' => $totals,
             'activity' => $activity,
             'chartMax' => max(1, $activity->max('count')),
+            'pendingLatest' => (clone $recordedPayments)->where('payment_status', 'pending')->with('plan')->latest('id')->first(),
             'payments' => $recordedPayments->with(['user', 'plan'])->withCount('attempts')->latest()->limit(6)->get(),
             'attempts' => Attempt::with(['user', 'test', 'enrollment.plan'])->latest('started_at')->limit(6)->get(),
             'mopayReceiverSet' => PaymentSetting::mopayReceiver() !== null,

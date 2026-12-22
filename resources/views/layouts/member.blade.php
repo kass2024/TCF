@@ -22,7 +22,8 @@
                 @include('member.nav')
                 <div class="figma-member-account">
                     @if ($enrollment)
-                        <a class="figma-member-plan-label" href="{{ route('member.plans') }}">{{ $enrollment->plan->name }}@if ($enrollment->expires_at), jusqu’au {{ $enrollment->expires_at->translatedFormat('j M Y') }}@endif</a>
+                        @php($remainingDays = $enrollment->expires_at ? max(0, (int) ceil(now()->diffInDays($enrollment->expires_at, false))) : null)
+                        <a class="figma-member-plan-label" href="{{ route('member.plans') }}">{{ $enrollment->plan->name }}@if ($remainingDays !== null), encore {{ number_format($remainingDays, 0, ',', ' ') }} {{ $remainingDays > 1 ? 'jours' : 'jour' }}@endif</a>
                     @endif
                     <details class="figma-member-menu">
                         <summary aria-label="Menu de votre compte"><span aria-hidden="true">{{ mb_strtoupper(mb_substr(auth()->user()->name, 0, 1)) }}</span></summary>

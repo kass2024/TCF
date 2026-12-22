@@ -88,10 +88,21 @@ class DashboardController
         $items = [];
 
         if ($tests->isNotEmpty()) {
+            $firstTest = $tests->first();
+            $questionCount = (int) ($firstTest->questions_count ?? $firstTest->questions()->count());
+            $additionalTitles = $tests->slice(1)->pluck('title')->implode(' · ');
+            $testDetail = $questionCount > 0
+                ? $firstTest->title.' · '.$questionCount.' questions · '.$firstTest->duration_minutes.' min'
+                : $tests->pluck('title')->implode(' · ');
+            if ($additionalTitles !== '') {
+                $testDetail .= ' · '.$additionalTitles;
+            }
+
             $items[] = [
-                'title' => $profile['rows'] === [] ? 'Passer un premier test' : 'Continuer avec une série',
-                'detail' => $tests->pluck('title')->implode(' · '),
+                'title' => $profile['rows'] === [] ? 'Passer un test de '.mb_strtolower($firstTest->skillLabel()) : 'Continuer avec une série',
+                'detail' => $testDetail,
                 'meta' => $tests->count().' '.(count($tests) === 1 ? 'série disponible' : 'séries disponibles'),
+                'action' => $profile['rows'] === [] ? 'Commencer' : 'S’entraîner',
                 'url' => route('member.tests'),
                 'icon' => 'clipboard-list',
                 'tone' => 'info',
@@ -109,6 +120,7 @@ class DashboardController
                     'title' => 'Commencer en '.$label,
                     'detail' => 'Aucun résultat enregistré pour cette épreuve.',
                     'meta' => 'Objectif NCLC '.$target,
+                    'action' => 'Commencer',
                     'url' => route('member.tests', ['skill' => $skill]),
                     'icon' => $skill === 'listening' ? 'headphones' : ($skill === 'reading' ? 'book-open' : 'pen-line'),
                     'tone' => 'warning',
@@ -121,6 +133,7 @@ class DashboardController
                     'title' => 'Renforcer '.$label,
                     'detail' => ($row['test_title'] ?? 'Dernier test').' · '.$row['date'],
                     'meta' => 'NCLC '.$row['nclc'].' · objectif NCLC '.$target,
+                    'action' => 'S’entraîner',
                     'url' => route('member.result', $row['attempt_id'] ?? 0) ?: route('member.tests', ['skill' => $skill]),
                     'icon' => $skill === 'listening' ? 'headphones' : ($skill === 'reading' ? 'book-open' : 'pen-line'),
                     'tone' => 'warning',
@@ -133,6 +146,7 @@ class DashboardController
                 'title' => 'Passer un test blanc',
                 'detail' => 'Entraînez-vous dans les conditions de l’examen.',
                 'meta' => 'Compréhension orale ou écrite',
+                'action' => 'Commencer',
                 'url' => route('member.tests'),
                 'icon' => 'clipboard-list',
                 'tone' => 'info',
@@ -141,6 +155,7 @@ class DashboardController
                 'title' => 'Mettre à jour mon profil TCF',
                 'detail' => 'Comparez vos niveaux et fixez votre objectif NCLC.',
                 'meta' => 'Objectif NCLC '.$target,
+                'action' => 'Modifier',
                 'url' => route('member.profile'),
                 'icon' => 'target',
                 'tone' => 'info',
