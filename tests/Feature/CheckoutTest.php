@@ -171,10 +171,10 @@ class CheckoutTest extends TestCase
 
         $this->get(route('forfait', $upgrade->slug))
             ->assertOk()
-            ->assertSee('member-shell', false)
-            ->assertSee('Forfait actuel · Essentiel')
+            ->assertSee('Finalisez votre paiement')
+            ->assertSee('Forfait Premium')
             ->assertSee('Stripe')
-            ->assertSee('Payer 149,99 $ par carte', false);
+            ->assertSee('Continuer vers le paiement');
     }
 
     public function test_an_active_member_is_redirected_away_from_either_checkout(): void
@@ -268,7 +268,7 @@ class CheckoutTest extends TestCase
         $this->get(route('member.results'))->assertOk();
         $this->get(route('member.plans'))->assertOk()->assertSee('Essentiel')
             ->assertSee(route('forfait', $upgrade->slug), false);
-        $this->get(route('forfait', $upgrade->slug))->assertOk()->assertSee('Essentiel');
+        $this->get(route('forfait', $upgrade->slug))->assertOk()->assertSee('Finalisez votre paiement')->assertSee('Forfait Premium');
         $this->post(route('checkout', $upgrade->slug))
             ->assertRedirect('https://test.checkout.dodopayments.com/session/cks_test_upgrade');
 

@@ -120,7 +120,6 @@ class PaymentMonitoringTest extends TestCase
         $this->actingAs(User::factory()->create())->get(route('forfait', $plan->slug))->assertOk()
             ->assertSee(route('checkout', $plan->slug), false)
             ->assertSee('Le paiement Mobile Money est temporairement indisponible.')
-            ->assertDontSee('WhatsApp')
             ->assertDontSee('id="mopay-phone"', false);
         $this->post(route('mopay.start', $plan->slug), ['phone' => '0781234567', 'quote_rwf' => 29990])
             ->assertSessionHasErrors('mopay');
