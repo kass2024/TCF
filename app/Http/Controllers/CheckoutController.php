@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Enrollment;
 use App\Models\PaymentSetting;
+use App\Services\Analytics\VisitorGeoService;
 use App\Models\Plan;
 use App\Services\EnrollmentService;
 use App\Services\Payments\DodoClient;
@@ -25,6 +26,7 @@ class CheckoutController
         MopayClient $mopay,
         RwandanFrancQuote $quote,
         DodoClient $dodo,
+        VisitorGeoService $geo,
     ): View|RedirectResponse {
         abort_unless($plan->active, 404);
 
@@ -34,7 +36,8 @@ class CheckoutController
             return redirect()->route('dashboard');
         }
 
-        $mopayAvailable = $mopay->configured() && PaymentSetting::mopayReceiver() !== null;
+        $mopayRegionAllowed = $geo->isInRwanda($request->ip());
+        $mopayAvailable = $mopayRegionAllowed && $mopay->configured() && PaymentSetting::mopayReceiver() !== null;
         $dodoAvailable = $dodo->isConfigured() && $dodo->productIdFor($plan) !== null;
 
         return view('checkout', [
@@ -43,6 +46,7 @@ class CheckoutController
             'currentEnrollment' => $currentEnrollment,
             'enrollment' => $currentEnrollment,
             'memberLayout' => $member !== null && ! $member->isAdmin(),
+            'mopayVisible' => $mopayRegionAllowed,
             'mopayAvailable' => $mopayAvailable,
             'mopayQuote' => $mopayAvailable && $member !== null ? $quote->amountFor($plan) : null,
             'dodoAvailable' => $dodoAvailable,

@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Enrollment;
 use App\Models\PaymentSetting;
 use App\Models\Plan;
+use App\Services\Analytics\VisitorGeoService;
 use App\Services\EnrollmentService;
 use App\Services\Payments\MopayClient;
 use App\Services\Payments\PaymentReconciler;
@@ -18,12 +19,16 @@ use Illuminate\View\View;
 
 class MopayCheckoutController
 {
-    public function store(Request $request, Plan $plan, MopayClient $mopay, RwandanFrancQuote $quote, EnrollmentService $enrollments, PaymentReconciler $payments): RedirectResponse
+    public function store(Request $request, Plan $plan, MopayClient $mopay, RwandanFrancQuote $quote, EnrollmentService $enrollments, PaymentReconciler $payments, VisitorGeoService $geo): RedirectResponse
     {
         abort_unless($plan->active, 404);
         $user = $request->user();
         if ($user->isAdmin() || ! $plan->canBePurchased($user->activeEnrollment())) {
             return redirect()->route('dashboard');
+        }
+
+        if (! $geo->isInRwanda($request->ip())) {
+            return back()->withErrors(['mopay' => 'Le paiement Mobile Money est réservé aux utilisateurs situés au Rwanda.']);
         }
 
         $receiver = PaymentSetting::mopayReceiver();

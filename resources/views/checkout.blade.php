@@ -127,7 +127,8 @@
                         @endauth
                     </article>
 
-                    {{-- Mobile Money (MoPay) --}}
+                    {{-- Mobile Money (MoPay) — Rwanda only --}}
+                    @if ($mopayVisible ?? false)
                         <article class="co-method is-momo" aria-labelledby="mopay-method">
                             <div class="co-method-top">
                                 <span class="co-logo {{ $momoLogo ? 'has-image' : '' }}">
@@ -174,6 +175,7 @@
                                 </div>
                             @endif
                         </article>
+                    @endif
                 </div>
 
                 <ul class="co-trust">

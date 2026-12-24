@@ -507,6 +507,35 @@ class PaymentMonitoringTest extends TestCase
         $this->assertTrue($payment->fresh()->isCurrentlyActive());
     }
 
+    public function test_mopay_checkout_is_hidden_and_rejected_outside_rwanda(): void
+    {
+        config(['services.mopay.base_url' => 'https://mopay.example.test', 'services.mopay.auth_key' => 'fake-test-key']);
+        PaymentSetting::create(['id' => PaymentSetting::CURRENT, 'mopay_receiver' => '250788000111']);
+        \Illuminate\Support\Facades\Cache::forget('visitor-geo:'.sha1('8.8.8.8'));
+        Http::fake([
+            'https://ipwho.is/8.8.8.8' => Http::response([
+                'success' => true,
+                'country_code' => 'CA',
+                'country' => 'Canada',
+            ]),
+        ]);
+
+        $plan = $this->makePlan();
+        $student = User::factory()->create();
+
+        $this->actingAs($student)
+            ->withServerVariables(['REMOTE_ADDR' => '8.8.8.8'])
+            ->get(route('forfait', $plan->slug))
+            ->assertOk()
+            ->assertDontSee('id="mopay-method"', false)
+            ->assertDontSee(route('mopay.start', $plan->slug), false);
+
+        $this->actingAs($student)
+            ->withServerVariables(['REMOTE_ADDR' => '8.8.8.8'])
+            ->post(route('mopay.start', $plan->slug), ['phone' => '0781234567', 'quote_rwf' => 29990])
+            ->assertSessionHasErrors('mopay');
+    }
+
     public function test_mopay_status_accepts_net_amount_plus_charges_and_pays_the_receiver(): void
     {
         config(['services.mopay.base_url' => 'https://mopay.example.test', 'services.mopay.auth_key' => 'fake-test-key']);
