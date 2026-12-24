@@ -73,7 +73,7 @@ class ContactAndPolicyTest extends TestCase
             ->assertSee('Services proposés et livraison')
             ->assertSee('Prix, paiement et facturation')
             ->assertSee('sans renouvellement automatique')
-            ->assertSee('Dodo Payments');
+            ->assertSee('Stripe');
 
         $this->get(route('page', 'politique-de-retour'))
             ->assertOk()
@@ -86,7 +86,7 @@ class ContactAndPolicyTest extends TestCase
         $this->get(route('page', 'politique-de-confidentialite'))
             ->assertOk()
             ->assertSee('Paiement et prestataires')
-            ->assertSee('Dodo Payments')
+            ->assertSee('Stripe')
             ->assertSee(config('tcf.email'));
     }
 

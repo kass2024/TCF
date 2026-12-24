@@ -6,6 +6,7 @@ use App\Models\Enrollment;
 use App\Models\PaymentSetting;
 use App\Services\Analytics\VisitorGeoService;
 use App\Models\Plan;
+use App\Models\User;
 use App\Services\EnrollmentService;
 use App\Services\Payments\DodoClient;
 use App\Services\Payments\DodoException;
@@ -26,6 +27,7 @@ class CheckoutController
         MopayClient $mopay,
         RwandanFrancQuote $quote,
         DodoClient $dodo,
+        StripeClient $stripe,
         VisitorGeoService $geo,
     ): View|RedirectResponse {
         abort_unless($plan->active, 404);
@@ -38,7 +40,9 @@ class CheckoutController
 
         $mopayRegionAllowed = $geo->isInRwanda($request->ip());
         $mopayAvailable = $mopayRegionAllowed && $mopay->configured() && PaymentSetting::mopayReceiver() !== null;
-        $dodoAvailable = $dodo->isConfigured() && $dodo->productIdFor($plan) !== null;
+        $dodoEnabled = (bool) config('services.dodo.enabled', false);
+        $dodoAvailable = $dodoEnabled && $dodo->isConfigured() && $dodo->productIdFor($plan) !== null;
+        $stripeAvailable = $stripe->isConfigured();
 
         return view('checkout', [
             'title' => 'Forfait '.$plan->name,
@@ -49,7 +53,9 @@ class CheckoutController
             'mopayVisible' => $mopayRegionAllowed,
             'mopayAvailable' => $mopayAvailable,
             'mopayQuote' => $mopayAvailable && $member !== null ? $quote->amountFor($plan) : null,
+            'dodoEnabled' => $dodoEnabled,
             'dodoAvailable' => $dodoAvailable,
+            'stripeAvailable' => $stripeAvailable,
         ]);
     }
 
@@ -57,6 +63,7 @@ class CheckoutController
         Request $request,
         Plan $plan,
         DodoClient $dodo,
+        StripeClient $stripe,
         EnrollmentService $enrollments,
     ): RedirectResponse {
         abort_unless($plan->active, 404);
@@ -66,6 +73,80 @@ class CheckoutController
             return redirect()->route('dashboard');
         }
 
+        if ((bool) config('services.dodo.enabled', false)) {
+            return $this->storeWithDodo($plan, $user, $dodo, $enrollments);
+        }
+
+        if (! $stripe->isConfigured()) {
+            return back()->withErrors([
+                'stripe' => 'Le paiement en ligne n’est pas encore activé. Ajoutez vos clés Stripe.',
+            ]);
+        }
+
+        $enrollment = $enrollments->reserveCheckout($user, $plan, 'stripe', ['payment_mode' => $stripe->paymentMode()]);
+        if ($enrollment === null) {
+            return redirect()->route('dashboard');
+        }
+        if (! $enrollment->wasRecentlyCreated && $enrollment->payment_provider !== 'stripe') {
+            $enrollments->cancel($enrollment, 'cancelled');
+            $enrollment = $enrollments->reserveCheckout($user, $plan, 'stripe', ['payment_mode' => $stripe->paymentMode()]);
+            if ($enrollment === null) {
+                return redirect()->route('dashboard');
+            }
+        }
+        if (! $enrollment->wasRecentlyCreated) {
+            return $this->resume($enrollment, $plan, $stripe, $enrollments);
+        }
+
+        try {
+            $session = $stripe->createCheckoutSession([
+                'mode' => 'payment',
+                'customer_email' => $user->email,
+                'client_reference_id' => (string) $user->id,
+                'success_url' => route('payment.success').'?session_id={CHECKOUT_SESSION_ID}',
+                'cancel_url' => route('payment.cancel'),
+                'line_items' => [[
+                    'quantity' => 1,
+                    'price_data' => [
+                        'currency' => $enrollment->currency,
+                        'unit_amount' => $enrollment->amount_cents,
+                        'product_data' => [
+                            'name' => $plan->name,
+                            'description' => 'Réussir TCF Canada — '.$plan->group_key,
+                        ],
+                    ],
+                ]],
+                'metadata' => [
+                    'user_id' => (string) $user->id,
+                    'plan_id' => (string) $plan->id,
+                    'enrollment_id' => (string) $enrollment->id,
+                ],
+                'payment_intent_data' => [
+                    'metadata' => [
+                        'user_id' => (string) $user->id,
+                        'enrollment_id' => (string) $enrollment->id,
+                    ],
+                ],
+            ]);
+            if (empty($session['id']) || empty($session['url'])) {
+                throw new StripeException('Réponse de création de session incomplète.');
+            }
+        } catch (StripeException) {
+            if ($enrollment->wasRecentlyCreated) {
+                $enrollments->cancel($enrollment, 'failed');
+            }
+            Log::warning('Stripe checkout failed', ['user_id' => $user->id, 'plan' => $plan->slug]);
+
+            return back()->withErrors(['stripe' => 'Impossible de démarrer le paiement Stripe. Veuillez réessayer.']);
+        }
+
+        $enrollment->forceFill(['stripe_checkout_session_id' => $session['id']])->save();
+
+        return redirect()->away($session['url']);
+    }
+
+    private function storeWithDodo(Plan $plan, User $user, DodoClient $dodo, EnrollmentService $enrollments): RedirectResponse
+    {
         if (! $dodo->isConfigured()) {
             return back()->withErrors([
                 'dodo' => 'Le paiement en ligne n’est pas encore activé. Ajoutez vos clés Dodo Payments.',
@@ -118,7 +199,7 @@ class CheckoutController
         }
 
         if ($enrollment->payment_provider === 'dodo') {
-            if (! $dodo->isConfigured()) {
+            if (! (bool) config('services.dodo.enabled', false) || ! $dodo->isConfigured()) {
                 return redirect()->route('member.billing');
             }
 

@@ -26,7 +26,7 @@
             @foreach ([
                 ['Produits numériques et cours', 'Forfaits d’entraînement en ligne et cours particuliers par visioconférence. Aucun produit physique n’est expédié.'],
                 ['Paiement unique', 'Prix en dollars canadiens (CAD), payés une seule fois. Aucun renouvellement automatique.'],
-                ['Paiement sécurisé', 'Carte bancaire via Dodo Payments ou Mobile Money via MoPay selon votre région.'],
+                ['Paiement sécurisé', 'Carte bancaire via Stripe ou Mobile Money via MoPay selon votre région.'],
                 ['Accès', 'Votre accès s’ouvre dans votre espace membre après confirmation du paiement, pour la durée du forfait.'],
                 ['Annulation', 'Consultez notre politique de remboursement et d’annulation pour les conditions applicables.'],
                 ['Assistance', 'Écrivez-nous à '.config('tcf.email').' ou via le formulaire de contact.'],

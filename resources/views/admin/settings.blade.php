@@ -36,6 +36,7 @@
             </form>
         </section>
 
+        @if ($dodoEnabled ?? false)
         <section class="adm-card" aria-labelledby="dodo-title">
             <header class="adm-card-head">
                 <div class="adm-card-title-icon">
@@ -50,6 +51,7 @@
             </dl>
             <a class="adm-link" href="{{ route('admin.payments', ['provider' => 'dodo']) }}">Voir les paiements Dodo Payments <span class="icon icon-arrow-right" aria-hidden="true"></span></a>
         </section>
+        @endif
 
         <section class="adm-card" aria-labelledby="account-title">
             <header class="adm-card-head">

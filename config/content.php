@@ -205,7 +205,7 @@ return [
                 [
                     'title' => "Paiement et prestataires",
                     'paragraphs' => [
-                        "Les paiements par carte bancaire sont traités par Dodo Payments, notre prestataire de paiement et marchand of record, qui reçoit les données nécessaires à la transaction (nom, adresse e-mail, pays et informations de paiement). Les paiements Mobile Money sont traités par MoPay. Nous ne conservons jamais les numéros complets de carte bancaire.",
+                        "Les paiements par carte bancaire sont traités par Stripe, notre prestataire de paiement, qui reçoit les données nécessaires à la transaction (nom, adresse e-mail, pays et informations de paiement). Les paiements Mobile Money sont traités par MoPay. Nous ne conservons jamais les numéros complets de carte bancaire.",
                     ],
                 ],
                 [
@@ -243,7 +243,7 @@ return [
                     'title' => "Prix et facturation",
                     'paragraphs' => [
                         "Les prix sont affichés en dollars canadiens (CAD) sur la page de chaque forfait. Chaque achat est un paiement unique et non récurrent : aucun renouvellement automatique n’est effectué et aucune somme n’est prélevée à l’expiration du forfait. Les taxes applicables peuvent être ajoutées ou incluses selon le prestataire de paiement.",
-                        "Le paiement par carte bancaire est traité par Dodo Payments. Le paiement Mobile Money est proposé dans les régions compatibles via MoPay, avec un montant indiqué avant validation.",
+                        "Le paiement par carte bancaire est traité par Stripe. Le paiement Mobile Money est proposé dans les régions compatibles via MoPay, avec un montant indiqué avant validation.",
                     ],
                 ],
                 [
@@ -256,7 +256,7 @@ return [
                 [
                     'title' => "Remboursement",
                     'paragraphs' => [
-                        "Lorsque la demande est éligible, nous remboursons le montant payé au plus tard 14 jours après réception de votre demande. Le remboursement est effectué avec le même moyen de paiement que celui utilisé lors de la commande (Dodo Payments, carte bancaire ou Mobile Money).",
+                        "Lorsque la demande est éligible, nous remboursons le montant payé au plus tard 14 jours après réception de votre demande. Le remboursement est effectué avec le même moyen de paiement que celui utilisé lors de la commande (Stripe, carte bancaire ou Mobile Money).",
                         "Si un forfait n’est pas accessible, incomplet ou ne correspond pas à la description publiée, contactez-nous : nous corrigeons le service ou vous remboursons le montant concerné.",
                     ],
                 ],
@@ -312,7 +312,7 @@ return [
                     'title' => "Prix, paiement et facturation",
                     'paragraphs' => [
                         "Les prix sont indiqués en dollars canadiens (CAD) sur les pages des forfaits et au moment du paiement. Chaque forfait est payé une seule fois, sans renouvellement automatique ni abonnement récurrent. Le montant total et la durée d’accès sont affichés avant la validation du paiement.",
-                        "Les paiements par carte bancaire sont traités par Dodo Payments, marchand of record. Les paiements Mobile Money sont traités par MoPay. Un reçu ou une confirmation de paiement est transmis par le prestataire de paiement et reste consultable dans l’espace membre.",
+                        "Les paiements par carte bancaire sont traités par Stripe. Les paiements Mobile Money sont traités par MoPay. Un reçu ou une confirmation de paiement est transmis par le prestataire de paiement et reste consultable dans l’espace membre.",
                     ],
                 ],
                 [

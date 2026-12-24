@@ -48,6 +48,7 @@ class PaymentController
     {
         return view('admin.settings', [
             'title' => 'Réglages',
+            'dodoEnabled' => (bool) config('services.dodo.enabled', false),
             'dodoMode' => $dodo->paymentMode(),
             'dodoWebhook' => $dodo->webhookConfigured(),
             'dodoReady' => $dodo->isConfigured(),

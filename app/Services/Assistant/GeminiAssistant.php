@@ -104,7 +104,7 @@ class GeminiAssistant
         }
 
         if (preg_match('/\b(paiement|payer|paiements|carte|dodo|mopay|mobile money|momo|rwf|virement)\b/u', $text)) {
-            return 'Vous pouvez payer par **carte bancaire via Dodo Payments** ou par **Mobile Money via MoPay** depuis le Rwanda (paiement en RWF, confirmation sur votre téléphone). '
+            return 'Vous pouvez payer par **carte bancaire via Stripe** ou par **Mobile Money via MoPay** depuis le Rwanda (paiement en RWF, confirmation sur votre téléphone). '
                 .'Le paiement par carte sécurise la transaction, puis l’accès s’ouvre après confirmation. Choisissez votre forfait sur la [page des forfaits]('.route('member.plans').'). '.$contact;
         }
 
@@ -252,7 +252,7 @@ TXT
 
         $lines[] = '';
         $lines[] = '### Paiement, compte et accès';
-        $lines[] = '- Paiement par carte bancaire via Dodo Payments : paiement sécurisé sur la page du forfait, puis redirection vers le paiement.';
+        $lines[] = '- Paiement par carte bancaire via Stripe : paiement sécurisé sur la page du forfait, puis redirection vers le paiement.';
         $lines[] = '- Paiement Mobile Money via MoPay pour le Rwanda : montant en RWF validé par le client, confirmation sur son téléphone, accès ouvert après confirmation.';
         $lines[] = '- Les forfaits et l’historique sont accessibles depuis '.route('member.plans').' et '.route('member.billing').' après connexion.';
         $lines[] = '- Une seule connexion/appareil est autorisée par compte. En cas de conflit, se déconnecter puis se reconnecter.';

@@ -12,6 +12,7 @@ return [
         'operator' => env('MOPAY_DEFAULT_MNO', 'mtn'),
     ],
     'dodo' => [
+        'enabled' => env('DODO_PAYMENTS_ENABLED', false),
         'api_key' => env('DODO_PAYMENTS_API_KEY'),
         'webhook_key' => env('DODO_PAYMENTS_WEBHOOK_KEY'),
         'base_url' => env('DODO_PAYMENTS_BASE_URL'),
