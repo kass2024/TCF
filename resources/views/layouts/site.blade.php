@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr">
+<html lang="fr-CA">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,10 +11,19 @@
         $metaImage = $seo['image'];
         $metaUrl = $seo['canonical'];
         $fullTitle = $seo['title'];
+        $metaRobots = trim($__env->yieldContent('robots')) ?: $seo['robots'];
+        $imageExtension = strtolower(pathinfo((string) parse_url($metaImage, PHP_URL_PATH), PATHINFO_EXTENSION));
+        $imageType = match ($imageExtension) {
+            'webp' => 'image/webp',
+            'jpg', 'jpeg' => 'image/jpeg',
+            'gif' => 'image/gif',
+            'svg' => 'image/svg+xml',
+            default => 'image/png',
+        };
     @endphp
     <title>{{ $fullTitle }}</title>
     <meta name="description" content="{{ $metaDescription }}">
-    <meta name="robots" content="{{ $seo['robots'] }}">
+    <meta name="robots" content="{{ $metaRobots }}">
     <meta name="author" content="Réussir TCF-TEF Canada">
     <link rel="canonical" href="{{ $metaUrl }}">
     <link rel="alternate" hreflang="fr-CA" href="{{ $metaUrl }}">
@@ -38,7 +47,7 @@
     <meta property="og:url" content="{{ $metaUrl }}">
     <meta property="og:image" content="{{ $metaImage }}">
     <meta property="og:image:secure_url" content="{{ $metaImage }}">
-    <meta property="og:image:type" content="{{ str_ends_with(strtolower($metaImage), '.webp') ? 'image/webp' : 'image/png' }}">
+    <meta property="og:image:type" content="{{ $imageType }}">
     <meta property="og:image:width" content="{{ $seo['image_width'] }}">
     <meta property="og:image:height" content="{{ $seo['image_height'] }}">
     <meta property="og:image:alt" content="{{ $seo['image_alt'] }}">

@@ -4,7 +4,7 @@ return [
     'site_name' => 'Réussir TCF-TEF Canada',
     'default_title' => 'Réussir son TCF & TEF Canada',
     'home_title' => 'Réussir son TCF & TEF Canada — tests, sujets et formations',
-    'default_description' => 'Préparez le TCF Canada et le TEF Canada avec plus de 4 000 questions, des tests de compréhension orale et écrite, des sujets récents d’expression et des formations avec un professeur.',
+    'default_description' => 'Préparez le TCF Canada et le TEF Canada : plus de 4 000 questions, tests de compréhension orale et écrite, sujets récents et formations avec un professeur.',
     'default_image' => 'media/og-reussir-tcf-tef-canada.png',
     'image_alt' => 'Réussir TCF-TEF Canada — préparation au TCF Canada et au TEF Canada',
     'locale' => 'fr_CA',

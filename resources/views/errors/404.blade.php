@@ -1,5 +1,7 @@
 @extends('layouts.site', ['title' => 'Page introuvable'])
 
+@section('robots', 'noindex, nofollow')
+
 @section('content')
     <section class="section centered">
         <div class="container">

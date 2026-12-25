@@ -38,7 +38,7 @@ class SecurityHeaders
             $response->headers->set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
         }
 
-        if (Seo::isPrivateRoute($request->route()?->getName())) {
+        if (Seo::isPrivateRoute($request->route()?->getName()) || $response->getStatusCode() === 404) {
             $response->headers->set('X-Robots-Tag', 'noindex, nofollow');
         }
 

@@ -8,7 +8,7 @@
         <article class="container article-body">
             <time class="updated" datetime="{{ $date }}">{{ \Illuminate\Support\Carbon::parse($date)->locale('fr')->isoFormat('D MMMM YYYY') }}</time>
             @if (is_file(public_path($image)))
-                <img class="editorial-image article-image section-action" src="{{ asset($image) }}" alt="" width="1024" height="538">
+                <img class="editorial-image article-image section-action" src="{{ asset($image) }}" alt="Illustration de l’article : {{ $title }}" width="1024" height="538">
             @endif
             <p class="lead">{{ $post['lead'] ?? $summary }}</p>
             @if ($post)

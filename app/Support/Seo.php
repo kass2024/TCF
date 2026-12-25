@@ -4,7 +4,6 @@ namespace App\Support;
 
 use App\Models\Plan;
 use Illuminate\Http\Request;
-use Illuminate\Support\Str;
 
 final class Seo
 {
@@ -276,9 +275,26 @@ final class Seo
             default => (string) config('seo.default_description'),
         };
 
+        return self::limitDescription((string) $description);
+    }
+
+    private static function limitDescription(string $description, int $limit = 160): string
+    {
         $description = trim(preg_replace('/\s+/u', ' ', $description) ?? $description);
 
-        return Str::limit($description, 160, '…');
+        if (mb_strlen($description) <= $limit) {
+            return $description;
+        }
+
+        $cut = mb_substr($description, 0, $limit - 1);
+        $lastSpace = mb_strrpos($cut, ' ');
+        if ($lastSpace !== false) {
+            $cut = mb_substr($cut, 0, $lastSpace);
+        }
+
+        $cut = rtrim($cut, " \t\n\r\0\x0B.,;:!?-–—");
+
+        return $cut.'…';
     }
 
     private static function planDescription(mixed $route): string
