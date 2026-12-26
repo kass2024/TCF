@@ -2,7 +2,7 @@
 
 @section('content')
     @php
-        $sections = ['CO', 'CE', 'EE', 'EO'];
+        $sections = ['CO' => 'headphones', 'CE' => 'book-open', 'EE' => 'pen-line', 'EO' => 'mic'];
         $targetNclc = (int) ($profile['target_nclc'] ?? config('tcf_results.target_nclc', 7));
         $resumePercent = $resumeQuestions > 0 ? min(100, (int) round($resumeAnswered / $resumeQuestions * 100)) : 0;
         $currentPlan = $enrollment?->plan;
@@ -12,23 +12,46 @@
         $lessonUsed = max(0, $lessonTotal - $lessonRemaining);
     @endphp
 
-    <header class="member-heading dashboard-heading">
-        <div>
-            <h1>Bonjour {{ $user->name }}</h1>
-            <p>
-                @if ($currentPlan)
-                    Votre accès {{ $currentPlan->name }} est ouvert{{ $enrollment->expires_at ? ' jusqu’au '.$enrollment->expires_at->translatedFormat('j F Y') : '' }}.
-                @else
-                    Choisissez un forfait pour accéder à votre préparation.
-                @endif
-            </p>
-        </div>
-    </header>
+    <div class="portal-dashboard-hero">
+        <header class="portal-welcome">
+            <div class="portal-welcome-content">
+                <p class="portal-welcome-label"><span class="icon icon-graduation-cap" aria-hidden="true"></span>Préparation au TCF Canada</p>
+                <h1>Bonjour {{ $user->name }}</h1>
+                <p>{{ $enrollment ? 'Retrouvez vos entraînements, vos cours et vos résultats.' : 'Choisissez un forfait pour commencer votre préparation.' }}</p>
+            </div>
+        </header>
 
-    <div class="dashboard-priority">
-        @if ($inProgress && $inProgress->test && $enrollment)
-            <article class="member-card dashboard-resume">
-                <p class="dashboard-eyebrow">Test en cours</p>
+        <section class="portal-current-plan" aria-labelledby="portal-current-plan-heading">
+            <div class="portal-plan-top">
+                <span class="portal-tile-icon icon icon-layers" aria-hidden="true"></span>
+                @if ($currentPlan)
+                    <span class="portal-plan-status"><span class="icon icon-circle-check" aria-hidden="true"></span>Accès actif</span>
+                @endif
+            </div>
+            <div>
+                <p class="portal-card-label">Forfait actuel</p>
+                <h2 id="portal-current-plan-heading">{{ $currentPlan?->name ?? 'Aucun forfait actif' }}</h2>
+                @if ($currentPlan)
+                    <p class="portal-plan-expiry">
+                        <span class="icon icon-calendar-days" aria-hidden="true"></span>
+                        {{ $enrollment->expires_at ? 'Valable jusqu’au '.$enrollment->expires_at->translatedFormat('j F Y') : 'Accès sans échéance' }}
+                    </p>
+                @endif
+            </div>
+            <a class="portal-inline-link" href="{{ route('member.plans') }}">
+                {{ $currentPlan ? 'Gérer mon forfait' : 'Choisir un mode de paiement' }}
+                <span class="icon icon-arrow-right" aria-hidden="true"></span>
+            </a>
+        </section>
+    </div>
+
+    <div class="portal-dashboard-work">
+        <article class="member-card portal-task-card">
+            <div class="portal-task-heading">
+                <span class="portal-tile-icon icon icon-book-open" aria-hidden="true"></span>
+                <p class="portal-card-label">{{ $inProgress && $inProgress->test && $enrollment ? 'Test en cours' : 'Entraînement' }}</p>
+            </div>
+            @if ($inProgress && $inProgress->test && $enrollment)
                 <h2>{{ $inProgress->test->title }}</h2>
                 <p>
                     Question {{ min($resumeAnswered + 1, max($resumeQuestions, 1)) }} sur {{ $resumeQuestions }}.
@@ -36,73 +59,59 @@
                         Il vous reste {{ $resumeRemaining }} {{ $resumeRemaining > 1 ? 'minutes' : 'minute' }}.
                     @endif
                 </p>
-                <div class="dashboard-progress" role="progressbar" aria-label="Progression du test" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ $resumePercent }}">
-                    <span style="width: {{ $resumePercent }}%"></span>
+                <div class="portal-test-progress">
+                    <progress value="{{ $resumePercent }}" max="100" aria-label="Progression du test"></progress>
+                    <span aria-hidden="true">{{ $resumePercent }} %</span>
                 </div>
-                <a class="button button-white" href="{{ route('tests.show', $inProgress->test->slug) }}">Reprendre le test</a>
-            </article>
-        @else
-            <article class="member-card dashboard-resume">
-                <p class="dashboard-eyebrow">Pour commencer</p>
-                <h2>{{ $stats['attempts'] ? 'Continuez votre entraînement' : 'Passez un premier test de compréhension' }}</h2>
-                <p>
-                    @if ($enrollment)
-                        Choisissez une série de compréhension orale ou écrite et lancez-vous dans les conditions de l’examen.
-                    @else
-                        Activez un forfait pour débloquer toutes les séries d’entraînement et suivre vos niveaux.
-                    @endif
-                </p>
-                @if ($enrollment)
-                    <a class="button button-white" href="{{ route('member.tests') }}">Commencer</a>
-                @else
-                    <a class="button button-white" href="{{ route('member.plans') }}">Choisir un forfait</a>
-                @endif
-            </article>
-        @endif
+                <a class="button portal-task-action" href="{{ route('tests.show', $inProgress->test->slug) }}">Reprendre le test<span class="icon icon-arrow-right" aria-hidden="true"></span></a>
+            @else
+                <h2>{{ $stats['attempts'] ? 'Poursuivez votre entraînement' : 'Passez un premier test' }}</h2>
+                <p>{{ $enrollment ? 'Choisissez une série de compréhension orale ou écrite.' : 'Explorez les séries et choisissez le forfait qui vous donne accès aux tests.' }}</p>
+                <a class="button portal-task-action" href="{{ route('member.tests') }}">
+                    {{ $enrollment ? 'Commencer' : 'Voir les tests' }}<span class="icon icon-arrow-right" aria-hidden="true"></span>
+                </a>
+            @endif
+        </article>
 
-        <article class="member-card dashboard-session">
+        <article class="member-card portal-task-card">
+            <div class="portal-task-heading">
+                <span class="portal-tile-icon icon icon-calendar-days" aria-hidden="true"></span>
+                <p class="portal-card-label">{{ $nextLesson ? 'Prochain cours' : 'Vos cours' }}</p>
+            </div>
             @if ($hasFormation)
-                <p class="dashboard-eyebrow">{{ $nextLesson ? 'Prochain cours' : 'Vos cours' }}</p>
                 @if ($nextLesson)
                     <h2>{{ $nextLesson->scheduled_at->translatedFormat('l j F, H\hi') }}</h2>
                     <p>{{ filled($nextLesson->notes) ? $nextLesson->notes : 'Expression orale ou écrite, sur Google Meet avec votre professeur.' }}</p>
                 @else
-                    <h2>{{ $lessonRemaining }} {{ $lessonRemaining === 1 ? 'cours à planifier' : 'cours à planifier' }}</h2>
-                    <p>Elles ont lieu sur Google Meet avec votre professeur. Choisissez le créneau qui vous convient.</p>
+                    <h2>{{ $lessonRemaining > 0 ? $lessonRemaining.' cours à planifier' : 'Aucun cours à planifier' }}</h2>
+                    <p>Vos cours ont lieu sur Google Meet avec votre professeur.</p>
                 @endif
-                <p class="dashboard-session-plan">Mes cours de formation — {{ $formationEnrollment->plan?->name }}</p>
-                <div class="dashboard-segments" aria-label="{{ $lessonUsed }} cours utilisés sur {{ $lessonTotal }}">
+                <p class="portal-lesson-plan">Mes cours de formation — {{ $formationEnrollment->plan?->name }}</p>
+                <div class="dashboard-segments" role="img" aria-label="{{ $lessonUsed }} cours utilisés sur {{ $lessonTotal }}">
                     @for ($index = 0; $index < max($lessonTotal, 1); $index++)
                         <span @class(['is-used' => $index < $lessonUsed])></span>
                     @endfor
                 </div>
-                <p class="dashboard-session-stats">Cours achetés {{ $lessonTotal }} · Cours restants {{ $lessonRemaining }}</p>
-                <a class="button button-outline" href="{{ route('member.lessons') }}">Voir mes cours</a>
+                <p>Cours achetés {{ $lessonTotal }} · Cours restants {{ $lessonRemaining }}</p>
             @else
-                <p class="dashboard-eyebrow">Votre forfait</p>
-                <h2>{{ $currentPlan?->name ?? 'Aucun forfait actif' }}</h2>
-                @if ($enrollment)
-                    <p>{{ $enrollment->plan->formatted_price }} {{ strtoupper($enrollment->plan->currency) }} · {{ $enrollment->plan->accessDurationLabel() }} · {{ $enrollment->expires_at ? 'jusqu’au '.$enrollment->expires_at->translatedFormat('j F Y') : 'accès sans échéance' }}</p>
-                    <a class="button button-outline" href="{{ route('member.plans') }}">Gérer mon forfait</a>
-                @else
-                    <p>Débloquez les tests, les sujets récents et le simulateur avec le forfait adapté à votre objectif.</p>
-                    <a class="button button-outline" href="{{ route('member.plans') }}">Choisir un mode de paiement</a>
-                @endif
+                <h2>Mes cours de formation</h2>
+                <p>Consultez vos séances et les modalités de réservation.</p>
             @endif
+            <a class="button button-outline portal-task-action" href="{{ route('member.lessons') }}">Voir mes cours<span class="icon icon-arrow-right" aria-hidden="true"></span></a>
         </article>
     </div>
 
     <section class="dashboard-levels" aria-labelledby="dashboard-levels-title">
         <div class="dashboard-section-head">
-            <h2 id="dashboard-levels-title">{{ $stats['attempts'] ? 'Vos niveaux' : 'Votre objectif' }}</h2>
+            <h2 id="dashboard-levels-title">Vos niveaux</h2>
             <div class="dashboard-objective">
                 <span class="dashboard-objective-line" aria-hidden="true"></span>
-                <span>Objectif : NCLC {{ $targetNclc }} au TCF Canada</span>
-                <a class="text-link" href="{{ route('member.profile') }}">Modifier</a>
+                <span>Objectif NCLC {{ $targetNclc }}</span>
+                <a class="text-link" href="{{ route('member.profile') }}">Voir mon profil</a>
             </div>
         </div>
         <div class="dashboard-level-grid">
-            @foreach ($sections as $section)
+            @foreach ($sections as $section => $icon)
                 @php
                     $row = $profile['rows'][$section] ?? null;
                     $meta = config('tcf_results.sections.'.$section, []);
@@ -115,7 +124,10 @@
                     $remainingLevels = $row ? max(0, $targetNclc - $currentLevel) : null;
                 @endphp
                 <a @class(['member-card', 'dashboard-level-card', 'is-reached' => $reached]) href="{{ $row ? route('member.result', $row['attempt_id']) : route('member.tests', ['skill' => $skill]) }}" aria-label="{{ $label }} : {{ $row ? 'NCLC '.$row['nclc'] : 'aucun résultat' }} · {{ $row ? ($reached ? 'objectif atteint' : 'encore '.$remainingLevels.' niveau'.($remainingLevels > 1 ? 'x' : '')) : 'commencer' }}">
-                    <p class="dashboard-level-label">{{ $label }}</p>
+                    <div class="portal-level-heading">
+                        <span class="portal-tile-icon icon icon-{{ $icon }}" aria-hidden="true"></span>
+                        <p class="dashboard-level-label">{{ $label }}</p>
+                    </div>
                     <p class="dashboard-level-nclc">{{ $row ? 'NCLC '.$row['nclc'] : '—' }}</p>
                     <div class="dashboard-level-bars" aria-hidden="true">
                         @foreach (range(4, 10) as $level)
