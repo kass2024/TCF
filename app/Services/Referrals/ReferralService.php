@@ -49,7 +49,7 @@ class ReferralService
 
     public function linkFor(User $user): string
     {
-        return route('home', ['ref' => $this->codeFor($user)]);
+        return route('registration', ['ref' => $this->codeFor($user)]);
     }
 
     public function normalize(string $code): string

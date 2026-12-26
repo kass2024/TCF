@@ -40,6 +40,25 @@ class ReferralTest extends TestCase
         ]);
     }
 
+    public function test_the_referral_link_opens_registration_with_the_code_prefilled(): void
+    {
+        $referrer = User::factory()->create();
+        $link = app(ReferralService::class)->linkFor($referrer);
+
+        $this->assertSame(route('registration', ['ref' => $referrer->referral_code]), $link);
+
+        $response = $this->get($link);
+
+        $response->assertOk()
+            ->assertCookie('referral_code', $referrer->referral_code)
+            ->assertSee('Créer un compte')
+            ->assertSee('value="'.$referrer->referral_code.'"', false);
+        $this->assertDatabaseHas('referral_clicks', [
+            'referrer_id' => $referrer->id,
+            'code' => $referrer->referral_code,
+        ]);
+    }
+
     public function test_a_click_from_the_referrer_is_ignored(): void
     {
         $referrer = User::factory()->create();
@@ -264,6 +283,7 @@ class ReferralTest extends TestCase
         $this->get(route('member.referrals'))
             ->assertOk()
             ->assertSee($referrer->referral_code)
+            ->assertSee(route('registration', ['ref' => $referrer->referral_code]), false)
             ->assertSee('Parrainage');
     }
 

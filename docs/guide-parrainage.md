@@ -22,8 +22,10 @@ Chaque compte dispose d’un code et d’un lien de parrainage uniques. Quand un
 Votre lien ressemble à :
 
 ```
-https://votre-site/?ref=ABCD2345
+https://reussir-tcf-tef-canada.ca/inscription?ref=ABCD2345
 ```
+
+Il ouvre directement la page d’inscription avec votre code déjà renseigné.
 
 ### Comment ça marche
 
