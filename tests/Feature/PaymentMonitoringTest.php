@@ -65,6 +65,14 @@ class PaymentMonitoringTest extends TestCase
             'payment_amount_minor' => 30000,
             'paid_at' => null,
         ]);
+        $this->enroll(User::factory()->create(['name' => 'Client RWF Paid']), $plan, [
+            'payment_provider' => 'mopay',
+            'payment_status' => 'paid',
+            'payment_mode' => 'live',
+            'payment_currency' => 'rwf',
+            'payment_amount_minor' => 30000,
+            'paid_at' => now(),
+        ]);
 
         $this->actingAs($admin)->get(route('admin.payments'))
             ->assertOk()
@@ -74,6 +82,8 @@ class PaymentMonitoringTest extends TestCase
             ->assertSee('Ventes par forfait')
             ->assertSee('Formation Premium')
             ->assertSee('479,99 CAD')
+            ->assertSee('30 000 RWF')
+            ->assertSee('2 devises')
             ->assertSee('Meilleurs clients')
             ->assertSee('Dernières transactions')
             ->assertSee(route('admin.promos.index'), false);

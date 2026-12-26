@@ -948,3 +948,11 @@
     .adm-pay-controls .adm-segment a { flex: 1; text-align: center; }
     .adm-pay-chart-stats { gap: .7rem; }
 }
+
+.adm-pay-kpi-currencies { display: grid; gap: .5rem; margin-top: .15rem; }
+.adm-pay-kpi-currency { display: grid; gap: .1rem; padding: .55rem .65rem; border: 1px solid var(--adm-line); border-radius: 10px; background: var(--adm-bg); }
+.adm-pay-kpi-currency.is-active { border-color: rgb(5 150 105 / 35%); background: var(--adm-mint-50); }
+.adm-pay-kpi-currency strong { font-family: var(--font-display); font-size: 1.25rem; font-weight: 800; line-height: 1.15; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.admin-body.figma-admin .adm-pay-kpi-currency strong { font-weight: 700; }
+.adm-pay-kpi-currency span { color: var(--adm-muted); font-size: .74rem; font-weight: 600; }
+.adm-pay-kpi-currency small { color: var(--adm-muted); font-size: .7rem; }

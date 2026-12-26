@@ -51,8 +51,21 @@
                 @endif
             </div>
             <span class="adm-kpi-label">Revenu net</span>
-            <strong>{{ $money($metrics['net']) }}</strong>
-            <span class="adm-kpi-foot">Brut {{ $money($metrics['gross']) }} · Remb. {{ $money($metrics['refunded']) }}</span>
+            @if ($currencyTotals->count() > 1)
+                <div class="adm-pay-kpi-currencies">
+                    @foreach ($currencyTotals as $total)
+                        <div class="adm-pay-kpi-currency {{ $total['code'] === $currency ? 'is-active' : '' }}">
+                            <strong>{{ $money($total['net'], $total['code']) }}</strong>
+                            <span>{{ strtoupper($total['code']) }} · {{ $total['successful'] }} paiement{{ $total['successful'] > 1 ? 's' : '' }}</span>
+                            <small>Brut {{ $money($total['gross'], $total['code']) }} · Remb. {{ $money($total['refunded'], $total['code']) }}</small>
+                        </div>
+                    @endforeach
+                </div>
+                <span class="adm-kpi-foot">Total période · {{ $currencyTotals->count() }} devises</span>
+            @else
+                <strong>{{ $money($metrics['net']) }}</strong>
+                <span class="adm-kpi-foot">Brut {{ $money($metrics['gross']) }} · Remb. {{ $money($metrics['refunded']) }}</span>
+            @endif
         </div>
         <div class="adm-kpi">
             <div class="adm-kpi-top">

@@ -96,6 +96,31 @@ class PaymentController
             ];
         })->values();
 
+        $currencyTotals = (clone $base)
+            ->whereRaw('COALESCE(paid_at, created_at) BETWEEN ? AND ?', [$start->toDateTimeString(), $end->toDateTimeString()])
+            ->selectRaw('LOWER(COALESCE(payment_currency, currency)) as currency_code')
+            ->selectRaw('COUNT(*) as total_count')
+            ->selectRaw('SUM(CASE WHEN payment_status IN '.self::SUCCESS_SQL.' THEN 1 ELSE 0 END) as successful')
+            ->selectRaw('SUM(CASE WHEN paid_at IS NOT NULL AND payment_status IN '.self::SUCCESS_SQL.' THEN COALESCE(payment_amount_minor, amount_cents) ELSE 0 END) as gross')
+            ->selectRaw('SUM(CASE WHEN paid_at IS NOT NULL AND payment_status IN '.self::SUCCESS_SQL.' THEN COALESCE(refunded_amount_minor, 0) ELSE 0 END) as refunded')
+            ->groupByRaw('LOWER(COALESCE(payment_currency, currency))')
+            ->get()
+            ->map(function ($row): array {
+                $gross = (int) $row->gross;
+                $refunded = (int) $row->refunded;
+
+                return [
+                    'code' => strtolower((string) $row->currency_code),
+                    'total' => (int) $row->total_count,
+                    'successful' => (int) $row->successful,
+                    'gross' => $gross,
+                    'refunded' => $refunded,
+                    'net' => $gross - $refunded,
+                ];
+            })
+            ->sortBy('code')
+            ->values();
+
         $daily = $this->dailyRevenue($start, $end, $currency);
         $chart = $this->buildTrendChart($daily, $currency);
 
@@ -298,6 +323,7 @@ class PaymentController
             'currencies' => $currencyCodes,
             'currency' => $currency,
             'metrics' => $metrics,
+            'currencyTotals' => $currencyTotals,
             'previous' => $previous,
             'netChange' => $netChange,
             'netIsNew' => $netIsNew,
