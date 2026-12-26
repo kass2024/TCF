@@ -44,7 +44,7 @@ class ReferralSetting extends Model
             'commission_percent' => 20,
             'first_purchase_only' => true,
             'tree_enabled' => true,
-            'tree_depth' => 5,
+            'tree_depth' => 0,
             'tree_percent' => 5,
             'hold_days' => 14,
             'cookie_days' => 30,

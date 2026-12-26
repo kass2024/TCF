@@ -41,6 +41,9 @@
                                             @if ($customer->disabled_at)
                                                 <span class="adm-pill pill-danger">Compte désactivé</span>
                                             @endif
+                                            @if (! $customer->has_referrer)
+                                                <span class="adm-pill pill-neutral">Client plateforme</span>
+                                            @endif
                                         </span>
                                     </div>
                                 </td>

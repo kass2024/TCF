@@ -93,10 +93,10 @@
             <div class="adm-field">
                 <label for="referral-tree-depth">Niveaux du réseau</label>
                 <div class="adm-input-affix">
-                    <input id="referral-tree-depth" name="tree_depth" type="number" min="1" max="20" step="1" value="{{ old('tree_depth', $settings->tree_depth ?? 5) }}" required>
+                    <input id="referral-tree-depth" name="tree_depth" type="number" min="0" max="100" step="1" value="{{ old('tree_depth', $settings->tree_depth ?? 0) }}" required>
                     <span aria-hidden="true">niveaux</span>
                 </div>
-                <p class="adm-help">1 = parrain direct seulement. 3 = parrain direct + 2 niveaux supérieurs.</p>
+                <p class="adm-help">0 = tous les niveaux du réseau (illimité). 1 = parrain direct seulement. 3 = parrain direct + 2 niveaux supérieurs.</p>
             </div>
             <div class="adm-field">
                 <label for="referral-tree-percent">Taux des niveaux supérieurs (%)</label>

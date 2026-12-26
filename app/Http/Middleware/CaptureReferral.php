@@ -27,19 +27,19 @@ class CaptureReferral
             return $next($request);
         }
 
-        $user = $request->user();
-        if ($user !== null && $user->id === $referrer->id) {
-            return $next($request);
-        }
-
         $visitorUuid = $request->attributes->get('visitor_uuid');
         $visitorUuid = is_string($visitorUuid) && $visitorUuid !== '' ? $visitorUuid : null;
 
-        $this->referrals->recordClick($request, $referrer, $user, $visitorUuid);
-
+        $user = $request->user();
         if ($user !== null) {
-            $this->referrals->attributeExistingUser($request, $user, $referrer->referral_code, $visitorUuid);
+            if ($user->id !== $referrer->id) {
+                $this->referrals->recordClick($request, $referrer, $user, $visitorUuid);
+            }
+
+            return $next($request);
         }
+
+        $this->referrals->recordClick($request, $referrer, null, $visitorUuid);
 
         $request->session()->put('referral_code', $referrer->referral_code);
 

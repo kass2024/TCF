@@ -86,7 +86,7 @@
                 <p>
                     {{ $percentLabel }} % de son premier paiement confirmé.
                     @if ($settings->tree_enabled ?? true)
-                        Vous touchez aussi {{ $uplineLabel }} % sur chaque achat des membres de votre réseau, jusqu’à {{ $settings->tree_depth ?? 5 }} niveaux.
+                        Vous touchez aussi {{ $uplineLabel }} % sur chaque achat des membres de votre réseau{{ ($settings->tree_depth ?? 0) > 0 ? ' jusqu’à '.$settings->tree_depth.' niveaux' : ', à tous les niveaux' }}.
                     @endif
                     La commission est validée après {{ $settings->hold_days }} {{ $settings->hold_days > 1 ? 'jours' : 'jour' }} de rétention, puis payée par notre équipe.
                 </p>

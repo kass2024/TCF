@@ -26,6 +26,7 @@ class CustomerController
                 'attempts as completed_tests_count' => fn (Builder $attempts) => $attempts
                     ->where('status', Attempt::STATUS_SUBMITTED),
             ])
+            ->withExists('referralReceived as has_referrer')
             ->when($search !== '', fn (Builder $users) => $users->where(fn (Builder $matches) => $matches
                 ->where('name', 'like', '%'.$search.'%')
                 ->orWhere('email', 'like', '%'.$search.'%')

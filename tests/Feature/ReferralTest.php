@@ -117,7 +117,7 @@ class ReferralTest extends TestCase
         $this->assertSame(0, Referral::count());
     }
 
-    public function test_an_existing_member_can_be_attributed_before_their_first_purchase(): void
+    public function test_an_existing_member_who_registered_without_a_code_remains_a_platform_customer(): void
     {
         $referrer = User::factory()->create();
         $member = User::factory()->create();
@@ -125,10 +125,29 @@ class ReferralTest extends TestCase
 
         $this->get(route('home', ['ref' => $referrer->referral_code]))->assertOk();
 
-        $this->assertDatabaseHas('referrals', [
-            'referrer_id' => $referrer->id,
-            'referred_user_id' => $member->id,
-        ]);
+        $this->assertDatabaseMissing('referrals', ['referred_user_id' => $member->id]);
+        $this->assertTrue($member->isPlatformCustomer());
+
+        $this->settleStripePayment($member, 10000, 'cs_platform_member');
+        $this->assertSame(0, ReferralCommission::count());
+    }
+
+    public function test_a_registration_without_a_referral_code_is_a_platform_customer_without_commission(): void
+    {
+        $this->post('/inscription', [
+            'name' => 'Amina Diallo',
+            'email' => 'amina.platform@example.com',
+            'password' => 'Password1234',
+            'password_confirmation' => 'Password1234',
+            'terms' => '1',
+        ])->assertRedirect(route('dashboard'));
+
+        $member = User::where('email', 'amina.platform@example.com')->firstOrFail();
+        $this->assertTrue($member->isPlatformCustomer());
+        $this->assertSame(0, Referral::count());
+
+        $this->settleStripePayment($member, 10000, 'cs_platform_guest');
+        $this->assertSame(0, ReferralCommission::count());
     }
 
     public function test_a_member_with_a_paid_enrollment_is_not_attributed(): void
@@ -360,6 +379,36 @@ class ReferralTest extends TestCase
         $this->assertDatabaseHas('referral_commissions', ['enrollment_id' => $enrollment->id, 'referrer_id' => $levelOne->id, 'level' => 1]);
         $this->assertDatabaseHas('referral_commissions', ['enrollment_id' => $enrollment->id, 'referrer_id' => $levelTwo->id, 'level' => 2]);
         $this->assertDatabaseMissing('referral_commissions', ['enrollment_id' => $enrollment->id, 'referrer_id' => $root->id]);
+    }
+
+    public function test_unlimited_tree_depth_pays_every_referrer_in_the_chain(): void
+    {
+        $root = User::factory()->create();
+        $chain = [$root];
+        $previous = $root;
+        $service = app(ReferralService::class);
+
+        for ($index = 2; $index <= 6; $index++) {
+            $member = User::factory()->create();
+            $service->claim($member, $previous->referral_code);
+            $chain[] = $member;
+            $previous = $member;
+        }
+
+        $buyer = User::factory()->create();
+        $service->claim($buyer, $previous->referral_code);
+
+        $enrollment = $this->settleStripePayment($buyer, 10000, 'cs_tree_unlimited');
+        $commissions = ReferralCommission::where('enrollment_id', $enrollment->id)->orderBy('level')->get();
+
+        $this->assertCount(6, $commissions);
+        $this->assertSame($previous->id, $commissions->firstWhere('level', 1)->referrer_id);
+        $this->assertSame(2000, $commissions->firstWhere('level', 1)->amount_minor);
+        $rootCommission = $commissions->firstWhere('level', 6);
+        $this->assertNotNull($rootCommission);
+        $this->assertSame($root->id, $rootCommission->referrer_id);
+        $this->assertSame(500, $rootCommission->amount_minor);
+        $this->assertSame(5.0, $rootCommission->commission_percent);
     }
 
     public function test_disabling_tree_mode_only_pays_the_direct_referrer(): void

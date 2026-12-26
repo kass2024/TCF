@@ -48,6 +48,11 @@ class User extends Authenticatable
         return $this->activePaidEnrollment() !== null;
     }
 
+    public function isPlatformCustomer(): bool
+    {
+        return ! $this->referralReceived()->exists();
+    }
+
     public function avatarUrl(): ?string
     {
         if (! is_string($this->avatar_path) || $this->avatar_path === '') {

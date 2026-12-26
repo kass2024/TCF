@@ -138,19 +138,6 @@ class ReferralService
         }, 3);
     }
 
-    public function attributeExistingUser(Request $request, User $user, string $code, ?string $visitorUuid = null): ?Referral
-    {
-        if ($user->isStaff() || $user->referralReceived()->exists()) {
-            return null;
-        }
-
-        if ($user->enrollments()->confirmedPayment()->exists()) {
-            return null;
-        }
-
-        return $this->claim($user, $code, $visitorUuid);
-    }
-
     public function rewardForEnrollment(Enrollment $enrollment): ?ReferralCommission
     {
         $settings = $this->settings();
@@ -194,7 +181,10 @@ class ReferralService
 
             $currency = strtolower((string) ($enrollment->payment_currency ?? $enrollment->currency));
             $availableAt = now()->addDays((int) $settings->hold_days);
-            $maxLevel = $settings->tree_enabled ? max(1, (int) $settings->tree_depth) : 1;
+            $configuredDepth = (int) $settings->tree_depth;
+            $maxLevel = $settings->tree_enabled
+                ? ($configuredDepth > 0 ? $configuredDepth : PHP_INT_MAX)
+                : 1;
             $currentReferrer = $referral->referrer;
             $visited = [$enrollment->user_id => true];
             $created = [];

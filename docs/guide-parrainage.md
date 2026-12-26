@@ -82,7 +82,7 @@ Dans **Administration → Parrainage**, retrouvez les indicateurs, les réglages
 - **Durée d’attribution du lien (jours)** : durée de vie du cookie de parrainage chez le visiteur.
 - **Premier achat uniquement** : si activé, seule la première commande du filleul génère une commission.
 - **Mode arbre** : rémunère aussi les parrains des niveaux supérieurs sur chaque achat du réseau.
-- **Niveaux du réseau** : nombre total de niveaux rémunérés (1 = parrain direct seulement).
+- **Niveaux du réseau** : nombre total de niveaux rémunérés (0 = tous les niveaux / illimité, 1 = parrain direct seulement).
 - **Taux des niveaux supérieurs (%)** : pourcentage appliqué au parrain de niveau 2, 3, etc. (5 % par défaut).
 
 ### Gérer les commissions
