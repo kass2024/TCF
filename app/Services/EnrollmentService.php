@@ -5,14 +5,17 @@ namespace App\Services;
 use App\Models\Enrollment;
 use App\Models\Plan;
 use App\Models\User;
+use App\Services\Invoices\InvoiceService;
 use App\Services\Referrals\ReferralService;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 
 class EnrollmentService
 {
     public function __construct(
         private readonly FormationLessonService $lessons,
         private readonly ReferralService $referrals,
+        private readonly InvoiceService $invoices,
     ) {
     }
 
@@ -298,6 +301,15 @@ class EnrollmentService
             : $payment;
 
         $this->referrals->rewardForEnrollment($payment);
+
+        try {
+            $this->invoices->email($payment);
+        } catch (\Throwable $exception) {
+            Log::warning('Payment invoice generation or email failed', [
+                'enrollment_id' => $payment->id,
+                'message' => $exception->getMessage(),
+            ]);
+        }
 
         return $payment;
     }

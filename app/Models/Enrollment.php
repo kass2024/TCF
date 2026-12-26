@@ -38,6 +38,7 @@ class Enrollment extends Model
             'payment_amount_minor' => 'integer',
             'refunded_amount_minor' => 'integer',
             'paid_at' => 'datetime',
+            'invoice_emailed_at' => 'datetime',
             'lessons_total' => 'integer',
             'lessons_remaining' => 'integer',
             'lesson_minutes' => 'integer',
@@ -53,6 +54,18 @@ class Enrollment extends Model
     public function paymentReference(): ?string
     {
         return $this->provider_reference ?? $this->stripe_payment_intent_id ?? $this->dodo_checkout_session_id ?? $this->stripe_checkout_session_id;
+    }
+
+    public function isInvoiceEligible(): bool
+    {
+        return in_array($this->payment_status, ['paid', 'partially_refunded', 'refunded'], true);
+    }
+
+    public function invoiceNumber(): string
+    {
+        $date = $this->paid_at ?? $this->starts_at ?? $this->created_at ?? now();
+
+        return sprintf('FAC-%s-%06d', $date->format('Y'), $this->id);
     }
 
     public function paymentProviderLabel(): string

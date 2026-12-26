@@ -50,6 +50,15 @@
                                     <button class="adm-btn adm-btn-sm adm-btn-outline" type="submit"><span class="icon icon-refresh-cw" aria-hidden="true"></span>Vérifier</button>
                                 </form>
                             @endif
+                            @if ($payment->isInvoiceEligible())
+                                <div class="adm-row-actions">
+                                    <a class="adm-btn adm-btn-sm adm-btn-outline" href="{{ route('admin.invoices.download', $payment) }}"><span class="icon icon-receipt-text" aria-hidden="true"></span>Facture PDF</a>
+                                    <form method="POST" action="{{ route('admin.invoices.email', $payment) }}">
+                                        @csrf
+                                        <button class="adm-btn adm-btn-sm adm-btn-ghost" type="submit" title="Envoyer la facture par e-mail"><span class="icon icon-send" aria-hidden="true"></span>Envoyer</button>
+                                    </form>
+                                </div>
+                            @endif
                         </td>
                     @endif
                 </tr>

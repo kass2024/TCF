@@ -18,6 +18,7 @@ class EnsureFreeTrialAccess
         'member.account',
         'member.account.*',
         'member.payments.*',
+        'member.invoices.*',
         'avatars.show',
         'forfait',
         'checkout',

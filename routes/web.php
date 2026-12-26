@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\EnrollmentController as AdminEnrollmentController;
 use App\Http\Controllers\Admin\PaymentController as AdminPaymentController;
 use App\Http\Controllers\Admin\AccountController as AdminAccountController;
+use App\Http\Controllers\Admin\InvoiceController as AdminInvoiceController;
 use App\Http\Controllers\Admin\PlanController as AdminPlanController;
 use App\Http\Controllers\Admin\ReferralController as AdminReferralController;
 use App\Http\Controllers\Admin\AssistantChatController as AdminAssistantChatController;
@@ -28,6 +29,7 @@ use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\DodoWebhookController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\InvoiceController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\ReferralController;
 use App\Http\Controllers\MopayCheckoutController;
@@ -109,6 +111,8 @@ Route::middleware(['auth', 'single.device'])->group(function () {
             ->middleware('throttle:10,1')->name('member.payments.refresh');
         Route::post('/facturation/{enrollment}/reprendre', [CheckoutController::class, 'resumePayment'])
             ->middleware('throttle:10,1')->name('member.payments.resume');
+        Route::get('/facturation/{enrollment}/facture', [InvoiceController::class, 'download'])
+            ->name('member.invoices.download');
     });
 
     Route::post('/paiement/{plan:slug}/checkout', [CheckoutController::class, 'store'])->middleware('throttle:12,1')->name('checkout');
@@ -213,6 +217,8 @@ Route::middleware(['auth', 'single.device', 'admin'])->prefix('admin')->name('ad
     Route::delete('/forfaits/{plan}', [AdminPlanController::class, 'destroy'])->name('plans.destroy');
     Route::patch('/paiements/mopay', [AdminPaymentController::class, 'updateMopayReceiver'])->name('payments.mopay.update');
     Route::post('/paiements/{enrollment}/verifier', [AdminPaymentController::class, 'refresh'])->middleware('throttle:20,1')->name('payments.refresh');
+    Route::get('/paiements/{enrollment}/facture', [AdminInvoiceController::class, 'download'])->name('invoices.download');
+    Route::post('/paiements/{enrollment}/facture/envoyer', [AdminInvoiceController::class, 'email'])->middleware('throttle:20,1')->name('invoices.email');
     Route::get('/tests', TestActivityController::class)->name('tests');
     Route::post('/resultats/{attempt}/corriger', AttemptGradeController::class)->name('results.grade');
     Route::get('/tests/creer', [QuestionBankController::class, 'create'])->name('tests.new');

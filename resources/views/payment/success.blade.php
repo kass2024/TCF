@@ -19,6 +19,9 @@
                     <p>Le paiement est confirmé. Votre forfait <strong>{{ $enrollment->plan->name }}</strong> est actif.</p>
                     <div class="button-row section-action">
                         <a class="button" href="{{ route('dashboard') }}">Accéder à mon espace</a>
+                        @if ($enrollment->isInvoiceEligible())
+                            <a class="button button-outline" href="{{ route('member.invoices.download', $enrollment) }}">Télécharger la facture PDF</a>
+                        @endif
                         <a class="button button-outline" href="{{ route('page', 'expression-ecrite') }}">Voir les sujets récents</a>
                     </div>
                     <div class="payment-status-links">
