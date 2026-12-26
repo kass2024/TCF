@@ -93,6 +93,8 @@ class TrackVisitor
             Visitor::where('uuid', $uuid)->whereNull('user_id')->update(['user_id' => $user->id]);
         }
 
+        $request->attributes->set('visitor_uuid', $uuid);
+
         $pageview = VisitorPageview::create([
             'visitor_id' => $visitor->id,
             'user_id' => $user?->id,

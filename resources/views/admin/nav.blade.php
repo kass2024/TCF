@@ -1,5 +1,6 @@
 @php
     $pendingPayments = \App\Models\Enrollment::whereNotNull('payment_provider')->where('payment_status', 'pending')->count();
+    $pendingCommissions = \App\Models\ReferralCommission::where('status', 'pending')->count();
     $draftSeries = \App\Models\Test::where('published', false)->count();
     $chatCount = \App\Models\AssistantConversation::count();
     $messageCount = \App\Models\ContactMessage::count();
@@ -14,6 +15,7 @@
             ['admin.chats.index', [], 'message-circle', 'Discussions IA', request()->routeIs('admin.chats.*'), $chatCount ?: null],
             ['admin.messages', [], 'mail', 'Messages', request()->routeIs('admin.messages'), $messageCount ?: null],
             ['admin.payments', [], 'receipt-text', 'Paiements', request()->routeIs('admin.payments'), $pendingPayments ?: null],
+            ['admin.referrals', [], 'handshake', 'Parrainage', request()->routeIs('admin.referrals*'), $pendingCommissions ?: null],
             ['admin.plans.index', [], 'tag', 'Forfaits', request()->routeIs('admin.plans.*'), null],
             ['admin.formation-plans.index', [], 'graduation-cap', 'Forfaits Formation', request()->routeIs('admin.formation-plans.*'), null],
             ['admin.lessons.index', [], 'calendar-check', 'Cours de formation', request()->routeIs('admin.lessons.*'), null],

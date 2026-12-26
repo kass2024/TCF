@@ -33,6 +33,7 @@
                             <a href="{{ route('member.lessons') }}">Mes cours</a>
                             <a href="{{ route('member.plans') }}">Mon forfait</a>
                             <a href="{{ route('member.billing') }}">Facturation et paiements</a>
+                            <a href="{{ route('member.referrals') }}">Parrainage</a>
                             <a href="{{ route('home') }}">Voir le site</a>
                             <form method="POST" action="{{ route('logout') }}">
                                 @csrf

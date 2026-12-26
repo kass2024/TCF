@@ -3,6 +3,7 @@
         ['dashboard', 'layout-dashboard', 'Tableau de bord', 'Accueil'],
         ['member.tests', 'book-open', 'Tests', 'Tests'],
         ['member.results', 'clipboard-list', 'Résultats', 'Résultats'],
+        ['member.referrals', 'handshake', 'Parrainage', 'Parrainage'],
         ['page', 'message-circle', 'Sujets récents', 'Sujets'],
     ] as [$destination, $icon, $label, $shortLabel])
         @php($active = request()->routeIs($destination) || ($destination === 'member.results' && request()->routeIs('member.result', 'member.certificate')))

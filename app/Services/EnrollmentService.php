@@ -5,12 +5,15 @@ namespace App\Services;
 use App\Models\Enrollment;
 use App\Models\Plan;
 use App\Models\User;
+use App\Services\Referrals\ReferralService;
 use Illuminate\Support\Facades\DB;
 
 class EnrollmentService
 {
-    public function __construct(private readonly FormationLessonService $lessons)
-    {
+    public function __construct(
+        private readonly FormationLessonService $lessons,
+        private readonly ReferralService $referrals,
+    ) {
     }
 
     public function reserveCheckout(User $user, Plan $plan, string $provider, array $payment): ?Enrollment
@@ -217,6 +220,8 @@ class EnrollmentService
                 'refunded_amount_minor' => $refunded,
                 'status' => $full ? Enrollment::STATUS_REFUNDED : $payment->status,
             ])->save();
+
+            $this->referrals->reverseForEnrollment($payment);
         }, 3);
     }
 
@@ -288,9 +293,13 @@ class EnrollmentService
             ...$details,
         ])->save();
 
-        return $payment->status === Enrollment::STATUS_PENDING || ($payment->status === Enrollment::STATUS_CANCELLED && $payment->starts_at === null)
+        $payment = $payment->status === Enrollment::STATUS_PENDING || ($payment->status === Enrollment::STATUS_CANCELLED && $payment->starts_at === null)
             ? $this->activate($payment)
             : $payment;
+
+        $this->referrals->rewardForEnrollment($payment);
+
+        return $payment;
     }
 
     public function cancel(Enrollment $enrollment, string $reason = 'cancelled'): void
@@ -334,6 +343,8 @@ class EnrollmentService
                 'refunded_amount_minor' => $refunded,
                 'status' => $full ? Enrollment::STATUS_REFUNDED : $payment->status,
             ])->save();
+
+            $this->referrals->reverseForEnrollment($payment);
         }, 3);
     }
 

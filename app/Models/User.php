@@ -2,9 +2,11 @@
 
 namespace App\Models;
 
+use App\Services\Referrals\ReferralService;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
@@ -12,9 +14,18 @@ class User extends Authenticatable
 {
     use HasFactory, Notifiable;
 
-    protected $fillable = ['name', 'email', 'phone', 'password', 'role'];
+    protected $fillable = ['name', 'email', 'phone', 'password', 'role', 'referral_code'];
 
     protected $hidden = ['password', 'remember_token', 'active_session_id'];
+
+    protected static function booted(): void
+    {
+        static::creating(function (User $user): void {
+            if ($user->referral_code === null || $user->referral_code === '') {
+                $user->referral_code = app(ReferralService::class)->generateUniqueCode();
+            }
+        });
+    }
 
     protected function casts(): array
     {
@@ -48,6 +59,21 @@ class User extends Authenticatable
     public function attempts(): HasMany
     {
         return $this->hasMany(Attempt::class);
+    }
+
+    public function referralsMade(): HasMany
+    {
+        return $this->hasMany(Referral::class, 'referrer_id');
+    }
+
+    public function referralReceived(): HasOne
+    {
+        return $this->hasOne(Referral::class, 'referred_user_id');
+    }
+
+    public function referralCommissions(): HasMany
+    {
+        return $this->hasMany(ReferralCommission::class, 'referrer_id');
     }
 
     public function activeEnrollment(?Test $test = null): ?Enrollment

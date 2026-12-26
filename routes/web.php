@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\EnrollmentController as AdminEnrollmentController;
 use App\Http\Controllers\Admin\PaymentController as AdminPaymentController;
 use App\Http\Controllers\Admin\PlanController as AdminPlanController;
+use App\Http\Controllers\Admin\ReferralController as AdminReferralController;
 use App\Http\Controllers\Admin\AssistantChatController as AdminAssistantChatController;
 use App\Http\Controllers\Admin\AttemptGradeController;
 use App\Http\Controllers\Admin\FormationPlanController as AdminFormationPlanController;
@@ -24,6 +25,7 @@ use App\Http\Controllers\ContactController;
 use App\Http\Controllers\DodoWebhookController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\PaymentController;
+use App\Http\Controllers\ReferralController;
 use App\Http\Controllers\MopayCheckoutController;
 use App\Http\Controllers\SeoController;
 use App\Http\Controllers\StripeWebhookController;
@@ -89,6 +91,7 @@ Route::middleware(['auth', 'single.device'])->group(function () {
         Route::get('/forfaits', [DashboardController::class, 'plans'])->name('member.plans');
         Route::get('/cours', [DashboardController::class, 'lessons'])->name('member.lessons');
         Route::get('/facturation', [DashboardController::class, 'billing'])->name('member.billing');
+        Route::get('/parrainage', [ReferralController::class, 'index'])->name('member.referrals');
         Route::post('/facturation/{enrollment}/verifier', [DashboardController::class, 'refreshPayment'])
             ->middleware('throttle:10,1')->name('member.payments.refresh');
         Route::post('/facturation/{enrollment}/reprendre', [CheckoutController::class, 'resumePayment'])
@@ -175,6 +178,9 @@ Route::middleware(['auth', 'single.device', 'admin'])->prefix('admin')->name('ad
     Route::delete('/discussions/{conversation}', [AdminAssistantChatController::class, 'destroy'])->name('chats.destroy');
     Route::delete('/discussions/{conversation}/messages/{message}', [AdminAssistantChatController::class, 'destroyMessage'])->name('chats.messages.destroy');
     Route::get('/paiements', [AdminPaymentController::class, 'index'])->name('payments');
+    Route::get('/parrainage', [AdminReferralController::class, 'index'])->name('referrals');
+    Route::patch('/parrainage/reglages', [AdminReferralController::class, 'updateSettings'])->name('referrals.settings');
+    Route::patch('/parrainage/commissions/{commission}', [AdminReferralController::class, 'updateCommission'])->name('referrals.commissions.update');
     Route::get('/forfaits', [AdminPlanController::class, 'index'])->name('plans.index');
     Route::get('/forfaits/formation', [AdminFormationPlanController::class, 'index'])->name('formation-plans.index');
     Route::get('/forfaits/formation/creer', [AdminFormationPlanController::class, 'create'])->name('formation-plans.create');

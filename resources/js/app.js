@@ -92,6 +92,16 @@ for (const toggle of document.querySelectorAll('[data-password-toggle]')) {
     });
 }
 
+for (const copyButton of document.querySelectorAll('[data-copy]')) {
+    copyButton.addEventListener('click', async () => {
+        try {
+            await navigator.clipboard.writeText(copyButton.dataset.copy);
+            copyButton.classList.add('is-copied');
+            setTimeout(() => copyButton.classList.remove('is-copied'), 1400);
+        } catch { /* clipboard unavailable */ }
+    });
+}
+
 const pageviewMeta = document.querySelector('meta[name="visitor-pageview-id"]');
 const durationMeta = document.querySelector('meta[name="analytics-duration-url"]');
 const csrfMeta = document.querySelector('meta[name="csrf-token"]');

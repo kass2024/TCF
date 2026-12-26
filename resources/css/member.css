@@ -115,6 +115,22 @@
 .member-review h2 { font-size: 1.1rem; }
 .member-review p { margin-top: .3rem; }
 
+.referral-share { display: grid; gap: 1rem; margin-top: 1.25rem; }
+.referral-share-head { display: flex; flex-wrap: wrap; gap: .75rem; justify-content: space-between; align-items: flex-start; }
+.referral-share h2 { font-size: 1.15rem; }
+.referral-share p { margin-top: .25rem; color: var(--muted); font-size: .88rem; }
+.referral-code { display: inline-flex; align-items: center; gap: .35rem; padding: .35rem .75rem; border-radius: 999px; background: var(--sky); color: var(--forest-800); font-size: .8rem; font-weight: 650; }
+.referral-code strong { letter-spacing: .05em; }
+.referral-link-row { display: flex; flex-wrap: wrap; gap: .6rem; }
+.referral-link-input { flex: 1 1 260px; min-width: 0; padding: .7rem .9rem; border: 1px solid var(--border); border-radius: 10px; background: var(--tint); color: var(--ink); font-size: .88rem; }
+.referral-link-row .button { display: inline-flex; align-items: center; gap: .4rem; }
+.referral-metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.referral-steps { display: grid; gap: .9rem; }
+.referral-steps article { display: grid; gap: .35rem; }
+.referral-steps strong { color: var(--forest-900); }
+.referral-steps p { color: var(--muted); font-size: .86rem; }
+.badge-danger { background: var(--red-soft); color: var(--red-700); }
+
 @media (min-width: 620px) {
     .member-test-grid, .member-offer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -126,6 +142,12 @@
 }
 @media (min-width: 1280px) {
     .member-offer-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 900px) {
+    .referral-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+    .referral-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 520px) {
     .member-metrics { gap: .45rem; }

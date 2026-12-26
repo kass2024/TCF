@@ -39,6 +39,11 @@
                         <input id="phone" name="phone" type="tel" value="{{ old('phone') }}" placeholder="Ex. : +1 514 555 0123" autocomplete="tel">
                     </div>
 
+                    <div class="field">
+                        <label for="referral_code">Code de parrainage <span class="field-optional">(facultatif)</span></label>
+                        <input id="referral_code" name="referral_code" type="text" value="{{ old('referral_code', $referralCode ?? '') }}" placeholder="Ex. : ABCD2345" autocomplete="off" maxlength="20">
+                    </div>
+
                     <x-auth-password
                         name="password"
                         label="Mot de passe"
