@@ -4,6 +4,8 @@ namespace App\Http\Controllers\Admin;
 
 use App\Models\Enrollment;
 use App\Models\PaymentSetting;
+use App\Models\Plan;
+use App\Models\PromoCode;
 use App\Services\Payments\DodoClient;
 use App\Services\Payments\MopayClient;
 use App\Services\Payments\PaymentReconciler;
@@ -22,7 +24,7 @@ class PaymentController
         $search = $request->string('q')->trim()->limit(100, '')->toString();
         $payments = Enrollment::whereNotNull('payment_provider')
             ->with(['user', 'plan'])->withCount('attempts')->latest()
-            ->when(in_array($provider, ['dodo', 'stripe', 'mopay'], true), fn ($query) => $query->where('payment_provider', $provider))
+            ->when(in_array($provider, ['dodo', 'stripe', 'mopay', 'promo'], true), fn ($query) => $query->where('payment_provider', $provider))
             ->when(array_key_exists($status, Enrollment::PAYMENT_STATUSES), fn ($query) => $query->where('payment_status', $status))
             ->when(in_array($mode, ['test', 'live'], true), fn ($query) => $query->where('payment_mode', $mode))
             ->when($search !== '', fn ($query) => $query->where(function ($matches) use ($search): void {
@@ -41,6 +43,8 @@ class PaymentController
             'status' => $status,
             'mode' => $mode,
             'search' => $search,
+            'plans' => Plan::active()->orderBy('sort')->orderBy('id')->get(),
+            'promoCodes' => PromoCode::with(['plan', 'usedBy', 'creator'])->latest('id')->limit(30)->get(),
         ]);
     }
 

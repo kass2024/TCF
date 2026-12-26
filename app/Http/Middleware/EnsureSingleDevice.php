@@ -22,18 +22,16 @@ class EnsureSingleDevice
             return $next($request);
         }
 
-        if (! $this->security->isCurrentDevice($user, $request)) {
-            // Accounts created outside the login form (seeded admin, tests) have
-            // no bound session yet: adopt the first one. Any later login always
-            // rewrites the id, so a second device is rejected.
-            if ($user->active_session_id === null) {
-                $this->security->claim($user, $request);
-            } else {
+        $sessionId = $request->session()->getId();
+        $device = $this->security->deviceForSession($user, $sessionId);
+
+        if ($device === null) {
+            if (! $this->security->registerDevice($user, $request, $sessionId)) {
                 Auth::guard('web')->logout();
                 $request->session()->invalidate();
                 $request->session()->regenerateToken();
 
-                $message = 'Ce compte est déjà utilisé sur un autre appareil. Une seule connexion est autorisée.';
+                $message = 'Ce compte est déjà utilisé sur '.SessionSecurity::MAX_DEVICES.' appareils autorisés. Déconnectez-vous sur un appareil existant pour vous connecter ici.';
 
                 if ($request->expectsJson() || $request->is('api/*')) {
                     return response()->json(['message' => $message, 'code' => 'session_conflict'], 401);
@@ -42,8 +40,13 @@ class EnsureSingleDevice
                 return redirect()->route($request->routeIs('admin.*') ? 'admin.login' : 'login')
                     ->withErrors(['email' => $message]);
             }
+
+            $device = $this->security->deviceForSession($user, $sessionId);
         }
 
+        if ($device !== null) {
+            $this->security->touchDevice($device, $request);
+        }
         $this->security->touch($user);
 
         return $next($request);

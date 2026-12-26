@@ -123,6 +123,41 @@
                     </form>
                 </article>
 
+                <article class="member-card account-card account-devices-card">
+                    <header class="account-card-head">
+                        <span class="portal-tile-icon icon icon-monitor-smartphone" aria-hidden="true"></span>
+                        <div>
+                            <h2>Appareils connectés</h2>
+                            <p>Votre compte est limité à 2 appareils simultanés.</p>
+                        </div>
+                    </header>
+                    <p class="account-devices-count"><strong>{{ $devices->count() }}</strong> / 2 appareils autorisés</p>
+                    <ul class="account-device-list">
+                        @forelse ($devices as $device)
+                            <li>
+                                <div class="account-device-info">
+                                    <strong>
+                                        {{ $device->device_label ?: 'Appareil' }}
+                                        @if ($device->isCurrent($currentSessionId))
+                                            <span class="badge badge-success">Cet appareil</span>
+                                        @endif
+                                    </strong>
+                                    <small>{{ $device->ip ?: 'IP inconnue' }} · {{ $device->last_seen_at?->diffForHumans() ?? '—' }}</small>
+                                </div>
+                                @unless ($device->isCurrent($currentSessionId))
+                                    <form method="POST" action="{{ route('member.account.devices.destroy', $device) }}">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button class="text-link account-device-revoke" type="submit">Déconnecter</button>
+                                    </form>
+                                @endunless
+                            </li>
+                        @empty
+                            <li><small>Aucun appareil enregistré.</small></li>
+                        @endforelse
+                    </ul>
+                </article>
+
                 <article class="member-card account-card account-summary-card">
                     <h2>Résumé du compte</h2>
                     <dl class="account-summary">

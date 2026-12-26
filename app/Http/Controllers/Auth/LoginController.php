@@ -79,7 +79,17 @@ class LoginController
 
         $request->session()->regenerate();
         $user = $request->user();
-        $security->claim($user, $request);
+
+        if (! $security->claim($user, $request)) {
+            Auth::guard('web')->logout();
+            $request->session()->invalidate();
+            $request->session()->regenerateToken();
+            RateLimiter::hit($throttleKey, 60);
+
+            throw ValidationException::withMessages([
+                'email' => 'Ce compte est déjà utilisé sur '.SessionSecurity::MAX_DEVICES.' appareils autorisés. Déconnectez-vous sur un appareil existant pour vous connecter ici.',
+            ]);
+        }
 
         if (\App\Support\FreeTrial::hasExpired($user)) {
             return redirect()->route('member.plans')->withErrors([

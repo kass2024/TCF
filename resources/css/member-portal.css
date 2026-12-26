@@ -479,6 +479,15 @@ body:has(.portal-drawer[open]) { overflow: hidden; }
 .account-field-error { display: flex; align-items: flex-start; gap: .35rem; margin: .1rem 0 0; color: var(--red-700); font-size: .78rem; font-weight: 600; }
 .account-field-error .icon { margin-top: .12rem; }
 
+.account-devices-count { margin: 0 0 .6rem; color: var(--muted); font-size: .82rem; }
+.account-devices-count strong { color: var(--ink); font-size: .95rem; }
+.account-device-list { display: grid; gap: .55rem; margin: 0; padding: 0; list-style: none; }
+.account-device-list li { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .65rem .75rem; border: 1px solid #e4eee9; border-radius: .7rem; background: #f8fcfa; }
+.account-device-info { min-width: 0; display: grid; gap: .2rem; }
+.account-device-info strong { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; color: var(--ink); font-size: .82rem; }
+.account-device-info small { color: var(--muted); font-size: .74rem; overflow-wrap: anywhere; }
+.account-device-revoke { color: var(--red-700); font-size: .78rem; white-space: nowrap; }
+
 .account-summary-card h2 { margin: 0 0 .8rem; font-size: 1.05rem; }
 .account-summary { display: grid; gap: .55rem; margin: 0; }
 .account-summary > div { display: flex; justify-content: space-between; gap: .75rem; padding-bottom: .55rem; border-bottom: 1px solid #edf3f0; font-size: .82rem; }

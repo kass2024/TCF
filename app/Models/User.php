@@ -110,6 +110,11 @@ class User extends Authenticatable
         return $this->hasMany(ReferralCommission::class, 'referrer_id');
     }
 
+    public function devices(): HasMany
+    {
+        return $this->hasMany(UserDevice::class);
+    }
+
     public function activeEnrollment(?Test $test = null): ?Enrollment
     {
         $enrollments = $this->enrollments()->active()->latest('starts_at')->latest('id');

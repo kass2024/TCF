@@ -29,7 +29,7 @@
                     <button class="button auth-submit" type="submit">Se connecter</button>
                 </form>
 
-                <p class="auth-note">Une seule connexion est autorisée. Si vous ouvrez votre compte sur un autre appareil, la session précédente se ferme automatiquement.</p>
+                <p class="auth-note">Votre compte est limité à 2 appareils simultanés. Gérez vos appareils depuis Mon compte → Appareils connectés.</p>
             </div>
             @include('partials.account-illustration', ['accountTitle' => 'Reprenez votre préparation', 'accountText' => 'Vos tests, vos résultats et vos corrigés vous attendent.'])
         </div>

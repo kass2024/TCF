@@ -74,6 +74,7 @@ class Enrollment extends Model
             'dodo' => 'Dodo Payments',
             'mopay' => 'MoPay',
             'stripe' => 'Carte bancaire',
+            'promo' => 'Code promo',
             default => 'Paiement',
         };
     }

@@ -8,6 +8,7 @@ use App\Http\Controllers\Admin\PaymentController as AdminPaymentController;
 use App\Http\Controllers\Admin\AccountController as AdminAccountController;
 use App\Http\Controllers\Admin\InvoiceController as AdminInvoiceController;
 use App\Http\Controllers\Admin\PlanController as AdminPlanController;
+use App\Http\Controllers\Admin\PromoCodeController as AdminPromoCodeController;
 use App\Http\Controllers\Admin\ReferralController as AdminReferralController;
 use App\Http\Controllers\Admin\AssistantChatController as AdminAssistantChatController;
 use App\Http\Controllers\Admin\AttemptGradeController;
@@ -31,6 +32,7 @@ use App\Http\Controllers\DodoWebhookController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\InvoiceController;
 use App\Http\Controllers\PaymentController;
+use App\Http\Controllers\PromoCodeController;
 use App\Http\Controllers\ReferralController;
 use App\Http\Controllers\MopayCheckoutController;
 use App\Http\Controllers\SeoController;
@@ -107,6 +109,7 @@ Route::middleware(['auth', 'single.device'])->group(function () {
         Route::get('/compte', [AccountController::class, 'show'])->name('member.account');
         Route::post('/compte/profil', [AccountController::class, 'updateProfile'])->name('member.account.profile');
         Route::post('/compte/mot-de-passe', [AccountController::class, 'updatePassword'])->middleware('throttle:10,1')->name('member.account.password');
+        Route::delete('/compte/appareils/{device}', [AccountController::class, 'revokeDevice'])->name('member.account.devices.destroy');
         Route::post('/facturation/{enrollment}/verifier', [DashboardController::class, 'refreshPayment'])
             ->middleware('throttle:10,1')->name('member.payments.refresh');
         Route::post('/facturation/{enrollment}/reprendre', [CheckoutController::class, 'resumePayment'])
@@ -118,6 +121,7 @@ Route::middleware(['auth', 'single.device'])->group(function () {
     });
 
     Route::post('/paiement/{plan:slug}/checkout', [CheckoutController::class, 'store'])->middleware('throttle:12,1')->name('checkout');
+    Route::post('/paiement/{plan:slug}/promo', [PromoCodeController::class, 'redeem'])->middleware('throttle:10,1')->name('checkout.promo');
     Route::post('/paiement/{plan:slug}/mopay', [MopayCheckoutController::class, 'store'])->middleware('throttle:8,1')->name('mopay.start');
     Route::get('/paiement/mopay/{enrollment}', [MopayCheckoutController::class, 'show'])->name('mopay.payment');
     Route::post('/paiement/mopay/{enrollment}/verifier', [MopayCheckoutController::class, 'refresh'])->middleware('throttle:12,1')->name('mopay.refresh');
@@ -202,6 +206,8 @@ Route::middleware(['auth', 'single.device', 'admin'])->prefix('admin')->name('ad
     Route::delete('/discussions/{conversation}', [AdminAssistantChatController::class, 'destroy'])->name('chats.destroy');
     Route::delete('/discussions/{conversation}/messages/{message}', [AdminAssistantChatController::class, 'destroyMessage'])->name('chats.messages.destroy');
     Route::get('/paiements', [AdminPaymentController::class, 'index'])->name('payments');
+    Route::post('/codes-promo', [AdminPromoCodeController::class, 'store'])->name('promos.store');
+    Route::delete('/codes-promo/{promo}', [AdminPromoCodeController::class, 'destroy'])->name('promos.destroy');
     Route::get('/parrainage', [AdminReferralController::class, 'index'])->name('referrals');
     Route::patch('/parrainage/reglages', [AdminReferralController::class, 'updateSettings'])->name('referrals.settings');
     Route::patch('/parrainage/commissions/{commission}', [AdminReferralController::class, 'updateCommission'])->name('referrals.commissions.update');

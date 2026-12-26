@@ -3,7 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
+use App\Models\UserDevice;
 use App\Services\AccountProfileService;
+use App\Services\SessionSecurity;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
@@ -21,7 +23,19 @@ class AccountController
             'title' => 'Mon compte',
             'enrollment' => $user->activeEnrollment()?->load('plan'),
             'user' => $user,
+            'devices' => $user->devices()->latest('last_seen_at')->latest('id')->get(),
+            'currentSessionId' => $request->session()->getId(),
         ]);
+    }
+
+    public function revokeDevice(Request $request, UserDevice $device, SessionSecurity $security): RedirectResponse
+    {
+        $user = $request->user();
+        abort_unless($device->user_id === $user->id && ! $device->isCurrent($request->session()->getId()), 404);
+
+        $security->revoke($user, $device);
+
+        return redirect()->route('member.account')->with('status', 'Appareil déconnecté.');
     }
 
     public function updateProfile(Request $request, AccountProfileService $profiles): RedirectResponse

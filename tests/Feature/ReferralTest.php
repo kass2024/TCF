@@ -150,6 +150,32 @@ class ReferralTest extends TestCase
         $this->assertSame(0, ReferralCommission::count());
     }
 
+    public function test_a_platform_customer_can_share_their_link_and_earn_commissions(): void
+    {
+        $platform = User::factory()->create();
+        $this->assertTrue($platform->isPlatformCustomer());
+
+        $link = app(ReferralService::class)->linkFor($platform);
+        $this->assertSame(route('registration', ['ref' => $platform->referral_code]), $link);
+        $this->get($link)->assertOk()->assertSee('value="'.$platform->referral_code.'"', false);
+
+        $buyer = User::factory()->create();
+        app(ReferralService::class)->claim($buyer, $platform->referral_code);
+        $enrollment = $this->settleStripePayment($buyer, 10000, 'cs_platform_referrer');
+
+        $commission = ReferralCommission::where('enrollment_id', $enrollment->id)
+            ->where('referrer_id', $platform->id)->first();
+        $this->assertNotNull($commission);
+        $this->assertSame(1, $commission->level);
+        $this->assertSame(2000, $commission->amount_minor);
+
+        $this->signIn($platform);
+        $this->get(route('member.referrals'))
+            ->assertOk()
+            ->assertSee(route('registration', ['ref' => $platform->referral_code]), false)
+            ->assertSee('20,00 CAD');
+    }
+
     public function test_a_member_with_a_paid_enrollment_is_not_attributed(): void
     {
         $referrer = User::factory()->create();

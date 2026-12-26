@@ -60,6 +60,7 @@ class CustomerController
             ])->save();
 
             DB::table(config('session.table', 'sessions'))->where('user_id', $customer->id)->delete();
+            $customer->devices()->delete();
 
             return back()->with('status', 'Compte désactivé.');
         }

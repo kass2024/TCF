@@ -54,6 +54,21 @@
                         <div class="pm-alert" role="alert">{{ $errors->first() }}</div>
                     @endif
 
+                    @auth
+                        <section class="pm-methods pm-promo" aria-labelledby="pm-promo-title">
+                            <h2 id="pm-promo-title">Vous avez un code promo ?</h2>
+                            <p>Activez ce forfait gratuitement avec un code à usage unique fourni par notre équipe.</p>
+                            <form method="POST" action="{{ route('checkout.promo', $plan->slug) }}" class="pm-mopay-form">
+                                @csrf
+                                <label class="pm-field">
+                                    <span>Code promo</span>
+                                    <input id="promo-code" name="promo_code" type="text" value="{{ old('promo_code') }}" placeholder="PROMO-XXXXXXXX" autocomplete="off" maxlength="40" required>
+                                </label>
+                                <button class="pm-btn pm-btn-outline pm-btn-block" type="submit">Utiliser le code promo</button>
+                            </form>
+                        </section>
+                    @endauth
+
                     <section class="pm-methods" aria-labelledby="pm-methods-title">
                         <h2 id="pm-methods-title">Comment payer</h2>
                         <div class="pm-list">
