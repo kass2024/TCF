@@ -30,9 +30,21 @@ class InvoiceService
         }
 
         $path = $this->path($enrollment);
-        Storage::disk('local')->put($path, $this->renderer->render($enrollment));
+        $disk = Storage::disk('local');
 
-        return $path;
+        try {
+            $written = $disk->put($path, $this->renderer->render($enrollment));
+        } catch (\Throwable $exception) {
+            Log::error('Invoice PDF could not be written', [
+                'enrollment_id' => $enrollment->id,
+                'path' => $path,
+                'message' => $exception->getMessage(),
+            ]);
+
+            return null;
+        }
+
+        return $written !== false && $disk->exists($path) ? $path : null;
     }
 
     public function ensure(Enrollment $enrollment): ?string
@@ -42,11 +54,12 @@ class InvoiceService
         }
 
         $path = $this->path($enrollment);
-        if (! Storage::disk('local')->exists($path)) {
-            $this->generate($enrollment);
+        $disk = Storage::disk('local');
+        if (! $disk->exists($path) && $this->generate($enrollment) === null) {
+            return null;
         }
 
-        return $path;
+        return $disk->exists($path) ? $path : null;
     }
 
     public function downloadResponse(Enrollment $enrollment): BinaryFileResponse
@@ -54,7 +67,10 @@ class InvoiceService
         $path = $this->ensure($enrollment);
         abort_if($path === null, 404);
 
-        return response()->download(Storage::disk('local')->path($path), $this->filename($enrollment), [
+        $fullPath = Storage::disk('local')->path($path);
+        abort_unless(is_file($fullPath) && is_readable($fullPath), 404);
+
+        return response()->download($fullPath, $this->filename($enrollment), [
             'Content-Type' => 'application/pdf',
             'X-Content-Type-Options' => 'nosniff',
         ]);
