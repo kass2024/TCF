@@ -6,6 +6,7 @@ use App\Models\User;
 use App\Services\AccountProfileService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Password;
 use Illuminate\View\View;
@@ -28,12 +29,23 @@ class AccountController
         $user = $request->user();
         $data = $this->validateProfile($request, $user);
 
-        $profiles->updateProfile(
-            $user,
-            $data,
-            $request->file('avatar'),
-            $request->boolean('remove_avatar'),
-        );
+        try {
+            $profiles->updateProfile(
+                $user,
+                $data,
+                $request->file('avatar'),
+                $request->boolean('remove_avatar'),
+            );
+        } catch (\Throwable $exception) {
+            Log::error('Member profile update failed', [
+                'user_id' => $user->id,
+                'message' => $exception->getMessage(),
+            ]);
+
+            return back()->withInput()->withErrors([
+                'avatar' => 'Impossible d’enregistrer la photo de profil. Réessayez avec une image plus légère.',
+            ]);
+        }
 
         return redirect()->route('member.account')->with('status', 'Profil mis à jour.');
     }
@@ -52,12 +64,13 @@ class AccountController
             'name' => ['required', 'string', 'max:100'],
             'email' => ['required', 'string', 'lowercase', 'email', 'max:254', Rule::unique('users', 'email')->ignore($user->id)],
             'phone' => ['nullable', 'string', 'max:30'],
-            'avatar' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'avatar' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:8192'],
             'remove_avatar' => ['nullable', 'boolean'],
         ], [
-            'avatar.image' => 'Le fichier choisi doit être une image.',
+            'avatar.image' => 'Le fichier choisi doit être une image valide.',
             'avatar.mimes' => 'La photo doit être au format JPG, PNG ou WebP.',
-            'avatar.max' => 'La photo ne doit pas dépasser 2 Mo.',
+            'avatar.max' => 'La photo ne doit pas dépasser 8 Mo.',
+            'avatar.uploaded' => 'La photo n’a pas pu être envoyée. Vérifiez sa taille (8 Mo maximum).',
         ]);
     }
 

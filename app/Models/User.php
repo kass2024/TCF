@@ -56,7 +56,7 @@ class User extends Authenticatable
 
         return route('avatars.show', [
             'user' => $this,
-            'v' => $this->updated_at?->timestamp ?? 0,
+            'v' => substr(md5($this->avatar_path), 0, 10),
         ]);
     }
 

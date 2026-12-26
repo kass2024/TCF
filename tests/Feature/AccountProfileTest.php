@@ -58,6 +58,40 @@ class AccountProfileTest extends TestCase
         $this->get(route('avatars.show', $user))->assertNotFound();
     }
 
+    public function test_the_account_page_includes_the_photo_preview_controls(): void
+    {
+        $user = User::factory()->create(['name' => 'Marie Tremblay']);
+        $this->signIn($user);
+
+        $this->get(route('member.account'))
+            ->assertOk()
+            ->assertSee('Choisir une photo')
+            ->assertSee('8 Mo maximum')
+            ->assertSee('data-avatar-input', false)
+            ->assertSee('data-avatar-preview', false)
+            ->assertSee('Résumé du compte');
+    }
+
+    public function test_a_photo_larger_than_two_megabytes_is_accepted(): void
+    {
+        Storage::fake('local');
+        $user = User::factory()->create();
+        $this->signIn($user);
+
+        $this->post(route('member.account.profile'), [
+            'name' => $user->name,
+            'email' => $user->email,
+            'avatar' => UploadedFile::fake()->createWithContent(
+                'photo.png',
+                base64_decode(self::PNG).str_repeat("\0", 3 * 1024 * 1024),
+            ),
+        ])->assertRedirect(route('member.account'))->assertSessionHasNoErrors();
+
+        $user->refresh();
+        $this->assertNotNull($user->avatar_path);
+        Storage::disk('local')->assertExists($user->avatar_path);
+    }
+
     public function test_avatar_upload_rejects_invalid_files(): void
     {
         Storage::fake('local');

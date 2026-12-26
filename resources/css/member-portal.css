@@ -365,22 +365,138 @@ body:has(.portal-drawer[open]) { overflow: hidden; }
 .portal-shell .dashboard-activity-copy small { font-size: .82rem; }
 .portal-shell .dashboard-activity-value { font-size: .8rem; }
 
-.portal-account-grid { display: grid; gap: 1rem; }
-.portal-account-card { min-width: 0; padding: clamp(1rem, 2.2vw, 1.6rem); }
-.portal-account-card .member-section-heading { margin-bottom: 1rem; }
-.portal-form { display: grid; gap: 1rem; }
+.account-hero {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    overflow: hidden;
+    padding: clamp(1.3rem, 3vw, 2.2rem);
+    border-radius: 1.25rem;
+    background: radial-gradient(ellipse at right top, #256e53 0%, transparent 58%), #093b32;
+    color: #fff;
+}
+.account-hero::after {
+    position: absolute;
+    z-index: -1;
+    inset: auto -5rem -10rem auto;
+    width: 22rem;
+    aspect-ratio: 1;
+    border: 1px solid rgb(193 246 216 / 22%);
+    border-radius: 50%;
+    box-shadow: 0 0 0 2rem rgb(193 246 216 / 8%), 0 0 0 4rem rgb(193 246 216 / 6%);
+    content: "";
+    pointer-events: none;
+}
+.account-hero-main { position: relative; z-index: 1; display: flex; align-items: center; gap: 1.25rem; min-width: 0; }
+.account-hero-avatar {
+    display: grid;
+    flex: 0 0 6rem;
+    width: 6rem;
+    height: 6rem;
+    overflow: hidden;
+    place-items: center;
+    border: 4px solid rgb(255 255 255 / 28%);
+    border-radius: 50%;
+    background: #dff3e8;
+    color: #0d4b3a;
+    font-size: 2rem;
+    font-weight: 700;
+    box-shadow: 0 12px 26px rgb(0 0 0 / 22%);
+}
+.account-hero-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.account-hero-copy { min-width: 0; }
+.account-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    margin: 0 0 .4rem;
+    color: #c3f3dc;
+    font-size: .74rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+.account-hero h1 { margin: 0 0 .35rem; color: #fff; font-size: clamp(1.7rem, 3vw, 2.5rem); font-weight: 650; line-height: 1.12; overflow-wrap: anywhere; }
+.account-hero-email { margin: 0; color: #e0f1e9; font-size: .9rem; overflow-wrap: anywhere; }
+.account-hero-badges { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .8rem; margin-top: .85rem; }
+.account-status-pill { display: inline-flex; align-items: center; gap: .35rem; padding: .3rem .65rem; border-radius: 999px; background: #dbf2e4; color: #105841; font-size: .74rem; font-weight: 700; }
+.account-hero-meta { display: inline-flex; align-items: center; gap: .35rem; color: #cfe8dd; font-size: .78rem; }
+.account-hero-link {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    padding: .55rem .85rem;
+    border: 1px solid rgb(255 255 255 / 35%);
+    border-radius: .6rem;
+    color: #fff;
+    font-size: .82rem;
+    font-weight: 650;
+}
+.account-hero-link:hover { background: rgb(255 255 255 / 12%); }
+
+.account-layout { display: grid; gap: 1.1rem; align-items: start; }
+.account-side { display: grid; gap: 1.1rem; }
+.account-card { min-width: 0; padding: clamp(1.1rem, 2.4vw, 1.75rem); }
+.account-card-head { display: flex; align-items: flex-start; gap: .75rem; margin-bottom: 1.15rem; }
+.account-card-head h2 { margin: 0; font-size: 1.15rem; }
+.account-card-head p { margin: .2rem 0 0; color: var(--muted); font-size: .84rem; line-height: 1.45; }
+
+.portal-form { display: grid; gap: 1.05rem; }
 .portal-form .field { flex: none; max-width: none; }
 .portal-form-row { display: grid; gap: 1rem; }
 .portal-form-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .15rem; }
-.portal-form-actions .button { display: inline-flex; align-items: center; gap: .45rem; }
-.account-avatar-row { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
-.account-avatar-preview { display: grid; flex: 0 0 5.25rem; width: 5.25rem; height: 5.25rem; overflow: hidden; place-items: center; border-radius: 50%; background: #e3f3e9; color: #12664d; font-size: 1.7rem; font-weight: 650; }
+.portal-form-actions .button { display: inline-flex; align-items: center; gap: .45rem; min-height: 2.6rem; }
+.portal-form .field [aria-invalid="true"] { border-color: var(--red); }
+
+.account-photo-block {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.1rem;
+    padding: 1rem;
+    border: 1px dashed #bfd6ca;
+    border-radius: .95rem;
+    background: #f6fbf8;
+}
+.account-avatar-preview { display: grid; overflow: hidden; place-items: center; border-radius: 50%; background: #e3f3e9; color: #12664d; font-weight: 650; }
+.account-avatar-lg { flex: 0 0 5.75rem; width: 5.75rem; height: 5.75rem; font-size: 1.8rem; box-shadow: 0 8px 20px rgb(12 53 38 / 12%); }
 .account-avatar-preview img { width: 100%; height: 100%; object-fit: cover; }
-.account-avatar-controls { display: grid; flex: 1 1 15rem; min-width: 0; gap: .35rem; }
-.account-file-label { color: var(--forest-800); font-size: .82rem; font-weight: 700; }
-.account-avatar-controls input[type="file"] { max-width: 100%; font-size: .85rem; }
-.account-remove-avatar { display: flex; align-items: center; gap: .4rem; color: var(--muted); font-size: .82rem; }
-.account-heading .badge { display: inline-flex; align-items: center; gap: .4rem; }
+.account-avatar-preview [hidden] { display: none !important; }
+.account-photo-copy { display: grid; flex: 1 1 16rem; min-width: 0; gap: .4rem; }
+.account-photo-copy h3 { margin: 0; color: var(--forest-900); font-size: .95rem; }
+.account-photo-copy > p { margin: 0; color: var(--muted); font-size: .82rem; line-height: 1.45; }
+.account-photo-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem .75rem; margin-top: .2rem; }
+.account-upload-btn { display: inline-flex; align-items: center; gap: .4rem; min-height: 2.35rem; padding: .5rem .8rem; font-size: .82rem; cursor: pointer; }
+.account-file-name { max-width: 16rem; overflow: hidden; color: var(--muted); font-size: .78rem; text-overflow: ellipsis; white-space: nowrap; }
+.account-remove-avatar { display: inline-flex; align-items: center; gap: .4rem; color: var(--muted); font-size: .8rem; cursor: pointer; }
+.account-photo-hint { color: var(--muted); font-size: .76rem; }
+.account-field-error { display: flex; align-items: flex-start; gap: .35rem; margin: .1rem 0 0; color: var(--red-700); font-size: .78rem; font-weight: 600; }
+.account-field-error .icon { margin-top: .12rem; }
+
+.account-summary-card h2 { margin: 0 0 .8rem; font-size: 1.05rem; }
+.account-summary { display: grid; gap: .55rem; margin: 0; }
+.account-summary > div { display: flex; justify-content: space-between; gap: .75rem; padding-bottom: .55rem; border-bottom: 1px solid #edf3f0; font-size: .82rem; }
+.account-summary > div:last-child { padding-bottom: 0; border-bottom: 0; }
+.account-summary dt { color: var(--muted); }
+.account-summary dd { margin: 0; color: var(--ink); font-weight: 600; text-align: right; overflow-wrap: anywhere; }
+.account-summary-links { display: grid; gap: .45rem; margin-top: .9rem; padding-top: .85rem; border-top: 1px solid #edf3f0; }
+.account-summary-links .text-link { display: inline-flex; align-items: center; gap: .35rem; font-size: .82rem; }
+
+@media (min-width: 900px) {
+    .account-layout { grid-template-columns: minmax(0, 1.35fr) minmax(17rem, .8fr); }
+    .portal-form-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 620px) {
+    .account-hero-main { align-items: flex-start; }
+    .account-hero-avatar { flex-basis: 4.5rem; width: 4.5rem; height: 4.5rem; font-size: 1.4rem; }
+    .account-photo-block { padding: .85rem; }
+}
 
 .portal-shell .referral-share {
     padding: clamp(1rem, 2.3vw, 1.55rem);
@@ -398,11 +514,6 @@ body:has(.portal-drawer[open]) { overflow: hidden; }
 @media (min-width: 720px) {
     .portal-dashboard-hero { grid-template-columns: minmax(0, 1.7fr) minmax(15.5rem, 1fr); }
     .portal-dashboard-work { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-
-@media (min-width: 1024px) {
-    .portal-account-grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); align-items: start; }
-    .portal-form-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (min-width: 1100px) {

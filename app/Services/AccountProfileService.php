@@ -6,6 +6,7 @@ use App\Models\User;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use RuntimeException;
 
 class AccountProfileService
 {
@@ -28,12 +29,32 @@ class AccountProfileService
 
     public function storeAvatar(User $user, UploadedFile $avatar): void
     {
-        $this->removeAvatar($user);
+        if (! $avatar->isValid()) {
+            throw new RuntimeException('Le fichier envoyé est invalide.');
+        }
 
-        $extension = $avatar->guessExtension() ?: $avatar->extension() ?: 'jpg';
-        $path = $avatar->storeAs('avatars', $user->id.'-'.Str::random(24).'.'.$extension, 'local');
+        $disk = Storage::disk('local');
+        if (! $disk->directoryExists('avatars')) {
+            $disk->makeDirectory('avatars');
+        }
 
+        $extension = strtolower((string) ($avatar->extension() ?: $avatar->getClientOriginalExtension() ?: 'jpg'));
+        if (! in_array($extension, ['jpg', 'jpeg', 'png', 'webp'], true)) {
+            $extension = 'jpg';
+        }
+
+        $filename = $user->id.'-'.Str::random(24).'.'.$extension;
+        $path = $avatar->storeAs('avatars', $filename, 'local');
+        if (! is_string($path) || $path === '' || ! $disk->exists($path)) {
+            throw new RuntimeException('La photo n’a pas pu être enregistrée sur le serveur.');
+        }
+
+        $previous = $user->avatar_path;
         $user->forceFill(['avatar_path' => $path])->save();
+
+        if (is_string($previous) && $previous !== '' && $previous !== $path) {
+            $disk->delete($previous);
+        }
     }
 
     public function removeAvatar(User $user): void

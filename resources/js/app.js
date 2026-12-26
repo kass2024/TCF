@@ -93,6 +93,35 @@ for (const toggle of document.querySelectorAll('[data-password-toggle]')) {
     });
 }
 
+for (const avatarInput of document.querySelectorAll('[data-avatar-input]')) {
+    const block = avatarInput.closest('[data-avatar-block]');
+    const preview = block?.querySelector('[data-avatar-preview]');
+    const image = block?.querySelector('[data-avatar-image]');
+    const initial = block?.querySelector('[data-avatar-initial]');
+    const filename = block?.querySelector('[data-avatar-filename]');
+    const remove = block?.querySelector('[data-avatar-remove]');
+    if (!preview || !image) continue;
+
+    avatarInput.addEventListener('change', () => {
+        const file = avatarInput.files?.[0];
+        if (!file) return;
+
+        if (filename) filename.textContent = file.name;
+        image.src = URL.createObjectURL(file);
+        image.hidden = false;
+        if (initial) initial.hidden = true;
+        if (remove) remove.checked = false;
+    });
+
+    remove?.addEventListener('change', () => {
+        if (!remove.checked) return;
+        image.hidden = true;
+        if (initial) initial.hidden = false;
+        if (filename) filename.textContent = 'Aucune photo sélectionnée';
+        avatarInput.value = '';
+    });
+}
+
 for (const copyButton of document.querySelectorAll('[data-copy]')) {
     const label = copyButton.querySelector('[data-copy-label]');
     const status = copyButton.dataset.copyStatus ? document.getElementById(copyButton.dataset.copyStatus) : null;
