@@ -85,6 +85,27 @@
                 <input type="hidden" name="first_purchase_only" value="0">
                 <label class="adm-check"><input type="checkbox" name="first_purchase_only" value="1" @checked(old('first_purchase_only', $settings->first_purchase_only))> Commissionner uniquement le premier achat du filleul</label>
             </div>
+            <div class="adm-field">
+                <input type="hidden" name="tree_enabled" value="0">
+                <label class="adm-check"><input type="checkbox" name="tree_enabled" value="1" @checked(old('tree_enabled', $settings->tree_enabled ?? true))> Mode arbre : rémunérer aussi les parrains des niveaux supérieurs</label>
+                <p class="adm-help">Chaque parrain touche une commission sur les achats de tous les filleuls de son réseau, jusqu’au niveau maximal.</p>
+            </div>
+            <div class="adm-field">
+                <label for="referral-tree-depth">Niveaux du réseau</label>
+                <div class="adm-input-affix">
+                    <input id="referral-tree-depth" name="tree_depth" type="number" min="1" max="20" step="1" value="{{ old('tree_depth', $settings->tree_depth ?? 5) }}" required>
+                    <span aria-hidden="true">niveaux</span>
+                </div>
+                <p class="adm-help">1 = parrain direct seulement. 3 = parrain direct + 2 niveaux supérieurs.</p>
+            </div>
+            <div class="adm-field">
+                <label for="referral-tree-percent">Taux des niveaux supérieurs (%)</label>
+                <div class="adm-input-affix">
+                    <input id="referral-tree-percent" name="tree_percent" type="number" inputmode="decimal" min="0" max="50" step="0.01" value="{{ old('tree_percent', $settings->tree_percent ?? 5) }}" required>
+                    <span aria-hidden="true">%</span>
+                </div>
+                <p class="adm-help">Pourcentage appliqué au parrain de niveau 2, 3, etc. sur le montant encaissé.</p>
+            </div>
             <div class="adm-form-actions">
                 <button class="adm-btn adm-btn-primary" type="submit"><span class="icon icon-save" aria-hidden="true"></span>Enregistrer les réglages</button>
             </div>
@@ -109,7 +130,7 @@
         </form>
         <div class="adm-table-wrap">
             <table class="adm-table">
-                <thead><tr><th>Date</th><th>Parrain</th><th>Filleul</th><th>Forfait</th><th>Base</th><th>Commission</th><th>Statut</th><th class="is-actions">Actions</th></tr></thead>
+                <thead><tr><th>Date</th><th>Parrain</th><th>Niveau</th><th>Filleul</th><th>Forfait</th><th>Base</th><th>Commission</th><th>Statut</th><th class="is-actions">Actions</th></tr></thead>
                 <tbody>
                     @forelse ($commissions as $commission)
                         <tr>
@@ -120,6 +141,7 @@
                                     <span><strong>{{ $commission->referrer?->name ?? 'Compte supprimé' }}</strong><small>{{ $commission->referrer?->email }}</small></span>
                                 </div>
                             </td>
+                            <td><span class="adm-pill {{ $commission->level <= 1 ? 'pill-success' : 'pill-info' }}">{{ $commission->levelLabel() }}</span></td>
                             <td>
                                 <strong>{{ $commission->referredUser?->name ?? 'Compte supprimé' }}</strong>
                                 <small>{{ $commission->referredUser?->email }}</small>
@@ -160,7 +182,7 @@
                             </td>
                         </tr>
                     @empty
-                        <tr><td colspan="8"><div class="adm-empty"><span class="icon icon-handshake" aria-hidden="true"></span><p>Aucune commission ne correspond à ce filtre.</p></div></td></tr>
+                        <tr><td colspan="9"><div class="adm-empty"><span class="icon icon-handshake" aria-hidden="true"></span><p>Aucune commission ne correspond à ce filtre.</p></div></td></tr>
                     @endforelse
                 </tbody>
             </table>

@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\Enrollment;
 use App\Models\Referral;
 use App\Models\ReferralClick;
 use App\Models\ReferralCommission;
@@ -296,6 +297,9 @@ class ReferralTest extends TestCase
         $this->patch(route('admin.referrals.settings'), [
             'enabled' => '1',
             'first_purchase_only' => '1',
+            'tree_enabled' => '1',
+            'tree_depth' => '4',
+            'tree_percent' => '7.5',
             'commission_percent' => '25',
             'hold_days' => '7',
             'cookie_days' => '60',
@@ -303,9 +307,107 @@ class ReferralTest extends TestCase
 
         $settings = ReferralSetting::find(ReferralSetting::CURRENT);
         $this->assertSame(25.0, $settings->commission_percent);
+        $this->assertSame(4, $settings->tree_depth);
+        $this->assertSame(7.5, $settings->tree_percent);
+        $this->assertTrue($settings->tree_enabled);
         $this->assertSame(7, $settings->hold_days);
         $this->assertSame(60, $settings->cookie_days);
         $this->assertTrue($settings->enabled);
+    }
+
+    public function test_tree_mode_pays_direct_and_upline_referrers(): void
+    {
+        [$root, $middle, $buyer, $enrollment] = $this->treeCheckout(10000);
+
+        $commissions = ReferralCommission::where('enrollment_id', $enrollment->id)
+            ->orderBy('level')->get();
+
+        $this->assertCount(2, $commissions);
+
+        $direct = $commissions->firstWhere('level', 1);
+        $this->assertSame($middle->id, $direct->referrer_id);
+        $this->assertSame(2000, $direct->amount_minor);
+        $this->assertSame(20.0, $direct->commission_percent);
+
+        $upline = $commissions->firstWhere('level', 2);
+        $this->assertSame($root->id, $upline->referrer_id);
+        $this->assertSame(500, $upline->amount_minor);
+        $this->assertSame(5.0, $upline->commission_percent);
+        $this->assertSame($buyer->id, $upline->referred_user_id);
+        $this->assertSame('cad', $upline->currency);
+    }
+
+    public function test_tree_mode_respects_the_configured_depth(): void
+    {
+        ReferralSetting::updateOrCreate(
+            ['id' => ReferralSetting::CURRENT],
+            ['tree_enabled' => true, 'tree_depth' => 2, 'tree_percent' => 5],
+        );
+
+        $root = User::factory()->create();
+        $levelTwo = User::factory()->create();
+        $levelOne = User::factory()->create();
+        $buyer = User::factory()->create();
+        $service = app(ReferralService::class);
+        $service->claim($levelTwo, $root->referral_code);
+        $service->claim($levelOne, $levelTwo->referral_code);
+        $service->claim($buyer, $levelOne->referral_code);
+
+        $enrollment = $this->settleStripePayment($buyer, 10000, 'cs_tree_depth');
+        $commissions = ReferralCommission::where('enrollment_id', $enrollment->id)->get();
+
+        $this->assertCount(2, $commissions);
+        $this->assertDatabaseHas('referral_commissions', ['enrollment_id' => $enrollment->id, 'referrer_id' => $levelOne->id, 'level' => 1]);
+        $this->assertDatabaseHas('referral_commissions', ['enrollment_id' => $enrollment->id, 'referrer_id' => $levelTwo->id, 'level' => 2]);
+        $this->assertDatabaseMissing('referral_commissions', ['enrollment_id' => $enrollment->id, 'referrer_id' => $root->id]);
+    }
+
+    public function test_disabling_tree_mode_only_pays_the_direct_referrer(): void
+    {
+        ReferralSetting::updateOrCreate(
+            ['id' => ReferralSetting::CURRENT],
+            ['tree_enabled' => false],
+        );
+
+        [$root, $middle, $buyer, $enrollment] = $this->treeCheckout(10000);
+        $commissions = ReferralCommission::where('enrollment_id', $enrollment->id)->get();
+
+        $this->assertCount(1, $commissions);
+        $this->assertSame($middle->id, $commissions->first()->referrer_id);
+        $this->assertSame(1, $commissions->first()->level);
+        $this->assertDatabaseMissing('referral_commissions', ['enrollment_id' => $enrollment->id, 'referrer_id' => $root->id]);
+    }
+
+    public function test_a_full_refund_cancels_all_tree_commissions(): void
+    {
+        [$root, $middle, $buyer, $enrollment] = $this->treeCheckout(10000);
+
+        app(EnrollmentService::class)->refundByPaymentIntent('pi_ref_refund', 10000, 'cad');
+
+        $commissions = ReferralCommission::where('enrollment_id', $enrollment->id)->get();
+        $this->assertCount(2, $commissions);
+        foreach ($commissions as $commission) {
+            $this->assertSame(ReferralCommission::STATUS_CANCELLED, $commission->status);
+            $this->assertSame(0, $commission->amount_minor);
+        }
+        $this->assertSame(2, $commissions->pluck('referrer_id')->unique()->count());
+    }
+
+    public function test_a_partial_refund_reduces_all_tree_commissions(): void
+    {
+        [$root, $middle, $buyer, $enrollment] = $this->treeCheckout(10000);
+
+        app(EnrollmentService::class)->refundByPaymentIntent('pi_ref_refund', 4000, 'cad');
+
+        $direct = ReferralCommission::where('enrollment_id', $enrollment->id)->where('level', 1)->firstOrFail();
+        $upline = ReferralCommission::where('enrollment_id', $enrollment->id)->where('level', 2)->firstOrFail();
+
+        $this->assertSame($middle->id, $direct->referrer_id);
+        $this->assertSame(1200, $direct->amount_minor);
+        $this->assertSame(6000, $direct->base_amount_minor);
+        $this->assertSame($root->id, $upline->referrer_id);
+        $this->assertSame(300, $upline->amount_minor);
+        $this->assertSame(6000, $upline->base_amount_minor);
     }
 
     public function test_an_admin_can_mark_a_commission_as_paid(): void
@@ -321,6 +423,35 @@ class ReferralTest extends TestCase
         $commission->refresh();
         $this->assertSame(ReferralCommission::STATUS_PAID, $commission->status);
         $this->assertNotNull($commission->paid_at);
+    }
+
+    private function treeCheckout(int $priceCents): array
+    {
+        $root = User::factory()->create();
+        $middle = User::factory()->create();
+        $buyer = User::factory()->create();
+        $service = app(ReferralService::class);
+        $service->claim($middle, $root->referral_code);
+        $service->claim($buyer, $middle->referral_code);
+
+        return [$root, $middle, $buyer, $this->settleStripePayment($buyer, $priceCents, 'cs_tree_checkout')];
+    }
+
+    private function settleStripePayment(User $buyer, int $priceCents, string $sessionId): Enrollment
+    {
+        $plan = $this->makePlan(['price_cents' => $priceCents, 'currency' => 'cad']);
+        $enrollments = app(EnrollmentService::class);
+        $enrollment = $enrollments->startPending($buyer, $plan, 'stripe', ['payment_mode' => 'test']);
+        $enrollment->forceFill(['stripe_checkout_session_id' => $sessionId])->save();
+        $enrollments->activateFromCheckoutSession([
+            'id' => $sessionId,
+            'payment_status' => 'paid',
+            'amount_total' => $priceCents,
+            'currency' => 'cad',
+            'payment_intent' => 'pi_ref_refund',
+        ]);
+
+        return $enrollment->refresh();
     }
 
     private function paidReferralCommission(int $priceCents): array

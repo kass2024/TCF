@@ -23,7 +23,7 @@ class ReferralCommission extends Model
     ];
 
     protected $fillable = [
-        'referral_id', 'referrer_id', 'referred_user_id', 'enrollment_id',
+        'referral_id', 'level', 'referrer_id', 'referred_user_id', 'enrollment_id',
         'base_amount_minor', 'amount_minor', 'currency', 'commission_percent',
         'status', 'available_at', 'approved_at', 'paid_at', 'note',
     ];
@@ -31,6 +31,7 @@ class ReferralCommission extends Model
     protected function casts(): array
     {
         return [
+            'level' => 'integer',
             'base_amount_minor' => 'integer',
             'amount_minor' => 'integer',
             'commission_percent' => 'float',
@@ -38,6 +39,11 @@ class ReferralCommission extends Model
             'approved_at' => 'datetime',
             'paid_at' => 'datetime',
         ];
+    }
+
+    public function levelLabel(): string
+    {
+        return $this->level <= 1 ? 'Direct' : 'Niveau '.$this->level;
     }
 
     public function referral(): BelongsTo

@@ -10,7 +10,11 @@ class ReferralSetting extends Model
 
     public $incrementing = false;
 
-    protected $fillable = ['id', 'enabled', 'commission_percent', 'first_purchase_only', 'hold_days', 'cookie_days', 'updated_by'];
+    protected $fillable = [
+        'id', 'enabled', 'commission_percent', 'first_purchase_only',
+        'tree_enabled', 'tree_depth', 'tree_percent',
+        'hold_days', 'cookie_days', 'updated_by',
+    ];
 
     protected function casts(): array
     {
@@ -18,6 +22,9 @@ class ReferralSetting extends Model
             'enabled' => 'boolean',
             'commission_percent' => 'float',
             'first_purchase_only' => 'boolean',
+            'tree_enabled' => 'boolean',
+            'tree_depth' => 'integer',
+            'tree_percent' => 'float',
             'hold_days' => 'integer',
             'cookie_days' => 'integer',
         ];
@@ -36,6 +43,9 @@ class ReferralSetting extends Model
             'enabled' => true,
             'commission_percent' => 20,
             'first_purchase_only' => true,
+            'tree_enabled' => true,
+            'tree_depth' => 5,
+            'tree_percent' => 5,
             'hold_days' => 14,
             'cookie_days' => 30,
         ]);

@@ -173,9 +173,9 @@ class ReferralService
                 return null;
             }
 
-            $existing = ReferralCommission::where('enrollment_id', $enrollment->id)->first();
-            if ($existing !== null) {
-                return $existing;
+            $existing = ReferralCommission::where('enrollment_id', $enrollment->id)->get();
+            if ($existing->isNotEmpty()) {
+                return $existing->firstWhere('level', 1) ?? $existing->first();
             }
 
             if ($settings->first_purchase_only
@@ -188,61 +188,102 @@ class ReferralService
             $total = (int) ($enrollment->payment_amount_minor ?? $enrollment->amount_cents);
             $refunded = (int) ($enrollment->refunded_amount_minor ?? 0);
             $base = max(0, $total - $refunded);
-            $percent = (float) $settings->commission_percent;
-            $amount = (int) round($base * $percent / 100);
-
-            if ($base <= 0 || $amount <= 0) {
+            if ($base <= 0) {
                 return null;
             }
 
-            $commission = ReferralCommission::create([
-                'referral_id' => $referral->id,
-                'referrer_id' => $referral->referrer_id,
-                'referred_user_id' => $enrollment->user_id,
-                'enrollment_id' => $enrollment->id,
-                'base_amount_minor' => $base,
-                'amount_minor' => $amount,
-                'currency' => strtolower((string) ($enrollment->payment_currency ?? $enrollment->currency)),
-                'commission_percent' => $percent,
-                'status' => ReferralCommission::STATUS_PENDING,
-                'available_at' => now()->addDays((int) $settings->hold_days),
-            ]);
+            $currency = strtolower((string) ($enrollment->payment_currency ?? $enrollment->currency));
+            $availableAt = now()->addDays((int) $settings->hold_days);
+            $maxLevel = $settings->tree_enabled ? max(1, (int) $settings->tree_depth) : 1;
+            $currentReferrer = $referral->referrer;
+            $visited = [$enrollment->user_id => true];
+            $created = [];
+            $level = 1;
+
+            while ($currentReferrer !== null && $level <= $maxLevel) {
+                if (isset($visited[$currentReferrer->id])) {
+                    break;
+                }
+                $visited[$currentReferrer->id] = true;
+
+                if ($currentReferrer->role !== 'admin' && $currentReferrer->disabled_at === null) {
+                    $percent = $level === 1 ? (float) $settings->commission_percent : (float) $settings->tree_percent;
+                    $amount = (int) round($base * $percent / 100);
+
+                    if ($amount > 0) {
+                        $created[] = ReferralCommission::create([
+                            'referral_id' => $referral->id,
+                            'level' => $level,
+                            'referrer_id' => $currentReferrer->id,
+                            'referred_user_id' => $enrollment->user_id,
+                            'enrollment_id' => $enrollment->id,
+                            'base_amount_minor' => $base,
+                            'amount_minor' => $amount,
+                            'currency' => $currency,
+                            'commission_percent' => $percent,
+                            'status' => ReferralCommission::STATUS_PENDING,
+                            'available_at' => $availableAt,
+                        ]);
+                    }
+                }
+
+                $upstream = Referral::where('referred_user_id', $currentReferrer->id)
+                    ->where('status', '!=', Referral::STATUS_CANCELLED)
+                    ->first();
+                if ($upstream === null) {
+                    break;
+                }
+
+                $currentReferrer = $upstream->referrer;
+                $level++;
+            }
+
+            if ($created === []) {
+                return null;
+            }
 
             $referral->forceFill([
                 'status' => Referral::STATUS_QUALIFIED,
                 'qualified_at' => $referral->qualified_at ?? now(),
             ])->save();
 
-            return $commission;
+            return $created[0];
         }, 3);
     }
 
     public function reverseForEnrollment(Enrollment $enrollment): void
     {
         DB::transaction(function () use ($enrollment): void {
-            $commission = ReferralCommission::where('enrollment_id', $enrollment->id)->lockForUpdate()->first();
-            if ($commission === null || $commission->status === ReferralCommission::STATUS_CANCELLED) {
+            $commissions = ReferralCommission::where('enrollment_id', $enrollment->id)->lockForUpdate()->get();
+            if ($commissions->isEmpty()) {
                 return;
             }
 
             $total = (int) ($enrollment->payment_amount_minor ?? $enrollment->amount_cents);
             $refunded = (int) ($enrollment->refunded_amount_minor ?? 0);
             $net = max(0, $total - $refunded);
+            $full = $net <= 0 || $enrollment->payment_status === 'refunded' || $enrollment->status === Enrollment::STATUS_REFUNDED;
 
-            if ($net <= 0 || $enrollment->payment_status === 'refunded' || $enrollment->status === Enrollment::STATUS_REFUNDED) {
+            foreach ($commissions as $commission) {
+                if ($commission->status === ReferralCommission::STATUS_CANCELLED) {
+                    continue;
+                }
+
+                if ($full) {
+                    $commission->forceFill([
+                        'status' => ReferralCommission::STATUS_CANCELLED,
+                        'amount_minor' => 0,
+                        'note' => 'Annulée après remboursement.',
+                    ])->save();
+
+                    continue;
+                }
+
                 $commission->forceFill([
-                    'status' => ReferralCommission::STATUS_CANCELLED,
-                    'amount_minor' => 0,
-                    'note' => 'Annulée après remboursement.',
+                    'base_amount_minor' => $net,
+                    'amount_minor' => (int) round($net * (float) $commission->commission_percent / 100),
                 ])->save();
-
-                return;
             }
-
-            $commission->forceFill([
-                'base_amount_minor' => $net,
-                'amount_minor' => (int) round($net * (float) $commission->commission_percent / 100),
-            ])->save();
         }, 3);
     }
 

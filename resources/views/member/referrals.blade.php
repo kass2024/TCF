@@ -9,6 +9,7 @@
             'cancelled' => 'badge-danger',
         ];
         $percentLabel = rtrim(rtrim(number_format($settings->commission_percent, 2, ',', ' '), '0'), ',');
+        $uplineLabel = rtrim(rtrim(number_format($settings->tree_percent ?? 5, 2, ',', ' '), '0'), ',');
     @endphp
 
     <header class="member-heading">
@@ -82,7 +83,13 @@
             </article>
             <article class="member-card">
                 <strong>3. Vous touchez votre commission</strong>
-                <p>{{ $percentLabel }} % de son premier paiement confirmé. La commission est validée après {{ $settings->hold_days }} {{ $settings->hold_days > 1 ? 'jours' : 'jour' }} de rétention, puis payée par notre équipe.</p>
+                <p>
+                    {{ $percentLabel }} % de son premier paiement confirmé.
+                    @if ($settings->tree_enabled ?? true)
+                        Vous touchez aussi {{ $uplineLabel }} % sur chaque achat des membres de votre réseau, jusqu’à {{ $settings->tree_depth ?? 5 }} niveaux.
+                    @endif
+                    La commission est validée après {{ $settings->hold_days }} {{ $settings->hold_days > 1 ? 'jours' : 'jour' }} de rétention, puis payée par notre équipe.
+                </p>
             </article>
         </div>
     </section>
@@ -92,7 +99,7 @@
         <div class="table-wrap member-table">
             <table>
                 <thead>
-                    <tr><th>Date</th><th>Filleul</th><th>Forfait</th><th>Montant de base</th><th>Commission</th><th>Statut</th><th>Disponible le</th></tr>
+                    <tr><th>Date</th><th>Filleul</th><th>Niveau</th><th>Forfait</th><th>Montant de base</th><th>Commission</th><th>Statut</th><th>Disponible le</th></tr>
                 </thead>
                 <tbody>
                     @forelse ($commissions as $commission)
@@ -102,6 +109,7 @@
                                 <strong>{{ $commission->referredUser?->name ?? 'Compte supprimé' }}</strong>
                                 <small>{{ $commission->referredUser?->email }}</small>
                             </td>
+                            <td><span class="badge {{ $commission->level <= 1 ? 'badge-success' : '' }}">{{ $commission->levelLabel() }}</span></td>
                             <td>{{ $commission->enrollment?->plan?->name ?? '—' }}</td>
                             <td>{{ \App\Models\Enrollment::formatMoney($commission->base_amount_minor, $commission->currency) }}</td>
                             <td><strong>{{ $commission->formattedAmount() }}</strong> <small>({{ rtrim(rtrim(number_format($commission->commission_percent, 2, ',', ' '), '0'), ',') }} %)</small></td>
@@ -109,7 +117,7 @@
                             <td>{{ $commission->available_at?->translatedFormat('j M Y') ?? '—' }}</td>
                         </tr>
                     @empty
-                        <tr><td colspan="7">Aucune commission pour le moment. Partagez votre lien pour commencer.</td></tr>
+                        <tr><td colspan="8">Aucune commission pour le moment. Partagez votre lien pour commencer.</td></tr>
                     @endforelse
                 </tbody>
             </table>

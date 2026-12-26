@@ -56,6 +56,9 @@ class ReferralController
         $data = $request->validate([
             'enabled' => ['nullable', 'boolean'],
             'first_purchase_only' => ['nullable', 'boolean'],
+            'tree_enabled' => ['nullable', 'boolean'],
+            'tree_depth' => ['required', 'integer', 'min:1', 'max:20'],
+            'tree_percent' => ['required', 'numeric', 'min:0', 'max:50'],
             'commission_percent' => ['required', 'numeric', 'min:0', 'max:50'],
             'hold_days' => ['required', 'integer', 'min:0', 'max:120'],
             'cookie_days' => ['required', 'integer', 'min:1', 'max:365'],
@@ -66,6 +69,9 @@ class ReferralController
             [
                 'enabled' => $request->boolean('enabled'),
                 'first_purchase_only' => $request->boolean('first_purchase_only'),
+                'tree_enabled' => $request->boolean('tree_enabled'),
+                'tree_depth' => $data['tree_depth'],
+                'tree_percent' => $data['tree_percent'],
                 'commission_percent' => $data['commission_percent'],
                 'hold_days' => $data['hold_days'],
                 'cookie_days' => $data['cookie_days'],
