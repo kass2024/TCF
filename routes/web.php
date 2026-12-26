@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin\CustomerController as AdminCustomerController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\EnrollmentController as AdminEnrollmentController;
 use App\Http\Controllers\Admin\PaymentController as AdminPaymentController;
+use App\Http\Controllers\Admin\AccountController as AdminAccountController;
 use App\Http\Controllers\Admin\PlanController as AdminPlanController;
 use App\Http\Controllers\Admin\ReferralController as AdminReferralController;
 use App\Http\Controllers\Admin\AssistantChatController as AdminAssistantChatController;
@@ -17,8 +18,11 @@ use App\Http\Controllers\Admin\SearchController as AdminSearchController;
 use App\Http\Controllers\Api\V1\AttemptController as ApiAttemptController;
 use App\Http\Controllers\Api\V1\MeController as ApiMeController;
 use App\Http\Controllers\Api\V1\TestController as ApiTestController;
+use App\Http\Controllers\AccountController;
 use App\Http\Controllers\AssistantController;
+use App\Http\Controllers\AvatarController;
 use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\Auth\PasswordResetController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\ContactController;
@@ -40,6 +44,8 @@ use Illuminate\Support\Facades\Route;
 Route::view('/', 'home', ['title' => 'Réussir son TCF & TEF Canada'])->name('home');
 Route::view('/entrainement', 'practice', ['title' => 'Tests d’entraînement'])->name('practice');
 Route::view('/simulateur', 'simulator', ['title' => 'Simulateur TCF Canada'])->name('simulator');
+
+Route::get('/avatars/{user}', AvatarController::class)->name('avatars.show');
 
 Route::get('/robots.txt', [SeoController::class, 'robots'])->name('seo.robots');
 Route::get('/sitemap.xml', [SeoController::class, 'sitemap'])->name('seo.sitemap');
@@ -65,6 +71,10 @@ Route::middleware('guest')->group(function () {
     Route::post('/admin/connexion', [LoginController::class, 'storeAdmin'])->name('admin.login.store');
     Route::get('/inscription', [RegisterController::class, 'create'])->name('registration');
     Route::post('/inscription', [RegisterController::class, 'store'])->middleware('throttle:6,1')->name('registration.store');
+    Route::get('/mot-de-passe-oublie', [PasswordResetController::class, 'requestForm'])->name('password.request');
+    Route::post('/mot-de-passe-oublie', [PasswordResetController::class, 'sendLink'])->middleware('throttle:6,1')->name('password.email');
+    Route::get('/reinitialiser-mot-de-passe/{token}', [PasswordResetController::class, 'resetForm'])->name('password.reset');
+    Route::post('/reinitialiser-mot-de-passe', [PasswordResetController::class, 'reset'])->middleware('throttle:6,1')->name('password.update');
 });
 
 Route::get('/admin/connexion', [LoginController::class, 'createAdmin'])
@@ -92,6 +102,9 @@ Route::middleware(['auth', 'single.device'])->group(function () {
         Route::get('/cours', [DashboardController::class, 'lessons'])->name('member.lessons');
         Route::get('/facturation', [DashboardController::class, 'billing'])->name('member.billing');
         Route::get('/parrainage', [ReferralController::class, 'index'])->name('member.referrals');
+        Route::get('/compte', [AccountController::class, 'show'])->name('member.account');
+        Route::post('/compte/profil', [AccountController::class, 'updateProfile'])->name('member.account.profile');
+        Route::post('/compte/mot-de-passe', [AccountController::class, 'updatePassword'])->middleware('throttle:10,1')->name('member.account.password');
         Route::post('/facturation/{enrollment}/verifier', [DashboardController::class, 'refreshPayment'])
             ->middleware('throttle:10,1')->name('member.payments.refresh');
         Route::post('/facturation/{enrollment}/reprendre', [CheckoutController::class, 'resumePayment'])
@@ -170,8 +183,13 @@ Route::middleware(['auth', 'single.device', 'admin'])->prefix('admin')->name('ad
     Route::get('/analytique/visiteur/{visitor}', [\App\Http\Controllers\Admin\AnalyticsController::class, 'visitor'])->name('analytics.visitor');
     Route::get('/recherche', AdminSearchController::class)->middleware('throttle:90,1')->name('search');
     Route::get('/reglages', [AdminPaymentController::class, 'settings'])->name('settings');
+    Route::get('/profil', [AdminAccountController::class, 'show'])->name('account');
+    Route::post('/profil', [AdminAccountController::class, 'updateProfile'])->name('account.profile');
+    Route::post('/profil/mot-de-passe', [AdminAccountController::class, 'updatePassword'])->middleware('throttle:10,1')->name('account.password');
     Route::post('/deconnexion', [LoginController::class, 'destroy'])->name('logout');
     Route::get('/clients', [AdminCustomerController::class, 'index'])->name('customers');
+    Route::patch('/clients/{customer}', [AdminCustomerController::class, 'update'])->name('customers.update');
+    Route::delete('/clients/{customer}', [AdminCustomerController::class, 'destroy'])->name('customers.destroy');
     Route::get('/messages', [AdminContactMessageController::class, 'index'])->name('messages');
     Route::get('/discussions', [AdminAssistantChatController::class, 'index'])->name('chats.index');
     Route::get('/discussions/{conversation}', [AdminAssistantChatController::class, 'show'])->name('chats.show');

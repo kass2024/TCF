@@ -134,7 +134,7 @@ class TrackVisitor
         }
 
         $path = ltrim($request->path(), '/');
-        if ($path === 'up' || str_starts_with($path, 'build/') || str_starts_with($path, 'media/') || str_starts_with($path, 'storage/')) {
+        if ($path === 'up' || str_starts_with($path, 'build/') || str_starts_with($path, 'media/') || str_starts_with($path, 'storage/') || str_starts_with($path, 'avatars/')) {
             return false;
         }
 

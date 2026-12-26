@@ -15,7 +15,10 @@ class EnsureFreeTrialAccess
     private const PAYMENT_ROUTES = [
         'member.plans',
         'member.billing',
+        'member.account',
+        'member.account.*',
         'member.payments.*',
+        'avatars.show',
         'forfait',
         'checkout',
         'mopay.*',

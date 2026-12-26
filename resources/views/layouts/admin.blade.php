@@ -55,7 +55,12 @@
 
                     <div class="adm-top-actions">
                         <a class="adm-site-link" href="{{ route('home') }}" target="_blank" rel="noopener">Voir le site</a>
-                        <a class="adm-top-user" href="{{ route('admin.settings') }}" aria-label="Réglages de l’administration">Admin</a>
+                        <a class="adm-top-user" href="{{ route('admin.account') }}" aria-label="Mon profil administrateur">
+                            @if (auth()->user()->avatarUrl())
+                                <img class="adm-top-user-avatar" src="{{ auth()->user()->avatarUrl() }}" alt="">
+                            @endif
+                            <span>{{ auth()->user()->name }}</span>
+                        </a>
                     </div>
                 </header>
 

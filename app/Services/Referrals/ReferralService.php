@@ -64,7 +64,10 @@ class ReferralService
             return null;
         }
 
-        return User::where('referral_code', $code)->where('role', '!=', 'admin')->first();
+        return User::where('referral_code', $code)
+            ->where('role', '!=', 'admin')
+            ->whereNull('disabled_at')
+            ->first();
     }
 
     public function recordClick(Request $request, User $referrer, ?User $visitor = null, ?string $visitorUuid = null): ?ReferralClick

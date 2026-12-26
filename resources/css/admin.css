@@ -849,3 +849,8 @@
     .adm-tech-grid { grid-template-columns: 1fr; }
     .adm-funnel-row { grid-template-columns: 7rem 2rem minmax(0, 1fr); }
 }
+
+.adm-avatar { overflow: hidden; }
+.adm-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.adm-top-user { display: inline-flex; align-items: center; gap: .45rem; }
+.adm-top-user-avatar { flex: none; width: 1.65rem; height: 1.65rem; border-radius: 50%; object-fit: cover; }

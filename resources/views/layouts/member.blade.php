@@ -44,9 +44,15 @@
                         <span class="icon icon-layers" aria-hidden="true"></span>
                         <span>{{ $memberPlan?->name ?? 'Voir les forfaits' }}</span>
                     </a>
-                    <a class="portal-profile" href="{{ route('member.profile') }}" aria-label="Profil TCF de {{ $memberName }}">
-                        <span class="portal-avatar" aria-hidden="true">{{ $memberInitial }}</span>
-                        <span class="portal-profile-copy" aria-hidden="true"><strong>{{ $memberName }}</strong><small>Profil TCF</small></span>
+                    <a class="portal-profile" href="{{ route('member.account') }}" aria-label="Mon compte de {{ $memberName }}">
+                        <span class="portal-avatar" aria-hidden="true">
+                            @if (auth()->user()->avatarUrl())
+                                <img src="{{ auth()->user()->avatarUrl() }}" alt="">
+                            @else
+                                {{ $memberInitial }}
+                            @endif
+                        </span>
+                        <span class="portal-profile-copy" aria-hidden="true"><strong>{{ $memberName }}</strong><small>Mon compte</small></span>
                     </a>
                 </div>
             </header>

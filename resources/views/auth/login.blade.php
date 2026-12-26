@@ -25,10 +25,7 @@
 
                     <x-auth-password name="password" label="Mot de passe" autocomplete="current-password" />
 
-                    <details class="account-help">
-                        <summary>Mot de passe oublié ?</summary>
-                        <p>Écrivez à <a class="text-link" href="mailto:{{ config('tcf.email') }}">{{ config('tcf.email') }}</a> pour réinitialiser vos identifiants.</p>
-                    </details>
+                    <p class="auth-forgot"><a class="text-link" href="{{ route('password.request') }}">Mot de passe oublié ?</a></p>
                     <button class="button auth-submit" type="submit">Se connecter</button>
                 </form>
 

@@ -38,6 +38,7 @@
                     <div class="adm-field-full">
                         <x-auth-password name="password" label="Mot de passe" autocomplete="current-password" />
                     </div>
+                    <p class="adm-auth-note adm-field-full"><a class="adm-link" href="{{ route('password.request') }}">Mot de passe oublié ?</a></p>
                     <button class="adm-btn adm-btn-primary adm-btn-block adm-field-full" type="submit"><span class="icon icon-log-in" aria-hidden="true"></span>Accéder au tableau de bord</button>
                 </form>
                 <p class="adm-auth-note"><a class="adm-link" href="{{ route('login') }}">Connexion candidat</a> · <a class="adm-link" href="{{ route('home') }}">Retour au site</a></p>

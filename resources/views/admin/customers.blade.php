@@ -17,7 +17,7 @@
                 <span class="adm-spinner" aria-hidden="true"></span>
             </label>
             <div class="adm-segment" role="group" aria-label="Accès">
-                @foreach (['' => 'Tous', 'active' => 'Forfait actif', 'inactive' => 'Sans forfait'] as $value => $label)
+                @foreach (['' => 'Tous', 'active' => 'Forfait actif', 'inactive' => 'Sans forfait', 'disabled' => 'Désactivés'] as $value => $label)
                     <label><input type="radio" name="access" value="{{ $value }}" @checked($access === $value)><span>{{ $label }}</span></label>
                 @endforeach
             </div>
@@ -27,7 +27,7 @@
         <div id="customers-results" data-live-results aria-live="polite">
             <div class="adm-table-wrap">
                 <table class="adm-table">
-                    <thead><tr><th>Client</th><th>Forfait actif</th><th>Essai gratuit</th><th class="is-num">Paiements</th><th class="is-num">Tests terminés</th><th>Dernière activité</th></tr></thead>
+                    <thead><tr><th>Client</th><th>Forfait actif</th><th>Essai gratuit</th><th class="is-num">Paiements</th><th class="is-num">Tests terminés</th><th>Dernière activité</th><th class="is-actions">Actions</th></tr></thead>
                     <tbody>
                         @forelse ($customers as $customer)
                             @php($enrollment = $customer->enrollments->first())
@@ -38,6 +38,9 @@
                                         <span>
                                             <strong>{{ $customer->name }}</strong>
                                             <small>{{ $customer->email }}@if ($customer->phone) · {{ $customer->phone }}@endif</small>
+                                            @if ($customer->disabled_at)
+                                                <span class="adm-pill pill-danger">Compte désactivé</span>
+                                            @endif
                                         </span>
                                     </div>
                                 </td>
@@ -69,9 +72,37 @@
                                         <span class="adm-muted">Aucune connexion</span>
                                     @endif
                                 </td>
+                                <td class="is-actions">
+                                    @php($hasActivePaidAccess = $customer->hasActivePaidAccess())
+                                    <details class="adm-menu">
+                                        <summary class="adm-btn adm-btn-sm adm-btn-outline">Gérer <span class="icon icon-chevron-down" aria-hidden="true"></span></summary>
+                                        <div class="adm-menu-panel">
+                                            <form method="POST" action="{{ route('admin.customers.update', $customer) }}">
+                                                @csrf
+                                                @method('PATCH')
+                                                <input type="hidden" name="action" value="{{ $customer->disabled_at ? 'enable' : 'disable' }}">
+                                                <button type="submit">
+                                                    <span class="icon icon-{{ $customer->disabled_at ? 'circle-check' : 'lock-keyhole' }}" aria-hidden="true"></span>
+                                                    {{ $customer->disabled_at ? 'Réactiver le compte' : 'Désactiver le compte' }}
+                                                </button>
+                                            </form>
+                                            <form method="POST" action="{{ route('admin.customers.destroy', $customer) }}">
+                                                @csrf
+                                                @method('DELETE')
+                                                <button class="is-danger" type="submit" data-confirm="Supprimer définitivement le compte de {{ $customer->name }} ?" @disabled($hasActivePaidAccess) @if ($hasActivePaidAccess) title="Ce compte possède un forfait payé encore actif" @endif>
+                                                    <span class="icon icon-trash-2" aria-hidden="true"></span>
+                                                    Supprimer le compte
+                                                </button>
+                                                @if ($hasActivePaidAccess)
+                                                    <p class="adm-menu-title">Forfait payé encore actif : suppression impossible</p>
+                                                @endif
+                                            </form>
+                                        </div>
+                                    </details>
+                                </td>
                             </tr>
                         @empty
-                            <tr><td colspan="6"><div class="adm-empty"><span class="icon icon-search" aria-hidden="true"></span><p>Aucun client ne correspond à la recherche.</p></div></td></tr>
+                            <tr><td colspan="7"><div class="adm-empty"><span class="icon icon-search" aria-hidden="true"></span><p>Aucun client ne correspond à la recherche.</p></div></td></tr>
                         @endforelse
                     </tbody>
                 </table>

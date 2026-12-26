@@ -130,6 +130,7 @@
     flex: 0 0 2.25rem;
     width: 2.25rem;
     height: 2.25rem;
+    overflow: hidden;
     place-items: center;
     border-radius: 50%;
     background: #e0f3e8;
@@ -137,6 +138,7 @@
     font-size: .95rem;
     font-weight: 700;
 }
+.portal-avatar img { width: 100%; height: 100%; object-fit: cover; }
 .portal-profile-copy { min-width: 0; line-height: 1.25; }
 .portal-profile-copy strong, .portal-profile-copy small { display: block; }
 .portal-profile-copy strong { max-width: 14rem; overflow: hidden; color: var(--ink); font-size: .86rem; text-overflow: ellipsis; white-space: nowrap; }
@@ -363,6 +365,23 @@ body:has(.portal-drawer[open]) { overflow: hidden; }
 .portal-shell .dashboard-activity-copy small { font-size: .82rem; }
 .portal-shell .dashboard-activity-value { font-size: .8rem; }
 
+.portal-account-grid { display: grid; gap: 1rem; }
+.portal-account-card { min-width: 0; padding: clamp(1rem, 2.2vw, 1.6rem); }
+.portal-account-card .member-section-heading { margin-bottom: 1rem; }
+.portal-form { display: grid; gap: 1rem; }
+.portal-form .field { flex: none; max-width: none; }
+.portal-form-row { display: grid; gap: 1rem; }
+.portal-form-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .15rem; }
+.portal-form-actions .button { display: inline-flex; align-items: center; gap: .45rem; }
+.account-avatar-row { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
+.account-avatar-preview { display: grid; flex: 0 0 5.25rem; width: 5.25rem; height: 5.25rem; overflow: hidden; place-items: center; border-radius: 50%; background: #e3f3e9; color: #12664d; font-size: 1.7rem; font-weight: 650; }
+.account-avatar-preview img { width: 100%; height: 100%; object-fit: cover; }
+.account-avatar-controls { display: grid; flex: 1 1 15rem; min-width: 0; gap: .35rem; }
+.account-file-label { color: var(--forest-800); font-size: .82rem; font-weight: 700; }
+.account-avatar-controls input[type="file"] { max-width: 100%; font-size: .85rem; }
+.account-remove-avatar { display: flex; align-items: center; gap: .4rem; color: var(--muted); font-size: .82rem; }
+.account-heading .badge { display: inline-flex; align-items: center; gap: .4rem; }
+
 .portal-shell .referral-share {
     padding: clamp(1rem, 2.3vw, 1.55rem);
     border-color: #cfe2d7;
@@ -376,6 +395,11 @@ body:has(.portal-drawer[open]) { overflow: hidden; }
 @media (min-width: 720px) {
     .portal-dashboard-hero { grid-template-columns: minmax(0, 1.7fr) minmax(15.5rem, 1fr); }
     .portal-dashboard-work { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 1024px) {
+    .portal-account-grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); align-items: start; }
+    .portal-form-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (min-width: 1100px) {

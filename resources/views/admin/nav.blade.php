@@ -26,6 +26,7 @@
             ['admin.tests', [], 'activity', 'Tentatives', request()->routeIs('admin.tests') && $testsView === 'attempts', null],
         ],
         'Système' => [
+            ['admin.account', [], 'user-round', 'Mon profil', request()->routeIs('admin.account'), null],
             ['admin.settings', [], 'settings', 'Réglages', request()->routeIs('admin.settings'), null],
         ],
     ];

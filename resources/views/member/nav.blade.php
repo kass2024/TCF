@@ -10,6 +10,7 @@
             ['simulator', [], 'sparkles', 'Simulateur'],
         ],
         'Compte' => [
+            ['member.account', [], 'user-round', 'Mon compte'],
             ['member.plans', [], 'layers', 'Mon forfait'],
             ['member.billing', [], 'receipt-text', 'Facturation et paiements'],
             ['member.referrals', [], 'handshake', 'Parrainage'],

@@ -64,6 +64,17 @@ class LoginController
             ]);
         }
 
+        if ($request->user()?->isDisabled()) {
+            Auth::guard('web')->logout();
+            $request->session()->invalidate();
+            $request->session()->regenerateToken();
+            RateLimiter::hit($throttleKey, 60);
+
+            throw ValidationException::withMessages([
+                'email' => 'Ce compte a été désactivé. Contactez le support.',
+            ]);
+        }
+
         RateLimiter::clear($throttleKey);
 
         $request->session()->regenerate();

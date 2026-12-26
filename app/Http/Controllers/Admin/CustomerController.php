@@ -5,7 +5,9 @@ namespace App\Http\Controllers\Admin;
 use App\Models\Attempt;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
 class CustomerController
@@ -30,6 +32,7 @@ class CustomerController
                 ->orWhere('phone', 'like', '%'.$search.'%')))
             ->when($access === 'active', fn (Builder $users) => $users->whereHas('enrollments', fn (Builder $enrollments) => $enrollments->active()))
             ->when($access === 'inactive', fn (Builder $users) => $users->whereDoesntHave('enrollments', fn (Builder $enrollments) => $enrollments->active()))
+            ->when($access === 'disabled', fn (Builder $users) => $users->whereNotNull('disabled_at'))
             ->latest()->latest('id');
 
         return view('admin.customers', [
@@ -38,5 +41,48 @@ class CustomerController
             'access' => $access,
             'search' => $search,
         ]);
+    }
+
+    public function update(Request $request, User $customer): RedirectResponse
+    {
+        abort_unless($customer->role === 'student', 404);
+
+        $action = $request->validate([
+            'action' => ['required', 'in:disable,enable'],
+        ])['action'];
+
+        if ($action === 'disable') {
+            $customer->forceFill([
+                'disabled_at' => $customer->disabled_at ?? now(),
+                'active_session_id' => null,
+                'active_device' => null,
+            ])->save();
+
+            DB::table(config('session.table', 'sessions'))->where('user_id', $customer->id)->delete();
+
+            return back()->with('status', 'Compte désactivé.');
+        }
+
+        $customer->forceFill(['disabled_at' => null])->save();
+
+        return back()->with('status', 'Compte réactivé.');
+    }
+
+    public function destroy(User $customer): RedirectResponse
+    {
+        abort_unless($customer->role === 'student', 404);
+
+        if ($customer->hasActivePaidAccess()) {
+            return back()->withErrors([
+                'customer' => 'Suppression impossible : ce compte possède un forfait payé encore actif.',
+            ]);
+        }
+
+        DB::transaction(function () use ($customer): void {
+            DB::table(config('session.table', 'sessions'))->where('user_id', $customer->id)->delete();
+            $customer->delete();
+        });
+
+        return back()->with('status', 'Compte supprimé.');
     }
 }

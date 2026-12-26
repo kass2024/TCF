@@ -56,7 +56,11 @@
         <section class="adm-card" aria-labelledby="account-title">
             <header class="adm-card-head">
                 <div class="adm-card-title-icon">
-                    <span class="adm-avatar adm-avatar-lg" aria-hidden="true">{{ mb_strtoupper(mb_substr(auth()->user()->name, 0, 1)) }}</span>
+                    @if (auth()->user()->avatarUrl())
+                        <span class="adm-avatar adm-avatar-lg"><img src="{{ auth()->user()->avatarUrl() }}" alt=""></span>
+                    @else
+                        <span class="adm-avatar adm-avatar-lg" aria-hidden="true">{{ mb_strtoupper(mb_substr(auth()->user()->name, 0, 1)) }}</span>
+                    @endif
                     <div><h2 id="account-title">{{ auth()->user()->name }}</h2><p>Administrateur</p></div>
                 </div>
             </header>
@@ -64,6 +68,7 @@
                 <div><dt>Adresse e-mail</dt><dd>{{ auth()->user()->email }}</dd></div>
                 <div><dt>Appareil</dt><dd>{{ auth()->user()->active_device ?: 'Appareil actuel' }}</dd></div>
             </dl>
+            <a class="adm-link" href="{{ route('admin.account') }}">Gérer mon profil et mon mot de passe <span class="icon icon-arrow-right" aria-hidden="true"></span></a>
         </section>
     </div>
 @endsection

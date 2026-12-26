@@ -1,0 +1,78 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\User;
+use App\Services\AccountProfileService;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
+use Illuminate\Validation\Rules\Password;
+use Illuminate\View\View;
+
+class AccountController
+{
+    public function show(Request $request): View
+    {
+        $user = $request->user();
+
+        return view('member.account', [
+            'title' => 'Mon compte',
+            'enrollment' => $user->activeEnrollment()?->load('plan'),
+            'user' => $user,
+        ]);
+    }
+
+    public function updateProfile(Request $request, AccountProfileService $profiles): RedirectResponse
+    {
+        $user = $request->user();
+        $data = $this->validateProfile($request, $user);
+
+        $profiles->updateProfile(
+            $user,
+            $data,
+            $request->file('avatar'),
+            $request->boolean('remove_avatar'),
+        );
+
+        return redirect()->route('member.account')->with('status', 'Profil mis à jour.');
+    }
+
+    public function updatePassword(Request $request, AccountProfileService $profiles): RedirectResponse
+    {
+        $data = $this->validatePassword($request);
+        $profiles->updatePassword($request->user(), $data['password']);
+
+        return redirect()->route('member.account')->with('status', 'Mot de passe mis à jour.');
+    }
+
+    private function validateProfile(Request $request, User $user): array
+    {
+        return $request->validate([
+            'name' => ['required', 'string', 'max:100'],
+            'email' => ['required', 'string', 'lowercase', 'email', 'max:254', Rule::unique('users', 'email')->ignore($user->id)],
+            'phone' => ['nullable', 'string', 'max:30'],
+            'avatar' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'remove_avatar' => ['nullable', 'boolean'],
+        ], [
+            'avatar.image' => 'Le fichier choisi doit être une image.',
+            'avatar.mimes' => 'La photo doit être au format JPG, PNG ou WebP.',
+            'avatar.max' => 'La photo ne doit pas dépasser 2 Mo.',
+        ]);
+    }
+
+    private function validatePassword(Request $request): array
+    {
+        return $request->validate([
+            'current_password' => ['required', 'current_password'],
+            'password' => ['required', 'confirmed', Password::min(6)->letters()->numbers()],
+        ], [
+            'current_password.current_password' => 'Le mot de passe actuel est incorrect.',
+            'password.required' => 'Saisissez un nouveau mot de passe.',
+            'password.min' => 'Le mot de passe doit contenir au moins :min caractères.',
+            'password.letters' => 'Le mot de passe doit contenir au moins une lettre.',
+            'password.numbers' => 'Le mot de passe doit contenir au moins un chiffre.',
+            'password.confirmed' => 'La confirmation du mot de passe ne correspond pas.',
+        ]);
+    }
+}
