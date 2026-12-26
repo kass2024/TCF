@@ -33,10 +33,13 @@
         </div>
         <div class="referral-link-row">
             <input class="referral-link-input" type="text" value="{{ $referralLink }}" readonly aria-label="Votre lien de parrainage" onfocus="this.select()">
-            <button class="button button-outline" type="button" data-copy="{{ $referralLink }}">
-                <span class="icon icon-copy" aria-hidden="true"></span>Copier le lien
+            <button class="button button-outline" type="button" data-copy="{{ $referralLink }}" data-copied-label="Lien copié !" data-copy-status="referral-copy-status">
+                <span class="icon icon-copy" aria-hidden="true"></span><span data-copy-label>Copier le lien</span>
             </button>
         </div>
+        <p class="referral-copy-status" id="referral-copy-status" role="status" aria-live="polite" hidden>
+            <span class="icon icon-circle-check" aria-hidden="true"></span>Lien copié dans le presse-papiers !
+        </p>
     </section>
 
     <section class="member-metrics referral-metrics" aria-label="Statistiques de parrainage">

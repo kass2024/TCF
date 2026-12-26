@@ -94,12 +94,34 @@ for (const toggle of document.querySelectorAll('[data-password-toggle]')) {
 }
 
 for (const copyButton of document.querySelectorAll('[data-copy]')) {
+    const label = copyButton.querySelector('[data-copy-label]');
+    const status = copyButton.dataset.copyStatus ? document.getElementById(copyButton.dataset.copyStatus) : null;
+    const originalLabel = label?.textContent ?? null;
+    let resetTimer;
+
+    const markCopied = () => {
+        copyButton.classList.add('is-copied');
+        if (label) label.textContent = copyButton.dataset.copiedLabel || originalLabel;
+        if (status) status.hidden = false;
+        clearTimeout(resetTimer);
+        resetTimer = setTimeout(() => {
+            copyButton.classList.remove('is-copied');
+            if (label) label.textContent = originalLabel;
+            if (status) status.hidden = true;
+        }, 2400);
+    };
+
     copyButton.addEventListener('click', async () => {
         try {
             await navigator.clipboard.writeText(copyButton.dataset.copy);
-            copyButton.classList.add('is-copied');
-            setTimeout(() => copyButton.classList.remove('is-copied'), 1400);
-        } catch { /* clipboard unavailable */ }
+            markCopied();
+        } catch {
+            const input = copyButton.closest('.referral-link-row')?.querySelector('input');
+            if (input) {
+                input.select();
+                if (document.execCommand('copy')) markCopied();
+            }
+        }
     });
 }
 

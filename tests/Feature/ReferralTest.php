@@ -284,6 +284,7 @@ class ReferralTest extends TestCase
             ->assertOk()
             ->assertSee($referrer->referral_code)
             ->assertSee(route('registration', ['ref' => $referrer->referral_code]), false)
+            ->assertSee('Lien copié dans le presse-papiers', false)
             ->assertSee('Parrainage');
     }
 

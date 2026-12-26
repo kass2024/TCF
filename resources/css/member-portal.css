@@ -388,6 +388,9 @@ body:has(.portal-drawer[open]) { overflow: hidden; }
     background: linear-gradient(115deg, #fff, #eef8f2);
 }
 .portal-shell .referral-link-input { background: #fff; }
+.referral-copy-status { display: inline-flex; align-items: center; gap: .4rem; margin: .15rem 0 0; color: var(--green-700); font-size: .85rem; font-weight: 650; }
+.referral-copy-status[hidden] { display: none; }
+.referral-link-row .button.is-copied { border-color: var(--green-500); background: #eef9f3; color: var(--green-700); }
 .portal-shell .referral-metrics { gap: .75rem; }
 .portal-shell .referral-metrics article { padding: .85rem 1rem; }
 .portal-shell .referral-metrics .member-metric strong { overflow-wrap: anywhere; font-size: clamp(1.05rem, 2.1vw, 1.55rem); }
