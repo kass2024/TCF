@@ -102,7 +102,7 @@
                                     @endif
                                 </ul>
                                 <div class="adm-plan-stats">
-                                    <a href="{{ route('admin.payments', ['q' => $plan->name]) }}" title="Ventes confirmées">
+                                    <a href="{{ route('admin.payments.transactions', ['q' => $plan->name]) }}" title="Ventes confirmées">
                                         <strong>{{ $plan->sales_count }}</strong><small>vente{{ $plan->sales_count > 1 ? 's' : '' }}</small>
                                     </a>
                                     <span>

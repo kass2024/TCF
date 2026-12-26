@@ -49,7 +49,7 @@
                 <div><dt>Mode de paiement</dt><dd><span class="adm-pill {{ $dodoMode === 'live' ? 'pill-success' : ($dodoMode === 'test' ? 'pill-info' : 'pill-danger') }}">{{ ['live' => 'Réel', 'test' => 'Test'][$dodoMode] ?? 'Clé à configurer' }}</span></dd></div>
                 <div><dt>Webhook</dt><dd><span class="adm-pill {{ $dodoWebhook ? 'pill-success' : 'pill-danger' }}">{{ $dodoWebhook ? 'Configuré' : 'À configurer' }}</span></dd></div>
             </dl>
-            <a class="adm-link" href="{{ route('admin.payments', ['provider' => 'dodo']) }}">Voir les paiements Dodo Payments <span class="icon icon-arrow-right" aria-hidden="true"></span></a>
+            <a class="adm-link" href="{{ route('admin.payments.transactions', ['provider' => 'dodo']) }}">Voir les paiements Dodo Payments <span class="icon icon-arrow-right" aria-hidden="true"></span></a>
         </section>
         @endif
 

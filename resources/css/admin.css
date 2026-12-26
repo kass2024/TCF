@@ -854,3 +854,97 @@
 .adm-avatar img { width: 100%; height: 100%; object-fit: cover; }
 .adm-top-user { display: inline-flex; align-items: center; gap: .45rem; }
 .adm-top-user-avatar { flex: none; width: 1.65rem; height: 1.65rem; border-radius: 50%; object-fit: cover; }
+
+/* ---------- Payments dashboard ---------- */
+.adm-pay-head { flex-wrap: wrap; }
+.adm-pay-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
+.adm-pay-currency-form { display: inline-flex; align-items: center; gap: .4rem; }
+.adm-pay-currency-form .adm-select select { min-width: 96px; height: 36px; }
+.adm-pay-alert { display: inline-flex; align-items: center; gap: .4rem; padding: .38rem .7rem; border: 1px solid #fde68a; border-radius: 999px; background: var(--adm-amber-50); color: var(--adm-amber); font-size: .78rem; font-weight: 700; white-space: nowrap; transition: border-color .18s ease, box-shadow .18s ease; }
+.adm-pay-alert:hover { border-color: var(--adm-amber); box-shadow: 0 0 0 4px rgb(245 158 11 / 12%); }
+.adm-pay-kpis .adm-kpi { cursor: default; }
+.adm-kpi-top { display: flex; align-items: flex-start; justify-content: space-between; gap: .5rem; margin-bottom: .45rem; }
+.adm-pay-kpis .adm-kpi-top .adm-kpi-icon { margin-bottom: 0; }
+.adm-pay-grid-main { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+.adm-pay-grid-main > .adm-card { margin-bottom: 0; }
+.adm-pay-grid-three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+.adm-pay-grid-three > .adm-card { margin-bottom: 0; }
+.adm-pay-grid-bottom { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 1.25rem; align-items: start; margin-top: 1.25rem; }
+.adm-pay-grid-main + .adm-pay-grid-three, .adm-pay-grid-three + .adm-pay-grid-bottom { margin-top: 1.25rem; }
+.adm-pay-grid-main { margin-bottom: 1.25rem; }
+
+/* Trend chart */
+.adm-pay-chart-wrap { position: relative; padding: .25rem 0 .35rem; }
+.adm-pay-chart-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.adm-pay-grid-line { stroke: var(--adm-line); stroke-width: 1; stroke-dasharray: 4 5; }
+.adm-pay-axis-y, .adm-pay-axis-x { fill: var(--adm-muted); font-family: var(--font-body); font-size: 11px; font-weight: 600; }
+.adm-pay-line { fill: none; stroke: #059669; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.adm-pay-dot { fill: #fff; stroke: #059669; stroke-width: 2; transition: r .15s ease, fill .15s ease; }
+.adm-pay-dot.is-zero { stroke: #cbd5e1; stroke-width: 1.5; }
+.adm-pay-dot:hover { r: 5; fill: #d1fae5; }
+.adm-pay-chart-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem; margin: .85rem 0 0; padding-top: .9rem; border-top: 1px solid var(--adm-line-soft); }
+.adm-pay-chart-stats div { min-width: 0; }
+.adm-pay-chart-stats dt { color: var(--adm-muted); font-size: .72rem; font-weight: 600; }
+.adm-pay-chart-stats dd { margin: .2rem 0 0; color: var(--adm-text); font-family: var(--font-display); font-size: .98rem; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.adm-pay-chart-stats dd small { color: var(--adm-muted); font-family: var(--font-body); font-size: .72rem; font-weight: 600; }
+
+/* Provider donut */
+.adm-pay-donut-wrap { display: grid; gap: 1rem; }
+.adm-pay-donut-box { position: relative; width: min(196px, 100%); margin-inline: auto; aspect-ratio: 1; }
+.adm-pay-donut { display: block; width: 100%; height: 100%; }
+.adm-pay-donut circle { transition: opacity .18s ease; }
+.adm-pay-donut circle:hover { opacity: .82; }
+.adm-pay-donut-center { position: absolute; inset: 24%; display: grid; place-content: center; gap: .15rem; text-align: center; pointer-events: none; }
+.adm-pay-donut-center strong { color: var(--adm-text); font-family: var(--font-display); font-size: clamp(.88rem, 1.25vw, 1.08rem); font-weight: 800; line-height: 1.15; letter-spacing: -.02em; overflow-wrap: anywhere; }
+.adm-pay-donut-center span { color: var(--adm-muted); font-size: .68rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.adm-pay-legend { display: grid; gap: .55rem; margin: 0; padding: 0; list-style: none; }
+.adm-pay-legend li { display: grid; grid-template-columns: 10px minmax(0, 1fr) auto auto; align-items: center; gap: .55rem; font-size: .82rem; }
+.adm-pay-legend-dot { width: 10px; height: 10px; border-radius: 3px; background: var(--c); }
+.adm-pay-legend-label { min-width: 0; color: var(--adm-text-2); font-weight: 600; }
+.adm-pay-legend-label small { display: block; color: var(--adm-muted); font-size: .72rem; font-weight: 500; }
+.adm-pay-legend li > strong { color: var(--adm-text); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.adm-pay-legend-share { min-width: 3.4rem; color: var(--adm-muted); font-size: .74rem; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+
+/* Status, plans, modes */
+.adm-pay-status-list { display: grid; gap: .95rem; }
+.adm-pay-stat-row { display: grid; gap: .4rem; }
+.adm-pay-stat-head, .adm-pay-mini-head { display: flex; align-items: center; justify-content: space-between; gap: .6rem; color: var(--adm-text-2); font-size: .82rem; font-weight: 600; }
+.adm-pay-stat-head > span, .adm-pay-mini-head > span { display: inline-flex; align-items: center; gap: .45rem; }
+.adm-pay-stat-head strong, .adm-pay-mini-head strong { color: var(--adm-text); font-variant-numeric: tabular-nums; }
+.adm-pay-stat-head strong small { margin-left: .35rem; color: var(--adm-muted); font-size: .72rem; font-weight: 600; }
+.adm-pay-status-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
+.adm-pay-track { height: 9px; border-radius: 999px; background: #edf3f0; overflow: hidden; }
+.adm-pay-track span { display: block; height: 100%; border-radius: 999px; background: var(--c, linear-gradient(90deg, var(--adm-emerald), #34d399)); transition: width .5s cubic-bezier(.22, .9, .28, 1); }
+.adm-pay-rank { display: grid; gap: .38rem; padding: .55rem 0; border-bottom: 1px solid var(--adm-line-soft); }
+.adm-pay-rank:first-of-type { padding-top: 0; }
+.adm-pay-rank:last-of-type { padding-bottom: 0; border-bottom: 0; }
+.adm-pay-rank-head { display: flex; align-items: center; justify-content: space-between; gap: .75rem; font-size: .84rem; }
+.adm-pay-rank-head span { min-width: 0; overflow: hidden; color: var(--adm-text); font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.adm-pay-rank-head strong { color: var(--adm-text); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.adm-pay-rank small { color: var(--adm-muted); font-size: .72rem; }
+.adm-pay-split { display: grid; gap: 1rem; }
+.adm-pay-split-col { display: grid; gap: .7rem; align-content: start; }
+.adm-pay-split-col h3 { margin: 0; color: var(--adm-muted); font-family: var(--font-body); font-size: .72rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
+.adm-pay-mini { display: grid; gap: .35rem; }
+.adm-pay-mini > small { color: var(--adm-muted); font-size: .72rem; }
+.adm-pay-currency-row { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .55rem .7rem; border: 1px solid var(--adm-line); border-radius: 10px; background: #fff; color: var(--adm-text); transition: border-color .18s ease, background .18s ease; }
+.adm-pay-currency-row:hover { border-color: rgb(5 150 105 / 40%); }
+.adm-pay-currency-row.is-active { border-color: rgb(5 150 105 / 45%); background: var(--adm-mint-50); }
+.adm-pay-currency-row > span { display: grid; gap: .1rem; min-width: 0; }
+.adm-pay-currency-row strong { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.adm-pay-currency-row small { color: var(--adm-muted); font-size: .72rem; }
+
+@media (max-width: 1180px) {
+    .adm-pay-grid-main, .adm-pay-grid-bottom { grid-template-columns: 1fr; }
+    .adm-pay-grid-three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+    .adm-pay-grid-three { grid-template-columns: 1fr; }
+    .adm-pay-chart-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+    .adm-pay-controls { width: 100%; }
+    .adm-pay-controls .adm-segment { width: 100%; }
+    .adm-pay-controls .adm-segment a { flex: 1; text-align: center; }
+    .adm-pay-chart-stats { gap: .7rem; }
+}

@@ -40,7 +40,7 @@
             <header class="adm-card-head"><div><h2 id="todo-title">À traiter</h2></div></header>
             <ul class="adm-todo">
                 <li>
-                    <a href="{{ route('admin.payments', ['status' => 'pending']) }}">
+                    <a href="{{ route('admin.payments.transactions', ['status' => 'pending']) }}">
                         <span>
                             <strong>{{ $stats['pending'] === 0 ? 'Aucun paiement en attente' : $stats['pending'].' paiement'.($stats['pending'] > 1 ? 's' : '').' en attente' }}</strong>
                             <small>
@@ -102,7 +102,7 @@
     <section class="adm-card adm-card-flush" aria-labelledby="payments-title" data-reveal>
         <header class="adm-card-head">
             <div><h2 id="payments-title">Derniers paiements</h2></div>
-            <a class="adm-link" href="{{ route('admin.payments') }}">Tout voir <span class="icon icon-arrow-right" aria-hidden="true"></span></a>
+            <a class="adm-link" href="{{ route('admin.payments.transactions') }}">Tout voir <span class="icon icon-arrow-right" aria-hidden="true"></span></a>
         </header>
         <div class="adm-table-wrap">
             <table class="adm-table adm-dashboard-table">

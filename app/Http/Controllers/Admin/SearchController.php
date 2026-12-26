@@ -49,7 +49,7 @@ class SearchController
                 ),
                 'meta' => (Enrollment::PAYMENT_STATUSES[$payment->payment_status] ?? 'À vérifier').' · '.($payment->plan?->name ?? '—'),
                 'icon' => 'receipt-text',
-                'url' => route('admin.payments', ['q' => $payment->paymentReference() ?? $payment->user?->email]),
+                'url' => route('admin.payments.transactions', ['q' => $payment->paymentReference() ?? $payment->user?->email]),
             ]);
 
         $tests = Test::where(fn ($query) => $query->where('title', 'like', $like)

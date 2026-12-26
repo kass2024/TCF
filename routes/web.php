@@ -206,6 +206,8 @@ Route::middleware(['auth', 'single.device', 'admin'])->prefix('admin')->name('ad
     Route::delete('/discussions/{conversation}', [AdminAssistantChatController::class, 'destroy'])->name('chats.destroy');
     Route::delete('/discussions/{conversation}/messages/{message}', [AdminAssistantChatController::class, 'destroyMessage'])->name('chats.messages.destroy');
     Route::get('/paiements', [AdminPaymentController::class, 'index'])->name('payments');
+    Route::get('/paiements/transactions', [AdminPaymentController::class, 'transactions'])->name('payments.transactions');
+    Route::get('/paiements/codes-promo', [AdminPromoCodeController::class, 'index'])->name('promos.index');
     Route::post('/codes-promo', [AdminPromoCodeController::class, 'store'])->name('promos.store');
     Route::delete('/codes-promo/{promo}', [AdminPromoCodeController::class, 'destroy'])->name('promos.destroy');
     Route::get('/parrainage', [AdminReferralController::class, 'index'])->name('referrals');

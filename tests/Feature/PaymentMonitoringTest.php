@@ -38,11 +38,53 @@ class PaymentMonitoringTest extends TestCase
             'payment_provider' => 'stripe', 'payment_status' => 'pending',
         ]);
 
-        $this->actingAs($admin)->get('/admin/paiements?provider=mopay')
+        $this->actingAs($admin)->get('/admin/paiements/transactions?provider=mopay')
             ->assertOk()->assertSee('Candidate MoPay')->assertSee('30 000 RWF')->assertDontSee('Other Stripe Candidate');
         $this->get('/admin/tests?payment='.$payment->id)
             ->assertOk()->assertSee('Candidate MoPay')->assertSee('100 %');
         $this->actingAs($candidate)->get('/admin/tests')->assertForbidden();
+    }
+
+    public function test_admin_payments_dashboard_renders_analytics_per_currency(): void
+    {
+        $admin = User::factory()->admin()->create();
+        $plan = $this->makePlan(['name' => 'Formation Premium', 'price_cents' => 47999]);
+        $this->enroll(User::factory()->create(['name' => 'Client CAD']), $plan, [
+            'payment_provider' => 'dodo',
+            'payment_status' => 'paid',
+            'payment_mode' => 'live',
+            'payment_currency' => 'cad',
+            'payment_amount_minor' => 47999,
+            'paid_at' => now(),
+        ]);
+        $this->enroll(User::factory()->create(['name' => 'Client RWF']), $plan, [
+            'payment_provider' => 'mopay',
+            'payment_status' => 'pending',
+            'payment_mode' => 'live',
+            'payment_currency' => 'rwf',
+            'payment_amount_minor' => 30000,
+            'paid_at' => null,
+        ]);
+
+        $this->actingAs($admin)->get(route('admin.payments'))
+            ->assertOk()
+            ->assertSee('Évolution des encaissements')
+            ->assertSee('Prestataires')
+            ->assertSee('Statuts des paiements')
+            ->assertSee('Ventes par forfait')
+            ->assertSee('Formation Premium')
+            ->assertSee('479,99 CAD')
+            ->assertSee('Meilleurs clients')
+            ->assertSee('Dernières transactions')
+            ->assertSee(route('admin.promos.index'), false);
+
+        $this->get(route('admin.payments', ['currency' => 'rwf']))
+            ->assertOk()
+            ->assertSee('30 000 RWF')
+            ->assertSee('Client RWF');
+
+        $this->get(route('admin.payments.transactions'))->assertOk()->assertSee('Transactions');
+        $this->get(route('admin.promos.index'))->assertOk()->assertSee('Générer un code promo');
     }
 
     public function test_a_paid_essential_plan_opens_the_bank_and_tracks_its_attempts(): void

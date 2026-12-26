@@ -49,7 +49,7 @@ class AdminTest extends TestCase
 
         $this->actingAs($admin)->get(route('admin.customers'))->assertOk()
             ->assertSee($unpaid->name)->assertSee($paid->name)->assertSee($plan->name)
-            ->assertSee(route('admin.payments', ['q' => $paid->email]), false)
+            ->assertSee(route('admin.payments.transactions', ['q' => $paid->email]), false)
             ->assertViewHas('customers', fn ($customers) => ! $customers->getCollection()->contains('id', $admin->id));
         $this->get(route('admin.customers', ['access' => 'active']))->assertOk()
             ->assertSee($paid->name)->assertDontSee($unpaid->name);

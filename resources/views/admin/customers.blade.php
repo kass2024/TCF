@@ -66,7 +66,7 @@
                                         <small class="adm-sub">Fin le {{ $trialEndsAt->translatedFormat('j M Y à H:i') }}</small>
                                     @endif
                                 </td>
-                                <td class="is-num"><a class="adm-count-link" href="{{ route('admin.payments', ['q' => $customer->email]) }}" title="Voir les paiements">{{ $customer->confirmed_payments_count }}</a></td>
+                                <td class="is-num"><a class="adm-count-link" href="{{ route('admin.payments.transactions', ['q' => $customer->email]) }}" title="Voir les paiements">{{ $customer->confirmed_payments_count }}</a></td>
                                 <td class="is-num"><a class="adm-count-link" href="{{ route('admin.tests', ['q' => $customer->email]) }}" title="Voir les tests">{{ $customer->completed_tests_count }}</a></td>
                                 <td>
                                     @if ($customer->last_seen_at)

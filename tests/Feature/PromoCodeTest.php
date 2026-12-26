@@ -34,11 +34,15 @@ class PromoCodeTest extends TestCase
         $this->assertMatchesRegularExpression('/^PROMO-[A-Z0-9]{8}$/', $promo->code);
         $this->assertNull($promo->used_at);
 
-        $this->get(route('admin.payments'))
+        $this->get(route('admin.promos.index'))
             ->assertOk()
             ->assertSee($promo->code)
             ->assertSee('Codes promo à usage unique')
             ->assertSee('Formation Progression');
+        $this->get(route('admin.payments'))
+            ->assertOk()
+            ->assertSee('Vue d’ensemble')
+            ->assertDontSee($promo->code);
     }
 
     public function test_a_client_can_redeem_a_promo_code_and_get_full_access_once(): void

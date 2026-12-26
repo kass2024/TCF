@@ -14,7 +14,7 @@
             ['admin.customers', [], 'users-round', 'Clients', request()->routeIs('admin.customers'), null],
             ['admin.chats.index', [], 'message-circle', 'Discussions IA', request()->routeIs('admin.chats.*'), $chatCount ?: null],
             ['admin.messages', [], 'mail', 'Messages', request()->routeIs('admin.messages'), $messageCount ?: null],
-            ['admin.payments', [], 'receipt-text', 'Paiements', request()->routeIs('admin.payments'), $pendingPayments ?: null],
+            ['admin.payments', [], 'receipt-text', 'Paiements', request()->routeIs('admin.payments', 'admin.payments.*', 'admin.promos.*'), $pendingPayments ?: null],
             ['admin.referrals', [], 'handshake', 'Parrainage', request()->routeIs('admin.referrals*'), $pendingCommissions ?: null],
             ['admin.plans.index', [], 'tag', 'Forfaits', request()->routeIs('admin.plans.*'), null],
             ['admin.formation-plans.index', [], 'graduation-cap', 'Forfaits Formation', request()->routeIs('admin.formation-plans.*'), null],
@@ -40,7 +40,7 @@
                     <a href="{{ route($route, $params) }}" @if ($active) aria-current="page" @endif>
                         <span class="icon icon-{{ $icon }}" aria-hidden="true"></span>
                         <span class="adm-nav-text">{{ $text }}</span>
-                        @if ($count)<span class="adm-nav-count {{ $route === 'admin.payments' ? 'is-alert' : '' }}" title="{{ $route === 'admin.payments' ? 'Paiements en attente' : ($route === 'admin.chats.index' ? 'Discussions enregistrées' : ($route === 'admin.messages' ? 'Messages reçus' : 'Brouillons')) }}">{{ $count }}</span>@endif
+                        @if ($count)<span class="adm-nav-count {{ str_starts_with($route, 'admin.payments') ? 'is-alert' : '' }}" title="{{ str_starts_with($route, 'admin.payments') ? 'Paiements en attente' : ($route === 'admin.chats.index' ? 'Discussions enregistrées' : ($route === 'admin.messages' ? 'Messages reçus' : 'Brouillons')) }}">{{ $count }}</span>@endif
                     </a>
                 </li>
             @endforeach

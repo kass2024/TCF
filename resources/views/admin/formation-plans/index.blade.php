@@ -37,7 +37,7 @@
                         <p class="adm-sub" style="margin-bottom:.6rem">{{ $plan->description }}</p>
                     @endif
                     <div class="adm-plan-stats">
-                        <a href="{{ route('admin.payments', ['q' => $plan->name]) }}" title="Ventes confirmées">
+                        <a href="{{ route('admin.payments.transactions', ['q' => $plan->name]) }}" title="Ventes confirmées">
                             <strong>{{ $plan->sales_count }}</strong><small>vente{{ $plan->sales_count > 1 ? 's' : '' }}</small>
                         </a>
                         <span><strong>{{ $plan->active_count }}</strong><small>accès actif{{ $plan->active_count > 1 ? 's' : '' }}</small></span>
