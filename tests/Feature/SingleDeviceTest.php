@@ -35,6 +35,32 @@ class SingleDeviceTest extends TestCase
         $this->assertSame(2, UserDevice::where('user_id', $user->id)->count());
     }
 
+    public function test_admin_accounts_are_not_limited_by_device_count(): void
+    {
+        $admin = User::factory()->admin()->create(['password' => 'Password1234']);
+        foreach ([$this->sid('device1'), $this->sid('device2')] as $sessionId) {
+            UserDevice::create([
+                'user_id' => $admin->id,
+                'session_id' => $sessionId,
+                'device_label' => 'Chrome · Windows',
+                'last_seen_at' => now(),
+            ]);
+        }
+
+        $this->useSession($this->sid('device3'));
+        $this->actingAs($admin)->get('/admin')->assertOk();
+        $this->assertSame(3, UserDevice::where('user_id', $admin->id)->count());
+
+        auth()->logout();
+        $this->useSession($this->sid('device4'));
+        $this->post('/admin/connexion', [
+            'email' => $admin->email,
+            'password' => 'Password1234',
+        ])->assertRedirect(route('admin.dashboard'));
+        $this->assertAuthenticatedAs($admin);
+        $this->assertSame(4, UserDevice::where('user_id', $admin->id)->count());
+    }
+
     public function test_login_is_refused_when_two_devices_are_already_bound(): void
     {
         $user = User::factory()->create(['password' => 'Password1234']);

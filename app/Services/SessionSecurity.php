@@ -32,7 +32,7 @@ class SessionSecurity
                 return true;
             }
 
-            if (UserDevice::where('user_id', $locked->id)->count() >= self::MAX_DEVICES) {
+            if (! $locked->isAdmin() && UserDevice::where('user_id', $locked->id)->count() >= self::MAX_DEVICES) {
                 return false;
             }
 
