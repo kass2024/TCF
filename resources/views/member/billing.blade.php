@@ -55,6 +55,7 @@
                                     —
                                 @endif
                                 @if ($payment->isInvoiceEligible())
+                                    <a class="text-link" href="{{ route('member.invoices.preview', $payment) }}" target="_blank" rel="noopener">Aperçu</a>
                                     <a class="text-link" href="{{ route('member.invoices.download', $payment) }}">Facture PDF</a>
                                 @endif
                             </td>

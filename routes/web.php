@@ -113,6 +113,8 @@ Route::middleware(['auth', 'single.device'])->group(function () {
             ->middleware('throttle:10,1')->name('member.payments.resume');
         Route::get('/facturation/{enrollment}/facture', [InvoiceController::class, 'download'])
             ->name('member.invoices.download');
+        Route::get('/facturation/{enrollment}/facture/apercu', [InvoiceController::class, 'preview'])
+            ->name('member.invoices.preview');
     });
 
     Route::post('/paiement/{plan:slug}/checkout', [CheckoutController::class, 'store'])->middleware('throttle:12,1')->name('checkout');
@@ -218,6 +220,7 @@ Route::middleware(['auth', 'single.device', 'admin'])->prefix('admin')->name('ad
     Route::patch('/paiements/mopay', [AdminPaymentController::class, 'updateMopayReceiver'])->name('payments.mopay.update');
     Route::post('/paiements/{enrollment}/verifier', [AdminPaymentController::class, 'refresh'])->middleware('throttle:20,1')->name('payments.refresh');
     Route::get('/paiements/{enrollment}/facture', [AdminInvoiceController::class, 'download'])->name('invoices.download');
+    Route::get('/paiements/{enrollment}/facture/apercu', [AdminInvoiceController::class, 'preview'])->name('invoices.preview');
     Route::post('/paiements/{enrollment}/facture/envoyer', [AdminInvoiceController::class, 'email'])->middleware('throttle:20,1')->name('invoices.email');
     Route::get('/tests', TestActivityController::class)->name('tests');
     Route::post('/resultats/{attempt}/corriger', AttemptGradeController::class)->name('results.grade');

@@ -52,6 +52,7 @@
                             @endif
                             @if ($payment->isInvoiceEligible())
                                 <div class="adm-row-actions">
+                                    <a class="adm-btn adm-btn-sm adm-btn-outline" href="{{ route('admin.invoices.preview', $payment) }}" target="_blank" rel="noopener"><span class="icon icon-eye" aria-hidden="true"></span>Aperçu</a>
                                     <a class="adm-btn adm-btn-sm adm-btn-outline" href="{{ route('admin.invoices.download', $payment) }}"><span class="icon icon-receipt-text" aria-hidden="true"></span>Facture PDF</a>
                                     <form method="POST" action="{{ route('admin.invoices.email', $payment) }}">
                                         @csrf

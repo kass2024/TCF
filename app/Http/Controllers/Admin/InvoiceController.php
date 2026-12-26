@@ -16,6 +16,13 @@ class InvoiceController
         return $invoices->downloadResponse($enrollment);
     }
 
+    public function preview(Enrollment $enrollment, InvoiceService $invoices): BinaryFileResponse
+    {
+        abort_unless($enrollment->isInvoiceEligible(), 404);
+
+        return $invoices->previewResponse($enrollment);
+    }
+
     public function email(Enrollment $enrollment, InvoiceService $invoices): RedirectResponse
     {
         abort_unless($enrollment->isInvoiceEligible(), 404);

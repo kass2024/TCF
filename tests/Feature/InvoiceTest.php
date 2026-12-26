@@ -35,6 +35,9 @@ class InvoiceTest extends TestCase
         $this->assertStringStartsWith('%PDF-1.4', $pdf);
         $this->assertStringContainsString('facture', $mail->render());
         $this->assertStringContainsString('/Type /Page', $pdf);
+        $this->assertStringContainsString('/Subtype /Image', $pdf);
+        $this->assertStringContainsString('/XObject << /Logo', $pdf);
+        $this->assertStringContainsString('startxref', $pdf);
     }
 
     public function test_a_duplicate_settlement_does_not_email_the_invoice_twice(): void
@@ -67,12 +70,19 @@ class InvoiceTest extends TestCase
         $response->assertHeader('Content-Type', 'application/pdf');
         $this->assertStringContainsString('attachment; filename=', (string) $response->headers->get('Content-Disposition'));
 
+        $preview = $this->get(route('member.invoices.preview', $enrollment));
+        $preview->assertOk();
+        $preview->assertHeader('Content-Type', 'application/pdf');
+        $this->assertStringStartsWith('inline;', (string) $preview->headers->get('Content-Disposition'));
+
         $other = User::factory()->create();
         $this->signIn($other);
         $this->get(route('member.invoices.download', $enrollment))->assertNotFound();
+        $this->get(route('member.invoices.preview', $enrollment))->assertNotFound();
 
         $pending = app(EnrollmentService::class)->startPending($other, $this->makePlan(), 'stripe');
         $this->get(route('member.invoices.download', $pending))->assertNotFound();
+        $this->get(route('member.invoices.preview', $pending))->assertNotFound();
     }
 
     public function test_an_admin_can_download_and_resend_a_client_invoice(): void
@@ -86,6 +96,11 @@ class InvoiceTest extends TestCase
         $this->get(route('admin.invoices.download', $enrollment))
             ->assertOk()
             ->assertHeader('Content-Type', 'application/pdf');
+
+        $preview = $this->get(route('admin.invoices.preview', $enrollment));
+        $preview->assertOk();
+        $preview->assertHeader('Content-Type', 'application/pdf');
+        $this->assertStringStartsWith('inline;', (string) $preview->headers->get('Content-Disposition'));
 
         $this->post(route('admin.invoices.email', $enrollment))
             ->assertRedirect()
@@ -120,6 +135,8 @@ class InvoiceTest extends TestCase
         $this->get(route('member.billing'))
             ->assertOk()
             ->assertSee(route('member.invoices.download', $enrollment), false)
+            ->assertSee(route('member.invoices.preview', $enrollment), false)
+            ->assertSee('Aperçu')
             ->assertSee('Facture PDF');
     }
 

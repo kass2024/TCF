@@ -10,6 +10,16 @@ class InvoicePdfRenderer
 
     private const PAGE_HEIGHT = 842;
 
+    private const BRAND_DARK = [0.039, 0.247, 0.216];
+
+    private const BRAND_MINT = [0.557, 0.875, 0.749];
+
+    private const BRAND_SOFT = [0.933, 0.965, 0.945];
+
+    private ?array $logo = null;
+
+    private bool $logoLoaded = false;
+
     public function render(Enrollment $enrollment): string
     {
         $enrollment->loadMissing(['user', 'plan']);
@@ -25,57 +35,68 @@ class InvoicePdfRenderer
         $status = Enrollment::PAYMENT_STATUSES[$enrollment->payment_status] ?? (string) $enrollment->payment_status;
         $provider = $enrollment->paymentProviderLabel();
         $reference = $enrollment->paymentReference();
+        $logo = $this->logo();
 
         $stream = '';
-        $stream .= $this->rect(0, 770, self::PAGE_WIDTH, 72, [0.02, 0.25, 0.22]);
-        $stream .= $this->text(44, 810, 'Réussir TCF-TEF Canada', 20, true, [1, 1, 1]);
-        $stream .= $this->text(44, 792, 'Préparation au TCF & TEF Canada', 10, false, [0.8, 0.9, 0.87]);
-        $stream .= $this->textRight(551, 810, 'FACTURE / REÇU', 15, true, [1, 1, 1]);
-        $stream .= $this->textRight(551, 792, 'N° '.$invoiceNumber, 10, false, [0.8, 0.9, 0.87]);
 
-        $stream .= $this->text(44, 724, 'FACTURÉ À', 8, true, [0.35, 0.45, 0.42]);
-        $stream .= $this->text(44, 706, (string) ($user?->name ?? 'Client'), 12, true, [0.07, 0.17, 0.16]);
-        $stream .= $this->text(44, 690, (string) ($user?->email ?? '—'), 10, false, [0.25, 0.33, 0.32]);
+        // Header band with logo and invoice title.
+        $stream .= $this->rect(0, 752, self::PAGE_WIDTH, 90, self::BRAND_DARK);
+        $stream .= $this->rect(0, 748, self::PAGE_WIDTH, 4, self::BRAND_MINT);
+        if ($logo !== null) {
+            $stream .= $this->image('Logo', 44, 778, 150, 50);
+        } else {
+            $stream .= $this->text(44, 808, 'Réussir TCF-TEF Canada', 20, true, [1, 1, 1]);
+            $stream .= $this->text(44, 790, 'Préparation au TCF & TEF Canada', 10, false, self::BRAND_MINT);
+        }
+        $stream .= $this->textRight(551, 812, 'FACTURE / REÇU', 17, true, [1, 1, 1]);
+        $stream .= $this->textRight(551, 792, 'N° '.$invoiceNumber, 10, false, self::BRAND_MINT);
+
+        // Billed-to and payment details.
+        $stream .= $this->text(44, 712, 'FACTURÉ À', 8, true, [0.35, 0.45, 0.42]);
+        $stream .= $this->text(44, 694, (string) ($user?->name ?? 'Client'), 12, true, [0.07, 0.17, 0.16]);
+        $stream .= $this->text(44, 678, $this->limit((string) ($user?->email ?? '—'), 44), 10, false, [0.25, 0.33, 0.32]);
         if ($user?->phone) {
-            $stream .= $this->text(44, 676, (string) $user->phone, 10, false, [0.25, 0.33, 0.32]);
+            $stream .= $this->text(44, 664, $this->limit((string) $user->phone, 30), 10, false, [0.25, 0.33, 0.32]);
         }
 
         $rightX = 350;
-        $stream .= $this->text($rightX, 724, 'DATE DE PAIEMENT', 8, true, [0.35, 0.45, 0.42]);
-        $stream .= $this->text($rightX, 708, $paidAt?->translatedFormat('j F Y') ?? '—', 10, false, [0.07, 0.17, 0.16]);
-        $stream .= $this->text($rightX, 686, 'MOYEN DE PAIEMENT', 8, true, [0.35, 0.45, 0.42]);
-        $stream .= $this->text($rightX, 670, $provider, 10, false, [0.07, 0.17, 0.16]);
-        $stream .= $this->text($rightX, 648, 'RÉFÉRENCE', 8, true, [0.35, 0.45, 0.42]);
-        $stream .= $this->text($rightX, 632, $this->limit((string) ($reference ?? '—'), 34), 9, false, [0.07, 0.17, 0.16]);
+        $stream .= $this->text($rightX, 712, 'DATE DE PAIEMENT', 8, true, [0.35, 0.45, 0.42]);
+        $stream .= $this->text($rightX, 696, $paidAt?->translatedFormat('j F Y') ?? '—', 10, false, [0.07, 0.17, 0.16]);
+        $stream .= $this->text($rightX, 674, 'MOYEN DE PAIEMENT', 8, true, [0.35, 0.45, 0.42]);
+        $stream .= $this->text($rightX, 658, $provider, 10, false, [0.07, 0.17, 0.16]);
+        $stream .= $this->text($rightX, 636, 'RÉFÉRENCE', 8, true, [0.35, 0.45, 0.42]);
+        $stream .= $this->text($rightX, 620, $this->limit((string) ($reference ?? '—'), 34), 9, false, [0.07, 0.17, 0.16]);
 
-        $stream .= $this->rect(44, 590, 507, 26, [0.93, 0.96, 0.94]);
-        $stream .= $this->text(56, 599, 'DESCRIPTION', 8, true, [0.2, 0.33, 0.3]);
-        $stream .= $this->text(300, 599, 'PÉRIODE D’ACCÈS', 8, true, [0.2, 0.33, 0.3]);
-        $stream .= $this->textRight(551, 599, 'MONTANT', 8, true, [0.2, 0.33, 0.3]);
+        // Line items table.
+        $stream .= $this->rect(44, 582, 507, 26, self::BRAND_SOFT);
+        $stream .= $this->text(56, 591, 'DESCRIPTION', 8, true, [0.2, 0.33, 0.3]);
+        $stream .= $this->text(300, 591, 'PÉRIODE D’ACCÈS', 8, true, [0.2, 0.33, 0.3]);
+        $stream .= $this->textRight(551, 591, 'MONTANT', 8, true, [0.2, 0.33, 0.3]);
 
-        $stream .= $this->text(56, 566, $this->limit((string) ($plan?->name ?? 'Forfait'), 44), 12, true, [0.07, 0.17, 0.16]);
+        $stream .= $this->text(56, 558, $this->limit((string) ($plan?->name ?? 'Forfait'), 44), 12, true, [0.07, 0.17, 0.16]);
         $groupLabel = match ($plan?->group_key) {
             'formations' => 'Forfait de formation individuelle',
             'simulateur' => 'Simulateur TCF Canada',
             default => 'Forfait d’entraînement TCF Canada',
         };
-        $stream .= $this->text(56, 548, $groupLabel, 9, false, [0.35, 0.45, 0.42]);
+        $stream .= $this->text(56, 540, $groupLabel, 9, false, [0.35, 0.45, 0.42]);
 
         $period = match (true) {
             $enrollment->starts_at === null => $paidAt?->translatedFormat('j M Y') ?? '—',
             $enrollment->expires_at === null => $enrollment->starts_at->translatedFormat('j M Y').' — sans échéance',
             default => $enrollment->starts_at->translatedFormat('j M Y').' — '.$enrollment->expires_at->translatedFormat('j M Y'),
         };
-        $stream .= $this->text(300, 566, $period, 9, false, [0.07, 0.17, 0.16]);
+        $stream .= $this->text(300, 558, $period, 9, false, [0.07, 0.17, 0.16]);
 
-        $stream .= $this->textRight(551, 566, Enrollment::formatMoney($gross, $currency), 11, true, [0.07, 0.17, 0.16]);
+        $stream .= $this->textRight(551, 558, Enrollment::formatMoney($gross, $currency), 11, true, [0.07, 0.17, 0.16]);
         if ($refunded > 0) {
-            $stream .= $this->textRight(551, 548, '- '.Enrollment::formatMoney($refunded, $currency), 9, false, [0.72, 0.15, 0.15]);
+            $stream .= $this->textRight(551, 540, '- '.Enrollment::formatMoney($refunded, $currency), 9, false, [0.72, 0.15, 0.15]);
         }
 
-        $stream .= $this->line(44, 526, 551, 526, [0.85, 0.89, 0.87]);
+        $stream .= $this->line(44, 518, 551, 518, [0.85, 0.89, 0.87]);
 
-        $summaryY = 500;
+        // Totals and payment status.
+        $summaryY = 492;
         if ($refunded > 0) {
             $stream .= $this->text(350, $summaryY, 'Montant remboursé', 9, false, [0.35, 0.45, 0.42]);
             $stream .= $this->textRight(551, $summaryY, '- '.Enrollment::formatMoney($refunded, $currency), 9, false, [0.72, 0.15, 0.15]);
@@ -87,30 +108,78 @@ class InvoicePdfRenderer
             $stream .= $this->textRight(551, $summaryY, Enrollment::formatMoney($gross, $currency), 12, true, [0.07, 0.17, 0.16]);
         }
 
-        $summaryY -= 26;
+        $summaryY -= 30;
         $stream .= $this->text(350, $summaryY, 'Statut du paiement', 9, false, [0.35, 0.45, 0.42]);
-        $stream .= $this->textRight(551, $summaryY, $status, 9, true, [0.02, 0.38, 0.28]);
+        $stream .= $this->rect(455, $summaryY - 7, 96, 20, self::BRAND_SOFT);
+        $stream .= $this->textRight(542, $summaryY, $this->limit($status, 18), 9, true, [0.02, 0.38, 0.28]);
 
-        $stream .= $this->text(44, 444, 'Paiement unique — non récurrent. Aucun prélèvement automatique.', 9, false, [0.35, 0.45, 0.42]);
-        $stream .= $this->text(44, 430, 'Cette facture est générée automatiquement et vaut reçu de paiement.', 9, false, [0.35, 0.45, 0.42]);
+        $stream .= $this->text(44, 430, 'Paiement unique — non récurrent. Aucun prélèvement automatique.', 9, false, [0.35, 0.45, 0.42]);
+        $stream .= $this->text(44, 414, 'Cette facture est générée automatiquement et vaut reçu de paiement.', 9, false, [0.35, 0.45, 0.42]);
 
-        $stream .= $this->line(44, 92, 551, 92, [0.85, 0.89, 0.87]);
-        $stream .= $this->text(44, 76, 'Réussir TCF-TEF Canada · '.config('tcf.email').' · '.config('tcf.phone'), 8, false, [0.4, 0.48, 0.46]);
-        $stream .= $this->textRight(551, 76, 'Merci pour votre confiance.', 8, false, [0.4, 0.48, 0.46]);
+        // Footer band.
+        $stream .= $this->rect(0, 0, self::PAGE_WIDTH, 62, self::BRAND_DARK);
+        $stream .= $this->rect(0, 62, self::PAGE_WIDTH, 3, self::BRAND_MINT);
+        $stream .= $this->text(44, 40, 'Réussir TCF-TEF Canada', 10, true, [1, 1, 1]);
+        $stream .= $this->text(44, 24, 'Préparation au TCF & TEF Canada', 8, false, self::BRAND_MINT);
+        $stream .= $this->textRight(551, 40, (string) config('tcf.email'), 8, false, [1, 1, 1]);
+        $site = parse_url((string) config('app.url'), PHP_URL_HOST) ?: 'reussir-tcf-tef-canada.ca';
+        $stream .= $this->textRight(551, 24, (string) config('tcf.phone').' · '.$site, 8, false, self::BRAND_MINT);
 
-        return $this->buildPdf($stream);
+        return $this->buildPdf($stream, $logo);
     }
 
-    private function buildPdf(string $stream): string
+    private function logo(): ?array
     {
+        if ($this->logoLoaded) {
+            return $this->logo;
+        }
+        $this->logoLoaded = true;
+
+        $path = resource_path('images/invoice-logo.jpg');
+        if (! is_file($path) || ! is_readable($path)) {
+            return null;
+        }
+
+        $data = file_get_contents($path);
+        $size = @getimagesize($path);
+        if (! is_string($data) || ! is_array($size)) {
+            return null;
+        }
+
+        return $this->logo = [
+            'data' => $data,
+            'width' => (int) $size[0],
+            'height' => (int) $size[1],
+        ];
+    }
+
+    private function image(string $name, float $x, float $y, float $width, float $height): string
+    {
+        return sprintf("q %.2f 0 0 %.2f %.2f %.2f cm /%s Do Q\n", $width, $height, $x, $y, $name);
+    }
+
+    private function buildPdf(string $stream, ?array $logo = null): string
+    {
+        $resources = '<< /Font << /F1 5 0 R /F2 6 0 R >>';
+        if ($logo !== null) {
+            $resources .= ' /XObject << /Logo 7 0 R >>';
+        }
+        $resources .= ' >>';
+
         $objects = [
             1 => '<< /Type /Catalog /Pages 2 0 R >>',
             2 => '<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
-            3 => '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '.self::PAGE_WIDTH.' '.self::PAGE_HEIGHT.'] /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> /Contents 4 0 R >>',
+            3 => '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '.self::PAGE_WIDTH.' '.self::PAGE_HEIGHT.'] /Resources '.$resources.' /Contents 4 0 R >>',
             4 => '<< /Length '.strlen($stream)." >>\nstream\n".$stream."\nendstream",
             5 => '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>',
             6 => '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>',
         ];
+
+        if ($logo !== null) {
+            $objects[7] = '<< /Type /XObject /Subtype /Image /Width '.$logo['width'].' /Height '.$logo['height']
+                .' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '.strlen($logo['data'])." >>\nstream\n"
+                .$logo['data']."\nendstream";
+        }
 
         $pdf = "%PDF-1.4\n";
         $offsets = [];
@@ -150,7 +219,7 @@ class InvoicePdfRenderer
 
     private function textRight(float $rightX, float $y, string $value, float $size, bool $bold = false, array $color = [0, 0, 0]): string
     {
-        $width = strlen($value) * $size * ($bold ? 0.56 : 0.52);
+        $width = mb_strlen($value) * $size * ($bold ? 0.56 : 0.52);
 
         return $this->text(max(0, $rightX - $width), $y, $value, $size, $bold, $color);
     }

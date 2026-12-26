@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
+use Symfony\Component\HttpFoundation\ResponseHeaderBag;
 
 class InvoiceService
 {
@@ -74,6 +75,24 @@ class InvoiceService
             'Content-Type' => 'application/pdf',
             'X-Content-Type-Options' => 'nosniff',
         ]);
+    }
+
+    public function previewResponse(Enrollment $enrollment): BinaryFileResponse
+    {
+        $path = $this->ensure($enrollment);
+        abort_if($path === null, 404);
+
+        $fullPath = Storage::disk('local')->path($path);
+        abort_unless(is_file($fullPath) && is_readable($fullPath), 404);
+
+        $response = response()->file($fullPath, [
+            'Content-Type' => 'application/pdf',
+            'X-Content-Type-Options' => 'nosniff',
+            'Cache-Control' => 'private, max-age=0, must-revalidate',
+        ]);
+        $response->setContentDisposition(ResponseHeaderBag::DISPOSITION_INLINE, $this->filename($enrollment));
+
+        return $response;
     }
 
     public function email(Enrollment $enrollment, bool $force = false): bool
