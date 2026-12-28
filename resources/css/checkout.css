@@ -116,7 +116,10 @@
     list-style: none;
 }
 .pm-payment-chip {
-    padding: 5px 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
     border: 1px solid #d5dfdc;
     border-radius: 999px;
     background: #f7faf9;
@@ -125,6 +128,58 @@
     font-weight: 600;
     line-height: 1.35;
 }
+.pm-payment-chip.is-primary {
+    border-color: #9ccfbe;
+    background: #e9f5f0;
+    color: #005f4c;
+    font-size: 13px;
+    padding: 8px 14px;
+}
+.pm-payment-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #00735c;
+    flex: none;
+}
+.pm-method-region {
+    border-color: #9ccfbe;
+    background: linear-gradient(180deg, #f4fbf8 0%, #ffffff 60%);
+    box-shadow: 0 8px 24px rgb(0 115 92 / 8%);
+    gap: 10px;
+}
+.pm-region-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 2px;
+}
+.pm-region-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #00735c;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    line-height: 1.4;
+}
+.pm-region-name {
+    color: #0c2b28;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+.pm-method-region h3 { font-size: 19px; }
+.pm-method-mopay {
+    border-color: #f0d9a8;
+    background: #fffaf0;
+}
+.pm-method-mopay .pm-mopay-form { margin-top: 8px; }
 
 .pm-mopay-form { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
 .pm-field { display: flex; flex-direction: column; gap: 6px; }

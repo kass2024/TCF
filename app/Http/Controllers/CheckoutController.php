@@ -14,6 +14,7 @@ use App\Services\Payments\MopayClient;
 use App\Services\Payments\RwandanFrancQuote;
 use App\Services\Stripe\StripeClient;
 use App\Services\Stripe\StripeException;
+use App\Support\CheckoutPaymentMethods;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
@@ -38,6 +39,7 @@ class CheckoutController
             return redirect()->route('dashboard');
         }
 
+        $geoInfo = $geo->locate($request->ip());
         $mopayRegionAllowed = $geo->isInRwanda($request->ip());
         $mopayAvailable = $mopayRegionAllowed && $mopay->configured() && PaymentSetting::mopayReceiver() !== null;
         $dodoEnabled = (bool) config('services.dodo.enabled', false);
@@ -56,6 +58,7 @@ class CheckoutController
             'dodoEnabled' => $dodoEnabled,
             'dodoAvailable' => $dodoAvailable,
             'stripeAvailable' => $stripeAvailable,
+            'paymentRegions' => CheckoutPaymentMethods::forGeo($geoInfo),
         ]);
     }
 

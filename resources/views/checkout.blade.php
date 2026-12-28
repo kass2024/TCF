@@ -16,47 +16,25 @@
     $checkIcon = asset('media/design/checkout-check.svg');
     $chevronIcon = asset('media/design/checkout-chevron.svg');
     $changePlanUrl = $member ? route('member.plans') : route('home', ['vue' => 'tarifs']);
-    $paymentMethods = [
-        'Cartes bancaires (Visa, Mastercard, Amex, Discover, JCB, UnionPay)',
-        'Cartes de débit',
-        'Interac',
-        'Apple Pay',
-        'Google Pay',
-        'Link',
-        'Amazon Pay',
-        'Cash App Pay',
-        'ACH Direct Debit',
-        'Klarna',
-        'Afterpay',
-        'Virements SEPA',
-        'iDEAL | Wero',
-        'Bancontact',
-        'EPS',
-        'Multibanco',
-        'MB WAY',
-        'BLIK',
-        'Przelewy24',
-        'UPI',
-        'RuPay',
-        'OXXO',
-        'Samsung Pay',
-        'Satispay',
-        'PAYCO',
-        'Naver Pay',
-        'Kakao Pay',
-        'RevolutPay',
-        'Billie',
-        'Pix',
-        'WeChat Pay',
-        'GCash',
-        'Alipay HK',
-        'FPS',
-        'Touch \'n Go',
-        'Mobile Money (MoMo)',
-        'Virement bancaire instantané',
-        'EFT',
-        'Mifinity',
+    $paymentRegions = $paymentRegions ?? [
+        'code' => '',
+        'country' => null,
+        'group' => 'international',
+        'label' => 'International',
+        'primary' => [
+            'Cartes bancaires (Visa, Mastercard, Amex, Discover, JCB, UnionPay, RuPay)',
+            'Cartes de débit',
+            'Apple Pay',
+            'Google Pay',
+            'Link',
+            'Amazon Pay',
+        ],
+        'others' => [],
     ];
+    $primaryMethods = $paymentRegions['primary'];
+    if ($mopayVisible) {
+        $primaryMethods = array_values(array_unique(['Mobile Money (MoPay)', ...$primaryMethods]));
+    }
 @endphp
 
 @section('body-class', 'figma-checkout')
@@ -113,44 +91,69 @@
                     <section class="pm-methods" aria-labelledby="pm-methods-title">
                         <h2 id="pm-methods-title">Comment payer</h2>
                         <div class="pm-list">
-                            <article class="pm-method" aria-labelledby="card-method-title">
-                                <h3 id="card-method-title">Paiement sécurisé</h3>
-                                @if ($dodoEnabled)
-                                    <p>Vous payez sur la page sécurisée de Dodo Payments, dans votre devise locale. Tous les moyens disponibles dans votre pays s’affichent :</p>
-                                    <ul class="pm-payment-grid" aria-label="Moyens de paiement acceptés">
-                                        @foreach ($paymentMethods as $method)
+                            @if ($dodoEnabled)
+                                <article class="pm-method pm-method-region" aria-labelledby="card-method-title">
+                                    <div class="pm-region-head">
+                                        <span class="pm-region-badge">Votre région</span>
+                                        <strong class="pm-region-name">{{ $paymentRegions['label'] }}</strong>
+                                    </div>
+                                    <h3 id="card-method-title">Moyens recommandés pour votre pays</h3>
+                                    <p>Ces moyens sont proposés en priorité sur la page sécurisée de Dodo Payments, dans votre devise locale :</p>
+                                    <ul class="pm-payment-grid" aria-label="Moyens de paiement recommandés pour votre région">
+                                        @foreach ($primaryMethods as $method)
+                                            <li class="pm-payment-chip is-primary">
+                                                <span class="pm-payment-dot" aria-hidden="true"></span>
+                                                {{ $method }}
+                                            </li>
+                                        @endforeach
+                                    </ul>
+                                    <p class="pm-method-note">La disponibilité exacte dépend de votre pays, de votre appareil et de votre banque.</p>
+                                </article>
+
+                                <article class="pm-method" aria-labelledby="card-method-title-all">
+                                    <h3 id="card-method-title-all">Tous les autres moyens acceptés</h3>
+                                    <p>Vous pouvez aussi payer avec les moyens suivants s’ils sont disponibles dans votre pays :</p>
+                                    <ul class="pm-payment-grid" aria-label="Tous les autres moyens de paiement acceptés">
+                                        @foreach ($paymentRegions['others'] as $method)
                                             <li class="pm-payment-chip">{{ $method }}</li>
                                         @endforeach
                                     </ul>
-                                    <p>Les taxes éventuelles s’affichent avant de payer.</p>
-                                @else
+                                    <p class="pm-method-note">Les taxes éventuelles s’affichent avant de payer sur la page Dodo Payments.</p>
+                                </article>
+                            @else
+                                <article class="pm-method" aria-labelledby="card-method-title">
+                                    <h3 id="card-method-title">Paiement sécurisé</h3>
                                     <p>Vous payez sur la page sécurisée de Stripe. Les taxes éventuelles s’affichent avant de payer.</p>
-                                @endif
-                            </article>
+                                </article>
+                            @endif
 
-                            <article class="pm-method" @if ($mopayVisible) id="mopay-method" @endif aria-labelledby="mopay-method-title">
-                                <h3 id="mopay-method-title">Selon votre région</h3>
-                                <p>Les moyens de paiement proposés dépendent de votre pays et de votre appareil.</p>
+                            @if ($mopayVisible)
+                                <article class="pm-method pm-method-mopay" id="mopay-method" aria-labelledby="mopay-method-title">
+                                    <h3 id="mopay-method-title">Mobile Money au Rwanda</h3>
+                                    <p>Payez directement en RWF depuis votre téléphone, sans carte bancaire.</p>
 
-                                @if (auth()->check() && $mopayVisible)
-                                    @if ($mopayReady)
-                                        <form method="POST" action="{{ route('mopay.start', $plan->slug) }}" class="pm-mopay-form">
-                                            @csrf
-                                            <input type="hidden" name="quote_rwf" value="{{ $mopayQuote }}">
-                                            <label class="pm-field">
-                                                <span>Votre numéro Mobile Money</span>
-                                                <input id="mopay-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="07X XXX XXXX" value="{{ old('phone') }}" maxlength="30" required>
-                                            </label>
-                                            <button class="pm-btn pm-btn-primary pm-btn-block" type="submit">Payer {{ \App\Models\Enrollment::formatMoney($mopayQuote, 'RWF') }}</button>
-                                            <small>Après validation, une demande de confirmation s’affiche sur votre téléphone. Taux de change : <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">ExchangeRate-API</a></small>
-                                        </form>
-                                    @elseif (! ($mopayAvailable ?? false))
-                                        <p class="pm-method-note">Le paiement Mobile Money est temporairement indisponible.</p>
+                                    @if (auth()->check())
+                                        @if ($mopayReady)
+                                            <form method="POST" action="{{ route('mopay.start', $plan->slug) }}" class="pm-mopay-form">
+                                                @csrf
+                                                <input type="hidden" name="quote_rwf" value="{{ $mopayQuote }}">
+                                                <label class="pm-field">
+                                                    <span>Votre numéro Mobile Money</span>
+                                                    <input id="mopay-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="07X XXX XXXX" value="{{ old('phone') }}" maxlength="30" required>
+                                                </label>
+                                                <button class="pm-btn pm-btn-primary pm-btn-block" type="submit">Payer {{ \App\Models\Enrollment::formatMoney($mopayQuote, 'RWF') }}</button>
+                                                <small>Après validation, une demande de confirmation s’affiche sur votre téléphone. Taux de change : <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">ExchangeRate-API</a></small>
+                                            </form>
+                                        @elseif (! ($mopayAvailable ?? false))
+                                            <p class="pm-method-note">Le paiement Mobile Money est temporairement indisponible.</p>
+                                        @else
+                                            <p class="pm-method-note">Le montant Mobile Money est en cours de vérification. Rechargez la page pour réessayer.</p>
+                                        @endif
                                     @else
-                                        <p class="pm-method-note">Le montant Mobile Money est en cours de vérification. Rechargez la page pour réessayer.</p>
+                                        <p class="pm-method-note">Connectez-vous pour payer par Mobile Money au Rwanda.</p>
                                     @endif
-                                @endif
-                            </article>
+                                </article>
+                            @endif
                         </div>
                     </section>
 
