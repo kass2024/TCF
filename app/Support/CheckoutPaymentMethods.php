@@ -5,7 +5,7 @@ namespace App\Support;
 class CheckoutPaymentMethods
 {
     private const CATALOG = [
-        'credit' => ['label' => 'Cartes bancaires', 'hint' => 'Visa, Mastercard, Amex, Discover, JCB, UnionPay, RuPay', 'mark' => 'VISA', 'accent' => '#1a1f71'],
+        'credit' => ['label' => 'Cartes bancaires', 'hint' => 'Visa, Mastercard, Amex et autres cartes', 'mark' => 'VISA', 'accent' => '#1a1f71'],
         'debit' => ['label' => 'Cartes de débit', 'hint' => 'Cartes de débit internationales', 'mark' => 'DEBIT', 'accent' => '#0f766e'],
         'apple_pay' => ['label' => 'Apple Pay', 'hint' => 'Sur iPhone, iPad et Mac', 'mark' => 'Apple Pay', 'accent' => '#111827'],
         'google_pay' => ['label' => 'Google Pay', 'hint' => 'Sur Android et Chrome', 'mark' => 'G Pay', 'accent' => '#1a73e8'],

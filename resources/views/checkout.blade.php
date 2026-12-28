@@ -25,6 +25,14 @@
         'others' => [],
         'total' => 0,
     ];
+    $cardBrands = [
+        'visa' => 'Visa',
+        'master' => 'Mastercard',
+        'american_express' => 'American Express',
+        'discover' => 'Discover',
+        'jcb' => 'JCB',
+        'unionpay' => 'UnionPay',
+    ];
 @endphp
 
 @section('body-class', 'figma-checkout')
@@ -35,14 +43,26 @@
 @section('content')
     <div class="pm-page">
         <div class="pm-container">
+            <div class="pm-hero">
+                <div>
+                    <p class="pm-kicker">Paiement sécurisé</p>
+                    <h1 id="pm-title">{{ auth()->check() ? 'Finalisez votre paiement' : 'Connectez-vous pour payer' }}</h1>
+                    <p class="pm-hero-copy">Choisissez un moyen de paiement. Vous serez redirigé vers la page sécurisée pour confirmer votre commande.</p>
+                </div>
+                <ul class="pm-trust" aria-label="Garanties de paiement">
+                    <li>Chiffrement SSL</li>
+                    <li>PCI DSS</li>
+                    <li>Annulation sous 3 jours</li>
+                </ul>
+            </div>
+
             <div class="pm-grid">
                 <section class="pm-main" aria-labelledby="pm-title">
-                    <h1 id="pm-title">{{ auth()->check() ? 'Finalisez votre paiement' : 'Connectez-vous pour payer' }}</h1>
-
                     @auth
                         <div class="pm-account">
+                            <div class="pm-account-avatar" aria-hidden="true">{{ strtoupper(substr(auth()->user()->name ?: auth()->user()->email, 0, 1)) }}</div>
                             <div class="pm-account-text">
-                                <span>Votre compte</span>
+                                <span>Compte connecté</span>
                                 <strong>{{ auth()->user()->email }}</strong>
                             </div>
                             <a href="{{ route('member.billing') }}">Changer</a>
@@ -64,21 +84,21 @@
                     @endif
 
                     @auth
-                        <section class="pm-methods pm-promo" aria-labelledby="pm-promo-title">
+                        <section class="pm-card pm-promo" aria-labelledby="pm-promo-title">
                             <h2 id="pm-promo-title">Vous avez un code promo ?</h2>
                             <p>Activez ce forfait gratuitement avec un code à usage unique fourni par notre équipe.</p>
-                            <form method="POST" action="{{ route('checkout.promo', $plan->slug) }}" class="pm-mopay-form">
+                            <form method="POST" action="{{ route('checkout.promo', $plan->slug) }}" class="pm-promo-form">
                                 @csrf
                                 <label class="pm-field">
                                     <span>Code promo</span>
                                     <input id="promo-code" name="promo_code" type="text" value="{{ old('promo_code') }}" placeholder="PROMO-XXXXXXXX" autocomplete="off" maxlength="40" required>
                                 </label>
-                                <button class="pm-btn pm-btn-outline pm-btn-block" type="submit">Utiliser le code promo</button>
+                                <button class="pm-btn pm-btn-outline" type="submit">Utiliser le code promo</button>
                             </form>
                         </section>
                     @endauth
 
-                    <section class="pm-payment-section" aria-labelledby="pm-methods-title">
+                    <section class="pm-card pm-payment-section" aria-labelledby="pm-methods-title">
                         <div class="pm-section-head">
                             <h2 id="pm-methods-title">Choisissez votre moyen de paiement</h2>
                             <p>Cliquez sur un moyen pour démarrer le paiement sécurisé. Les moyens disponibles dans votre pays sont affichés en premier.</p>
@@ -92,6 +112,12 @@
                                     <strong>{{ $paymentRegions['label'] }}</strong>
                                 </div>
                                 <span class="pm-region-count">{{ $paymentRegions['total'] }} moyens</span>
+                            </div>
+
+                            <div class="pm-brand-strip" aria-label="Cartes acceptées">
+                                @foreach ($cardBrands as $brand => $brandLabel)
+                                    <img src="{{ asset('media/payments/brands/'.$brand.'.svg') }}" alt="{{ $brandLabel }}" width="46" height="30" loading="lazy">
+                                @endforeach
                             </div>
 
                             @if ($mopayVisible)
@@ -132,7 +158,7 @@
                             @if (count($paymentRegions['primary']))
                                 <div class="pm-method-group">
                                     <div class="pm-group-head">
-                                        <h3>Les 5 moyens les plus utilisés — {{ $paymentRegions['label'] }}</h3>
+                                        <h3>Les plus utilisés — {{ $paymentRegions['label'] }}</h3>
                                         <span class="pm-group-pill">Priorité locale</span>
                                     </div>
                                     <div class="pm-method-grid">
@@ -140,15 +166,29 @@
                                             <form method="POST" action="{{ route('checkout', $plan->slug) }}" class="pm-method-form">
                                                 @csrf
                                                 <input type="hidden" name="payment_method" value="{{ $method['key'] }}">
-                                                <button type="submit" class="pm-method-card is-regional" aria-label="Payer avec {{ $method['label'] }}">
-                                                    <span class="pm-method-logo">
-                                                        <img src="{{ asset('media/payments/'.$method['key'].'.svg') }}" alt="Logo {{ $method['label'] }}" class="pm-method-logo-img" loading="lazy">
+                                                <button type="submit" class="pm-method-card is-regional" aria-label="Payer avec {{ $method['label'] }}" @disabled(! $cardAvailable)>
+                                                    <span class="pm-method-logo {{ in_array($method['key'], ['credit', 'debit'], true) ? 'is-cards' : '' }}">
+                                                        @if ($method['key'] === 'credit')
+                                                            <span class="pm-card-logos">
+                                                                <img src="{{ asset('media/payments/brands/visa.svg') }}" alt="" width="38" height="24">
+                                                                <img src="{{ asset('media/payments/brands/master.svg') }}" alt="" width="38" height="24">
+                                                            </span>
+                                                        @elseif ($method['key'] === 'debit')
+                                                            <span class="pm-card-logos">
+                                                                <img src="{{ asset('media/payments/brands/visa.svg') }}" alt="" width="38" height="24">
+                                                                <img src="{{ asset('media/payments/brands/maestro.svg') }}" alt="" width="38" height="24">
+                                                            </span>
+                                                        @else
+                                                            <img src="{{ asset('media/payments/'.$method['key'].'.svg') }}" alt="" class="pm-method-logo-img" loading="lazy">
+                                                        @endif
                                                     </span>
                                                     <span class="pm-method-copy">
                                                         <strong>{{ $method['label'] }}</strong>
                                                         <small>{{ $method['hint'] }}</small>
                                                     </span>
-                                                    <span class="pm-method-go" aria-hidden="true">&rarr;</span>
+                                                    <span class="pm-method-go" aria-hidden="true">
+                                                        <svg viewBox="0 0 20 20" width="18" height="18" fill="none"><path d="M7.5 4.5 13 10l-5.5 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                                    </span>
                                                 </button>
                                             </form>
                                         @endforeach
@@ -172,15 +212,17 @@
                                                 <form method="POST" action="{{ route('checkout', $plan->slug) }}" class="pm-method-form">
                                                     @csrf
                                                     <input type="hidden" name="payment_method" value="{{ $method['key'] }}">
-                                                    <button type="submit" class="pm-method-card" aria-label="Payer avec {{ $method['label'] }}">
+                                                    <button type="submit" class="pm-method-card" aria-label="Payer avec {{ $method['label'] }}" @disabled(! $cardAvailable)>
                                                         <span class="pm-method-logo">
-                                                            <img src="{{ asset('media/payments/'.$method['key'].'.svg') }}" alt="Logo {{ $method['label'] }}" class="pm-method-logo-img" loading="lazy">
+                                                            <img src="{{ asset('media/payments/'.$method['key'].'.svg') }}" alt="" class="pm-method-logo-img" loading="lazy">
                                                         </span>
                                                         <span class="pm-method-copy">
                                                             <strong>{{ $method['label'] }}</strong>
                                                             <small>{{ $method['hint'] }}</small>
                                                         </span>
-                                                        <span class="pm-method-go" aria-hidden="true">&rarr;</span>
+                                                        <span class="pm-method-go" aria-hidden="true">
+                                                            <svg viewBox="0 0 20 20" width="18" height="18" fill="none"><path d="M7.5 4.5 13 10l-5.5 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                                        </span>
                                                     </button>
                                                 </form>
                                             @endforeach
@@ -220,6 +262,7 @@
                 <aside class="pm-summary" aria-labelledby="pm-summary-title">
                     <div class="pm-plan">
                         <div class="pm-plan-text">
+                            <p class="pm-summary-kicker">Votre commande</p>
                             <h2 id="pm-summary-title">Forfait {{ $plan->name }}</h2>
                             <p class="pm-plan-sub">
                                 {{ $planSummary }}
@@ -269,6 +312,12 @@
                             </div>
                             <p class="pm-total-price">{{ $plan->formatted_price }}</p>
                         </div>
+
+                        <ul class="pm-summary-trust">
+                            <li>Paiement traité de façon sécurisée</li>
+                            <li>Accès ouvert après confirmation</li>
+                            <li>Assistance par WhatsApp et e-mail</li>
+                        </ul>
                     </div>
                 </aside>
             </div>
