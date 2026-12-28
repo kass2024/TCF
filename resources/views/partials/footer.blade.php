@@ -13,7 +13,7 @@
             <h2>Les pages</h2>
             <ul>
                 @foreach (['page-formation', 'consultation-tcf-canada', 'centres-dexamen', 'blog', 'faq', 'contactez-nous'] as $page)
-                    <li><a href="{{ route('page', $page) }}">{{ config('tcf.pages.'.$page.'.title') }}</a></li>
+                    <li><a href="{{ route('page', $page) }}">{{ preg_replace('/\s*[–-]\s*Pack Nabil$/u', '', (string) config('tcf.pages.'.$page.'.title')) }}</a></li>
                 @endforeach
             </ul>
         </div>
