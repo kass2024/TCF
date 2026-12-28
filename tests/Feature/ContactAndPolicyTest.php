@@ -93,9 +93,9 @@ class ContactAndPolicyTest extends TestCase
     public function test_plan_catalog_matches_dodo_products_and_prices(): void
     {
         $expected = [
-            'essentiel' => ['Formation Essentiel', 25999, 45],
-            'progression' => ['Formation Progression', 47999, 75],
-            'intensif' => ['Formation Intensif', 69999, 120],
+            'essentiel' => ['Formation Essentiel', 12000, 45],
+            'progression' => ['Formation Progression', 16000, 75],
+            'intensif' => ['Formation Intensif', 18000, 120],
             'bronze' => ['Entraînement Express', 999, 7],
             'silver' => ['Entraînement Essentiel', 2799, 30],
             'gold' => ['Entraînement Intensif', 4599, 60],
@@ -108,7 +108,7 @@ class ContactAndPolicyTest extends TestCase
             $this->assertSame($name, $plan->name);
             $this->assertSame($price, $plan->price_cents);
             $this->assertSame($days, $plan->duration_days);
-            $this->assertSame('cad', $plan->currency);
+            $this->assertSame('usd', $plan->currency);
         }
     }
 

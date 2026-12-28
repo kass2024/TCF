@@ -44,7 +44,7 @@
                                     </div>
                                 </td>
                                 <td><strong class="adm-cell-strong">{{ $enrollment->plan?->name ?? '—' }}</strong></td>
-                                <td><span class="adm-amount">{{ number_format($enrollment->amount_cents / 100, 2, ',', ' ') }} $</span></td>
+                                <td><span class="adm-amount">{{ \App\Models\Plan::formatPrice((int) $enrollment->amount_cents) }} {{ strtoupper($enrollment->currency) }}</span></td>
                                 <td><span class="adm-pill {{ $statusTone[$effective] ?? 'pill-neutral' }}">{{ $statusLabels[$effective] ?? ucfirst($effective) }}</span></td>
                                 <td>
                                     <span class="adm-period">

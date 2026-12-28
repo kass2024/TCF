@@ -9,6 +9,7 @@ use App\Services\Analytics\VisitorGeoService;
 use App\Models\Plan;
 use App\Models\User;
 use App\Services\EnrollmentService;
+use App\Services\Payments\CheckoutQuote;
 use App\Services\Payments\DodoClient;
 use App\Services\Payments\DodoException;
 use App\Services\Payments\MopayClient;
@@ -31,6 +32,7 @@ class CheckoutController
         DodoClient $dodo,
         StripeClient $stripe,
         VisitorGeoService $geo,
+        CheckoutQuote $quotes,
     ): View|RedirectResponse {
         abort_unless($plan->active, 404);
 
@@ -46,6 +48,10 @@ class CheckoutController
         $dodoEnabled = (bool) config('services.dodo.enabled', false);
         $dodoAvailable = $dodoEnabled && $dodo->isConfigured() && $dodo->productIdFor($plan) !== null;
         $stripeAvailable = $stripe->isConfigured();
+        $paymentRegions = CheckoutPaymentMethods::forGeo($geoInfo);
+        $methodQuotes = $dodoAvailable
+            ? $quotes->forMethods($plan, [...$paymentRegions['primary'], ...$paymentRegions['others']])
+            : [];
 
         return view('checkout', [
             'title' => 'Forfait '.$plan->name,
@@ -59,7 +65,8 @@ class CheckoutController
             'dodoEnabled' => $dodoEnabled,
             'dodoAvailable' => $dodoAvailable,
             'stripeAvailable' => $stripeAvailable,
-            'paymentRegions' => CheckoutPaymentMethods::forGeo($geoInfo),
+            'paymentRegions' => $paymentRegions,
+            'methodQuotes' => $methodQuotes,
             'paymentLink' => $member !== null ? PaymentLink::issue($member, $plan) : null,
         ]);
     }
@@ -82,6 +89,11 @@ class CheckoutController
             $preferredMethod = (string) $request->input('payment_method', '');
             if (! in_array($preferredMethod, DodoClient::PAYMENT_METHOD_TYPES, true)) {
                 $preferredMethod = '';
+            }
+            if ($preferredMethod === 'apple_pay' && ! $this->applePayLikelyAvailable($request)) {
+                return back()->withErrors([
+                    'dodo' => 'Apple Pay s’ouvre sur un iPhone, un iPad ou un Mac avec Safari. Choisissez un autre moyen de paiement.',
+                ]);
             }
 
             return $this->storeWithDodo($plan, $user, $dodo, $enrollments, $preferredMethod !== '' ? $preferredMethod : null);
@@ -182,9 +194,9 @@ class CheckoutController
             if ($enrollment->wasRecentlyCreated) {
                 $enrollments->cancel($enrollment, 'failed');
             }
-            Log::warning('Dodo checkout failed', ['user_id' => $user->id, 'plan' => $plan->slug]);
+            Log::warning('Dodo checkout failed', ['user_id' => $user->id, 'plan' => $plan->slug, 'method' => $preferredMethod]);
 
-            return back()->withErrors(['dodo' => 'Impossible de démarrer le paiement. Veuillez réessayer.']);
+            return back()->withErrors(['dodo' => 'Ce moyen de paiement n’a pas pu ouvrir la page sécurisée. Choisissez un autre moyen, ou réessayez.']);
         }
 
         $enrollment->forceFill(['dodo_checkout_session_id' => $session['session_id']])->save();
@@ -232,6 +244,15 @@ class CheckoutController
         }
 
         return $this->resume($enrollment, $enrollment->plan, $stripe, $enrollments);
+    }
+
+    private function applePayLikelyAvailable(Request $request): bool
+    {
+        $agent = (string) $request->userAgent();
+
+        return preg_match('/iPhone|iPad|Macintosh|Mac OS X/i', $agent) === 1
+            && preg_match('/Safari/i', $agent) === 1
+            && preg_match('/Chrome|CriOS|FxiOS|EdgiOS|OPiOS|Edg\//i', $agent) !== 1;
     }
 
     private function resume(Enrollment $payment, Plan $plan, StripeClient $stripe, EnrollmentService $enrollments): RedirectResponse

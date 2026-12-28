@@ -47,7 +47,7 @@ abstract class TestCase extends BaseTestCase
             'name' => 'Forfait test',
             'group_key' => 'entrainement',
             'price_cents' => 2999,
-            'currency' => 'cad',
+            'currency' => 'usd',
             'duration_days' => 30,
             'duration_label' => '1 mois',
             'features' => ['Accès aux tests.'],
@@ -66,7 +66,7 @@ abstract class TestCase extends BaseTestCase
             'plan_id' => $plan->id,
             'status' => $status,
             'amount_cents' => $plan->price_cents,
-            'currency' => 'cad',
+            'currency' => $plan->currency,
             'starts_at' => now()->subDay(),
             'expires_at' => now()->addDays(30),
             ...($status === Enrollment::STATUS_ACTIVE ? [

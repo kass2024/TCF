@@ -33,7 +33,7 @@ class FormationPlanController
             'title' => 'Créer un forfait Formation',
             'plan' => new Plan([
                 'group_key' => 'formations',
-                'currency' => 'cad',
+                'currency' => 'usd',
                 'lessons_count' => 4,
                 'lesson_minutes' => 60,
                 'duration_days' => 30,
@@ -52,7 +52,7 @@ class FormationPlanController
             'slug' => $this->uniqueSlug($data['name']),
             'name' => $data['name'],
             'group_key' => 'formations',
-            'currency' => 'cad',
+            'currency' => 'usd',
             'price_cents' => $this->priceCents($data['price'], 999),
             'duration_days' => $data['duration_days'],
             'duration_label' => $this->durationLabel((int) $data['duration_days']),
@@ -102,6 +102,7 @@ class FormationPlanController
             'active' => $request->boolean('active'),
             'sort' => $data['sort'] ?? $plan->sort,
         ]);
+        app(\App\Services\Payments\DodoClient::class)->syncProductPrice($plan->fresh());
 
         return redirect()->route('admin.formation-plans.edit', $plan)->with('status', 'Forfait Formation enregistré.');
     }
@@ -177,7 +178,7 @@ class FormationPlanController
         $cents = (int) $whole * 100 + (int) str_pad($fraction, 2, '0');
 
         if ($cents < 50) {
-            throw ValidationException::withMessages(['price' => 'Le prix doit être d’au moins 0,50 CAD.']);
+            throw ValidationException::withMessages(['price' => 'Le prix doit être d’au moins 0,50 USD.']);
         }
 
         return $cents;

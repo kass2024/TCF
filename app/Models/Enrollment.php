@@ -48,7 +48,18 @@ class Enrollment extends Model
     public static function formatMoney(int $amount, string $currency): string
     {
         $currency = strtoupper($currency);
-        return ($currency === 'RWF' ? number_format($amount, 0, ',', ' ') : number_format($amount / 100, 2, ',', ' ')).' '.$currency;
+        $zeroDecimal = ['BIF', 'CLP', 'DJF', 'GNF', 'JPY', 'KMF', 'KRW', 'MGA', 'PYG', 'RWF', 'UGX', 'VND', 'VUV', 'XAF', 'XOF', 'XPF'];
+        $threeDecimal = ['BHD', 'IQD', 'JOD', 'KWD', 'LYD', 'OMR', 'TND'];
+
+        if (in_array($currency, $zeroDecimal, true)) {
+            return number_format($amount, 0, ',', ' ').' '.$currency;
+        }
+
+        if (in_array($currency, $threeDecimal, true)) {
+            return number_format(round($amount / 1000, 1), 1, ',', ' ').' '.$currency;
+        }
+
+        return number_format(round($amount / 100, 1), 1, ',', ' ').' '.$currency;
     }
 
     public function paymentReference(): ?string

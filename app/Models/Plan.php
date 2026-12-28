@@ -96,9 +96,14 @@ class Plan extends Model
         }
     }
 
+    public static function formatPrice(int $cents): string
+    {
+        return number_format(round($cents / 100, 1), 1, ',', ' ');
+    }
+
     public function getFormattedPriceAttribute(): string
     {
-        return number_format($this->price_cents / 100, 2, ',', ' ').' $';
+        return self::formatPrice((int) $this->price_cents);
     }
 
     public function isFormation(): bool

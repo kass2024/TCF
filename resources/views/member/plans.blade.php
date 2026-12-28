@@ -24,7 +24,7 @@
                                 <li><span class="icon icon-check" aria-hidden="true"></span>{{ $feature }}</li>
                             @endforeach
                         </ul>
-                        <a class="button" href="{{ route('forfait', $plan->slug) }}">{{ $enrollment ? 'Mettre à niveau — Payer '.$plan->formatted_price : 'Choisir le paiement' }}</a>
+                        <a class="button" href="{{ route('forfait', $plan->slug) }}">{{ $enrollment ? 'Mettre à niveau — Payer '.$plan->formatted_price.' '.strtoupper($plan->currency) : 'Choisir le paiement' }}</a>
                     </article>
                 @endforeach
             </div>

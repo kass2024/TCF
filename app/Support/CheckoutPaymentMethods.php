@@ -27,7 +27,7 @@ class CheckoutPaymentMethods
         'kakao_pay' => ['label' => 'Kakao Pay', 'hint' => 'Corée du Sud', 'mark' => 'Kakao Pay', 'accent' => '#b45309'],
         'revolut_pay' => ['label' => 'RevolutPay', 'hint' => 'Paiement en GBP', 'mark' => 'Revolut', 'accent' => '#111827'],
         'pix' => ['label' => 'Pix', 'hint' => 'Brésil', 'mark' => 'Pix', 'accent' => '#0f766e'],
-        'we_chat_pay' => ['label' => 'WeChat Pay', 'hint' => 'USD ou CNY', 'mark' => 'WeChat Pay', 'accent' => '#07a852'],
+        'we_chat_pay' => ['label' => 'WeChat Pay', 'hint' => 'Paiement en CNY', 'mark' => 'WeChat Pay', 'accent' => '#07a852'],
         'gcash' => ['label' => 'GCash', 'hint' => 'Philippines', 'mark' => 'GCash', 'accent' => '#1e40af'],
         'ali_pay_hk' => ['label' => 'Alipay HK', 'hint' => 'Hong Kong', 'mark' => 'Alipay HK', 'accent' => '#2563eb'],
         'fps' => ['label' => 'FPS', 'hint' => 'Hong Kong', 'mark' => 'FPS', 'accent' => '#0f766e'],

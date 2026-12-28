@@ -60,11 +60,9 @@ class PlanController
 
         [$whole, $fraction] = array_pad(explode('.', str_replace(',', '.', $data['price']), 2), 2, '');
         $priceCents = (int) $whole * 100 + (int) str_pad($fraction, 2, '0');
-        $cad = strcasecmp($plan->currency, 'cad') === 0;
-
-        if ($priceCents < ($cad ? 50 : 1)) {
+        if ($priceCents < 50) {
             throw ValidationException::withMessages([
-                'price' => $cad ? 'Le prix doit être d’au moins 0,50 CAD.' : 'Saisissez un prix supérieur à zéro.',
+                'price' => 'Le prix doit être d’au moins 0,50 '.strtoupper((string) $plan->currency).'.',
             ]);
         }
 
@@ -86,6 +84,7 @@ class PlanController
         }
 
         $plan->update($updates);
+        app(\App\Services\Payments\DodoClient::class)->syncProductPrice($plan->fresh());
 
         return redirect()->route('admin.plans.index')->with('status', 'Le forfait a été enregistré.');
     }

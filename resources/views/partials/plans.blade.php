@@ -22,7 +22,6 @@
         </div>
         <div class="plan-grid {{ $groupId === 'formations' ? 'plan-grid-four' : (count($group['plans']) === 6 ? 'plan-grid-six' : '') }}">
             @foreach ($group['plans'] as $plan)
-                @php([$dollars, $cents] = explode(',', $plan['price']))
                 <article class="plan-card">
                     <div class="plan-heading">
                         <h3>{{ $plan['name'] }}</h3>
@@ -33,10 +32,10 @@
                         @endif
                     </div>
                     <div class="plan-body">
-                        <div class="price" aria-label="{{ $plan['price'] }} dollars canadiens">
-                            <sup aria-hidden="true">$</sup><span aria-hidden="true">{{ $dollars }}</span><sup aria-hidden="true">{{ $cents }}</sup>
+                        <div class="price" aria-label="{{ $plan['price'] }} {{ $plan['currency'] ?? 'USD' }}">
+                            <span aria-hidden="true">{{ $plan['price'] }}</span>
                         </div>
-                        <p class="plan-billing">CAD · paiement unique · aucun renouvellement automatique</p>
+                        <p class="plan-billing">{{ $plan['currency'] ?? 'USD' }} · paiement unique · aucun renouvellement automatique</p>
                         @isset($plan['sessions'])
                             <p class="plan-duration">{{ $plan['access_duration'] }}</p>
                         @endisset

@@ -86,7 +86,7 @@
             <div class="adm-preview-card">
                 <span class="adm-preview-tag">{{ $category }}</span>
                 <h3 data-preview-out="name">{{ $plan->name }}</h3>
-                <p class="adm-preview-price"><span data-preview-out="price">{{ $currentPrice }}</span> <small>{{ $currency }}</small></p>
+                <p class="adm-preview-price"><span data-preview-out="price">{{ $plan->formatted_price }}</span> <small>{{ $currency }}</small></p>
                 <p class="adm-preview-duration"><span class="icon icon-calendar-days" aria-hidden="true"></span><span data-preview-out="duration">{{ $plan->accessDurationLabel() }}</span></p>
                 @if ($plan->usage_limit)
                     <p class="adm-preview-duration"><span class="icon icon-ticket-check" aria-hidden="true"></span>{{ $plan->usage_limit }} utilisations</p>

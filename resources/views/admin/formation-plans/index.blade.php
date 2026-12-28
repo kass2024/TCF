@@ -15,7 +15,7 @@
     <div class="adm-plan-groups">
         <div class="adm-plan-grid">
             @forelse ($plans as $plan)
-                @php([$whole, $cents] = explode(',', number_format($plan->price_cents / 100, 2, ',', ' ')))
+                @php($displayPrice = \App\Models\Plan::formatPrice((int) $plan->price_cents))
                 <article class="adm-plan-card {{ $plan->active ? '' : 'is-inactive' }}">
                     <div class="adm-plan-card-top">
                         <h3>{{ $plan->name }}</h3>
@@ -26,7 +26,7 @@
                     @if ($plan->popular)
                         <span class="adm-pill pill-warning" style="margin-bottom:.45rem">Le plus populaire</span>
                     @endif
-                    <p class="adm-plan-price"><strong>{{ $whole }}</strong><span>,{{ $cents }} {{ strtoupper($plan->currency) }}</span></p>
+                    <p class="adm-plan-price"><strong>{{ $displayPrice }}</strong><span> {{ strtoupper($plan->currency) }}</span></p>
                     <ul class="adm-plan-facts">
                         <li><span class="icon icon-calendar-check" aria-hidden="true"></span>{{ $plan->lessons_count }} cours particuliers</li>
                         <li><span class="icon icon-clock" aria-hidden="true"></span>{{ $plan->lesson_minutes ?? 60 }} minutes par cours</li>

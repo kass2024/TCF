@@ -25,8 +25,8 @@ class FormationLessonTest extends TestCase
         $service = app(EnrollmentService::class);
 
         $payment = $service->startPending($student, $plan, 'mopay', [
-            'payment_amount_minor' => 47999,
-            'payment_currency' => 'cad',
+            'payment_amount_minor' => 16000,
+            'payment_currency' => 'usd',
             'provider_reference' => 'TCF_LESSON_TEST',
             'metadata' => ['mopay_receiver' => '250788000111'],
         ]);
@@ -64,7 +64,7 @@ class FormationLessonTest extends TestCase
         ])->assertRedirect();
 
         $payment->refresh();
-        $this->assertSame(47999, $payment->amount_cents);
+        $this->assertSame(16000, $payment->amount_cents);
         $this->assertSame(8, $payment->lessons_total);
         $this->assertSame(8, $payment->lessons_remaining);
     }

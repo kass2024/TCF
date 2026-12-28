@@ -55,7 +55,7 @@ class DodoWebhookTest extends TestCase
             'payment_id' => 'pay_test_123',
             'status' => 'succeeded',
             'total_amount' => $plan->price_cents,
-            'currency' => 'CAD',
+            'currency' => 'USD',
             'checkout_session_id' => 'cks_test_123',
             'metadata' => [
                 'user_id' => (string) $user->id,
@@ -91,7 +91,7 @@ class DodoWebhookTest extends TestCase
             'payment_id' => 'pay_test_dup',
             'status' => 'succeeded',
             'total_amount' => $plan->price_cents,
-            'currency' => 'CAD',
+            'currency' => 'USD',
             'checkout_session_id' => 'cks_test_dup',
             'metadata' => [
                 'user_id' => (string) $user->id,
@@ -154,7 +154,7 @@ class DodoWebhookTest extends TestCase
             'payment_id' => 'pay_test_tax',
             'status' => 'succeeded',
             'total_amount' => 1129,
-            'currency' => 'CAD',
+            'currency' => 'USD',
             'checkout_session_id' => 'cks_test_tax',
             'metadata' => [
                 'user_id' => (string) $user->id,
@@ -176,7 +176,7 @@ class DodoWebhookTest extends TestCase
         $plan = $this->makePlan([
             'slug' => 'silver',
             'price_cents' => 2799,
-            'currency' => 'cad',
+            'currency' => 'usd',
             'duration_days' => 30,
         ]);
         $enrollment = $this->enroll($user, $plan, [
@@ -192,7 +192,7 @@ class DodoWebhookTest extends TestCase
             'payment_id' => 'pay_test_usd',
             'status' => 'succeeded',
             'total_amount' => 1949,
-            'currency' => 'USD',
+            'currency' => 'CAD',
             'checkout_session_id' => 'cks_test_usd',
             'product_cart' => [[
                 'product_id' => 'pdt_0NuXESEkiVQYQouqcC0R0',
@@ -209,7 +209,7 @@ class DodoWebhookTest extends TestCase
         $this->assertSame(Enrollment::STATUS_ACTIVE, $enrollment->status);
         $this->assertSame('paid', $enrollment->payment_status);
         $this->assertSame(1949, $enrollment->payment_amount_minor);
-        $this->assertSame('USD', $enrollment->payment_currency);
+        $this->assertSame('CAD', $enrollment->payment_currency);
     }
 
     public function test_a_local_currency_payment_without_the_plan_product_does_not_activate_access(): void
@@ -263,7 +263,7 @@ class DodoWebhookTest extends TestCase
             'payment_id' => 'pay_test_locked',
             'status' => 'succeeded',
             'total_amount' => 1,
-            'currency' => 'CAD',
+            'currency' => 'USD',
             'checkout_session_id' => 'cks_test_locked',
             'metadata' => [
                 'user_id' => (string) $user->id,
@@ -283,7 +283,7 @@ class DodoWebhookTest extends TestCase
         $enrollment = $this->enroll($user, $plan, [
             'payment_provider' => 'dodo',
             'payment_status' => 'paid',
-            'payment_currency' => 'CAD',
+            'payment_currency' => 'USD',
             'payment_amount_minor' => $plan->price_cents,
             'provider_reference' => 'pay_test_refund',
             'paid_at' => now(),
@@ -292,7 +292,7 @@ class DodoWebhookTest extends TestCase
         $this->sendEvent('msg_refund_partial', 'refund.succeeded', [
             'payment_id' => 'pay_test_refund',
             'amount' => 100,
-            'currency' => 'CAD',
+            'currency' => 'USD',
             'is_partial' => true,
             'status' => 'succeeded',
         ])->assertOk();
@@ -304,7 +304,7 @@ class DodoWebhookTest extends TestCase
 
         $this->sendEvent('msg_refund_full', 'refund.succeeded', [
             'payment_id' => 'pay_test_refund',
-            'currency' => 'CAD',
+            'currency' => 'USD',
             'is_partial' => false,
             'status' => 'succeeded',
         ])->assertOk();
@@ -349,7 +349,7 @@ class DodoWebhookTest extends TestCase
                     'payment_id' => $id,
                     'status' => 'succeeded',
                     'total_amount' => $this->amount,
-                    'currency' => 'CAD',
+                    'currency' => 'USD',
                     'checkout_session_id' => 'cks_test_return',
                     'metadata' => [
                         'user_id' => (string) $this->userId,
@@ -426,7 +426,7 @@ class DodoWebhookTest extends TestCase
             'payment_provider' => 'dodo',
             'payment_status' => 'pending',
             'payment_amount_minor' => $plan->price_cents,
-            'payment_currency' => 'cad',
+            'payment_currency' => 'usd',
             'dodo_checkout_session_id' => 'cks_metadata_return',
         ]);
 
@@ -451,7 +451,7 @@ class DodoWebhookTest extends TestCase
                     'payment_id' => $id,
                     'status' => 'succeeded',
                     'total_amount' => $this->amount,
-                    'currency' => 'CAD',
+                    'currency' => 'USD',
                     'checkout_session_id' => 'cks_metadata_return',
                     'metadata' => [
                         'user_id' => (string) $this->userId,

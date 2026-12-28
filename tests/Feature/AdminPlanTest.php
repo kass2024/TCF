@@ -65,7 +65,7 @@ class AdminPlanTest extends TestCase
         $this->assertSame('formations', $created->group_key);
 
         $this->get(route('home'))->assertOk()
-            ->assertSee('Formation Express')->assertSee('105,50')
+            ->assertSee('Formation Express')->assertSee('105,5')
             ->assertSee('6 cours particuliers')->assertSee('45 minutes par cours');
 
         $this->patch(route('admin.formation-plans.update', $created), [
@@ -100,7 +100,7 @@ class AdminPlanTest extends TestCase
         $plan = Plan::whereSlug('essentiel')->firstOrFail();
         $student = User::factory()->create();
         $payment = app(EnrollmentService::class)->startPending($student, $plan, 'stripe');
-        $this->assertSame(25999, $payment->amount_cents);
+        $this->assertSame(12000, $payment->amount_cents);
         $this->assertSame(4, $payment->lessons_total);
         $this->assertSame(4, $payment->lessons_remaining);
         $this->assertSame(60, $payment->lesson_minutes);
@@ -116,7 +116,7 @@ class AdminPlanTest extends TestCase
         ])->assertRedirect();
 
         $payment->refresh();
-        $this->assertSame(25999, $payment->amount_cents);
+        $this->assertSame(12000, $payment->amount_cents);
         $this->assertSame(4, $payment->lessons_total);
         $this->assertSame(4, $payment->lessons_remaining);
         $this->assertSame('pending', $payment->payment_status);

@@ -97,7 +97,7 @@ class GiftPaymentTest extends TestCase
             'plan_id' => $plan->id,
             'status' => Enrollment::STATUS_PENDING,
             'amount_cents' => $plan->price_cents,
-            'currency' => 'cad',
+            'currency' => 'usd',
             'payment_provider' => 'dodo',
             'payment_status' => 'pending',
             'dodo_checkout_session_id' => 'cks_gift_success',
@@ -120,7 +120,7 @@ class GiftPaymentTest extends TestCase
                     'payment_id' => $id,
                     'status' => 'succeeded',
                     'total_amount' => $this->amount,
-                    'currency' => 'CAD',
+                    'currency' => 'USD',
                     'checkout_session_id' => 'cks_gift_success',
                     'product_cart' => [['product_id' => 'pdt_0NuXESEkiVQYQouqcC0R0', 'quantity' => 1]],
                     'metadata' => [

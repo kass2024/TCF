@@ -173,7 +173,7 @@ class ReferralTest extends TestCase
         $this->get(route('member.referrals'))
             ->assertOk()
             ->assertSee(route('registration', ['ref' => $platform->referral_code]), false)
-            ->assertSee('20,00 CAD');
+            ->assertSee('20,0 CAD');
     }
 
     public function test_a_member_with_a_paid_enrollment_is_not_attributed(): void
@@ -253,7 +253,7 @@ class ReferralTest extends TestCase
             'id' => 'cs_first',
             'payment_status' => 'paid',
             'amount_total' => 5000,
-            'currency' => 'cad',
+            'currency' => 'usd',
             'payment_intent' => 'pi_first',
         ]);
 
@@ -263,7 +263,7 @@ class ReferralTest extends TestCase
             'id' => 'cs_second',
             'payment_status' => 'paid',
             'amount_total' => 8000,
-            'currency' => 'cad',
+            'currency' => 'usd',
             'payment_intent' => 'pi_second',
         ]);
 

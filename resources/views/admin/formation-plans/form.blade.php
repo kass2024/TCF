@@ -46,7 +46,7 @@
                     <label for="fp-price">Prix</label>
                     <div class="adm-input-affix">
                         <input id="fp-price" name="price" type="text" inputmode="decimal" value="{{ is_string($priceValue) ? $priceValue : '' }}" maxlength="9" required data-fp-input="price">
-                        <span aria-hidden="true">CAD</span>
+                        <span aria-hidden="true">USD</span>
                     </div>
                 </div>
                 <div class="adm-field">
@@ -104,7 +104,7 @@
                 <span class="fp-badge" data-fp-preview-badge @if (! $popularValue) hidden @endif>LE PLUS POPULAIRE</span>
                 <p class="fp-kicker">Formation individuelle avec un professeur</p>
                 <h3 class="fp-name" data-fp-preview="name">{{ $nameValue ?: 'Nom du forfait' }}</h3>
-                <p class="fp-price"><span aria-hidden="true">$</span><strong aria-hidden="true">{{ explode(',', (string) $priceValue)[0] ?? '99' }}</strong><span aria-hidden="true">,{{ explode(',', (string) $priceValue)[1] ?? '99' }}</span><small>CAD</small></p>
+                <p class="fp-price"><strong aria-hidden="true">{{ \App\Models\Plan::formatPrice((int) ($plan->price_cents ?: 9999)) }}</strong> <small>USD</small></p>
                 <p class="fp-description" data-fp-preview="description">{{ $descriptionValue }}</p>
                 <ul class="fp-meta">
                     <li><span class="icon icon-calendar-check" aria-hidden="true"></span><strong><span data-fp-preview="lessons">{{ $lessonsValue }}</span> cours particuliers</strong></li>
@@ -133,13 +133,11 @@
             const out = (name) => document.querySelector(`[data-fp-preview="${name}"]`);
             const update = () => {
                 out('name').textContent = input('name').value || 'Nom du forfait';
-                const parts = (input('price').value || '').replace('.', ',').split(',');
+                const raw = Number(String(input('price').value || '0').replace(',', '.'));
                 const card = document.querySelector('[data-fp-preview]');
                 if (card) {
                     const strong = card.querySelector('.fp-price strong');
-                    const spans = card.querySelectorAll('.fp-price > span');
-                    if (strong) strong.textContent = parts[0] || '0';
-                    if (spans[1]) spans[1].textContent = ',' + (parts[1] || '00');
+                    if (strong) strong.textContent = Number.isFinite(raw) ? raw.toLocaleString('fr-FR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) : '0,0';
                 }
                 out('description').textContent = input('description').value || '';
                 out('description').hidden = !input('description').value;

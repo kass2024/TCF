@@ -588,10 +588,9 @@ function initPlanPreview() {
         return n === 0 ? 'Sans limite de durée' : n === 1 ? '1 jour' : `${n} jours`;
     };
     const formatPrice = (v) => {
-        const clean = String(v).trim().replace('.', ',');
-        if (!/^\d{1,6}(,\d{1,2})?$/.test(clean)) return clean || '—';
-        const [w, f = ''] = clean.split(',');
-        return `${Number(w).toLocaleString('fr-FR')},${(f + '00').slice(0, 2)}`;
+        const amount = Number(String(v).trim().replace(',', '.'));
+        if (!Number.isFinite(amount)) return String(v).trim() || '—';
+        return amount.toLocaleString('fr-FR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
     };
     const update = () => {
         const name = form.querySelector('[data-preview="name"]');

@@ -6,6 +6,7 @@ use App\Models\Enrollment;
 use App\Models\PaymentLink;
 use App\Services\Analytics\VisitorGeoService;
 use App\Services\EnrollmentService;
+use App\Services\Payments\CheckoutQuote;
 use App\Services\Payments\DodoClient;
 use App\Services\Payments\DodoException;
 use App\Services\Payments\PaymentReconciler;
@@ -22,6 +23,7 @@ class GiftPaymentController
         string $token,
         DodoClient $dodo,
         VisitorGeoService $geo,
+        CheckoutQuote $quotes,
     ): View {
         $link = $this->findLink($token);
         $beneficiary = $link->user;
@@ -29,6 +31,10 @@ class GiftPaymentController
         $current = $beneficiary->activeEnrollment();
         $dodoEnabled = (bool) config('services.dodo.enabled', false);
         $dodoAvailable = $dodoEnabled && $dodo->isConfigured() && $dodo->productIdFor($plan) !== null;
+        $paymentRegions = CheckoutPaymentMethods::forGeo($geo->locate($request->ip()));
+        $methodQuotes = $dodoAvailable
+            ? $quotes->forMethods($plan, [...$paymentRegions['primary'], ...$paymentRegions['others']])
+            : [];
 
         $reason = null;
         if (! $link->isValid()) {
@@ -48,7 +54,8 @@ class GiftPaymentController
             'plan' => $plan,
             'reason' => $reason,
             'available' => $reason === null,
-            'paymentRegions' => CheckoutPaymentMethods::forGeo($geo->locate($request->ip())),
+            'paymentRegions' => $paymentRegions,
+            'methodQuotes' => $methodQuotes,
         ]);
     }
 
@@ -78,6 +85,11 @@ class GiftPaymentController
         $preferredMethod = (string) $request->input('payment_method', '');
         if (! in_array($preferredMethod, DodoClient::PAYMENT_METHOD_TYPES, true)) {
             $preferredMethod = '';
+        }
+        if ($preferredMethod === 'apple_pay' && ! $this->applePayLikelyAvailable($request)) {
+            return back()->withErrors([
+                'payment' => 'Apple Pay s’ouvre sur un iPhone, un iPad ou un Mac avec Safari. Choisissez un autre moyen de paiement.',
+            ]);
         }
 
         $enrollment = $enrollments->reserveCheckout($beneficiary, $plan, 'dodo', ['payment_mode' => $dodo->paymentMode()]);
@@ -179,6 +191,15 @@ class GiftPaymentController
 
         return redirect()->route('payment.link.show', ['token' => $link->token])
             ->with('status', 'Paiement interrompu. Vous pouvez réessayer quand vous le souhaitez.');
+    }
+
+    private function applePayLikelyAvailable(Request $request): bool
+    {
+        $agent = (string) $request->userAgent();
+
+        return preg_match('/iPhone|iPad|Macintosh|Mac OS X/i', $agent) === 1
+            && preg_match('/Safari/i', $agent) === 1
+            && preg_match('/Chrome|CriOS|FxiOS|EdgiOS|OPiOS|Edg\//i', $agent) !== 1;
     }
 
     private function findLink(string $token): PaymentLink

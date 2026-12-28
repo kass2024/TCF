@@ -166,7 +166,7 @@ class CheckoutTest extends TestCase
             ->assertSee('Forfait actuel')
             ->assertSee('Essentiel')
             ->assertSee('Mettre à niveau')
-            ->assertSee('Payer 149,99 $')
+            ->assertSee('Payer 150,0 USD')
             ->assertSee(route('forfait', $upgrade->slug), false);
 
         $this->get(route('forfait', $upgrade->slug))
@@ -254,7 +254,7 @@ class CheckoutTest extends TestCase
                     'payment_id' => $id,
                     'status' => 'succeeded',
                     'total_amount' => 14999,
-                    'currency' => 'CAD',
+                    'currency' => 'USD',
                     'checkout_session_id' => $this->sessionId,
                     'metadata' => $this->metadata,
                 ];

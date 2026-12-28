@@ -165,7 +165,7 @@ class PromoCodeTest extends TestCase
 
         $this->get(route('forfait', $plan->slug))
             ->assertOk()
-            ->assertSee('Vous avez un code promo ?')
+            ->assertSee('Code promo')
             ->assertSee(route('checkout.promo', $plan->slug), false);
     }
 }

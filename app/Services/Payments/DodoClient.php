@@ -42,8 +42,16 @@ class DodoClient
         'touch_n_go',
     ];
 
+    /** Methods that can charge the plan price in US dollars. */
+    public const USD_PAYMENT_METHOD_TYPES = [
+        'credit',
+        'debit',
+        'apple_pay',
+        'google_pay',
+        'amazon_pay',
+    ];
+
     private const REGIONAL_BILLING = [
-        'amazon_pay' => ['currency' => 'USD'],
         'cashapp' => ['country' => 'US', 'currency' => 'USD'],
         'upi_intent' => ['country' => 'IN', 'currency' => 'INR'],
         'ideal' => ['country' => 'NL', 'currency' => 'EUR'],
@@ -61,7 +69,7 @@ class DodoClient
         'satispay' => ['country' => 'IT', 'currency' => 'EUR'],
         'revolut_pay' => ['country' => 'GB', 'currency' => 'GBP'],
         'pix' => ['country' => 'BR', 'currency' => 'BRL'],
-        'we_chat_pay' => ['currency' => 'USD'],
+        'we_chat_pay' => ['country' => 'CN', 'currency' => 'CNY'],
         'gcash' => ['country' => 'PH', 'currency' => 'PHP'],
         'ali_pay_hk' => ['country' => 'HK', 'currency' => 'HKD'],
         'fps' => ['country' => 'HK', 'currency' => 'HKD'],
@@ -137,18 +145,18 @@ class DodoClient
             throw new DodoException('Ce forfait n’est pas associé à un produit Dodo Payments.');
         }
 
-        $allowedMethods = self::PAYMENT_METHOD_TYPES;
-        $regional = null;
+        $allowedMethods = self::USD_PAYMENT_METHOD_TYPES;
+        $regional = ['currency' => 'USD'];
         if (is_string($preferredMethod) && in_array($preferredMethod, self::PAYMENT_METHOD_TYPES, true)) {
             $allowedMethods = in_array($preferredMethod, ['credit', 'debit'], true)
                 ? ['credit', 'debit']
                 : [$preferredMethod];
-            $regional = self::REGIONAL_BILLING[$preferredMethod] ?? null;
+            $regional = self::REGIONAL_BILLING[$preferredMethod] ?? ['currency' => 'USD'];
         }
 
         $featureFlags = [
             'redirect_immediately' => true,
-            'allow_currency_selection' => $regional === null,
+            'allow_currency_selection' => false,
         ];
         $payload = [
             'product_cart' => [[
@@ -185,6 +193,82 @@ class DodoClient
         }
 
         return $this->request('POST', '/checkouts', $payload);
+    }
+
+    public function previewCheckout(Plan $plan, ?string $preferredMethod = null): array
+    {
+        $productId = $this->productIdFor($plan);
+        if ($productId === null) {
+            throw new DodoException('Ce forfait n’est pas associé à un produit Dodo Payments.');
+        }
+
+        $regional = ['currency' => 'USD'];
+        $allowedMethods = self::USD_PAYMENT_METHOD_TYPES;
+        if (is_string($preferredMethod) && in_array($preferredMethod, self::PAYMENT_METHOD_TYPES, true)) {
+            $allowedMethods = in_array($preferredMethod, ['credit', 'debit'], true)
+                ? ['credit', 'debit']
+                : [$preferredMethod];
+            $regional = self::REGIONAL_BILLING[$preferredMethod] ?? ['currency' => 'USD'];
+        }
+
+        $payload = [
+            'product_cart' => [[
+                'product_id' => $productId,
+                'quantity' => 1,
+            ]],
+            'allowed_payment_method_types' => $allowedMethods,
+            'billing_currency' => $regional['currency'],
+        ];
+        if (isset($regional['country'])) {
+            $payload['billing_address'] = ['country' => $regional['country']];
+        }
+
+        return $this->request('POST', '/checkouts/preview', $payload);
+    }
+
+    public function syncProductPrice(Plan $plan): void
+    {
+        $productId = $this->productIdFor($plan);
+        if ($productId === null || ! $this->isConfigured()) {
+            return;
+        }
+
+        $product = $this->retrieveProduct($productId);
+        $price = is_array($product['price'] ?? null) ? $product['price'] : [];
+
+        $this->request('PATCH', '/products/'.rawurlencode($productId), [
+            'price' => [
+                'type' => $price['type'] ?? 'one_time_price',
+                'price' => (int) $plan->price_cents,
+                'currency' => strtoupper((string) $plan->currency),
+                'discount' => (int) ($price['discount'] ?? 0),
+                'purchasing_power_parity' => (bool) ($price['purchasing_power_parity'] ?? false),
+                'pay_what_you_want' => (bool) ($price['pay_what_you_want'] ?? false),
+                'tax_inclusive' => (bool) ($price['tax_inclusive'] ?? false),
+            ],
+        ]);
+    }
+
+    public function retrieveProduct(string $id): array
+    {
+        return $this->request('GET', '/products/'.rawurlencode($id));
+    }
+
+    public function createOneTimeProduct(string $name, int $priceCents, string $currency, string $taxCategory = 'digital_products'): array
+    {
+        return $this->request('POST', '/products', [
+            'name' => $name,
+            'tax_category' => $taxCategory,
+            'price' => [
+                'type' => 'one_time_price',
+                'price' => $priceCents,
+                'currency' => strtoupper($currency),
+                'discount' => 0,
+                'purchasing_power_parity' => false,
+                'pay_what_you_want' => false,
+                'tax_inclusive' => false,
+            ],
+        ]);
     }
 
     public function retrieveCheckoutSession(string $id): array
@@ -260,8 +344,8 @@ class DodoClient
             CURLOPT_HTTPHEADER => $headers,
         ]);
 
-        if ($method === 'POST') {
-            curl_setopt($handle, CURLOPT_POST, true);
+        if (in_array($method, ['POST', 'PATCH'], true)) {
+            curl_setopt($handle, CURLOPT_CUSTOMREQUEST, $method);
             curl_setopt($handle, CURLOPT_POSTFIELDS, json_encode($payload, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
             curl_setopt($handle, CURLOPT_HTTPHEADER, [...$headers, 'Content-Type: application/json']);
         }
@@ -283,6 +367,10 @@ class DodoClient
         }
 
         if (! is_array($decoded)) {
+            if ($method === 'PATCH' && $status < 400) {
+                return [];
+            }
+
             throw new DodoException('Réponse Dodo Payments invalide.');
         }
 

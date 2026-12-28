@@ -44,7 +44,7 @@ return [
             'plans' => [
                 [
                     'name' => 'Formation Essentiel',
-                    'price' => '259,99',
+                    'price' => '120,00',
                     'duration' => '45 jours',
                     'lessons' => 4,
                     'lesson_minutes' => 60,
@@ -59,7 +59,7 @@ return [
                 ],
                 [
                     'name' => 'Formation Progression',
-                    'price' => '479,99',
+                    'price' => '160,00',
                     'duration' => '75 jours',
                     'lessons' => 8,
                     'lesson_minutes' => 60,
@@ -75,7 +75,7 @@ return [
                 ],
                 [
                     'name' => 'Formation Intensif',
-                    'price' => '699,99',
+                    'price' => '180,00',
                     'duration' => '120 jours',
                     'lessons' => 12,
                     'lesson_minutes' => 60,

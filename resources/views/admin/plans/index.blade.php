@@ -9,8 +9,8 @@
         $totalSales = $plans->sum('sales_count');
         $minPrice = $plans->min('price_cents');
         $maxPrice = $plans->max('price_cents');
-        $currency = strtoupper($plans->first()?->currency ?? 'CAD');
-        $money = fn (int $cents) => number_format($cents / 100, 2, ',', ' ');
+        $currency = strtoupper($plans->first()?->currency ?? 'USD');
+        $money = fn (int $cents) => \App\Models\Plan::formatPrice($cents);
     @endphp
 
     <div class="adm-page-head">
@@ -83,7 +83,7 @@
                     </header>
                     <div class="adm-plan-grid">
                         @foreach ($groupPlans as $plan)
-                            @php([$whole, $cents] = explode(',', number_format($plan->price_cents / 100, 2, ',', ' ')))
+                            @php($displayPrice = \App\Models\Plan::formatPrice((int) $plan->price_cents))
                             <article class="adm-plan-card {{ $plan->active ? '' : 'is-inactive' }}"
                                      data-filter-item data-search="{{ mb_strtolower($plan->name.' '.($groupLabels[$key] ?? $key)) }}" data-group="{{ $key }}">
                                 <div class="adm-plan-card-top">
@@ -93,7 +93,7 @@
                                     </span>
                                 </div>
                                 <p class="adm-plan-price">
-                                    <strong>{{ $whole }}</strong><span>,{{ $cents }} {{ strtoupper($plan->currency) }}</span>
+                                    <strong>{{ $displayPrice }}</strong><span> {{ strtoupper($plan->currency) }}</span>
                                 </p>
                                 <ul class="adm-plan-facts">
                                     <li><span class="icon icon-calendar-days" aria-hidden="true"></span>{{ $plan->accessDurationLabel() }}</li>

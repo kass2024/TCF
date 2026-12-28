@@ -25,6 +25,9 @@ return [
             'bronze' => env('DODO_PRODUCT_ENTRAINEMENT_EXPRESS', 'pdt_0NuXESSfUIAuIlVhYT9JQ'),
             'silver' => env('DODO_PRODUCT_ENTRAINEMENT_ESSENTIEL', 'pdt_0NuXESEkiVQYQouqcC0R0'),
             'gold' => env('DODO_PRODUCT_ENTRAINEMENT_INTENSIF', 'pdt_0NuXES2E4p0tT0xRtebl7'),
+            'bronze-plus' => env('DODO_PRODUCT_SIMULATEUR_BRONZE', 'pdt_0Nv5g5pJA2qeVRCMdLMx0'),
+            'silver-plus' => env('DODO_PRODUCT_SIMULATEUR_SILVER', 'pdt_0Nv5g5xXrGiEwHUmouhbr'),
+            'gold-plus' => env('DODO_PRODUCT_SIMULATEUR_GOLD', 'pdt_0Nv5g664f6SqmTc5DADv2'),
         ],
     ],
     'stripe' => [

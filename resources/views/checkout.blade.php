@@ -25,6 +25,9 @@
         'others' => [],
         'total' => 0,
     ];
+    $methodQuotes = $methodQuotes ?? [];
+    $planCurrency = strtoupper((string) $plan->currency);
+    $planCurrencyName = $planCurrency === 'USD' ? 'Dollars américains (USD)' : $planCurrency;
     $cardBrands = [
         'visa' => 'Visa',
         'master' => 'Mastercard',
@@ -117,6 +120,40 @@
                             <h2 id="pm-methods-title">Choisissez votre moyen de paiement</h2>
                         </div>
 
+                        @if ($mopayVisible)
+                            <article class="pm-mopay-panel" id="mopay-method" aria-labelledby="mopay-method-title">
+                                <div class="pm-mopay-panel-head">
+                                    <span class="pm-method-logo">
+                                        <img src="{{ asset('media/payments/momo.svg') }}" alt="Logo Mobile Money" class="pm-method-logo-img" loading="lazy">
+                                    </span>
+                                    <div>
+                                        <h3 id="mopay-method-title">Mobile Money au Rwanda</h3>
+                                    </div>
+                                </div>
+
+                                @if (auth()->check())
+                                    @if ($mopayReady)
+                                        <p class="pm-method-note">Le forfait est à {{ $plan->formatted_price }} {{ $planCurrency }}. Mobile Money débite {{ \App\Models\Enrollment::formatMoney($mopayQuote, 'RWF') }}.</p>
+                                        <form method="POST" action="{{ route('mopay.start', $plan->slug) }}" class="pm-mopay-form">
+                                            @csrf
+                                            <input type="hidden" name="quote_rwf" value="{{ $mopayQuote }}">
+                                            <label class="pm-field">
+                                                <span>Votre numéro Mobile Money</span>
+                                                <input id="mopay-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="07X XXX XXXX" value="{{ old('phone') }}" maxlength="30" required>
+                                            </label>
+                                            <button class="pm-btn pm-btn-primary pm-btn-block" type="submit">Payer {{ \App\Models\Enrollment::formatMoney($mopayQuote, 'RWF') }}</button>
+                                        </form>
+                                    @elseif (! ($mopayAvailable ?? false))
+                                        <p class="pm-method-note">Le paiement Mobile Money est temporairement indisponible.</p>
+                                    @else
+                                        <p class="pm-method-note">Le montant Mobile Money est en cours de vérification. Rechargez la page pour réessayer.</p>
+                                    @endif
+                                @else
+                                    <p class="pm-method-note">Connectez-vous pour payer par Mobile Money au Rwanda.</p>
+                                @endif
+                            </article>
+                        @endif
+
                         @if ($dodoEnabled)
                             <div class="pm-region-banner">
                                 <span class="pm-region-pin" aria-hidden="true"></span>
@@ -126,45 +163,13 @@
                                 </div>
                                 <span class="pm-region-count">{{ $paymentRegions['total'] }} moyens</span>
                             </div>
+                            <p class="pm-method-note">Le forfait est à {{ $plan->formatted_price }} {{ $planCurrency }}. Chaque moyen de paiement affiche le montant et la devise réellement débités.</p>
 
                             <div class="pm-brand-strip" aria-label="Cartes acceptées">
                                 @foreach ($cardBrands as $brand => $brandLabel)
                                     <img src="{{ asset('media/payments/brands/'.$brand.'.svg') }}" alt="{{ $brandLabel }}" width="46" height="30" loading="lazy">
                                 @endforeach
                             </div>
-
-                            @if ($mopayVisible)
-                                <article class="pm-mopay-panel" id="mopay-method" aria-labelledby="mopay-method-title">
-                                    <div class="pm-mopay-panel-head">
-                                        <span class="pm-method-logo">
-                                            <img src="{{ asset('media/payments/momo.svg') }}" alt="Logo Mobile Money" class="pm-method-logo-img" loading="lazy">
-                                        </span>
-                                        <div>
-                                            <h3 id="mopay-method-title">Mobile Money au Rwanda</h3>
-                                        </div>
-                                    </div>
-
-                                    @if (auth()->check())
-                                        @if ($mopayReady)
-                                            <form method="POST" action="{{ route('mopay.start', $plan->slug) }}" class="pm-mopay-form">
-                                                @csrf
-                                                <input type="hidden" name="quote_rwf" value="{{ $mopayQuote }}">
-                                                <label class="pm-field">
-                                                    <span>Votre numéro Mobile Money</span>
-                                                    <input id="mopay-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="07X XXX XXXX" value="{{ old('phone') }}" maxlength="30" required>
-                                                </label>
-                                                <button class="pm-btn pm-btn-primary pm-btn-block" type="submit">Payer {{ \App\Models\Enrollment::formatMoney($mopayQuote, 'RWF') }}</button>
-                                            </form>
-                                        @elseif (! ($mopayAvailable ?? false))
-                                            <p class="pm-method-note">Le paiement Mobile Money est temporairement indisponible.</p>
-                                        @else
-                                            <p class="pm-method-note">Le montant Mobile Money est en cours de vérification. Rechargez la page pour réessayer.</p>
-                                        @endif
-                                    @else
-                                        <p class="pm-method-note">Connectez-vous pour payer par Mobile Money au Rwanda.</p>
-                                    @endif
-                                </article>
-                            @endif
 
                             @if (count($paymentRegions['primary']))
                                 <div class="pm-method-group">
@@ -194,6 +199,9 @@
                                                     </span>
                                                     <span class="pm-method-copy">
                                                         <strong>{{ $method['label'] }}</strong>
+                                                        @if (! empty($methodQuotes[$method['key']]['label']))
+                                                            <small>{{ $methodQuotes[$method['key']]['label'] }}</small>
+                                                        @endif
                                                     </span>
                                                     <span class="pm-method-go" aria-hidden="true">
                                                         <svg viewBox="0 0 20 20" width="18" height="18" fill="none"><path d="M7.5 4.5 13 10l-5.5 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -206,36 +214,35 @@
                             @endif
 
                             @if (count($paymentRegions['others']))
-                                <details class="pm-more">
-                                    <summary class="pm-more-btn">
-                                        <span>Voir plus de moyens de paiement</span>
-                                        <span class="pm-more-count">+{{ count($paymentRegions['others']) }}</span>
-                                    </summary>
-                                    <div class="pm-more-body">
-                                        <div class="pm-group-head">
-                                            <h3>Tous les autres moyens disponibles</h3>
-                                        </div>
-                                        <div class="pm-method-grid">
-                                            @foreach ($paymentRegions['others'] as $method)
-                                                <form method="POST" action="{{ route('checkout', $plan->slug) }}" class="pm-method-form">
-                                                    @csrf
-                                                    <input type="hidden" name="payment_method" value="{{ $method['key'] }}">
-                                                    <button type="submit" class="pm-method-card" aria-label="Payer avec {{ $method['label'] }}" @disabled(! $cardAvailable)>
-                                                        <span class="pm-method-logo">
-                                                            <img src="{{ asset('media/payments/'.$method['key'].'.svg') }}" alt="" class="pm-method-logo-img" loading="lazy">
-                                                        </span>
-                                                        <span class="pm-method-copy">
-                                                            <strong>{{ $method['label'] }}</strong>
-                                                        </span>
-                                                        <span class="pm-method-go" aria-hidden="true">
-                                                            <svg viewBox="0 0 20 20" width="18" height="18" fill="none"><path d="M7.5 4.5 13 10l-5.5 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                                                        </span>
-                                                    </button>
-                                                </form>
-                                            @endforeach
-                                        </div>
+                                <div class="pm-method-group">
+                                    <div class="pm-group-head">
+                                        <h3>Tous les autres moyens disponibles</h3>
                                     </div>
-                                </details>
+                                    <div class="pm-method-grid">
+                                        @foreach ($paymentRegions['others'] as $method)
+                                            <form method="POST" action="{{ route('checkout', $plan->slug) }}" class="pm-method-form">
+                                                @csrf
+                                                <input type="hidden" name="payment_method" value="{{ $method['key'] }}">
+                                                <button type="submit" class="pm-method-card" aria-label="Payer avec {{ $method['label'] }}" @disabled(! $cardAvailable)>
+                                                    <span class="pm-method-logo">
+                                                        <img src="{{ asset('media/payments/'.$method['key'].'.svg') }}" alt="" class="pm-method-logo-img" loading="lazy">
+                                                    </span>
+                                                    <span class="pm-method-copy">
+                                                        <strong>{{ $method['label'] }}</strong>
+                                                        @if (! empty($methodQuotes[$method['key']]['label']))
+                                                            <small>{{ $methodQuotes[$method['key']]['label'] }}</small>
+                                                        @elseif (! empty($method['hint']))
+                                                            <small>{{ $method['hint'] }}</small>
+                                                        @endif
+                                                    </span>
+                                                    <span class="pm-method-go" aria-hidden="true">
+                                                        <svg viewBox="0 0 20 20" width="18" height="18" fill="none"><path d="M7.5 4.5 13 10l-5.5 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                                    </span>
+                                                </button>
+                                            </form>
+                                        @endforeach
+                                    </div>
+                                </div>
                             @endif
                         @else
                             <article class="pm-method" aria-labelledby="card-method-title">
@@ -270,10 +277,10 @@
                             <h2 id="pm-summary-title">Forfait {{ $plan->name }}</h2>
                             <p class="pm-plan-sub">
                                 {{ $planSummary }}
-                                <span class="pm-mobile-only">Prix en dollars canadiens</span>
+                                <span class="pm-mobile-only">Prix en {{ strtolower($planCurrencyName) }}</span>
                             </p>
                         </div>
-                        <span class="pm-price-mobile">{{ $plan->formatted_price }}</span>
+                        <span class="pm-price-mobile">{{ $plan->formatted_price }} {{ $planCurrency }}</span>
                         <a class="pm-change pm-desktop-only" href="{{ $changePlanUrl }}">Changer</a>
                     </div>
 
@@ -293,7 +300,7 @@
                         <div class="pm-total">
                             <div>
                                 <p class="pm-total-label">Total</p>
-                                <p class="pm-total-currency">Dollars canadiens (CAD)</p>
+                                <p class="pm-total-currency">{{ $planCurrencyName }}</p>
                             </div>
                             <p class="pm-total-price">{{ $plan->formatted_price }}</p>
                         </div>
@@ -312,7 +319,7 @@
                         <div class="pm-total">
                             <div>
                                 <p class="pm-total-label">Total</p>
-                                <p class="pm-total-currency">Dollars canadiens (CAD)</p>
+                                <p class="pm-total-currency">{{ $planCurrencyName }}</p>
                             </div>
                             <p class="pm-total-price">{{ $plan->formatted_price }}</p>
                         </div>
