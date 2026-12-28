@@ -21,20 +21,10 @@
         'country' => null,
         'group' => 'international',
         'label' => 'International',
-        'primary' => [
-            'Cartes bancaires (Visa, Mastercard, Amex, Discover, JCB, UnionPay, RuPay)',
-            'Cartes de débit',
-            'Apple Pay',
-            'Google Pay',
-            'Link',
-            'Amazon Pay',
-        ],
+        'primary' => [],
         'others' => [],
+        'total' => 0,
     ];
-    $primaryMethods = $paymentRegions['primary'];
-    if ($mopayVisible) {
-        $primaryMethods = array_values(array_unique(['Mobile Money (MoPay)', ...$primaryMethods]));
-    }
 @endphp
 
 @section('body-class', 'figma-checkout')
@@ -88,49 +78,31 @@
                         </section>
                     @endauth
 
-                    <section class="pm-methods" aria-labelledby="pm-methods-title">
-                        <h2 id="pm-methods-title">Comment payer</h2>
-                        <div class="pm-list">
-                            @if ($dodoEnabled)
-                                <article class="pm-method pm-method-region" aria-labelledby="card-method-title">
-                                    <div class="pm-region-head">
-                                        <span class="pm-region-badge">Votre région</span>
-                                        <strong class="pm-region-name">{{ $paymentRegions['label'] }}</strong>
-                                    </div>
-                                    <h3 id="card-method-title">Moyens recommandés pour votre pays</h3>
-                                    <p>Ces moyens sont proposés en priorité sur la page sécurisée de Dodo Payments, dans votre devise locale :</p>
-                                    <ul class="pm-payment-grid" aria-label="Moyens de paiement recommandés pour votre région">
-                                        @foreach ($primaryMethods as $method)
-                                            <li class="pm-payment-chip is-primary">
-                                                <span class="pm-payment-dot" aria-hidden="true"></span>
-                                                {{ $method }}
-                                            </li>
-                                        @endforeach
-                                    </ul>
-                                    <p class="pm-method-note">La disponibilité exacte dépend de votre pays, de votre appareil et de votre banque.</p>
-                                </article>
+                    <section class="pm-payment-section" aria-labelledby="pm-methods-title">
+                        <div class="pm-section-head">
+                            <h2 id="pm-methods-title">Choisissez votre moyen de paiement</h2>
+                            <p>Cliquez sur un moyen pour démarrer le paiement sécurisé. Les moyens disponibles dans votre pays sont affichés en premier.</p>
+                        </div>
 
-                                <article class="pm-method" aria-labelledby="card-method-title-all">
-                                    <h3 id="card-method-title-all">Tous les autres moyens acceptés</h3>
-                                    <p>Vous pouvez aussi payer avec les moyens suivants s’ils sont disponibles dans votre pays :</p>
-                                    <ul class="pm-payment-grid" aria-label="Tous les autres moyens de paiement acceptés">
-                                        @foreach ($paymentRegions['others'] as $method)
-                                            <li class="pm-payment-chip">{{ $method }}</li>
-                                        @endforeach
-                                    </ul>
-                                    <p class="pm-method-note">Les taxes éventuelles s’affichent avant de payer sur la page Dodo Payments.</p>
-                                </article>
-                            @else
-                                <article class="pm-method" aria-labelledby="card-method-title">
-                                    <h3 id="card-method-title">Paiement sécurisé</h3>
-                                    <p>Vous payez sur la page sécurisée de Stripe. Les taxes éventuelles s’affichent avant de payer.</p>
-                                </article>
-                            @endif
+                        @if ($dodoEnabled)
+                            <div class="pm-region-banner">
+                                <span class="pm-region-pin" aria-hidden="true"></span>
+                                <div class="pm-region-banner-text">
+                                    <span>Votre région détectée</span>
+                                    <strong>{{ $paymentRegions['label'] }}</strong>
+                                </div>
+                                <span class="pm-region-count">{{ $paymentRegions['total'] }} moyens</span>
+                            </div>
 
                             @if ($mopayVisible)
-                                <article class="pm-method pm-method-mopay" id="mopay-method" aria-labelledby="mopay-method-title">
-                                    <h3 id="mopay-method-title">Mobile Money au Rwanda</h3>
-                                    <p>Payez directement en RWF depuis votre téléphone, sans carte bancaire.</p>
+                                <article class="pm-mopay-panel" id="mopay-method" aria-labelledby="mopay-method-title">
+                                    <div class="pm-mopay-panel-head">
+                                        <span class="pm-method-logo pm-method-logo--momo" style="--brand: #b45309">MoMo</span>
+                                        <div>
+                                            <h3 id="mopay-method-title">Mobile Money au Rwanda</h3>
+                                            <p>Payez directement en RWF depuis votre téléphone, sans carte bancaire.</p>
+                                        </div>
+                                    </div>
 
                                     @if (auth()->check())
                                         @if ($mopayReady)
@@ -154,7 +126,64 @@
                                     @endif
                                 </article>
                             @endif
-                        </div>
+
+                            @if (count($paymentRegions['primary']))
+                                <div class="pm-method-group">
+                                    <div class="pm-group-head">
+                                        <h3>Recommandés pour {{ $paymentRegions['label'] }}</h3>
+                                        <span class="pm-group-pill">Priorité locale</span>
+                                    </div>
+                                    <div class="pm-method-grid">
+                                        @foreach ($paymentRegions['primary'] as $method)
+                                            <form method="POST" action="{{ route('checkout', $plan->slug) }}" class="pm-method-form">
+                                                @csrf
+                                                <input type="hidden" name="payment_method" value="{{ $method['key'] }}">
+                                                <button type="submit" class="pm-method-card is-regional" aria-label="Payer avec {{ $method['label'] }}">
+                                                    <span class="pm-method-logo{{ mb_strlen($method['mark']) > 8 ? ' is-long' : '' }}" style="--brand: {{ $method['accent'] }}">{{ $method['mark'] }}</span>
+                                                    <span class="pm-method-copy">
+                                                        <strong>{{ $method['label'] }}</strong>
+                                                        <small>{{ $method['hint'] }}</small>
+                                                    </span>
+                                                    <span class="pm-method-go" aria-hidden="true">&rarr;</span>
+                                                </button>
+                                            </form>
+                                        @endforeach
+                                    </div>
+                                </div>
+                            @endif
+
+                            @if (count($paymentRegions['others']))
+                                <div class="pm-method-group">
+                                    <div class="pm-group-head">
+                                        <h3>Tous les autres moyens disponibles</h3>
+                                        <span class="pm-group-pill is-muted">{{ count($paymentRegions['others']) }} moyens</span>
+                                    </div>
+                                    <div class="pm-method-grid">
+                                        @foreach ($paymentRegions['others'] as $method)
+                                            <form method="POST" action="{{ route('checkout', $plan->slug) }}" class="pm-method-form">
+                                                @csrf
+                                                <input type="hidden" name="payment_method" value="{{ $method['key'] }}">
+                                                <button type="submit" class="pm-method-card" aria-label="Payer avec {{ $method['label'] }}">
+                                                    <span class="pm-method-logo{{ mb_strlen($method['mark']) > 8 ? ' is-long' : '' }}" style="--brand: {{ $method['accent'] }}">{{ $method['mark'] }}</span>
+                                                    <span class="pm-method-copy">
+                                                        <strong>{{ $method['label'] }}</strong>
+                                                        <small>{{ $method['hint'] }}</small>
+                                                    </span>
+                                                    <span class="pm-method-go" aria-hidden="true">&rarr;</span>
+                                                </button>
+                                            </form>
+                                        @endforeach
+                                    </div>
+                                </div>
+                            @endif
+
+                            <p class="pm-method-note pm-payment-footnote">La disponibilité exacte dépend de votre pays, de votre appareil et de votre banque. Les taxes éventuelles s’affichent avant de payer sur la page Dodo Payments.</p>
+                        @else
+                            <article class="pm-method" aria-labelledby="card-method-title">
+                                <h3 id="card-method-title">Paiement sécurisé</h3>
+                                <p>Vous payez sur la page sécurisée de Stripe. Les taxes éventuelles s’affichent avant de payer.</p>
+                            </article>
+                        @endif
                     </section>
 
                     @auth
@@ -182,12 +211,7 @@
                             <h2 id="pm-summary-title">Forfait {{ $plan->name }}</h2>
                             <p class="pm-plan-sub">
                                 {{ $planSummary }}
-                                @guest
-                                    <span class="pm-mobile-only">Prix en dollars canadiens</span>
-                                @endguest
-                                @auth
-                                    <span class="pm-mobile-only">Prix en dollars canadiens</span>
-                                @endauth
+                                <span class="pm-mobile-only">Prix en dollars canadiens</span>
                             </p>
                         </div>
                         <span class="pm-price-mobile">{{ $plan->formatted_price }}</span>

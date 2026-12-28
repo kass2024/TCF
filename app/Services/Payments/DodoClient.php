@@ -107,7 +107,7 @@ class DodoClient
         return null;
     }
 
-    public function createCheckoutSession(Plan $plan, User $user, Enrollment $enrollment): array
+    public function createCheckoutSession(Plan $plan, User $user, Enrollment $enrollment, ?string $preferredMethod = null): array
     {
         $returnUrl = route('payment.success', ['enrollment' => $enrollment->id]);
 
@@ -115,6 +115,13 @@ class DodoClient
 
         if ($productId === null) {
             throw new DodoException('Ce forfait n’est pas associé à un produit Dodo Payments.');
+        }
+
+        $allowedMethods = self::PAYMENT_METHOD_TYPES;
+        if (is_string($preferredMethod) && in_array($preferredMethod, self::PAYMENT_METHOD_TYPES, true)) {
+            $allowedMethods = in_array($preferredMethod, ['credit', 'debit'], true)
+                ? ['credit', 'debit']
+                : array_values(array_unique([$preferredMethod, 'credit', 'debit']));
         }
 
         return $this->request('POST', '/checkouts', [
@@ -126,7 +133,7 @@ class DodoClient
                 'email' => $user->email,
                 'name' => $user->name,
             ],
-            'allowed_payment_method_types' => self::PAYMENT_METHOD_TYPES,
+            'allowed_payment_method_types' => $allowedMethods,
             'return_url' => $returnUrl,
             'cancel_url' => route('payment.cancel'),
             'metadata' => [

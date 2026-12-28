@@ -4,47 +4,47 @@ namespace App\Support;
 
 class CheckoutPaymentMethods
 {
-    private const LABELS = [
-        'credit' => 'Cartes bancaires (Visa, Mastercard, Amex, Discover, JCB, UnionPay, RuPay)',
-        'debit' => 'Cartes de débit',
-        'apple_pay' => 'Apple Pay',
-        'google_pay' => 'Google Pay',
-        'stripe_link' => 'Link',
-        'amazon_pay' => 'Amazon Pay',
-        'cashapp' => 'Cash App Pay',
-        'ach' => 'ACH Direct Debit',
-        'klarna' => 'Klarna',
-        'afterpay_clearpay' => 'Afterpay',
-        'interac' => 'Interac',
-        'momo' => 'Mobile Money (MoMo)',
-        'momo_atm' => 'MoMo ATM',
-        'mobile_pay' => 'Mobile Pay',
-        'eft' => 'EFT',
-        'instant_bank_transfer' => 'Virement bancaire instantané',
-        'mifinity' => 'Mifinity',
-        'upi_intent' => 'UPI',
-        'ideal' => 'iDEAL | Wero',
-        'bancontact_card' => 'Bancontact',
-        'eps' => 'EPS',
-        'multibanco' => 'Multibanco',
-        'blik' => 'BLIK',
-        'przelewy24' => 'Przelewy24',
-        'mb_way' => 'MB WAY',
-        'oxxo' => 'OXXO',
-        'samsung_pay' => 'Samsung Pay',
-        'sepa' => 'Virements SEPA',
-        'satispay' => 'Satispay',
-        'payco' => 'PAYCO',
-        'naver_pay' => 'Naver Pay',
-        'kakao_pay' => 'Kakao Pay',
-        'revolut_pay' => 'RevolutPay',
-        'billie' => 'Billie',
-        'pix' => 'Pix',
-        'we_chat_pay' => 'WeChat Pay',
-        'gcash' => 'GCash',
-        'ali_pay_hk' => 'Alipay HK',
-        'fps' => 'FPS',
-        'touch_n_go' => "Touch 'n Go",
+    private const CATALOG = [
+        'credit' => ['label' => 'Cartes bancaires', 'hint' => 'Visa, Mastercard, Amex, Discover, JCB, UnionPay, RuPay', 'mark' => 'VISA', 'accent' => '#1a1f71'],
+        'debit' => ['label' => 'Cartes de débit', 'hint' => 'Cartes de débit internationales', 'mark' => 'DEBIT', 'accent' => '#0f766e'],
+        'apple_pay' => ['label' => 'Apple Pay', 'hint' => 'Sur iPhone, iPad et Mac', 'mark' => 'Apple Pay', 'accent' => '#111827'],
+        'google_pay' => ['label' => 'Google Pay', 'hint' => 'Sur Android et Chrome', 'mark' => 'G Pay', 'accent' => '#1a73e8'],
+        'stripe_link' => ['label' => 'Link', 'hint' => 'Paiement en un clic avec Link', 'mark' => 'Link', 'accent' => '#0b7a4b'],
+        'amazon_pay' => ['label' => 'Amazon Pay', 'hint' => 'Avec votre compte Amazon', 'mark' => 'amazon pay', 'accent' => '#c45500'],
+        'cashapp' => ['label' => 'Cash App Pay', 'hint' => 'États-Unis (USD)', 'mark' => '$ Cash App', 'accent' => '#00a343'],
+        'ach' => ['label' => 'ACH Direct Debit', 'hint' => 'Virement bancaire États-Unis (USD)', 'mark' => 'ACH', 'accent' => '#334155'],
+        'klarna' => ['label' => 'Klarna', 'hint' => 'Paiement en plusieurs fois (États-Unis, Europe)', 'mark' => 'Klarna.', 'accent' => '#db2777'],
+        'afterpay_clearpay' => ['label' => 'Afterpay', 'hint' => 'Paiement en plusieurs fois (États-Unis, Royaume-Uni)', 'mark' => 'afterpay', 'accent' => '#0f766e'],
+        'interac' => ['label' => 'Interac', 'hint' => 'Cartes et paiement bancaire canadiens', 'mark' => 'Interac', 'accent' => '#b45309'],
+        'momo' => ['label' => 'Mobile Money (MoMo)', 'hint' => 'Mobile Money en Afrique', 'mark' => 'MoMo', 'accent' => '#b45309'],
+        'momo_atm' => ['label' => 'MoMo ATM', 'hint' => 'Dépôt Mobile Money', 'mark' => 'MoMo ATM', 'accent' => '#b45309'],
+        'mobile_pay' => ['label' => 'Mobile Pay', 'hint' => 'Paiement mobile local', 'mark' => 'Mobile Pay', 'accent' => '#7c3aed'],
+        'eft' => ['label' => 'EFT', 'hint' => 'Virement bancaire local', 'mark' => 'EFT', 'accent' => '#0f766e'],
+        'instant_bank_transfer' => ['label' => 'Virement bancaire instantané', 'hint' => 'Transfert bancaire immédiat', 'mark' => 'Instant', 'accent' => '#0f766e'],
+        'mifinity' => ['label' => 'Mifinity', 'hint' => 'Portefeuille international', 'mark' => 'Mifinity', 'accent' => '#2563eb'],
+        'upi_intent' => ['label' => 'UPI', 'hint' => 'Paiement UPI (Inde)', 'mark' => 'UPI', 'accent' => '#ea580c'],
+        'ideal' => ['label' => 'iDEAL | Wero', 'hint' => 'Pays-Bas', 'mark' => 'iDEAL', 'accent' => '#cc0066'],
+        'bancontact_card' => ['label' => 'Bancontact', 'hint' => 'Belgique', 'mark' => 'Bancontact', 'accent' => '#2563eb'],
+        'eps' => ['label' => 'EPS', 'hint' => 'Autriche', 'mark' => 'EPS', 'accent' => '#dc2626'],
+        'multibanco' => ['label' => 'Multibanco', 'hint' => 'Portugal', 'mark' => 'Multibanco', 'accent' => '#0f766e'],
+        'blik' => ['label' => 'BLIK', 'hint' => 'Pologne', 'mark' => 'BLIK', 'accent' => '#6d28d9'],
+        'przelewy24' => ['label' => 'Przelewy24', 'hint' => 'Pologne', 'mark' => 'P24', 'accent' => '#dc2626'],
+        'mb_way' => ['label' => 'MB WAY', 'hint' => 'Portugal', 'mark' => 'MB WAY', 'accent' => '#dc2626'],
+        'oxxo' => ['label' => 'OXXO', 'hint' => 'Mexique (paiement en espèces)', 'mark' => 'OXXO', 'accent' => '#dc2626'],
+        'samsung_pay' => ['label' => 'Samsung Pay', 'hint' => 'Corée du Sud', 'mark' => 'Samsung Pay', 'accent' => '#1428a0'],
+        'sepa' => ['label' => 'Virements SEPA', 'hint' => 'Zone euro', 'mark' => 'SEPA', 'accent' => '#1d4ed8'],
+        'satispay' => ['label' => 'Satispay', 'hint' => 'Europe', 'mark' => 'Satispay', 'accent' => '#dc2626'],
+        'payco' => ['label' => 'PAYCO', 'hint' => 'Corée du Sud', 'mark' => 'PAYCO', 'accent' => '#dc2626'],
+        'naver_pay' => ['label' => 'Naver Pay', 'hint' => 'Corée du Sud', 'mark' => 'Naver Pay', 'accent' => '#03a94d'],
+        'kakao_pay' => ['label' => 'Kakao Pay', 'hint' => 'Corée du Sud', 'mark' => 'Kakao Pay', 'accent' => '#b45309'],
+        'revolut_pay' => ['label' => 'RevolutPay', 'hint' => 'Royaume-Uni (GBP)', 'mark' => 'Revolut', 'accent' => '#111827'],
+        'billie' => ['label' => 'Billie', 'hint' => 'Entreprises (GBP)', 'mark' => 'billie', 'accent' => '#111827'],
+        'pix' => ['label' => 'Pix', 'hint' => 'Brésil', 'mark' => 'Pix', 'accent' => '#0f766e'],
+        'we_chat_pay' => ['label' => 'WeChat Pay', 'hint' => 'Chine (USD/CNY)', 'mark' => 'WeChat Pay', 'accent' => '#07a852'],
+        'gcash' => ['label' => 'GCash', 'hint' => 'Philippines', 'mark' => 'GCash', 'accent' => '#1e40af'],
+        'ali_pay_hk' => ['label' => 'Alipay HK', 'hint' => 'Hong Kong', 'mark' => 'Alipay HK', 'accent' => '#2563eb'],
+        'fps' => ['label' => 'FPS', 'hint' => 'Hong Kong', 'mark' => 'FPS', 'accent' => '#0f766e'],
+        'touch_n_go' => ['label' => "Touch 'n Go", 'hint' => 'Malaisie', 'mark' => "Touch 'n Go", 'accent' => '#2563eb'],
     ];
 
     private const GLOBAL_METHODS = [
@@ -119,6 +119,15 @@ class CheckoutPaymentMethods
         'SG', 'TH', 'TW', 'VN',
     ];
 
+    public static function all(): array
+    {
+        return array_map(
+            fn (string $key, array $method): array => ['key' => $key, ...$method],
+            array_keys(self::CATALOG),
+            array_values(self::CATALOG),
+        );
+    }
+
     public static function forGeo(array $geo): array
     {
         $code = strtoupper(trim((string) ($geo['country_code'] ?? '')));
@@ -135,17 +144,26 @@ class CheckoutPaymentMethods
             $label = $regionLabel;
         }
 
-        $primaryKeys = array_values(array_intersect(array_unique($methods), array_keys(self::LABELS)));
-        $otherKeys = array_values(array_diff(array_keys(self::LABELS), $primaryKeys));
+        $primaryKeys = array_values(array_intersect(array_unique($methods), array_keys(self::CATALOG)));
+        $otherKeys = array_values(array_diff(array_keys(self::CATALOG), $primaryKeys));
 
         return [
             'code' => $code,
             'country' => $country !== '' ? $country : null,
             'group' => $group,
             'label' => $label,
-            'primary' => array_map(fn (string $key): string => self::LABELS[$key], $primaryKeys),
-            'others' => array_map(fn (string $key): string => self::LABELS[$key], $otherKeys),
+            'primary' => self::entries($primaryKeys),
+            'others' => self::entries($otherKeys),
+            'total' => count(self::CATALOG),
         ];
+    }
+
+    private static function entries(array $keys): array
+    {
+        return array_map(
+            fn (string $key): array => ['key' => $key, ...self::CATALOG[$key]],
+            $keys,
+        );
     }
 
     private static function regionFor(string $code): array

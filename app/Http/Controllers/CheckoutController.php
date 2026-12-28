@@ -77,7 +77,12 @@ class CheckoutController
         }
 
         if ((bool) config('services.dodo.enabled', false)) {
-            return $this->storeWithDodo($plan, $user, $dodo, $enrollments);
+            $preferredMethod = (string) $request->input('payment_method', '');
+            if (! in_array($preferredMethod, DodoClient::PAYMENT_METHOD_TYPES, true)) {
+                $preferredMethod = '';
+            }
+
+            return $this->storeWithDodo($plan, $user, $dodo, $enrollments, $preferredMethod !== '' ? $preferredMethod : null);
         }
 
         if (! $stripe->isConfigured()) {
@@ -148,7 +153,7 @@ class CheckoutController
         return redirect()->away($session['url']);
     }
 
-    private function storeWithDodo(Plan $plan, User $user, DodoClient $dodo, EnrollmentService $enrollments): RedirectResponse
+    private function storeWithDodo(Plan $plan, User $user, DodoClient $dodo, EnrollmentService $enrollments, ?string $preferredMethod = null): RedirectResponse
     {
         if (! $dodo->isConfigured()) {
             return back()->withErrors([
@@ -167,7 +172,7 @@ class CheckoutController
         }
 
         try {
-            $session = $dodo->createCheckoutSession($plan, $user, $enrollment);
+            $session = $dodo->createCheckoutSession($plan, $user, $enrollment, $preferredMethod);
             if (empty($session['session_id']) || empty($session['checkout_url'])) {
                 throw new DodoException('Réponse de création de session incomplète.');
             }
