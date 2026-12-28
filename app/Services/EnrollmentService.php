@@ -6,6 +6,7 @@ use App\Models\Enrollment;
 use App\Models\Plan;
 use App\Models\User;
 use App\Services\Invoices\InvoiceService;
+use App\Services\Payments\DodoClient;
 use App\Services\Referrals\ReferralService;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -16,6 +17,7 @@ class EnrollmentService
         private readonly FormationLessonService $lessons,
         private readonly ReferralService $referrals,
         private readonly InvoiceService $invoices,
+        private readonly DodoClient $dodo,
     ) {
     }
 
@@ -143,7 +145,13 @@ class EnrollmentService
 
             // Dodo Payments is the Merchant of Record and may add sales tax/VAT
             // on top of the listed base price, so the collected total can be higher.
-            if (! is_numeric($amount) || (int) $amount < $expectedAmount || $currency !== $expectedCurrency
+            // With adaptive currency the customer can also pay in a local currency,
+            // in which case the payment must match the plan's Dodo product.
+            $sameCurrencyPaid = is_numeric($amount) && (int) $amount >= $expectedAmount && $currency === $expectedCurrency;
+            $localCurrencyPaid = is_numeric($amount) && (int) $amount > 0 && $currency !== ''
+                && $this->dodoPaymentMatchesProduct($payment, $enrollment->plan);
+
+            if ((! $sameCurrencyPaid && ! $localCurrencyPaid)
                 || (isset($metadata['user_id']) && (string) $metadata['user_id'] !== (string) $enrollment->user_id)
                 || (isset($metadata['plan_id']) && (string) $metadata['plan_id'] !== (string) $enrollment->plan_id)
                 || (isset($metadata['enrollment_id']) && (string) $metadata['enrollment_id'] !== (string) $enrollment->id)) {
@@ -235,6 +243,34 @@ class EnrollmentService
 
             return $this->settle($payment, []);
         }, 3);
+    }
+
+    private function dodoPaymentMatchesProduct(array $payment, ?Plan $plan): bool
+    {
+        if ($plan === null) {
+            return false;
+        }
+
+        $expectedProduct = $this->dodo->productIdFor($plan);
+        if ($expectedProduct === null) {
+            return false;
+        }
+
+        $cart = $payment['product_cart'] ?? null;
+        if (! is_array($cart)) {
+            return false;
+        }
+
+        foreach ($cart as $item) {
+            if (is_array($item)
+                && is_string($item['product_id'] ?? null)
+                && $item['product_id'] === $expectedProduct
+                && (int) ($item['quantity'] ?? 0) >= 1) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     private function findDodoEnrollment(array $payment, array $metadata, bool $forUpdate = false): ?Enrollment

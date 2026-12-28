@@ -107,6 +107,24 @@
 .pm-method h3 { margin: 0; color: #0c2b28; font-size: 17px; font-weight: 600; line-height: 1.55; }
 .pm-method p { margin: 0; color: #4e6663; font-size: 15px; line-height: 1.5; }
 .pm-method-note { margin-top: 8px; color: #4e6663; font-size: 14px; line-height: 1.5; }
+.pm-payment-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 8px 0 4px;
+    padding: 0;
+    list-style: none;
+}
+.pm-payment-chip {
+    padding: 5px 10px;
+    border: 1px solid #d5dfdc;
+    border-radius: 999px;
+    background: #f7faf9;
+    color: #0c2b28;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.35;
+}
 
 .pm-mopay-form { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
 .pm-field { display: flex; flex-direction: column; gap: 6px; }

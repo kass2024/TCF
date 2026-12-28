@@ -12,6 +12,49 @@ use App\Models\User;
  */
 class DodoClient
 {
+    public const PAYMENT_METHOD_TYPES = [
+        'credit',
+        'debit',
+        'apple_pay',
+        'google_pay',
+        'stripe_link',
+        'amazon_pay',
+        'cashapp',
+        'ach',
+        'klarna',
+        'afterpay_clearpay',
+        'interac',
+        'momo',
+        'momo_atm',
+        'mobile_pay',
+        'eft',
+        'instant_bank_transfer',
+        'mifinity',
+        'upi_intent',
+        'ideal',
+        'bancontact_card',
+        'eps',
+        'multibanco',
+        'blik',
+        'przelewy24',
+        'mb_way',
+        'oxxo',
+        'samsung_pay',
+        'sepa',
+        'satispay',
+        'payco',
+        'naver_pay',
+        'kakao_pay',
+        'revolut_pay',
+        'billie',
+        'pix',
+        'we_chat_pay',
+        'gcash',
+        'ali_pay_hk',
+        'fps',
+        'touch_n_go',
+    ];
+
     public function __construct(
         private readonly ?string $apiKey = null,
         private readonly ?string $webhookKey = null,
@@ -83,7 +126,7 @@ class DodoClient
                 'email' => $user->email,
                 'name' => $user->name,
             ],
-            'billing_currency' => strtoupper($enrollment->payment_currency ?? $enrollment->currency),
+            'allowed_payment_method_types' => self::PAYMENT_METHOD_TYPES,
             'return_url' => $returnUrl,
             'cancel_url' => route('payment.cancel'),
             'metadata' => [
@@ -97,6 +140,7 @@ class DodoClient
             ],
             'feature_flags' => [
                 'redirect_immediately' => true,
+                'allow_currency_selection' => true,
             ],
         ]);
     }

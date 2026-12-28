@@ -16,6 +16,47 @@
     $checkIcon = asset('media/design/checkout-check.svg');
     $chevronIcon = asset('media/design/checkout-chevron.svg');
     $changePlanUrl = $member ? route('member.plans') : route('home', ['vue' => 'tarifs']);
+    $paymentMethods = [
+        'Cartes bancaires (Visa, Mastercard, Amex, Discover, JCB, UnionPay)',
+        'Cartes de débit',
+        'Interac',
+        'Apple Pay',
+        'Google Pay',
+        'Link',
+        'Amazon Pay',
+        'Cash App Pay',
+        'ACH Direct Debit',
+        'Klarna',
+        'Afterpay',
+        'Virements SEPA',
+        'iDEAL | Wero',
+        'Bancontact',
+        'EPS',
+        'Multibanco',
+        'MB WAY',
+        'BLIK',
+        'Przelewy24',
+        'UPI',
+        'RuPay',
+        'OXXO',
+        'Samsung Pay',
+        'Satispay',
+        'PAYCO',
+        'Naver Pay',
+        'Kakao Pay',
+        'RevolutPay',
+        'Billie',
+        'Pix',
+        'WeChat Pay',
+        'GCash',
+        'Alipay HK',
+        'FPS',
+        'Touch \'n Go',
+        'Mobile Money (MoMo)',
+        'Virement bancaire instantané',
+        'EFT',
+        'Mifinity',
+    ];
 @endphp
 
 @section('body-class', 'figma-checkout')
@@ -75,7 +116,13 @@
                             <article class="pm-method" aria-labelledby="card-method-title">
                                 <h3 id="card-method-title">Paiement sécurisé</h3>
                                 @if ($dodoEnabled)
-                                    <p>Vous payez sur la page sécurisée de Dodo Payments. Les taxes éventuelles s’affichent avant de payer.</p>
+                                    <p>Vous payez sur la page sécurisée de Dodo Payments, dans votre devise locale. Tous les moyens disponibles dans votre pays s’affichent :</p>
+                                    <ul class="pm-payment-grid" aria-label="Moyens de paiement acceptés">
+                                        @foreach ($paymentMethods as $method)
+                                            <li class="pm-payment-chip">{{ $method }}</li>
+                                        @endforeach
+                                    </ul>
+                                    <p>Les taxes éventuelles s’affichent avant de payer.</p>
                                 @else
                                     <p>Vous payez sur la page sécurisée de Stripe. Les taxes éventuelles s’affichent avant de payer.</p>
                                 @endif

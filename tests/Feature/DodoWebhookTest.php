@@ -170,6 +170,82 @@ class DodoWebhookTest extends TestCase
         $this->assertSame('pay_test_tax', $enrollment->provider_reference);
     }
 
+    public function test_a_local_currency_payment_for_the_plan_product_activates_access(): void
+    {
+        $user = User::factory()->create();
+        $plan = $this->makePlan([
+            'slug' => 'silver',
+            'price_cents' => 2799,
+            'currency' => 'cad',
+            'duration_days' => 30,
+        ]);
+        $enrollment = $this->enroll($user, $plan, [
+            'status' => Enrollment::STATUS_PENDING,
+            'starts_at' => null,
+            'expires_at' => null,
+            'payment_provider' => 'dodo',
+            'payment_status' => 'pending',
+            'dodo_checkout_session_id' => 'cks_test_usd',
+        ]);
+
+        $this->sendEvent('msg_usd', 'payment.succeeded', [
+            'payment_id' => 'pay_test_usd',
+            'status' => 'succeeded',
+            'total_amount' => 1949,
+            'currency' => 'USD',
+            'checkout_session_id' => 'cks_test_usd',
+            'product_cart' => [[
+                'product_id' => 'pdt_0NuXESEkiVQYQouqcC0R0',
+                'quantity' => 1,
+            ]],
+            'metadata' => [
+                'user_id' => (string) $user->id,
+                'plan_id' => (string) $plan->id,
+                'enrollment_id' => (string) $enrollment->id,
+            ],
+        ])->assertOk();
+
+        $enrollment->refresh();
+        $this->assertSame(Enrollment::STATUS_ACTIVE, $enrollment->status);
+        $this->assertSame('paid', $enrollment->payment_status);
+        $this->assertSame(1949, $enrollment->payment_amount_minor);
+        $this->assertSame('USD', $enrollment->payment_currency);
+    }
+
+    public function test_a_local_currency_payment_without_the_plan_product_does_not_activate_access(): void
+    {
+        $user = User::factory()->create();
+        $plan = $this->makePlan(['slug' => 'silver', 'price_cents' => 2799]);
+        $enrollment = $this->enroll($user, $plan, [
+            'status' => Enrollment::STATUS_PENDING,
+            'starts_at' => null,
+            'expires_at' => null,
+            'payment_provider' => 'dodo',
+            'payment_status' => 'pending',
+            'dodo_checkout_session_id' => 'cks_test_other',
+        ]);
+
+        $this->sendEvent('msg_other', 'payment.succeeded', [
+            'payment_id' => 'pay_test_other',
+            'status' => 'succeeded',
+            'total_amount' => 1949,
+            'currency' => 'USD',
+            'checkout_session_id' => 'cks_test_other',
+            'product_cart' => [[
+                'product_id' => 'pdt_other_product',
+                'quantity' => 1,
+            ]],
+            'metadata' => [
+                'user_id' => (string) $user->id,
+                'plan_id' => (string) $plan->id,
+                'enrollment_id' => (string) $enrollment->id,
+            ],
+        ])->assertOk();
+
+        $this->assertSame('pending', $enrollment->fresh()->payment_status);
+        $this->assertSame(Enrollment::STATUS_PENDING, $enrollment->fresh()->status);
+    }
+
     public function test_a_payment_with_the_wrong_amount_does_not_activate_access(): void
     {
         $user = User::factory()->create();
