@@ -68,7 +68,6 @@ class CheckoutController
         DodoClient $dodo,
         StripeClient $stripe,
         EnrollmentService $enrollments,
-        VisitorGeoService $geo,
     ): RedirectResponse {
         abort_unless($plan->active, 404);
 
@@ -79,8 +78,7 @@ class CheckoutController
 
         if ((bool) config('services.dodo.enabled', false)) {
             $preferredMethod = (string) $request->input('payment_method', '');
-            if (! in_array($preferredMethod, DodoClient::PAYMENT_METHOD_TYPES, true)
-                || (CheckoutPaymentMethods::isRwandaOnly($preferredMethod) && ! $geo->isInRwanda($request->ip()))) {
+            if (! in_array($preferredMethod, DodoClient::PAYMENT_METHOD_TYPES, true)) {
                 $preferredMethod = '';
             }
 

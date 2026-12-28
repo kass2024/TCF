@@ -104,7 +104,7 @@ class GeminiAssistant
         }
 
         if (preg_match('/\b(paiement|payer|paiements|carte|dodo|mopay|mobile money|momo|rwf|virement)\b/u', $text)) {
-            return 'Vous pouvez payer par **carte bancaire et autres moyens locaux via Dodo Payments** (Apple Pay, Google Pay, Cash App, ACH, Klarna, Afterpay et moyens locaux selon votre pays) ou par **Mobile Money via MoPay** depuis le Rwanda (paiement en RWF, confirmation sur votre téléphone). '
+            return 'Vous pouvez payer par **carte bancaire et autres moyens locaux via Dodo Payments** (Apple Pay, Google Pay, Amazon Pay, Cash App Pay et moyens locaux réellement proposés selon votre pays) ou par **Mobile Money via MoPay** depuis le Rwanda (paiement en RWF, confirmation sur votre téléphone). '
                 .'Le paiement par carte sécurise la transaction, puis l’accès s’ouvre après confirmation. Choisissez votre forfait sur la [page des forfaits]('.route('member.plans').'). '.$contact;
         }
 

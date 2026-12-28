@@ -17,19 +17,8 @@ class DodoClient
         'debit',
         'apple_pay',
         'google_pay',
-        'stripe_link',
         'amazon_pay',
         'cashapp',
-        'ach',
-        'klarna',
-        'afterpay_clearpay',
-        'interac',
-        'momo',
-        'momo_atm',
-        'mobile_pay',
-        'eft',
-        'instant_bank_transfer',
-        'mifinity',
         'upi_intent',
         'ideal',
         'bancontact_card',
@@ -40,13 +29,11 @@ class DodoClient
         'mb_way',
         'oxxo',
         'samsung_pay',
-        'sepa',
         'satispay',
         'payco',
         'naver_pay',
         'kakao_pay',
         'revolut_pay',
-        'billie',
         'pix',
         'we_chat_pay',
         'gcash',
@@ -56,16 +43,8 @@ class DodoClient
     ];
 
     private const REGIONAL_BILLING = [
+        'amazon_pay' => ['currency' => 'USD'],
         'cashapp' => ['country' => 'US', 'currency' => 'USD'],
-        'ach' => ['country' => 'US', 'currency' => 'USD'],
-        'klarna' => ['country' => 'US', 'currency' => 'USD'],
-        'afterpay_clearpay' => ['country' => 'US', 'currency' => 'USD'],
-        'interac' => ['country' => 'CA', 'currency' => 'CAD'],
-        'momo' => ['country' => 'RW'],
-        'momo_atm' => ['country' => 'RW'],
-        'mobile_pay' => ['country' => 'RW'],
-        'eft' => ['country' => 'ZA', 'currency' => 'ZAR'],
-        'instant_bank_transfer' => ['country' => 'NG', 'currency' => 'NGN'],
         'upi_intent' => ['country' => 'IN', 'currency' => 'INR'],
         'ideal' => ['country' => 'NL', 'currency' => 'EUR'],
         'bancontact_card' => ['country' => 'BE', 'currency' => 'EUR'],
@@ -79,12 +58,10 @@ class DodoClient
         'kakao_pay' => ['country' => 'KR', 'currency' => 'KRW'],
         'naver_pay' => ['country' => 'KR', 'currency' => 'KRW'],
         'payco' => ['country' => 'KR', 'currency' => 'KRW'],
-        'sepa' => ['country' => 'FR', 'currency' => 'EUR'],
         'satispay' => ['country' => 'IT', 'currency' => 'EUR'],
         'revolut_pay' => ['country' => 'GB', 'currency' => 'GBP'],
-        'billie' => ['country' => 'GB', 'currency' => 'GBP'],
         'pix' => ['country' => 'BR', 'currency' => 'BRL'],
-        'we_chat_pay' => ['country' => 'CN', 'currency' => 'CNY'],
+        'we_chat_pay' => ['currency' => 'USD'],
         'gcash' => ['country' => 'PH', 'currency' => 'PHP'],
         'ali_pay_hk' => ['country' => 'HK', 'currency' => 'HKD'],
         'fps' => ['country' => 'HK', 'currency' => 'HKD'],
@@ -158,7 +135,7 @@ class DodoClient
         if (is_string($preferredMethod) && in_array($preferredMethod, self::PAYMENT_METHOD_TYPES, true)) {
             $allowedMethods = in_array($preferredMethod, ['credit', 'debit'], true)
                 ? ['credit', 'debit']
-                : array_values(array_unique([$preferredMethod, 'credit', 'debit']));
+                : [$preferredMethod];
             $regional = self::REGIONAL_BILLING[$preferredMethod] ?? null;
         }
 
@@ -191,11 +168,13 @@ class DodoClient
         ];
 
         if ($regional !== null) {
-            $payload['billing_address'] = ['country' => $regional['country']];
+            if (isset($regional['country'])) {
+                $payload['billing_address'] = ['country' => $regional['country']];
+                $payload['feature_flags']['allow_customer_editing_country'] = false;
+            }
             if (isset($regional['currency'])) {
                 $payload['billing_currency'] = $regional['currency'];
             }
-            $payload['feature_flags']['allow_customer_editing_country'] = false;
         }
 
         return $this->request('POST', '/checkouts', $payload);
