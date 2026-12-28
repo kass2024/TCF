@@ -97,7 +97,9 @@
                             @if ($mopayVisible)
                                 <article class="pm-mopay-panel" id="mopay-method" aria-labelledby="mopay-method-title">
                                     <div class="pm-mopay-panel-head">
-                                        <span class="pm-method-logo pm-method-logo--momo" style="--brand: #b45309">MoMo</span>
+                                        <span class="pm-method-logo">
+                                            <img src="{{ asset('media/payments/momo.svg') }}" alt="Logo Mobile Money" class="pm-method-logo-img" loading="lazy">
+                                        </span>
                                         <div>
                                             <h3 id="mopay-method-title">Mobile Money au Rwanda</h3>
                                             <p>Payez directement en RWF depuis votre téléphone, sans carte bancaire.</p>
@@ -139,7 +141,9 @@
                                                 @csrf
                                                 <input type="hidden" name="payment_method" value="{{ $method['key'] }}">
                                                 <button type="submit" class="pm-method-card is-regional" aria-label="Payer avec {{ $method['label'] }}">
-                                                    <span class="pm-method-logo{{ mb_strlen($method['mark']) > 8 ? ' is-long' : '' }}" style="--brand: {{ $method['accent'] }}">{{ $method['mark'] }}</span>
+                                                    <span class="pm-method-logo">
+                                                        <img src="{{ asset('media/payments/'.$method['key'].'.svg') }}" alt="Logo {{ $method['label'] }}" class="pm-method-logo-img" loading="lazy">
+                                                    </span>
                                                     <span class="pm-method-copy">
                                                         <strong>{{ $method['label'] }}</strong>
                                                         <small>{{ $method['hint'] }}</small>
@@ -169,7 +173,9 @@
                                                     @csrf
                                                     <input type="hidden" name="payment_method" value="{{ $method['key'] }}">
                                                     <button type="submit" class="pm-method-card" aria-label="Payer avec {{ $method['label'] }}">
-                                                        <span class="pm-method-logo{{ mb_strlen($method['mark']) > 8 ? ' is-long' : '' }}" style="--brand: {{ $method['accent'] }}">{{ $method['mark'] }}</span>
+                                                        <span class="pm-method-logo">
+                                                            <img src="{{ asset('media/payments/'.$method['key'].'.svg') }}" alt="Logo {{ $method['label'] }}" class="pm-method-logo-img" loading="lazy">
+                                                        </span>
                                                         <span class="pm-method-copy">
                                                             <strong>{{ $method['label'] }}</strong>
                                                             <small>{{ $method['hint'] }}</small>

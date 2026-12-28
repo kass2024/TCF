@@ -303,23 +303,21 @@
     align-items: center;
     justify-content: center;
     flex: none;
-    width: 62px;
-    height: 40px;
-    padding: 4px;
+    width: 68px;
+    height: 42px;
+    padding: 3px;
     border: 1px solid #e2ebe8;
     border-radius: 9px;
     background: #fff;
-    color: var(--brand, #0c2b28);
-    font-family: var(--font-display);
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: -.02em;
-    line-height: 1;
-    text-align: center;
-    white-space: nowrap;
+    overflow: hidden;
     box-shadow: 0 1px 2px rgb(12 43 40 / 5%);
 }
-.pm-method-logo.is-long { font-size: 9px; letter-spacing: -.03em; }
+.pm-method-logo-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
 .pm-method-copy { display: flex; flex: 1; flex-direction: column; gap: 2px; min-width: 0; }
 .pm-method-copy strong { color: #0c2b28; font-size: 14px; font-weight: 700; line-height: 1.35; overflow-wrap: anywhere; }
 .pm-method-copy small { color: #5d7470; font-size: 11.5px; line-height: 1.4; }
