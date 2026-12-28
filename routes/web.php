@@ -30,6 +30,7 @@ use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\DodoWebhookController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\GiftPaymentController;
 use App\Http\Controllers\InvoiceController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\PromoCodeController;
@@ -63,6 +64,12 @@ Route::get('/comprehension-ecrite-test-{series}', [TrialTestController::class, '
     ->whereIn('series', ['1', '2', '3'])->name('reading.test');
 Route::get('/entrainement-gratuit/{test:slug}/media/{question}/{kind}', [QuestionMediaController::class, 'trial'])
     ->whereIn('kind', ['image', 'audio'])->name('trials.media');
+
+/* Public payment links: let a third party pay a member's selected plan. */
+Route::get('/payer/{token}', [GiftPaymentController::class, 'show'])->where('token', '[A-Za-z0-9]{20,80}')->name('payment.link.show');
+Route::post('/payer/{token}/checkout', [GiftPaymentController::class, 'store'])->middleware('throttle:12,1')->where('token', '[A-Za-z0-9]{20,80}')->name('payment.link.checkout');
+Route::get('/payer/{token}/succes', [GiftPaymentController::class, 'success'])->where('token', '[A-Za-z0-9]{20,80}')->name('payment.link.success');
+Route::get('/payer/{token}/annule', [GiftPaymentController::class, 'cancel'])->where('token', '[A-Za-z0-9]{20,80}')->name('payment.link.cancel');
 
 /*
 |--------------------------------------------------------------------------

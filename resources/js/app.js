@@ -145,7 +145,7 @@ for (const copyButton of document.querySelectorAll('[data-copy]')) {
             await navigator.clipboard.writeText(copyButton.dataset.copy);
             markCopied();
         } catch {
-            const input = copyButton.closest('.referral-link-row')?.querySelector('input');
+            const input = copyButton.closest('.referral-link-row, .pm-share-row, [data-copy-wrap]')?.querySelector('input');
             if (input) {
                 input.select();
                 if (document.execCommand('copy')) markCopied();

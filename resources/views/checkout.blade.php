@@ -84,6 +84,30 @@
                     @endif
 
                     @auth
+                        @if (! empty($paymentLink))
+                            @php($shareUrl = route('payment.link.show', ['token' => $paymentLink->token]))
+                            <section class="pm-card pm-share" aria-labelledby="pm-share-title">
+                                <div class="pm-share-head">
+                                    <span class="pm-share-icon" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none"><path d="M10 13a5 5 0 0 0 7.07 0l2.12-2.12a5 5 0 0 0-7.07-7.07L10.93 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M14 11a5 5 0 0 0-7.07 0L4.81 13.12a5 5 0 0 0 7.07 7.07L13.07 19" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                                    </span>
+                                    <div>
+                                        <h2 id="pm-share-title">Faire payer ce forfait par quelqu’un d’autre</h2>
+                                        <p>Copiez ce lien sécurisé et envoyez-le à un proche. Il pourra payer le forfait <strong>{{ $plan->name }}</strong> sans se connecter à votre compte. Lien valable jusqu’au {{ $paymentLink->expires_at?->translatedFormat('j F Y') }}.</p>
+                                    </div>
+                                </div>
+                                <div class="pm-share-row" data-copy-wrap>
+                                    <input type="text" value="{{ $shareUrl }}" readonly aria-label="Lien de paiement à partager" onfocus="this.select()">
+                                    <button class="pm-btn pm-btn-outline" type="button" data-copy="{{ $shareUrl }}" data-copied-label="Lien copié !" data-copy-status="payment-link-copy-status">
+                                        <span class="icon icon-copy" aria-hidden="true"></span><span data-copy-label>Copier le lien</span>
+                                    </button>
+                                </div>
+                                <p class="referral-copy-status" id="payment-link-copy-status" role="status" aria-live="polite" hidden>
+                                    <span class="icon icon-circle-check" aria-hidden="true"></span>Lien copié dans le presse-papiers !
+                                </p>
+                            </section>
+                        @endif
+
                         <section class="pm-card pm-promo" aria-labelledby="pm-promo-title">
                             <h2 id="pm-promo-title">Vous avez un code promo ?</h2>
                             <p>Activez ce forfait gratuitement avec un code à usage unique fourni par notre équipe.</p>

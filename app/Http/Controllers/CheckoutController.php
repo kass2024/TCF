@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Enrollment;
+use App\Models\PaymentLink;
 use App\Models\PaymentSetting;
 use App\Services\Analytics\VisitorGeoService;
 use App\Models\Plan;
@@ -59,6 +60,7 @@ class CheckoutController
             'dodoAvailable' => $dodoAvailable,
             'stripeAvailable' => $stripeAvailable,
             'paymentRegions' => CheckoutPaymentMethods::forGeo($geoInfo),
+            'paymentLink' => $member !== null ? PaymentLink::issue($member, $plan) : null,
         ]);
     }
 

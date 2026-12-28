@@ -120,9 +120,16 @@ class DodoClient
         return null;
     }
 
-    public function createCheckoutSession(Plan $plan, User $user, Enrollment $enrollment, ?string $preferredMethod = null): array
-    {
-        $returnUrl = route('payment.success', ['enrollment' => $enrollment->id]);
+    public function createCheckoutSession(
+        Plan $plan,
+        User $user,
+        Enrollment $enrollment,
+        ?string $preferredMethod = null,
+        ?string $returnUrl = null,
+        ?string $cancelUrl = null,
+    ): array {
+        $returnUrl ??= route('payment.success', ['enrollment' => $enrollment->id]);
+        $cancelUrl ??= route('payment.cancel');
 
         $productId = $this->productIdFor($plan);
 
@@ -154,7 +161,7 @@ class DodoClient
             ],
             'allowed_payment_method_types' => $allowedMethods,
             'return_url' => $returnUrl,
-            'cancel_url' => route('payment.cancel'),
+            'cancel_url' => $cancelUrl,
             'metadata' => [
                 'user_id' => (string) $user->id,
                 'plan_id' => (string) $plan->id,

@@ -218,7 +218,7 @@ class CheckoutTest extends TestCase
                 return 'test';
             }
 
-            public function createCheckoutSession(Plan $plan, User $user, Enrollment $enrollment, ?string $preferredMethod = null): array
+            public function createCheckoutSession(Plan $plan, User $user, Enrollment $enrollment, ?string $preferredMethod = null, ?string $returnUrl = null, ?string $cancelUrl = null): array
             {
                 if ($enrollment->amount_cents !== 14999) {
                     throw new \LogicException('Checkout must use the listed upgrade price.');
@@ -310,7 +310,7 @@ class CheckoutTest extends TestCase
 
             public function paymentMode(): ?string { return 'test'; }
 
-            public function createCheckoutSession(Plan $plan, User $user, Enrollment $enrollment, ?string $preferredMethod = null): array
+            public function createCheckoutSession(Plan $plan, User $user, Enrollment $enrollment, ?string $preferredMethod = null, ?string $returnUrl = null, ?string $cancelUrl = null): array
             {
                 return [
                     'session_id' => 'cks_test_new',
