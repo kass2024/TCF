@@ -45,15 +45,8 @@
         <div class="pm-container">
             <div class="pm-hero">
                 <div>
-                    <p class="pm-kicker">Paiement sécurisé</p>
                     <h1 id="pm-title">{{ auth()->check() ? 'Finalisez votre paiement' : 'Connectez-vous pour payer' }}</h1>
-                    <p class="pm-hero-copy">Choisissez un moyen de paiement. Vous serez redirigé vers la page sécurisée pour confirmer votre commande.</p>
                 </div>
-                <ul class="pm-trust" aria-label="Garanties de paiement">
-                    <li>Chiffrement SSL</li>
-                    <li>PCI DSS</li>
-                    <li>Annulation sous 3 jours</li>
-                </ul>
             </div>
 
             <div class="pm-grid">
@@ -71,7 +64,6 @@
 
                     @guest
                         <div class="pm-guest">
-                            <p>Votre compte vous permet de payer et de retrouver vos tests.</p>
                             <div class="pm-guest-actions">
                                 <a class="pm-btn pm-btn-primary" href="{{ route('registration') }}">Créer un compte</a>
                                 <a class="pm-btn pm-btn-outline" href="{{ route('login') }}">Se connecter</a>
@@ -93,7 +85,6 @@
                                     </span>
                                     <div>
                                         <h2 id="pm-share-title">Faire payer ce forfait par quelqu’un d’autre</h2>
-                                        <p>Copiez ce lien sécurisé et envoyez-le à un proche. Il pourra payer le forfait <strong>{{ $plan->name }}</strong> sans se connecter à votre compte. Lien valable jusqu’au {{ $paymentLink->expires_at?->translatedFormat('j F Y') }}.</p>
                                     </div>
                                 </div>
                                 <div class="pm-share-row" data-copy-wrap>
@@ -109,8 +100,7 @@
                         @endif
 
                         <section class="pm-card pm-promo" aria-labelledby="pm-promo-title">
-                            <h2 id="pm-promo-title">Vous avez un code promo ?</h2>
-                            <p>Activez ce forfait gratuitement avec un code à usage unique fourni par notre équipe.</p>
+                            <h2 id="pm-promo-title">Code promo</h2>
                             <form method="POST" action="{{ route('checkout.promo', $plan->slug) }}" class="pm-promo-form">
                                 @csrf
                                 <label class="pm-field">
@@ -125,7 +115,6 @@
                     <section class="pm-card pm-payment-section" aria-labelledby="pm-methods-title">
                         <div class="pm-section-head">
                             <h2 id="pm-methods-title">Choisissez votre moyen de paiement</h2>
-                            <p>Cliquez sur un moyen pour démarrer le paiement sécurisé. Les moyens disponibles dans votre pays sont affichés en premier.</p>
                         </div>
 
                         @if ($dodoEnabled)
@@ -152,7 +141,6 @@
                                         </span>
                                         <div>
                                             <h3 id="mopay-method-title">Mobile Money au Rwanda</h3>
-                                            <p>Payez directement en RWF depuis votre téléphone, sans carte bancaire.</p>
                                         </div>
                                     </div>
 
@@ -166,7 +154,6 @@
                                                     <input id="mopay-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="07X XXX XXXX" value="{{ old('phone') }}" maxlength="30" required>
                                                 </label>
                                                 <button class="pm-btn pm-btn-primary pm-btn-block" type="submit">Payer {{ \App\Models\Enrollment::formatMoney($mopayQuote, 'RWF') }}</button>
-                                                <small>Après validation, une demande de confirmation s’affiche sur votre téléphone. Taux de change : <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">ExchangeRate-API</a></small>
                                             </form>
                                         @elseif (! ($mopayAvailable ?? false))
                                             <p class="pm-method-note">Le paiement Mobile Money est temporairement indisponible.</p>
@@ -183,7 +170,6 @@
                                 <div class="pm-method-group">
                                     <div class="pm-group-head">
                                         <h3>Les plus utilisés — {{ $paymentRegions['label'] }}</h3>
-                                        <span class="pm-group-pill">Priorité locale</span>
                                     </div>
                                     <div class="pm-method-grid">
                                         @foreach ($paymentRegions['primary'] as $method)
@@ -208,7 +194,6 @@
                                                     </span>
                                                     <span class="pm-method-copy">
                                                         <strong>{{ $method['label'] }}</strong>
-                                                        <small>{{ $method['hint'] }}</small>
                                                     </span>
                                                     <span class="pm-method-go" aria-hidden="true">
                                                         <svg viewBox="0 0 20 20" width="18" height="18" fill="none"><path d="M7.5 4.5 13 10l-5.5 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -229,7 +214,6 @@
                                     <div class="pm-more-body">
                                         <div class="pm-group-head">
                                             <h3>Tous les autres moyens disponibles</h3>
-                                            <span class="pm-group-pill is-muted">{{ count($paymentRegions['others']) }} moyens</span>
                                         </div>
                                         <div class="pm-method-grid">
                                             @foreach ($paymentRegions['others'] as $method)
@@ -242,7 +226,6 @@
                                                         </span>
                                                         <span class="pm-method-copy">
                                                             <strong>{{ $method['label'] }}</strong>
-                                                            <small>{{ $method['hint'] }}</small>
                                                         </span>
                                                         <span class="pm-method-go" aria-hidden="true">
                                                             <svg viewBox="0 0 20 20" width="18" height="18" fill="none"><path d="M7.5 4.5 13 10l-5.5 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -254,8 +237,6 @@
                                     </div>
                                 </details>
                             @endif
-
-                            <p class="pm-method-note pm-payment-footnote">La disponibilité exacte dépend de votre pays, de votre appareil et de votre banque. Les taxes éventuelles s’affichent avant de payer sur la page Dodo Payments.</p>
                         @else
                             <article class="pm-method" aria-labelledby="card-method-title">
                                 <h3 id="card-method-title">Paiement sécurisé</h3>
@@ -276,8 +257,7 @@
                                 <p class="pm-method-note">Le paiement par carte est temporairement indisponible.</p>
                             @endif
                             <p class="pm-legal">
-                                {{ $durationLine }}<br>
-                                Annulation possible dans les trois jours, par e-mail. <a href="{{ route('page', 'politique-de-retour') }}">Voir la politique de retour.</a>
+                                Annulation sous 3 jours. <a href="{{ route('page', 'politique-de-retour') }}">Politique de retour</a>
                             </p>
                         </div>
                     @endauth
@@ -337,11 +317,6 @@
                             <p class="pm-total-price">{{ $plan->formatted_price }}</p>
                         </div>
 
-                        <ul class="pm-summary-trust">
-                            <li>Paiement traité de façon sécurisée</li>
-                            <li>Accès ouvert après confirmation</li>
-                            <li>Assistance par WhatsApp et e-mail</li>
-                        </ul>
                     </div>
                 </aside>
             </div>

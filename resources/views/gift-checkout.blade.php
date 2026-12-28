@@ -29,15 +29,8 @@
         <div class="pm-container">
             <div class="pm-hero">
                 <div>
-                    <p class="pm-kicker">Paiement pour un proche</p>
                     <h1 id="pm-title">Payer le forfait de {{ $beneficiary->name }}</h1>
-                    <p class="pm-hero-copy">Choisissez un moyen de paiement pour activer le forfait <strong>{{ $plan->name }}</strong> sur le compte de {{ $beneficiary->name }}. Aucun compte n’est nécessaire pour payer.</p>
                 </div>
-                <ul class="pm-trust" aria-label="Garanties de paiement">
-                    <li>Chiffrement SSL</li>
-                    <li>PCI DSS</li>
-                    <li>Annulation sous 3 jours</li>
-                </ul>
             </div>
 
             <div class="pm-grid">
@@ -63,16 +56,14 @@
                         <div class="pm-card pm-gift-beneficiary">
                             <div class="pm-account-avatar" aria-hidden="true">{{ strtoupper(substr($beneficiary->name ?: $beneficiary->email, 0, 1)) }}</div>
                             <div class="pm-account-text">
-                                <span>Paiement effectué pour</span>
+                                <span>Paiement pour</span>
                                 <strong>{{ $beneficiary->name }}</strong>
-                                <small>{{ $maskedEmail }} · Le forfait sera activé sur ce compte après confirmation.</small>
                             </div>
                         </div>
 
                         <section class="pm-card pm-payment-section" aria-labelledby="pm-methods-title">
                             <div class="pm-section-head">
                                 <h2 id="pm-methods-title">Choisissez votre moyen de paiement</h2>
-                                <p>Cliquez sur un moyen pour démarrer le paiement sécurisé. Les moyens disponibles dans votre pays sont affichés en premier.</p>
                             </div>
 
                             <div class="pm-region-banner">
@@ -94,7 +85,6 @@
                                 <div class="pm-method-group">
                                     <div class="pm-group-head">
                                         <h3>Les plus utilisés — {{ $paymentRegions['label'] }}</h3>
-                                        <span class="pm-group-pill">Priorité locale</span>
                                     </div>
                                     <div class="pm-method-grid">
                                         @foreach ($paymentRegions['primary'] as $method)
@@ -119,7 +109,6 @@
                                                     </span>
                                                     <span class="pm-method-copy">
                                                         <strong>{{ $method['label'] }}</strong>
-                                                        <small>{{ $method['hint'] }}</small>
                                                     </span>
                                                     <span class="pm-method-go" aria-hidden="true">
                                                         <svg viewBox="0 0 20 20" width="18" height="18" fill="none"><path d="M7.5 4.5 13 10l-5.5 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -140,7 +129,6 @@
                                     <div class="pm-more-body">
                                         <div class="pm-group-head">
                                             <h3>Tous les autres moyens disponibles</h3>
-                                            <span class="pm-group-pill is-muted">{{ count($paymentRegions['others']) }} moyens</span>
                                         </div>
                                         <div class="pm-method-grid">
                                             @foreach ($paymentRegions['others'] as $method)
@@ -153,7 +141,6 @@
                                                         </span>
                                                         <span class="pm-method-copy">
                                                             <strong>{{ $method['label'] }}</strong>
-                                                            <small>{{ $method['hint'] }}</small>
                                                         </span>
                                                         <span class="pm-method-go" aria-hidden="true">
                                                             <svg viewBox="0 0 20 20" width="18" height="18" fill="none"><path d="M7.5 4.5 13 10l-5.5 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -165,8 +152,6 @@
                                     </div>
                                 </details>
                             @endif
-
-                            <p class="pm-method-note pm-payment-footnote">La disponibilité exacte dépend de votre pays, de votre appareil et de votre banque. Les taxes éventuelles s’affichent avant de payer sur la page Dodo Payments.</p>
                         </section>
                     @endif
                 </section>
@@ -224,11 +209,6 @@
                             <p class="pm-total-price">{{ $plan->formatted_price }}</p>
                         </div>
 
-                        <ul class="pm-summary-trust">
-                            <li>Paiement traité de façon sécurisée</li>
-                            <li>Forfait activé pour {{ $beneficiary->name }} après confirmation</li>
-                            <li>Assistance par WhatsApp et e-mail</li>
-                        </ul>
                     </div>
                 </aside>
             </div>
