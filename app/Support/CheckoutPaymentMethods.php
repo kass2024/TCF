@@ -52,8 +52,8 @@ class CheckoutPaymentMethods
     ];
 
     private const US_METHODS = [
-        'credit', 'debit', 'apple_pay', 'google_pay', 'stripe_link',
-        'cashapp', 'ach', 'klarna', 'afterpay_clearpay', 'amazon_pay',
+        'credit', 'debit', 'apple_pay', 'google_pay', 'cashapp',
+        'ach', 'klarna', 'afterpay_clearpay', 'stripe_link', 'amazon_pay',
     ];
 
     private const CANADA_METHODS = [
@@ -62,22 +62,22 @@ class CheckoutPaymentMethods
 
     private const AFRICA_METHODS = [
         'credit', 'debit', 'apple_pay', 'google_pay', 'stripe_link',
-        'momo', 'momo_atm', 'mobile_pay', 'instant_bank_transfer', 'eft', 'mifinity',
+        'instant_bank_transfer', 'eft', 'mifinity',
     ];
 
     private const RWANDA_METHODS = [
-        'credit', 'debit', 'apple_pay', 'google_pay', 'stripe_link',
-        'momo', 'mobile_pay', 'instant_bank_transfer', 'eft',
+        'credit', 'debit', 'momo', 'apple_pay', 'google_pay',
+        'momo_atm', 'mobile_pay', 'instant_bank_transfer', 'eft', 'stripe_link',
     ];
 
     private const EUROPE_METHODS = [
-        'credit', 'debit', 'apple_pay', 'google_pay', 'stripe_link',
-        'sepa', 'ideal', 'bancontact_card', 'eps', 'multibanco', 'mb_way',
-        'blik', 'przelewy24', 'satispay', 'revolut_pay', 'billie',
+        'credit', 'debit', 'apple_pay', 'google_pay', 'sepa',
+        'ideal', 'bancontact_card', 'eps', 'multibanco', 'mb_way',
+        'blik', 'przelewy24', 'satispay', 'revolut_pay', 'billie', 'stripe_link',
     ];
 
     private const INDIA_METHODS = [
-        'credit', 'debit', 'upi_intent', 'apple_pay',
+        'credit', 'debit', 'upi_intent', 'apple_pay', 'google_pay',
     ];
 
     private const LATAM_METHODS = [
@@ -85,14 +85,16 @@ class CheckoutPaymentMethods
     ];
 
     private const APAC_METHODS = [
-        'credit', 'debit', 'apple_pay', 'google_pay', 'gcash', 'ali_pay_hk',
-        'fps', 'touch_n_go', 'we_chat_pay',
+        'credit', 'debit', 'apple_pay', 'google_pay', 'gcash',
+        'ali_pay_hk', 'fps', 'touch_n_go', 'we_chat_pay',
     ];
 
     private const KOREA_METHODS = [
-        'credit', 'debit', 'samsung_pay', 'kakao_pay', 'naver_pay', 'payco',
-        'apple_pay', 'google_pay',
+        'credit', 'debit', 'apple_pay', 'google_pay', 'samsung_pay',
+        'kakao_pay', 'naver_pay', 'payco',
     ];
+
+    private const RWANDA_ONLY_METHODS = ['momo', 'momo_atm', 'mobile_pay'];
 
     private const AFRICA_COUNTRIES = [
         'AO', 'BF', 'BI', 'BJ', 'BW', 'CD', 'CF', 'CG', 'CI', 'CM', 'CV', 'DJ',
@@ -119,6 +121,11 @@ class CheckoutPaymentMethods
         'SG', 'TH', 'TW', 'VN',
     ];
 
+    public static function isRwandaOnly(string $method): bool
+    {
+        return in_array($method, self::RWANDA_ONLY_METHODS, true);
+    }
+
     public static function all(): array
     {
         return array_map(
@@ -144,8 +151,14 @@ class CheckoutPaymentMethods
             $label = $regionLabel;
         }
 
-        $primaryKeys = array_values(array_intersect(array_unique($methods), array_keys(self::CATALOG)));
-        $otherKeys = array_values(array_diff(array_keys(self::CATALOG), $primaryKeys));
+        $availableKeys = array_values(array_filter(
+            array_keys(self::CATALOG),
+            fn (string $key): bool => $code === 'RW' || ! in_array($key, self::RWANDA_ONLY_METHODS, true),
+        ));
+
+        $primaryKeys = array_values(array_intersect(array_unique($methods), $availableKeys));
+        $primaryKeys = array_slice($primaryKeys, 0, 5);
+        $otherKeys = array_values(array_diff($availableKeys, $primaryKeys));
 
         return [
             'code' => $code,
@@ -154,7 +167,7 @@ class CheckoutPaymentMethods
             'label' => $label,
             'primary' => self::entries($primaryKeys),
             'others' => self::entries($otherKeys),
-            'total' => count(self::CATALOG),
+            'total' => count($availableKeys),
         ];
     }
 

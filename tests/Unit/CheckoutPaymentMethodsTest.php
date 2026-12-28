@@ -12,7 +12,7 @@ class CheckoutPaymentMethodsTest extends TestCase
         $us = CheckoutPaymentMethods::forGeo(['country_code' => 'US', 'country' => 'United States']);
         $this->assertSame('États-Unis', $us['label']);
         $this->assertContains('Cash App Pay', array_column($us['primary'], 'label'));
-        $this->assertContains('ACH Direct Debit', array_column($us['primary'], 'label'));
+        $this->assertContains('ACH Direct Debit', array_column($us['others'], 'label'));
         $this->assertNotContains('Cash App Pay', array_column($us['others'], 'label'));
 
         $canada = CheckoutPaymentMethods::forGeo(['country_code' => 'CA', 'country' => 'Canada']);
@@ -20,13 +20,20 @@ class CheckoutPaymentMethodsTest extends TestCase
         $this->assertContains('Interac', array_column($canada['primary'], 'label'));
         $this->assertNotContains('Cash App Pay', array_column($canada['primary'], 'label'));
 
+        $this->assertCount(5, $us['primary']);
+        $this->assertCount(5, $canada['primary']);
+
         $nigeria = CheckoutPaymentMethods::forGeo(['country_code' => 'NG', 'country' => 'Nigeria']);
         $this->assertSame('Nigeria · Afrique', $nigeria['label']);
-        $this->assertContains('Mobile Money (MoMo)', array_column($nigeria['primary'], 'label'));
+        $this->assertCount(5, $nigeria['primary']);
+        $this->assertNotContains('Mobile Money (MoMo)', array_column($nigeria['primary'], 'label'));
+        $this->assertNotContains('Mobile Money (MoMo)', array_column($nigeria['others'], 'label'));
 
         $rwanda = CheckoutPaymentMethods::forGeo(['country_code' => 'RW', 'country' => 'Rwanda']);
         $this->assertSame('Rwanda', $rwanda['label']);
+        $this->assertCount(5, $rwanda['primary']);
         $this->assertContains('Mobile Money (MoMo)', array_column($rwanda['primary'], 'label'));
-        $this->assertSame(count(CheckoutPaymentMethods::all()), count($us['primary']) + count($us['others']));
+        $this->assertSame(count(CheckoutPaymentMethods::all()), count($rwanda['primary']) + count($rwanda['others']));
+        $this->assertLessThan(count(CheckoutPaymentMethods::all()), count($us['primary']) + count($us['others']));
     }
 }

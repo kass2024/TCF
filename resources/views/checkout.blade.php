@@ -130,7 +130,7 @@
                             @if (count($paymentRegions['primary']))
                                 <div class="pm-method-group">
                                     <div class="pm-group-head">
-                                        <h3>Recommandés pour {{ $paymentRegions['label'] }}</h3>
+                                        <h3>Les 5 moyens les plus utilisés — {{ $paymentRegions['label'] }}</h3>
                                         <span class="pm-group-pill">Priorité locale</span>
                                     </div>
                                     <div class="pm-method-grid">
@@ -153,28 +153,34 @@
                             @endif
 
                             @if (count($paymentRegions['others']))
-                                <div class="pm-method-group">
-                                    <div class="pm-group-head">
-                                        <h3>Tous les autres moyens disponibles</h3>
-                                        <span class="pm-group-pill is-muted">{{ count($paymentRegions['others']) }} moyens</span>
+                                <details class="pm-more">
+                                    <summary class="pm-more-btn">
+                                        <span>Voir plus de moyens de paiement</span>
+                                        <span class="pm-more-count">+{{ count($paymentRegions['others']) }}</span>
+                                    </summary>
+                                    <div class="pm-more-body">
+                                        <div class="pm-group-head">
+                                            <h3>Tous les autres moyens disponibles</h3>
+                                            <span class="pm-group-pill is-muted">{{ count($paymentRegions['others']) }} moyens</span>
+                                        </div>
+                                        <div class="pm-method-grid">
+                                            @foreach ($paymentRegions['others'] as $method)
+                                                <form method="POST" action="{{ route('checkout', $plan->slug) }}" class="pm-method-form">
+                                                    @csrf
+                                                    <input type="hidden" name="payment_method" value="{{ $method['key'] }}">
+                                                    <button type="submit" class="pm-method-card" aria-label="Payer avec {{ $method['label'] }}">
+                                                        <span class="pm-method-logo{{ mb_strlen($method['mark']) > 8 ? ' is-long' : '' }}" style="--brand: {{ $method['accent'] }}">{{ $method['mark'] }}</span>
+                                                        <span class="pm-method-copy">
+                                                            <strong>{{ $method['label'] }}</strong>
+                                                            <small>{{ $method['hint'] }}</small>
+                                                        </span>
+                                                        <span class="pm-method-go" aria-hidden="true">&rarr;</span>
+                                                    </button>
+                                                </form>
+                                            @endforeach
+                                        </div>
                                     </div>
-                                    <div class="pm-method-grid">
-                                        @foreach ($paymentRegions['others'] as $method)
-                                            <form method="POST" action="{{ route('checkout', $plan->slug) }}" class="pm-method-form">
-                                                @csrf
-                                                <input type="hidden" name="payment_method" value="{{ $method['key'] }}">
-                                                <button type="submit" class="pm-method-card" aria-label="Payer avec {{ $method['label'] }}">
-                                                    <span class="pm-method-logo{{ mb_strlen($method['mark']) > 8 ? ' is-long' : '' }}" style="--brand: {{ $method['accent'] }}">{{ $method['mark'] }}</span>
-                                                    <span class="pm-method-copy">
-                                                        <strong>{{ $method['label'] }}</strong>
-                                                        <small>{{ $method['hint'] }}</small>
-                                                    </span>
-                                                    <span class="pm-method-go" aria-hidden="true">&rarr;</span>
-                                                </button>
-                                            </form>
-                                        @endforeach
-                                    </div>
-                                </div>
+                                </details>
                             @endif
 
                             <p class="pm-method-note pm-payment-footnote">La disponibilité exacte dépend de votre pays, de votre appareil et de votre banque. Les taxes éventuelles s’affichent avant de payer sur la page Dodo Payments.</p>
