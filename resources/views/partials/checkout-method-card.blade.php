@@ -29,6 +29,7 @@
             @elseif (! empty($showHint) && ! empty($method['hint']))
                 <small>{{ $method['hint'] }}</small>
             @endif
+            @include('partials.local-equivalent')
         </span>
         <span class="pm-method-go" aria-hidden="true">
             <svg viewBox="0 0 20 20" width="18" height="18" fill="none"><path d="M7.5 4.5 13 10l-5.5 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>

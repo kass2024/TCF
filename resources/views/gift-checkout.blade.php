@@ -82,7 +82,7 @@
                                 <span class="pm-region-count">{{ $paymentRegions['total'] }} moyens</span>
                             </div>
 
-                            <p class="pm-method-note">Le forfait est à {{ $plan->formatted_price }} {{ $planCurrency }}. Chaque moyen de paiement affiche le montant et la devise réellement débités.</p>
+                            <p class="pm-method-note">Le forfait est à {{ $plan->formatted_price }} {{ $planCurrency }}@if (! empty($localQuote['label'])) <span class="pm-local-eq">≈ {{ $localQuote['label'] }}</span>@endif. Le paiement est débité en dollars canadiens.</p>
 
                             <div class="pm-brand-strip" aria-label="Cartes acceptées">
                                 @foreach ($cardBrands as $brand => $brandLabel)
@@ -141,7 +141,7 @@
                                 <span class="pm-mobile-only">Prix en {{ $planCurrencyName }}</span>
                             </p>
                         </div>
-                        <span class="pm-price-mobile">{{ $plan->formatted_price }} {{ $planCurrency }}</span>
+                        <span class="pm-price-mobile">{{ $plan->formatted_price }} {{ $planCurrency }}@include('partials.local-equivalent')</span>
                     </div>
 
                     <details class="pm-mobile-details">
@@ -163,6 +163,7 @@
                                 <p class="pm-total-currency">{{ $planCurrencyName }}</p>
                             </div>
                             <p class="pm-total-price">{{ $plan->formatted_price }}</p>
+                            @include('partials.local-equivalent')
                         </div>
                     </details>
 
@@ -182,6 +183,7 @@
                                 <p class="pm-total-currency">{{ $planCurrencyName }}</p>
                             </div>
                             <p class="pm-total-price">{{ $plan->formatted_price }}</p>
+                            @include('partials.local-equivalent')
                         </div>
 
                     </div>

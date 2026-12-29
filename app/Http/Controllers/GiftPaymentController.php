@@ -8,6 +8,7 @@ use App\Services\Analytics\VisitorGeoService;
 use App\Services\EnrollmentService;
 use App\Services\Payments\CheckoutQuote;
 use App\Services\Payments\DodoClient;
+use App\Services\Payments\LocalCurrencyQuote;
 use App\Services\Payments\DodoException;
 use App\Services\Payments\PaymentReconciler;
 use App\Support\CheckoutPaymentMethods;
@@ -24,6 +25,7 @@ class GiftPaymentController
         DodoClient $dodo,
         VisitorGeoService $geo,
         CheckoutQuote $quotes,
+        LocalCurrencyQuote $localCurrency,
     ): View {
         $link = $this->findLink($token);
         $beneficiary = $link->user;
@@ -31,7 +33,8 @@ class GiftPaymentController
         $current = $beneficiary->activeEnrollment();
         $dodoEnabled = (bool) config('services.dodo.enabled', false);
         $dodoAvailable = $dodoEnabled && $dodo->isConfigured() && $dodo->productIdFor($plan) !== null;
-        $paymentRegions = CheckoutPaymentMethods::forGeo($geo->locate($request->ip()));
+        $geoInfo = $geo->locate($request->ip());
+        $paymentRegions = CheckoutPaymentMethods::forGeo($geoInfo);
         $methodQuotes = $dodoAvailable
             ? $quotes->forMethods($plan, [...$paymentRegions['primary'], ...$paymentRegions['others']])
             : [];
@@ -56,6 +59,7 @@ class GiftPaymentController
             'available' => $reason === null,
             'paymentRegions' => $paymentRegions,
             'methodQuotes' => $methodQuotes,
+            'localQuote' => $localCurrency->forPlan($plan, $geoInfo['country_code'] ?? null),
         ]);
     }
 

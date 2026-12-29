@@ -50,31 +50,6 @@ class DodoClient
         'google_pay',
     ];
 
-    private const REGIONAL_BILLING = [
-        'amazon_pay' => ['currency' => 'USD'],
-        'cashapp' => ['country' => 'US', 'currency' => 'USD'],
-        'upi_intent' => ['country' => 'IN', 'currency' => 'INR'],
-        'ideal' => ['country' => 'NL', 'currency' => 'EUR'],
-        'bancontact_card' => ['country' => 'BE', 'currency' => 'EUR'],
-        'eps' => ['country' => 'AT', 'currency' => 'EUR'],
-        'multibanco' => ['country' => 'PT', 'currency' => 'EUR'],
-        'mb_way' => ['country' => 'PT', 'currency' => 'EUR'],
-        'blik' => ['country' => 'PL', 'currency' => 'PLN'],
-        'przelewy24' => ['country' => 'PL', 'currency' => 'EUR'],
-        'oxxo' => ['country' => 'MX', 'currency' => 'MXN'],
-        'samsung_pay' => ['country' => 'KR', 'currency' => 'KRW'],
-        'kakao_pay' => ['country' => 'KR', 'currency' => 'KRW'],
-        'naver_pay' => ['country' => 'KR', 'currency' => 'KRW'],
-        'payco' => ['country' => 'KR', 'currency' => 'KRW'],
-        'satispay' => ['country' => 'IT', 'currency' => 'EUR'],
-        'revolut_pay' => ['country' => 'GB', 'currency' => 'GBP'],
-        'pix' => ['country' => 'BR', 'currency' => 'BRL'],
-        'we_chat_pay' => ['country' => 'CN', 'currency' => 'CNY'],
-        'gcash' => ['country' => 'PH', 'currency' => 'PHP'],
-        'ali_pay_hk' => ['country' => 'HK', 'currency' => 'HKD'],
-        'fps' => ['country' => 'HK', 'currency' => 'HKD'],
-        'touch_n_go' => ['country' => 'MY', 'currency' => 'MYR'],
-    ];
 
     public function __construct(
         private readonly ?string $apiKey = null,
@@ -147,12 +122,10 @@ class DodoClient
 
         $planCurrency = strtoupper((string) $plan->currency);
         $allowedMethods = self::CAD_PAYMENT_METHOD_TYPES;
-        $regional = ['currency' => $planCurrency];
         if (is_string($preferredMethod) && in_array($preferredMethod, self::PAYMENT_METHOD_TYPES, true)) {
             $allowedMethods = in_array($preferredMethod, ['credit', 'debit'], true)
                 ? ['credit', 'debit']
                 : [$preferredMethod];
-            $regional = self::REGIONAL_BILLING[$preferredMethod] ?? ['currency' => $planCurrency];
         }
 
         $featureFlags = [
@@ -181,17 +154,8 @@ class DodoClient
                 'force_language' => 'fr',
             ],
             'feature_flags' => $featureFlags,
+            'billing_currency' => $planCurrency,
         ];
-
-        if ($regional !== null) {
-            if (isset($regional['country'])) {
-                $payload['billing_address'] = ['country' => $regional['country']];
-                $payload['feature_flags']['allow_customer_editing_country'] = false;
-            }
-            if (isset($regional['currency'])) {
-                $payload['billing_currency'] = $regional['currency'];
-            }
-        }
 
         return $this->request('POST', '/checkouts', $payload);
     }
@@ -204,28 +168,21 @@ class DodoClient
         }
 
         $planCurrency = strtoupper((string) $plan->currency);
-        $regional = ['currency' => $planCurrency];
         $allowedMethods = self::CAD_PAYMENT_METHOD_TYPES;
         if (is_string($preferredMethod) && in_array($preferredMethod, self::PAYMENT_METHOD_TYPES, true)) {
             $allowedMethods = in_array($preferredMethod, ['credit', 'debit'], true)
                 ? ['credit', 'debit']
                 : [$preferredMethod];
-            $regional = self::REGIONAL_BILLING[$preferredMethod] ?? ['currency' => $planCurrency];
         }
 
-        $payload = [
+        return $this->request('POST', '/checkouts/preview', [
             'product_cart' => [[
                 'product_id' => $productId,
                 'quantity' => 1,
             ]],
             'allowed_payment_method_types' => $allowedMethods,
-            'billing_currency' => $regional['currency'],
-        ];
-        if (isset($regional['country'])) {
-            $payload['billing_address'] = ['country' => $regional['country']];
-        }
-
-        return $this->request('POST', '/checkouts/preview', $payload);
+            'billing_currency' => $planCurrency,
+        ]);
     }
 
     public function syncProductPrice(Plan $plan): void

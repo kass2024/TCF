@@ -5,15 +5,44 @@ namespace Tests\Feature;
 use App\Models\Enrollment;
 use App\Models\Plan;
 use App\Models\User;
+use App\Services\Analytics\VisitorGeoService;
 use App\Services\EnrollmentService;
 use App\Services\Payments\DodoClient;
 use App\Services\Stripe\StripeClient;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Http;
 use Tests\TestCase;
 
 class CheckoutTest extends TestCase
 {
     use RefreshDatabase;
+
+    public function test_checkout_keeps_the_cad_price_and_shows_the_local_equivalent(): void
+    {
+        Http::fake([
+            'https://open.er-api.com/v6/latest/CAD' => Http::response([
+                'result' => 'success',
+                'base_code' => 'CAD',
+                'time_last_update_unix' => now()->timestamp,
+                'rates' => ['KES' => 100],
+            ]),
+        ]);
+        $this->app->instance(VisitorGeoService::class, new class extends VisitorGeoService
+        {
+            public function locate(?string $ip): array
+            {
+                return ['country_code' => 'KE', 'country' => 'Kenya', 'region' => null, 'city' => null, 'isp' => null];
+            }
+        });
+        $plan = $this->makePlan(['price_cents' => 12000, 'currency' => 'cad']);
+
+        $this->get(route('forfait', $plan->slug))
+            ->assertOk()
+            ->assertSee('120,0')
+            ->assertSee('CAD')
+            ->assertSee('12 000,0 KES')
+            ->assertDontSee('USD');
+    }
 
     public function test_checkout_creates_a_pending_enrollment_and_redirects_to_stripe(): void
     {

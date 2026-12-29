@@ -39,7 +39,7 @@ class CheckoutQuote
             return $fallback;
         }
 
-        $cacheKey = 'checkout.quote.cad1.'.$plan->id.'.'.$plan->price_cents.'.'.$fallbackCurrency.'.'.$method;
+        $cacheKey = 'checkout.quote.cad2.'.$plan->id.'.'.$plan->price_cents.'.'.$fallbackCurrency.'.'.$method;
         $cached = Cache::get($cacheKey);
         if (is_array($cached) && isset($cached['amount'], $cached['currency'], $cached['label'])) {
             return $cached;
@@ -54,7 +54,7 @@ class CheckoutQuote
         $breakup = is_array($preview['current_breakup'] ?? null) ? $preview['current_breakup'] : $preview;
         $amount = $breakup['total_amount'] ?? $breakup['total'] ?? null;
         $currency = strtoupper((string) ($breakup['currency'] ?? $preview['currency'] ?? ''));
-        if (! is_numeric($amount) || (int) $amount <= 0 || $currency === '') {
+        if (! is_numeric($amount) || (int) $amount <= 0 || $currency === '' || $currency !== $fallbackCurrency) {
             return $fallback;
         }
 

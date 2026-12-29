@@ -12,6 +12,7 @@ use App\Services\EnrollmentService;
 use App\Services\Payments\CheckoutQuote;
 use App\Services\Payments\DodoClient;
 use App\Services\Payments\DodoException;
+use App\Services\Payments\LocalCurrencyQuote;
 use App\Services\Payments\MopayClient;
 use App\Services\Payments\RwandanFrancQuote;
 use App\Services\Stripe\StripeClient;
@@ -33,6 +34,7 @@ class CheckoutController
         StripeClient $stripe,
         VisitorGeoService $geo,
         CheckoutQuote $quotes,
+        LocalCurrencyQuote $localCurrency,
     ): View|RedirectResponse {
         abort_unless($plan->active, 404);
 
@@ -67,6 +69,7 @@ class CheckoutController
             'stripeAvailable' => $stripeAvailable,
             'paymentRegions' => $paymentRegions,
             'methodQuotes' => $methodQuotes,
+            'localQuote' => $localCurrency->forPlan($plan, $geoInfo['country_code'] ?? null),
             'paymentLink' => $member !== null ? PaymentLink::issue($member, $plan) : null,
         ]);
     }
