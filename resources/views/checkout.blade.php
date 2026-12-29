@@ -27,7 +27,11 @@
     ];
     $methodQuotes = $methodQuotes ?? [];
     $planCurrency = strtoupper((string) $plan->currency);
-    $planCurrencyName = $planCurrency === 'USD' ? 'Dollars américains (USD)' : $planCurrency;
+    $planCurrencyName = match ($planCurrency) {
+        'USD' => 'Dollars américains (USD)',
+        'CAD' => 'Dollars canadiens (CAD)',
+        default => $planCurrency,
+    };
     $cardBrands = [
         'visa' => 'Visa',
         'master' => 'Mastercard',
@@ -178,71 +182,37 @@
                                     </div>
                                     <div class="pm-method-grid">
                                         @foreach ($paymentRegions['primary'] as $method)
-                                            <form method="POST" action="{{ route('checkout', $plan->slug) }}" class="pm-method-form">
-                                                @csrf
-                                                <input type="hidden" name="payment_method" value="{{ $method['key'] }}">
-                                                <button type="submit" class="pm-method-card is-regional" aria-label="Payer avec {{ $method['label'] }}" @disabled(! $cardAvailable)>
-                                                    <span class="pm-method-logo {{ in_array($method['key'], ['credit', 'debit'], true) ? 'is-cards' : '' }}">
-                                                        @if ($method['key'] === 'credit')
-                                                            <span class="pm-card-logos">
-                                                                <img src="{{ asset('media/payments/brands/visa.svg') }}" alt="" width="38" height="24">
-                                                                <img src="{{ asset('media/payments/brands/master.svg') }}" alt="" width="38" height="24">
-                                                            </span>
-                                                        @elseif ($method['key'] === 'debit')
-                                                            <span class="pm-card-logos">
-                                                                <img src="{{ asset('media/payments/brands/visa.svg') }}" alt="" width="38" height="24">
-                                                                <img src="{{ asset('media/payments/brands/maestro.svg') }}" alt="" width="38" height="24">
-                                                            </span>
-                                                        @else
-                                                            <img src="{{ asset('media/payments/'.$method['key'].'.svg') }}" alt="" class="pm-method-logo-img" loading="lazy">
-                                                        @endif
-                                                    </span>
-                                                    <span class="pm-method-copy">
-                                                        <strong>{{ $method['label'] }}</strong>
-                                                        @if (! empty($methodQuotes[$method['key']]['label']))
-                                                            <small>{{ $methodQuotes[$method['key']]['label'] }}</small>
-                                                        @endif
-                                                    </span>
-                                                    <span class="pm-method-go" aria-hidden="true">
-                                                        <svg viewBox="0 0 20 20" width="18" height="18" fill="none"><path d="M7.5 4.5 13 10l-5.5 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                                                    </span>
-                                                </button>
-                                            </form>
+                                            @include('partials.checkout-method-card', [
+                                                'method' => $method,
+                                                'action' => route('checkout', $plan->slug),
+                                                'regional' => true,
+                                                'cardAvailable' => $cardAvailable,
+                                            ])
                                         @endforeach
                                     </div>
                                 </div>
                             @endif
 
                             @if (count($paymentRegions['others']))
-                                <div class="pm-method-group">
-                                    <div class="pm-group-head">
-                                        <h3>Tous les autres moyens disponibles</h3>
+                                <details class="pm-more">
+                                    <summary class="pm-more-btn">
+                                        <span class="pm-more-closed">Voir plus de moyens de paiement</span>
+                                        <span class="pm-more-open">Masquer les autres moyens</span>
+                                        <span class="pm-more-count">{{ count($paymentRegions['others']) }}</span>
+                                    </summary>
+                                    <div class="pm-more-body">
+                                        <div class="pm-method-grid">
+                                            @foreach ($paymentRegions['others'] as $method)
+                                                @include('partials.checkout-method-card', [
+                                                    'method' => $method,
+                                                    'action' => route('checkout', $plan->slug),
+                                                    'showHint' => true,
+                                                    'cardAvailable' => $cardAvailable,
+                                                ])
+                                            @endforeach
+                                        </div>
                                     </div>
-                                    <div class="pm-method-grid">
-                                        @foreach ($paymentRegions['others'] as $method)
-                                            <form method="POST" action="{{ route('checkout', $plan->slug) }}" class="pm-method-form">
-                                                @csrf
-                                                <input type="hidden" name="payment_method" value="{{ $method['key'] }}">
-                                                <button type="submit" class="pm-method-card" aria-label="Payer avec {{ $method['label'] }}" @disabled(! $cardAvailable)>
-                                                    <span class="pm-method-logo">
-                                                        <img src="{{ asset('media/payments/'.$method['key'].'.svg') }}" alt="" class="pm-method-logo-img" loading="lazy">
-                                                    </span>
-                                                    <span class="pm-method-copy">
-                                                        <strong>{{ $method['label'] }}</strong>
-                                                        @if (! empty($methodQuotes[$method['key']]['label']))
-                                                            <small>{{ $methodQuotes[$method['key']]['label'] }}</small>
-                                                        @elseif (! empty($method['hint']))
-                                                            <small>{{ $method['hint'] }}</small>
-                                                        @endif
-                                                    </span>
-                                                    <span class="pm-method-go" aria-hidden="true">
-                                                        <svg viewBox="0 0 20 20" width="18" height="18" fill="none"><path d="M7.5 4.5 13 10l-5.5 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                                                    </span>
-                                                </button>
-                                            </form>
-                                        @endforeach
-                                    </div>
-                                </div>
+                                </details>
                             @endif
                         @else
                             <article class="pm-method" aria-labelledby="card-method-title">
@@ -277,7 +247,7 @@
                             <h2 id="pm-summary-title">Forfait {{ $plan->name }}</h2>
                             <p class="pm-plan-sub">
                                 {{ $planSummary }}
-                                <span class="pm-mobile-only">Prix en {{ strtolower($planCurrencyName) }}</span>
+                                <span class="pm-mobile-only">Prix en {{ $planCurrencyName }}</span>
                             </p>
                         </div>
                         <span class="pm-price-mobile">{{ $plan->formatted_price }} {{ $planCurrency }}</span>

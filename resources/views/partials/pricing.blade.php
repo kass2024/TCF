@@ -15,7 +15,7 @@
             <h2>{{ $label }}</h2>
             <p class="design-lead">{{ $key === 'formations' ? 'Des cours particuliers en ligne avec un professeur pour préparer l’expression orale et écrite du TCF Canada. Les séances ont lieu par visioconférence (Google Meet ou Zoom) pendant la durée d’accès du forfait.' : 'Entraînez-vous en compréhension orale et écrite et préparez vos productions dans votre espace membre.' }}</p>
             @include('partials.formation-plans', ['plans' => $planGroups[$key]['plans'] ?? [], 'isFormation' => $key === 'formations'])
-            <p class="design-payment-note">Prix en dollars américains (USD). Paiement unique et non récurrent : aucun renouvellement automatique. L’accès est ouvert dans votre espace membre dès confirmation du paiement, pour la durée indiquée.</p>
+            <p class="design-payment-note">Prix en dollars canadiens (CAD). Paiement unique et non récurrent : aucun renouvellement automatique. L’accès est ouvert dans votre espace membre dès confirmation du paiement, pour la durée indiquée.</p>
         </div>
     </section>
 @endforeach
@@ -25,7 +25,7 @@
         <div class="figma-price-policies">
             @foreach ([
                 ['Produits numériques et cours', 'Forfaits d’entraînement en ligne et cours particuliers par visioconférence. Aucun produit physique n’est expédié.'],
-                ['Paiement unique', 'Prix en dollars américains (USD), payés une seule fois. Aucun renouvellement automatique.'],
+                ['Paiement unique', 'Prix en dollars canadiens (CAD), payés une seule fois. Aucun renouvellement automatique.'],
                 ['Paiement sécurisé', 'Carte bancaire, portefeuilles électroniques et moyens locaux via Dodo Payments, ou Mobile Money via MoPay selon votre région.'],
                 ['Accès', 'Votre accès s’ouvre dans votre espace membre après confirmation du paiement, pour la durée du forfait.'],
                 ['Annulation', 'Consultez notre politique de remboursement et d’annulation pour les conditions applicables.'],

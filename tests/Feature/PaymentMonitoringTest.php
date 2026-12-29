@@ -129,7 +129,7 @@ class PaymentMonitoringTest extends TestCase
 
             public function retrieveCheckoutSession(string $id): array
             {
-                return ['id' => $id, 'payment_status' => 'paid', 'amount_total' => $this->amount, 'currency' => 'usd'];
+                return ['id' => $id, 'payment_status' => 'paid', 'amount_total' => $this->amount, 'currency' => 'cad'];
             }
         });
 
@@ -146,17 +146,17 @@ class PaymentMonitoringTest extends TestCase
         $payment->update(['stripe_checkout_session_id' => 'cs_test_locked']);
         $service = app(EnrollmentService::class);
         $data = [
-            'id' => 'cs_test_locked', 'currency' => 'usd', 'payment_intent' => 'pi_test_locked',
+            'id' => 'cs_test_locked', 'currency' => 'cad', 'payment_intent' => 'pi_test_locked',
             'payment_status' => 'paid', 'amount_total' => $plan->price_cents,
         ];
 
         $this->assertNull($service->activateFromCheckoutSession([...$data, 'amount_total' => 1]));
         $this->assertSame('pending', $payment->fresh()->payment_status);
         $this->assertSame('paid', $service->activateFromCheckoutSession($data)->payment_status);
-        $service->refundByPaymentIntent('pi_test_locked', 100, 'usd');
+        $service->refundByPaymentIntent('pi_test_locked', 100, 'cad');
         $this->assertSame('partially_refunded', $payment->fresh()->payment_status);
         $this->assertTrue($payment->fresh()->isCurrentlyActive());
-        $service->refundByPaymentIntent('pi_test_locked', $plan->price_cents, 'usd');
+        $service->refundByPaymentIntent('pi_test_locked', $plan->price_cents, 'cad');
         $service->activateFromCheckoutSession($data);
         $this->assertSame('refunded', $payment->fresh()->payment_status);
         $this->assertFalse($payment->fresh()->isCurrentlyActive());
@@ -204,8 +204,8 @@ class PaymentMonitoringTest extends TestCase
         PaymentSetting::create(['id' => PaymentSetting::CURRENT, 'mopay_receiver' => '250788000111']);
         Http::preventStrayRequests();
         Http::fake([
-            'https://open.er-api.com/v6/latest/USD' => Http::response([
-                'result' => 'success', 'base_code' => 'USD', 'time_last_update_unix' => now()->timestamp,
+            'https://open.er-api.com/v6/latest/CAD' => Http::response([
+                'result' => 'success', 'base_code' => 'CAD', 'time_last_update_unix' => now()->timestamp,
                 'rates' => ['RWF' => 1000],
             ]),
             'https://mopay.example.test/token' => Http::response(['access_token' => 'test-token', 'expires_in' => 3600]),
@@ -270,8 +270,8 @@ class PaymentMonitoringTest extends TestCase
         PaymentSetting::create(['id' => PaymentSetting::CURRENT, 'mopay_receiver' => '250788000111']);
         Http::preventStrayRequests();
         Http::fake([
-            'https://open.er-api.com/v6/latest/USD' => Http::response([
-                'result' => 'success', 'base_code' => 'USD', 'time_last_update_unix' => now()->timestamp,
+            'https://open.er-api.com/v6/latest/CAD' => Http::response([
+                'result' => 'success', 'base_code' => 'CAD', 'time_last_update_unix' => now()->timestamp,
                 'rates' => ['RWF' => 1000],
             ]),
             'https://mopay.example.test/token' => Http::response(['access_token' => 'test-token', 'expires_in' => 3600]),
@@ -418,8 +418,8 @@ class PaymentMonitoringTest extends TestCase
         PaymentSetting::create(['id' => PaymentSetting::CURRENT, 'mopay_receiver' => '250788000111']);
         Http::preventStrayRequests();
         Http::fake([
-            'https://open.er-api.com/v6/latest/USD' => Http::response([
-                'result' => 'success', 'base_code' => 'USD', 'time_last_update_unix' => now()->timestamp,
+            'https://open.er-api.com/v6/latest/CAD' => Http::response([
+                'result' => 'success', 'base_code' => 'CAD', 'time_last_update_unix' => now()->timestamp,
                 'rates' => ['RWF' => 1000],
             ]),
             'https://mopay.example.test/token' => Http::response(['access_token' => 'test-token', 'expires_in' => 3600]),
@@ -463,8 +463,8 @@ class PaymentMonitoringTest extends TestCase
 
         $attempts = 0;
         Http::fake([
-            'https://open.er-api.com/v6/latest/USD' => Http::response([
-                'result' => 'success', 'base_code' => 'USD', 'time_last_update_unix' => now()->timestamp,
+            'https://open.er-api.com/v6/latest/CAD' => Http::response([
+                'result' => 'success', 'base_code' => 'CAD', 'time_last_update_unix' => now()->timestamp,
                 'rates' => ['RWF' => 1000],
             ]),
             'https://mopay.example.test/token' => Http::response(['access_token' => 'test-token', 'expires_in' => 3600]),
@@ -506,8 +506,8 @@ class PaymentMonitoringTest extends TestCase
         PaymentSetting::create(['id' => PaymentSetting::CURRENT, 'mopay_receiver' => '250788000111']);
         Http::preventStrayRequests();
         Http::fake([
-            'https://open.er-api.com/v6/latest/USD' => Http::response([
-                'result' => 'success', 'base_code' => 'USD', 'time_last_update_unix' => now()->timestamp,
+            'https://open.er-api.com/v6/latest/CAD' => Http::response([
+                'result' => 'success', 'base_code' => 'CAD', 'time_last_update_unix' => now()->timestamp,
                 'rates' => ['RWF' => 1000],
             ]),
             'https://mopay.example.test/token' => Http::response(['access_token' => 'test-token', 'expires_in' => 3600]),

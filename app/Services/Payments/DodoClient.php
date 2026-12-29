@@ -42,16 +42,16 @@ class DodoClient
         'touch_n_go',
     ];
 
-    /** Methods that can charge the plan price in US dollars. */
-    public const USD_PAYMENT_METHOD_TYPES = [
+    /** Methods that can charge the plan price in Canadian dollars. */
+    public const CAD_PAYMENT_METHOD_TYPES = [
         'credit',
         'debit',
         'apple_pay',
         'google_pay',
-        'amazon_pay',
     ];
 
     private const REGIONAL_BILLING = [
+        'amazon_pay' => ['currency' => 'USD'],
         'cashapp' => ['country' => 'US', 'currency' => 'USD'],
         'upi_intent' => ['country' => 'IN', 'currency' => 'INR'],
         'ideal' => ['country' => 'NL', 'currency' => 'EUR'],
@@ -145,13 +145,14 @@ class DodoClient
             throw new DodoException('Ce forfait n’est pas associé à un produit Dodo Payments.');
         }
 
-        $allowedMethods = self::USD_PAYMENT_METHOD_TYPES;
-        $regional = ['currency' => 'USD'];
+        $planCurrency = strtoupper((string) $plan->currency);
+        $allowedMethods = self::CAD_PAYMENT_METHOD_TYPES;
+        $regional = ['currency' => $planCurrency];
         if (is_string($preferredMethod) && in_array($preferredMethod, self::PAYMENT_METHOD_TYPES, true)) {
             $allowedMethods = in_array($preferredMethod, ['credit', 'debit'], true)
                 ? ['credit', 'debit']
                 : [$preferredMethod];
-            $regional = self::REGIONAL_BILLING[$preferredMethod] ?? ['currency' => 'USD'];
+            $regional = self::REGIONAL_BILLING[$preferredMethod] ?? ['currency' => $planCurrency];
         }
 
         $featureFlags = [
@@ -202,13 +203,14 @@ class DodoClient
             throw new DodoException('Ce forfait n’est pas associé à un produit Dodo Payments.');
         }
 
-        $regional = ['currency' => 'USD'];
-        $allowedMethods = self::USD_PAYMENT_METHOD_TYPES;
+        $planCurrency = strtoupper((string) $plan->currency);
+        $regional = ['currency' => $planCurrency];
+        $allowedMethods = self::CAD_PAYMENT_METHOD_TYPES;
         if (is_string($preferredMethod) && in_array($preferredMethod, self::PAYMENT_METHOD_TYPES, true)) {
             $allowedMethods = in_array($preferredMethod, ['credit', 'debit'], true)
                 ? ['credit', 'debit']
                 : [$preferredMethod];
-            $regional = self::REGIONAL_BILLING[$preferredMethod] ?? ['currency' => 'USD'];
+            $regional = self::REGIONAL_BILLING[$preferredMethod] ?? ['currency' => $planCurrency];
         }
 
         $payload = [

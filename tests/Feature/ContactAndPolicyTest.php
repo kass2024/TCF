@@ -108,7 +108,7 @@ class ContactAndPolicyTest extends TestCase
             $this->assertSame($name, $plan->name);
             $this->assertSame($price, $plan->price_cents);
             $this->assertSame($days, $plan->duration_days);
-            $this->assertSame('usd', $plan->currency);
+            $this->assertSame('cad', $plan->currency);
         }
     }
 

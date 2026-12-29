@@ -26,7 +26,7 @@ class FormationLessonTest extends TestCase
 
         $payment = $service->startPending($student, $plan, 'mopay', [
             'payment_amount_minor' => 16000,
-            'payment_currency' => 'usd',
+            'payment_currency' => 'cad',
             'provider_reference' => 'TCF_LESSON_TEST',
             'metadata' => ['mopay_receiver' => '250788000111'],
         ]);

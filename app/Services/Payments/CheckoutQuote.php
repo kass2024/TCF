@@ -39,7 +39,7 @@ class CheckoutQuote
             return $fallback;
         }
 
-        $cacheKey = 'checkout.quote.d1.'.$plan->id.'.'.$plan->price_cents.'.'.$fallbackCurrency.'.'.$method;
+        $cacheKey = 'checkout.quote.cad1.'.$plan->id.'.'.$plan->price_cents.'.'.$fallbackCurrency.'.'.$method;
         $cached = Cache::get($cacheKey);
         if (is_array($cached) && isset($cached['amount'], $cached['currency'], $cached['label'])) {
             return $cached;

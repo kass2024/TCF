@@ -32,6 +32,7 @@ class GiftPaymentTest extends TestCase
             ->assertSee('Payer le forfait de Awa Client')
             ->assertSee('Entraînement Essentiel')
             ->assertSee('Choisissez votre moyen de paiement')
+            ->assertSee('Voir plus de moyens de paiement')
             ->assertDontSee($beneficiary->email);
     }
 
@@ -97,7 +98,7 @@ class GiftPaymentTest extends TestCase
             'plan_id' => $plan->id,
             'status' => Enrollment::STATUS_PENDING,
             'amount_cents' => $plan->price_cents,
-            'currency' => 'usd',
+            'currency' => 'cad',
             'payment_provider' => 'dodo',
             'payment_status' => 'pending',
             'dodo_checkout_session_id' => 'cks_gift_success',
@@ -120,7 +121,7 @@ class GiftPaymentTest extends TestCase
                     'payment_id' => $id,
                     'status' => 'succeeded',
                     'total_amount' => $this->amount,
-                    'currency' => 'USD',
+                    'currency' => 'CAD',
                     'checkout_session_id' => 'cks_gift_success',
                     'product_cart' => [['product_id' => 'pdt_0NuXESEkiVQYQouqcC0R0', 'quantity' => 1]],
                     'metadata' => [

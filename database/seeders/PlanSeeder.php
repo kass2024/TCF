@@ -23,7 +23,7 @@ class PlanSeeder extends Seeder
                 $isFormation = $groupKey === 'formations';
                 $package->fill([
                     'group_key' => $groupKey,
-                    'currency' => 'usd',
+                    'currency' => 'cad',
                     'usage_limit' => $this->usageLimit($plan['duration']),
                     'lessons_count' => $isFormation ? ($plan['lessons'] ?? 4) : null,
                     'lesson_minutes' => $isFormation ? ($plan['lesson_minutes'] ?? 60) : null,

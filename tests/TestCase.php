@@ -47,7 +47,7 @@ abstract class TestCase extends BaseTestCase
             'name' => 'Forfait test',
             'group_key' => 'entrainement',
             'price_cents' => 2999,
-            'currency' => 'usd',
+            'currency' => 'cad',
             'duration_days' => 30,
             'duration_label' => '1 mois',
             'features' => ['Accès aux tests.'],

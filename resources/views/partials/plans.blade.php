@@ -32,10 +32,10 @@
                         @endif
                     </div>
                     <div class="plan-body">
-                        <div class="price" aria-label="{{ $plan['price'] }} {{ $plan['currency'] ?? 'USD' }}">
+                        <div class="price" aria-label="{{ $plan['price'] }} {{ $plan['currency'] ?? 'CAD' }}">
                             <span aria-hidden="true">{{ $plan['price'] }}</span>
                         </div>
-                        <p class="plan-billing">{{ $plan['currency'] ?? 'USD' }} · paiement unique · aucun renouvellement automatique</p>
+                        <p class="plan-billing">{{ $plan['currency'] ?? 'CAD' }} · paiement unique · aucun renouvellement automatique</p>
                         @isset($plan['sessions'])
                             <p class="plan-duration">{{ $plan['access_duration'] }}</p>
                         @endisset

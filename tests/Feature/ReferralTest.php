@@ -253,7 +253,7 @@ class ReferralTest extends TestCase
             'id' => 'cs_first',
             'payment_status' => 'paid',
             'amount_total' => 5000,
-            'currency' => 'usd',
+            'currency' => 'cad',
             'payment_intent' => 'pi_first',
         ]);
 
@@ -263,7 +263,7 @@ class ReferralTest extends TestCase
             'id' => 'cs_second',
             'payment_status' => 'paid',
             'amount_total' => 8000,
-            'currency' => 'usd',
+            'currency' => 'cad',
             'payment_intent' => 'pi_second',
         ]);
 

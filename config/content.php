@@ -242,14 +242,14 @@ return [
                 [
                     'title' => "Prix et facturation",
                     'paragraphs' => [
-                        "Les prix sont affichés en dollars américains (USD) sur la page de chaque forfait. Chaque achat est un paiement unique et non récurrent : aucun renouvellement automatique n’est effectué et aucune somme n’est prélevée à l’expiration du forfait. Les taxes applicables peuvent être ajoutées ou incluses selon le prestataire de paiement.",
+                        "Les prix sont affichés en dollars canadiens (CAD) sur la page de chaque forfait. Chaque achat est un paiement unique et non récurrent : aucun renouvellement automatique n’est effectué et aucune somme n’est prélevée à l’expiration du forfait. Les taxes applicables peuvent être ajoutées ou incluses selon le prestataire de paiement.",
                         "Le paiement par carte bancaire est traité par Stripe. Le paiement Mobile Money est proposé dans les régions compatibles via MoPay, avec un montant indiqué avant validation.",
                     ],
                 ],
                 [
                     'title' => "Droit d’annulation",
                     'paragraphs' => [
-                        "Vous pouvez annuler votre commande dans un délai de trois jours à compter de la date d’achat, sans avoir à justifier votre décision. Le forfait d’entraînement Express (10,0 USD) ne bénéficie pas de cette garantie en raison de sa durée d’accès très courte.",
+                        "Vous pouvez annuler votre commande dans un délai de trois jours à compter de la date d’achat, sans avoir à justifier votre décision. Le forfait d’entraînement Express (10,0 CAD) ne bénéficie pas de cette garantie en raison de sa durée d’accès très courte.",
                         "Pour exercer ce droit, informez-nous de votre décision par une déclaration claire par e-mail à infos@reussir-tcf-tef-canada.ca, en indiquant votre nom, l’adresse e-mail du compte et le forfait concerné, ou via le formulaire de contact du site.",
                     ],
                 ],
@@ -311,7 +311,7 @@ return [
                 [
                     'title' => "Prix, paiement et facturation",
                     'paragraphs' => [
-                        "Les prix sont indiqués en dollars américains (USD) sur les pages des forfaits et au moment du paiement. Chaque forfait est payé une seule fois, sans renouvellement automatique ni abonnement récurrent. Le montant total et la durée d’accès sont affichés avant la validation du paiement.",
+                        "Les prix sont indiqués en dollars canadiens (CAD) sur les pages des forfaits et au moment du paiement. Chaque forfait est payé une seule fois, sans renouvellement automatique ni abonnement récurrent. Le montant total et la durée d’accès sont affichés avant la validation du paiement.",
                         "Les paiements par carte bancaire sont traités par Stripe. Les paiements Mobile Money sont traités par MoPay. Un reçu ou une confirmation de paiement est transmis par le prestataire de paiement et reste consultable dans l’espace membre.",
                     ],
                 ],

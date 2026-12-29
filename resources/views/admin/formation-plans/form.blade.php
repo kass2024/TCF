@@ -46,7 +46,7 @@
                     <label for="fp-price">Prix</label>
                     <div class="adm-input-affix">
                         <input id="fp-price" name="price" type="text" inputmode="decimal" value="{{ is_string($priceValue) ? $priceValue : '' }}" maxlength="9" required data-fp-input="price">
-                        <span aria-hidden="true">USD</span>
+                        <span aria-hidden="true">{{ strtoupper($plan->currency ?: 'cad') }}</span>
                     </div>
                 </div>
                 <div class="adm-field">
@@ -104,7 +104,7 @@
                 <span class="fp-badge" data-fp-preview-badge @if (! $popularValue) hidden @endif>LE PLUS POPULAIRE</span>
                 <p class="fp-kicker">Formation individuelle avec un professeur</p>
                 <h3 class="fp-name" data-fp-preview="name">{{ $nameValue ?: 'Nom du forfait' }}</h3>
-                <p class="fp-price"><strong aria-hidden="true">{{ \App\Models\Plan::formatPrice((int) ($plan->price_cents ?: 9999)) }}</strong> <small>USD</small></p>
+                <p class="fp-price"><strong aria-hidden="true">{{ \App\Models\Plan::formatPrice((int) ($plan->price_cents ?: 9999)) }}</strong> <small>{{ strtoupper($plan->currency ?: 'cad') }}</small></p>
                 <p class="fp-description" data-fp-preview="description">{{ $descriptionValue }}</p>
                 <ul class="fp-meta">
                     <li><span class="icon icon-calendar-check" aria-hidden="true"></span><strong><span data-fp-preview="lessons">{{ $lessonsValue }}</span> cours particuliers</strong></li>

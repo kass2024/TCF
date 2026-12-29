@@ -9,7 +9,7 @@
         $totalSales = $plans->sum('sales_count');
         $minPrice = $plans->min('price_cents');
         $maxPrice = $plans->max('price_cents');
-        $currency = strtoupper($plans->first()?->currency ?? 'USD');
+        $currency = strtoupper($plans->first()?->currency ?? 'CAD');
         $money = fn (int $cents) => \App\Models\Plan::formatPrice($cents);
     @endphp
 

@@ -78,6 +78,27 @@ class CheckoutPaymentMethods
         'kakao_pay', 'naver_pay', 'payco',
     ];
 
+    /** Local methods that should appear among the three visible choices. */
+    private const COUNTRY_PRIORITY = [
+        'US' => ['credit', 'apple_pay', 'cashapp'],
+        'CA' => ['credit', 'debit', 'apple_pay'],
+        'IN' => ['upi_intent', 'credit', 'debit'],
+        'NL' => ['ideal', 'credit', 'debit'],
+        'BE' => ['bancontact_card', 'credit', 'debit'],
+        'AT' => ['eps', 'credit', 'debit'],
+        'PT' => ['mb_way', 'multibanco', 'credit'],
+        'PL' => ['blik', 'przelewy24', 'credit'],
+        'IT' => ['satispay', 'credit', 'debit'],
+        'GB' => ['credit', 'debit', 'revolut_pay'],
+        'BR' => ['pix', 'credit', 'debit'],
+        'MX' => ['oxxo', 'credit', 'debit'],
+        'KR' => ['samsung_pay', 'kakao_pay', 'credit'],
+        'CN' => ['we_chat_pay', 'credit', 'apple_pay'],
+        'PH' => ['gcash', 'credit', 'debit'],
+        'HK' => ['ali_pay_hk', 'fps', 'credit'],
+        'MY' => ['touch_n_go', 'credit', 'debit'],
+    ];
+
     private const AFRICA_COUNTRIES = [
         'AO', 'BF', 'BI', 'BJ', 'BW', 'CD', 'CF', 'CG', 'CI', 'CM', 'CV', 'DJ',
         'DZ', 'EG', 'EH', 'ER', 'ET', 'GA', 'GH', 'GM', 'GN', 'GQ', 'GW', 'KE',
@@ -139,8 +160,11 @@ class CheckoutPaymentMethods
         }
 
         $availableKeys = self::keys();
-        $primaryKeys = array_values(array_intersect(array_unique($methods), $availableKeys));
-        $primaryKeys = array_slice($primaryKeys, 0, 5);
+        $ranked = array_values(array_unique([
+            ...(self::COUNTRY_PRIORITY[$code] ?? []),
+            ...$methods,
+        ]));
+        $primaryKeys = array_slice(array_values(array_intersect($ranked, $availableKeys)), 0, 3);
         $otherKeys = array_values(array_diff($availableKeys, $primaryKeys));
 
         return [

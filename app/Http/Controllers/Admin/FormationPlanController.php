@@ -33,7 +33,7 @@ class FormationPlanController
             'title' => 'Créer un forfait Formation',
             'plan' => new Plan([
                 'group_key' => 'formations',
-                'currency' => 'usd',
+                'currency' => 'cad',
                 'lessons_count' => 4,
                 'lesson_minutes' => 60,
                 'duration_days' => 30,
@@ -52,7 +52,7 @@ class FormationPlanController
             'slug' => $this->uniqueSlug($data['name']),
             'name' => $data['name'],
             'group_key' => 'formations',
-            'currency' => 'usd',
+            'currency' => 'cad',
             'price_cents' => $this->priceCents($data['price'], 999),
             'duration_days' => $data['duration_days'],
             'duration_label' => $this->durationLabel((int) $data['duration_days']),
@@ -178,7 +178,7 @@ class FormationPlanController
         $cents = (int) $whole * 100 + (int) str_pad($fraction, 2, '0');
 
         if ($cents < 50) {
-            throw ValidationException::withMessages(['price' => 'Le prix doit être d’au moins 0,50 USD.']);
+            throw ValidationException::withMessages(['price' => 'Le prix doit être d’au moins 0,50 CAD.']);
         }
 
         return $cents;

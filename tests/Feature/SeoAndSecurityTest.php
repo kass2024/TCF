@@ -57,7 +57,7 @@ class SeoAndSecurityTest extends TestCase
             ->assertOk()
             ->assertSee('"@type":"Product"', false)
             ->assertSee('"@type":"Offer"', false)
-            ->assertSee('"priceCurrency":"USD"', false)
+            ->assertSee('"priceCurrency":"CAD"', false)
             ->assertSee('"price":"259.99"', false);
 
         $this->get(route('page', 'faq'))

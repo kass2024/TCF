@@ -445,9 +445,9 @@
     height: 24px;
     object-fit: contain;
 }
-.pm-method-copy { display: flex; flex: 1; flex-direction: column; gap: 2px; min-width: 0; }
-.pm-method-copy strong { color: #0c2b28; font-size: 15px; font-weight: 700; line-height: 1.35; overflow-wrap: anywhere; }
-.pm-method-copy small { color: #5d7470; font-size: 12px; line-height: 1.4; }
+.pm-method-copy { display: flex; flex: 1; flex-direction: column; gap: 3px; min-width: 0; }
+.pm-method-copy strong { color: #0c2b28; font-size: 16px; font-weight: 700; line-height: 1.3; overflow-wrap: anywhere; }
+.pm-method-copy small { color: #0f4f45; font-size: 14px; font-weight: 700; line-height: 1.35; }
 .pm-method-go {
     display: grid;
     place-items: center;
@@ -499,7 +499,10 @@
     font-weight: 700;
 }
 .pm-more[open] .pm-more-count { background: rgb(255 255 255 / 18%); color: #fff; }
-.pm-more-body { display: flex; flex-direction: column; gap: 12px; }
+.pm-more-body { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; }
+.pm-more-open { display: none; }
+.pm-more[open] .pm-more-closed { display: none; }
+.pm-more[open] .pm-more-open { display: inline; }
 
 .pm-mopay-panel {
     display: flex;
